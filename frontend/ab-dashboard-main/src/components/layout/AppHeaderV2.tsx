@@ -14,7 +14,7 @@ interface AppHeaderV2Props {
 // it is a separate workstream and gets its own phase.
 const navItems: { id: Mode; label: string }[] = [
   { id: "discover", label: "Discover" },
-  { id: "report", label: "Report" },
+  { id: "report", label: "Research" },
   { id: "ask", label: "Ask" },
 ];
 
