@@ -1514,6 +1514,105 @@ def _breakdowns_own_numbers(ctx):
             f"proved by the builder's check, not here)")
 
 
+# ── WP-D18: readable names in the findings' search text ──────────────────────
+@check("search-text-readable",
+       "line 1 of every finding's search text is its readable sentence (the engine's for the listed failures); every name in its Highest/Lowest line is one of the record's own figures; the text rebuilds to the same bytes (WP-D18)")
+def _search_text_readable(ctx):
+    """On the STORED findings file, no parquet and no model.
+
+    1. The search text is rebuilt from the stored record by the builder's own
+       `regenerate_embed_text`, twice: the two builds are the same bytes, and
+       their SHA-256 is the record's `embed_text_sha256` -- the text that was
+       embedded for the vector the store serves.
+    2. Line 1 is `cleaned_sentence(record)`, called here on the record itself,
+       except for the records the stamp lists, where it is the record's own
+       `sentence`. The list is exactly the records the failure rule
+       (`readable_failure`) rejects -- no more, no fewer.
+    3. A record with `figures` ends in one "Highest: ..." line whose names are
+       the first three keys of its own `top_values`, and whose "Lowest: ..."
+       part, when there is one, names keys of its own `bottom_values` (lowest
+       first), only at 8 groups or more, never a group already named highest.
+       A record without figures has no such line. No figure appears in it.
+    """
+    import hashlib
+    src = str(REPO / "Insights" / "src")
+    if src not in sys.path:
+        sys.path.insert(0, src)
+    import phase5d_retrieval_corpus as p5d
+    from phase5e_insight_prose import cleaned_sentence
+    corpus = ctx["corpus"]
+    listed = {x["finding_id"]: x["why"] for x in
+              (corpus.stamp.get("search_text") or {}).get("line_1_engine_sentence", [])}
+    assert "search_text" in corpus.stamp, "the findings stamp has no search_text block"
+    problems, readable, with_line, rejected = [], 0, 0, set()
+    for f in corpus.all():
+        if f.is_decomposition:
+            continue
+        rec = f.data
+        text = p5d.regenerate_embed_text(rec)
+        if text != p5d.regenerate_embed_text(rec):
+            problems.append(f"{f.id}: two builds of the text differ")
+            continue
+        if hashlib.sha256(text.encode("utf-8")).hexdigest() != rec["embed_text_sha256"]:
+            problems.append(f"{f.id}: the rebuilt text is not the embedded one")
+            continue
+        lines = text.split("\n")
+        try:
+            readable_text = cleaned_sentence(rec)
+        except Exception as exc:                                # pragma: no cover
+            readable_text = None
+            rejected.add(f.id)
+        if readable_text is not None and p5d.readable_failure(readable_text):
+            rejected.add(f.id)
+        if f.id in listed:
+            if lines[0] != rec["sentence"]:
+                problems.append(f"{f.id}: listed, but line 1 is not its engine sentence")
+        elif lines[0] != readable_text:
+            problems.append(f"{f.id}: line 1 is not its readable sentence")
+        else:
+            readable += 1
+        figs = rec.get("figures")
+        last = lines[-1]
+        if not figs:
+            if last.startswith("Highest:"):
+                problems.append(f"{f.id}: a Highest line with no figures")
+            continue
+        if not last.startswith("Highest: "):
+            problems.append(f"{f.id}: figures but no Highest line")
+            continue
+        with_line += 1
+        top = list(figs["top_values"])
+        bottom = list(figs.get("bottom_values") or {})
+        body = last[len("Highest: "):]
+        high_part, _, low_part = body.partition(". Lowest: ")
+        high_part = high_part if low_part else high_part[:-1]
+        if high_part != ", ".join(top[:3]):
+            problems.append(f"{f.id}: the Highest names are not its own first three top_values")
+        if low_part:
+            n = figs.get("count_breakdown_values")
+            lowest = list(reversed(bottom))
+            if not low_part.endswith(".") or low_part[:-1] != ", ".join(lowest):
+                problems.append(f"{f.id}: the Lowest names are not its own bottom_values")
+            if not (isinstance(n, int) and n >= p5d.BOTTOM_VALUES_MIN_GROUPS):
+                problems.append(f"{f.id}: a Lowest list under {p5d.BOTTOM_VALUES_MIN_GROUPS} groups")
+            if set(lowest) & set(top[:3]):
+                problems.append(f"{f.id}: a group named both highest and lowest")
+        rupee_text = [v["value"] for v in list(figs["top_values"].values())
+                      + list((figs.get("bottom_values") or {}).values())]
+        if any(v and v in last for v in rupee_text if v not in top + bottom):
+            problems.append(f"{f.id}: a figure in the Highest/Lowest line")
+    assert set(listed) == rejected, (
+        f"the stamp lists {sorted(set(listed) - rejected)[:3]} that pass the rule, "
+        f"or misses {sorted(rejected - set(listed))[:3]} that fail it")
+    assert not problems, f"{len(problems)} findings fail: {problems[:3]}"
+    n = corpus.meta["findings"]
+    return (f"{n:,} search texts rebuilt twice, same bytes, each its embedded "
+            f"hash; line 1 readable on {readable:,}, the engine sentence on the "
+            f"{len(listed)} listed; {with_line:,} Highest/Lowest lines name only "
+            f"their own record's groups; {n - with_line:,} records with no "
+            f"figures have none")
+
+
 # ── WP-D15b: place names typed with spelling mistakes (D80) ──────────────────
 SPELLING_T0 = REPO / "handoffs" / "WPD15b_spelling" / "t0_geography.json"
 

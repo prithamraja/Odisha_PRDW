@@ -1,32 +1,47 @@
 # =============================================================================
 # Phase 5d: Retrieval corpus + embeddings (WP-D5, stage D5.0)
 # =============================================================================
-# Builds the sidecar that DiscoverChat retrieves over. It computes nothing about
-# the data: every sentence is `phase5_ranking.generate_nl_summary` and every
-# figure stays where the engine put it. What this file adds is (a) coordinates
-# the sentence does not carry, (b) an ENRICHED RETRIEVAL TEXT, and (c) its
-# embedding.
+# Builds the sidecar that DiscoverChat retrieves over. Each record's `sentence`
+# field is `phase5_ranking.generate_nl_summary`, the engine's own sentence, and
+# it is what DiscoverChat shows. What this file adds is (a) coordinates the
+# sentence does not carry, (b) an ENRICHED RETRIEVAL TEXT, (c) its embedding,
+# and (d) from WP-D18, the record's `figures`.
+#
+# WP-D18 (2026-12-08). Two things in this file are no longer the engine's:
+#   - LINE 1 OF THE SEARCH TEXT is the readable sentence,
+#     `phase5e_insight_prose.cleaned_sentence` (no column names), where that
+#     function gives one; the engine sentence otherwise (`readable_failure`).
+#     The record's `sentence` field is unchanged.
+#   - `figures` and the search text's "Highest: ... Lowest: ..." line come from
+#     `phase5b_report.enrich_candidates_with_stats` over the view parquets --
+#     the same function the feed's 46 findings use. Names only in the text;
+#     the figures are stored, and nothing in this package reads them.
 #
 # Inputs  (read-only, SHA-verified by the caller):
-#   metainsights/view{1,2,3}_candidates.json   the corpus, wide (D42 ruling 3)
-#   metainsights/view{1,2,3}_ranked.json       per-view rank, where a record has one
+#   metainsights/view{1,2,3,4}_candidates.json the corpus, wide (D42 ruling 3)
+#   metainsights/view{1,2,3,4}_ranked.json     per-view rank, where a record has one
 #   metainsights/global_feed.json              feed membership
 #   metainsights/global_feed_source_set.json   the run stamp (candidate_set_id)
+#   views_prdw/*.parquet                       the figures (WP-D18), via phase5b
 #   Ask's EntityValidator                      geography -> LGD codes (read-only DB)
 #
 # Outputs (new files; the feed's JSON is never touched -- D16):
-#   metainsights/retrieval_corpus.json         one record per finding, no vectors
-#   metainsights/retrieval_corpus.npy          float32 (N, EMBED_DIMS), L2-normalised
+#   metainsights/retrieval_corpus.json.gz      one record per finding, no vectors
+#   metainsights/retrieval_corpus.part<N>.npy  float16 vector parts (WP-D10/D11b)
 #   metainsights/retrieval_corpus_stamp.json   provenance + the embedding pin
 #
 # Run from the LOCAL MIRROR (D6), repo root:
 #   python Insights/src/phase5d_retrieval_corpus.py
 #   python Insights/src/phase5d_retrieval_corpus.py --no-embed   (structure only)
+#   python Insights/src/phase5d_retrieval_corpus.py --seed-vectors F.npz
+#       (WP-D18: vectors already embedded for exactly these texts, keyed by
+#        the text's SHA-256 under the same semantic pin, join the cache)
 #
 # =============================================================================
 # WHY AN ENRICHED TEXT, AND WHAT IS DELIBERATELY NOT IN IT
 # =============================================================================
-# MEASURED, not assumed: the 4,239 records that survive twin-merge carry only
+# MEASURED, not assumed (WP-D5, on the 4,239 records of that build; the store
+# has held 4,404 since WP-D11): the records that survive twin-merge carried only
 # 1,775 DISTINCT sentences. `generate_nl_summary` never mentions the base
 # subspace, so eight findings about eight different slices of the data --
 # costed works, maintenance works, one asset category -- render as one identical
@@ -58,6 +73,7 @@ import gzip
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 
@@ -75,6 +91,12 @@ from phase5_ranking import (                                   # noqa: E402
 )
 from phase5b_report import VIEW_DESCRIPTIONS                   # noqa: E402
 from phase5c_global_feed import VIEW_TITLES                    # noqa: E402
+# WP-D18 T0.4: imported, not copied. Measured: importing phase5e adds 0.01 s,
+# reads no key and makes no network call (its model client is built lazily,
+# inside `Caller`, which nothing here touches).
+from phase5e_insight_prose import (                            # noqa: E402
+    cleaned_sentence, _drop_degenerate_bottom, BOTTOM_VALUES_MIN_GROUPS,
+)
 
 MI_DIR = os.path.join(BASE_DIR, "metainsights")
 VIEWS = ("view1", "view2", "view3", "view4")   # WP-D11
@@ -882,15 +904,135 @@ def _clause(prefix: str, name: str, gloss: str) -> str:
     return text.rstrip(".") + "."
 
 
-def build_embed_text(c: MetaInsightCandidate, view: str) -> str:
+# =============================================================================
+# WP-D18: THE READABLE FIRST LINE, AND THE HIGHEST / LOWEST GROUPS
+# =============================================================================
+# The engine's sentence is written in column names ("... has the lowest
+# overspend_vs_plan among status_label values"), and no officer types those.
+# `cleaned_sentence` already says the same claim in words for the feed; here it
+# becomes line 1 of the search text. Same counts, same members, same scope --
+# it is the engine sentence re-worded from the finding's own fields, no model.
+#
+# A FAILURE KEEPS THE ENGINE SENTENCE. T0 ran the function over all 4,404
+# records: none raised, but on the 16 OUTLIER findings it prints the engine's
+# highlight tuple as Python ("an unusual value at ('2025-03', 'ABOVE')") and
+# names only the first of several outliers. The feed never held an OUTLIER, so
+# the function was never asked. Those records keep the engine sentence on
+# line 1; `readable_failure` is the one rule, and the gate replays it.
+
+_TUPLE_REPR = re.compile(r"\(\s*'")
+
+
+def finding_row(c: MetaInsightCandidate, view: str) -> dict:
+    """The fields `cleaned_sentence` and `enrich_candidates_with_stats` read,
+    laid out as a feed row -- the shape both functions were written for."""
+    return {
+        "view":                view,
+        "pattern_type":        c.pattern_type,
+        "extending_dimension": c.extending_dimension,
+        "breakdown":           c.breakdown,
+        "measure":             c.measure,
+        "base_subspace":       [list(f) for f in sorted(c.base_subspace.filters)],
+        "commonness_sets":     c.commonness_sets,
+        "exceptions":          c.exceptions,
+        "hdp_size":            c.hdp_size,
+    }
+
+
+def readable_failure(text) -> str | None:
+    """Why a readable sentence cannot stand in for the engine's, or None."""
+    if not isinstance(text, str) or not text.strip():
+        return "empty"
+    if _TUPLE_REPR.search(text):
+        return "the engine's highlight tuple left in the text"
+    return None
+
+
+def readable_sentence(c: MetaInsightCandidate, view: str) -> tuple:
+    """(line 1 of the search text, None) -- or (the engine sentence, why)."""
+    try:
+        text = cleaned_sentence(finding_row(c, view))
+    except Exception as exc:                        # T0 found none; kept honest
+        return generate_nl_summary(c), f"{type(exc).__name__}: {exc}"
+    why = readable_failure(text)
+    if why:
+        return generate_nl_summary(c), why
+    return text, None
+
+
+# The figures, as `enrich_candidates_with_stats` returns them. Stored on each
+# record; NOTHING READS THEM IN WP-D18 -- a later package may let DiscoverChat
+# quote them. Only the names reach the search text: officers type names, not
+# amounts, and rupee figures in the text would blur the vectors.
+FIGURE_KEYS = ("total", "measure_unit", "how_aggregated",
+               "count_breakdown_values", "top_values", "bottom_values")
+FIGURES_WHAT_THIS_IS = (
+    "Totals for the whole slice this finding sits in -- its `base_subspace`, "
+    "all of it -- grouped by its `breakdown`. They are NOT the figure inside "
+    "each member of the pattern: for 'Across all purposes, Activity Approved "
+    "has the lowest ...', Activity Approved's figure here is summed across "
+    "every purpose. Display strings from "
+    "phase5b_report.enrich_candidates_with_stats over the view parquets, as "
+    "that function returns them (top_values: the 5 highest groups, highest "
+    "first; bottom_values: the 2 lowest, lowest LAST). Under "
+    f"{BOTTOM_VALUES_MIN_GROUPS} groups bottom_values repeats groups from "
+    "top_values, and the search text names no lowest group (WP-D4c). `total` "
+    "is absent for an averaged measure. Stored by WP-D18; read by nothing yet."
+)
+EXTREMES_TOP_N = 3
+
+
+def figures_from_stats(stats: dict) -> dict | None:
+    """A record's `figures`, or None when the finding has none -- its measure
+    or breakdown is '(varies)', and the enrichment declines to total it."""
+    if not stats or not stats.get("top_values"):
+        return None
+    out = {"what_this_is": FIGURES_WHAT_THIS_IS}
+    out.update({k: stats[k] for k in FIGURE_KEYS if k in stats})
+    return out
+
+
+def view_figures(view: str, candidates: list) -> list:
+    """Each candidate's `figures`, in order. ONE enrichment call per view: the
+    function reads the view's parquet on every call."""
+    import phase5b_report as p5b
+    rows = [finding_row(c, view) for c in candidates]
+    enriched = p5b.enrich_candidates_with_stats(view, rows, p5b.VIEW_CONFIGS[view])
+    if len(enriched) != len(rows):
+        raise SystemExit(f"STOP: the enrichment returned {len(enriched)} rows "
+                         f"for {len(rows)} {view} findings")
+    return [figures_from_stats(e.get("stats") or {}) for e in enriched]
+
+
+def extremes_line(figures: dict | None) -> str:
+    """'Highest: a, b, c. Lowest: y, z.' -- names only, no figures. '' when the
+    finding has no figures. The lowest is named first; no lowest group under
+    the WP-D4c size, so no group is ever listed as both."""
+    if not figures or not figures.get("top_values"):
+        return ""
+    top = list(figures["top_values"])[:EXTREMES_TOP_N]
+    kept = _drop_degenerate_bottom(figures)
+    bottom = list(reversed(list(kept.get("bottom_values") or {})))
+    line = "Highest: " + ", ".join(top) + "."
+    if bottom:
+        line += " Lowest: " + ", ".join(bottom) + "."
+    return line
+
+
+def build_embed_text(c: MetaInsightCandidate, view: str,
+                     figures: dict | None = None) -> str:
     """What actually gets embedded for this finding. Deterministic; no LLM.
 
     The view's LONG title is used, not the feed's short one: 'Monthly Money
     Flows by Gram Panchayat' is a phrase an officer's question can match,
     'Geo-Month Cash Cube' is a phrase nobody will ever type. The feed's short
     title still travels on the record as `view_title`, unchanged (D16).
+
+    WP-D18: line 1 is the readable sentence (`readable_sentence`), and the
+    last line names the highest and lowest groups from `figures` when there
+    are any. Every line between is as it was.
     """
-    lines = [generate_nl_summary(c), long_view_title(view) + "."]
+    lines = [readable_sentence(c, view)[0], long_view_title(view) + "."]
 
     for m in measures_of(c)[:4]:
         lines.append(_clause("Measure:", display_name(m), glossary_snippet(view, m)))
@@ -913,6 +1055,10 @@ def build_embed_text(c: MetaInsightCandidate, view: str) -> str:
         tail = "" if len(names) <= MAX_NAMED_IN_TEXT else \
             f" and {len(names) - MAX_NAMED_IN_TEXT} more"
         lines.append("Named: " + ", ".join(shown) + tail + ".")
+
+    extremes = extremes_line(figures)
+    if extremes:
+        lines.append(extremes)
 
     return "\n".join(lines)
 
@@ -1057,6 +1203,8 @@ def build_records(validator) -> tuple:
         ranks = ranked_index(view)
         counts[view] = {"raw": len(raw), "twin_merged": merged, "corpus": len(kept),
                         "ranked": len(ranks)}
+        # WP-D18: one enrichment call for the whole view (it reads the parquet).
+        figures_by_row = view_figures(view, kept)
 
         for i, c in enumerate(kept):
             key = c.canonical_key()
@@ -1090,6 +1238,8 @@ def build_records(validator) -> tuple:
                 "in_feed":            feed_row is not None,
                 "feed_rank":          feed_row["rank"] if feed_row else None,
                 "named_members":      named_members(c),
+                # WP-D18: stored, read by nothing yet; see FIGURES_WHAT_THIS_IS.
+                "figures":            figures_by_row[i],
                 "geography":          geo,
                 "candidate_set_id":   stamp["candidate_set_id"],
                 # `bare_text` STAYS. D10 ruling 3 drops the enriched embedded
@@ -1100,7 +1250,8 @@ def build_records(validator) -> tuple:
                 # carried only as far as the embedder and the hash below;
                 # `--embed-text <id>` regenerates it from the fields above and
                 # checks it against that hash.
-                "_embed_text":        build_embed_text(c, view),
+                "_embed_text":        build_embed_text(c, view, figures_by_row[i]),
+                "_readable_failure":  readable_sentence(c, view)[1],
             })
 
     for r in records:
@@ -1155,6 +1306,31 @@ def load_vector_cache() -> dict:
     return {r["embed_text_sha256"]: vectors[i] for i, r in enumerate(old_records)}
 
 
+def seed_vector_cache(path: str, cache: dict, records: list) -> dict:
+    """Add vectors embedded elsewhere for exactly these texts (WP-D18 T2).
+
+    The T1 experiment embedded each arm's texts once, into experiment files.
+    Building the chosen arm must not embed them a second time -- the endpoint
+    is not bit-deterministic, so the store would not hold the vectors T1
+    measured. Keys are the text's SHA-256, the same key as the cache; a file
+    made under another semantic pin is refused, never mixed in. Only texts this
+    build needs are taken, and an existing cache entry is never replaced.
+    """
+    data = np.load(path, allow_pickle=False)
+    pin = json.loads(str(data["semantic_pin"]))
+    if pin != semantic_pin():
+        raise SystemExit(f"STOP: {path} was embedded under another pin: {pin}")
+    wanted = {r["embed_text_sha256"] for r in records}
+    used = 0
+    for sha, vec in zip(data["sha256"], data["vectors"]):
+        sha = str(sha)
+        if sha in wanted and sha not in cache:
+            cache[sha] = np.asarray(vec, dtype=np.float32)
+            used += 1
+    return {"file": os.path.basename(path), "sha256": sha256_of(path),
+            "offered": int(len(data["sha256"])), "used": used}
+
+
 def vector_artefacts(manifest: dict | None) -> list:
     """The stamp's `artefacts` entries for the vectors: one per part, or none
     when the build wrote no vectors (`--no-embed`)."""
@@ -1163,14 +1339,38 @@ def vector_artefacts(manifest: dict | None) -> list:
     return ["metainsights/" + p["file"] for p in manifest["parts"]]
 
 
-def write_outputs(records, counts, stamp, vectors, embedder, elapsed):
+def search_text_summary(records: list) -> dict:
+    """What the stamp says about the WP-D18 search text: which records keep
+    the engine sentence on line 1 and why, and how many carry figures."""
+    fallbacks = [{"finding_id": r["finding_id"], "why": r["_readable_failure"]}
+                 for r in records if r.get("_readable_failure")]
+    with_figures = sum(1 for r in records if r.get("figures"))
+    return {
+        "line_1": ("the readable sentence, phase5e_insight_prose."
+                   "cleaned_sentence; the engine sentence for the records "
+                   "listed in line_1_engine_sentence (phase5d.readable_failure)"),
+        "line_1_readable": len(records) - len(fallbacks),
+        "line_1_engine_sentence": fallbacks,
+        "records_with_figures": with_figures,
+        "records_with_highest_lowest_line": with_figures,
+        "records_without_figures": len(records) - with_figures,
+    }
+
+
+def write_outputs(records, counts, stamp, vectors, embedder, elapsed,
+                  seeded=None):
     payload = {
         "what_this_is": (
             "WP-D5 retrieval corpus. One record per MetaInsight candidate that "
             "survives twin-merge, wide by design (D42 ruling 3): the ranked cut "
-            "and the 32-finding feed are marked, not selected for. Every "
-            "sentence is phase5_ranking.generate_nl_summary -- nothing here "
-            "computes, re-reads or rewrites a figure. Vectors live beside this "
+            "and the feed are marked, not selected for. Every `sentence` is "
+            "phase5_ranking.generate_nl_summary. WP-D18: line 1 of the "
+            "embedded text is the readable sentence "
+            "(phase5e_insight_prose.cleaned_sentence) instead, except for the "
+            "records the stamp lists; `figures` holds the slice's totals from "
+            "phase5b_report.enrich_candidates_with_stats (its own "
+            "`what_this_is` says what they are) and only their group NAMES "
+            "reach the embedded text. Vectors live beside this "
             "file as retrieval_corpus.part<N>.npy -- consecutive row slices, "
             "listed with their SHA-256 in the stamp (WP-D11b) -- float16 on disk "
             "and read as float32, row-aligned with `records`. The embedded text "
@@ -1229,6 +1429,8 @@ def write_outputs(records, counts, stamp, vectors, embedder, elapsed):
             "records": len(records),
             "counts": counts,
             "ranking_prefilter_cap": RANKING_PREFILTER_CAP,
+            "search_text": search_text_summary(records),
+            "seeded_vectors": seeded,
             "source_files": source_files,
             "vector_storage": manifest,
         }, fh, indent=2, ensure_ascii=False)
@@ -1279,7 +1481,8 @@ def candidate_from_record(record: dict) -> MetaInsightCandidate:
 
 
 def regenerate_embed_text(record: dict) -> str:
-    return build_embed_text(candidate_from_record(record), record["view"])
+    return build_embed_text(candidate_from_record(record), record["view"],
+                            record.get("figures"))
 
 
 def audit_embed_text(finding_ids: list) -> int:
@@ -1323,6 +1526,10 @@ def main(argv=None) -> int:
                     help="build the records and skip the vectors (structure check)")
     ap.add_argument("--force-embed", action="store_true",
                     help="ignore the vector cache and re-embed everything")
+    ap.add_argument("--seed-vectors", metavar="NPZ",
+                    help="WP-D18: vectors already embedded for these texts "
+                         "(arrays sha256, vectors, semantic_pin) join the "
+                         "cache; refused under a different semantic pin")
     ap.add_argument("--embed-text", nargs="+", metavar="ID",
                     help="regenerate these records' embedded text from their "
                          "stored fields and check it against embed_text_sha256 "
@@ -1371,9 +1578,13 @@ def main(argv=None) -> int:
     print(f"  distinct texts: bare sentence {distinct_bare:,}, "
           f"enriched {distinct_rich:,} (of {len(records):,})")
 
-    embedder, vectors = None, None
+    embedder, vectors, seeded = None, None, None
     if not args.no_embed:
         cache = {} if args.force_embed else load_vector_cache()
+        if args.seed_vectors:
+            seeded = seed_vector_cache(args.seed_vectors, cache, records)
+            print(f"  seeded: {seeded['used']:,} vectors from "
+                  f"{seeded['file']} ({seeded['offered']:,} offered)")
         need = [r for r in records if r["embed_text_sha256"] not in cache]
         print(f"  vectors: {len(records) - len(need):,} reused from cache, "
               f"{len(need):,} to embed")
@@ -1391,7 +1602,7 @@ def main(argv=None) -> int:
                                        dtype=np.float32) for r in records])
 
     manifest = write_outputs(records, counts, stamp, vectors, embedder,
-                             time.time() - t0)
+                             time.time() - t0, seeded)
     print(f"  wrote {CORPUS_PATH}")
     if manifest:
         print(f"  wrote vectors shape={tuple(manifest['shape'])} as "

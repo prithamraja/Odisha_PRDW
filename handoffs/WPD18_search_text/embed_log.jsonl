@@ -1,0 +1,2 @@
+{"at": "2026-12-08T14:43:04", "pilot": 20, "texts": 20, "chars": 20039, "calls": 1, "balance_before": 3.286479, "balance_after": 3.286479, "spent": 0.0, "done_total": 20, "need_total": 8492}
+{"at": "2026-12-08T14:50:59", "pilot": null, "texts": 8472, "chars": 8372181, "calls": 133, "balance_before": 3.286426, "balance_after": 3.264409, "spent": 0.022017, "done_total": 8492, "need_total": 8492}

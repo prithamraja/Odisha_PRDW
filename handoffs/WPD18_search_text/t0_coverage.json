@@ -1,0 +1,76 @@
+{
+ "summary": {
+  "records": 4404,
+  "sentence_seconds": 0.2,
+  "enrich_seconds": 48.9,
+  "readable_sentence_failed": 0,
+  "readable_sentence_failed_share": 0.0,
+  "readable_sentence_odd": 0,
+  "figures": {
+   "varies": 300,
+   "figures": 4104
+  },
+  "figures_odd": 0,
+  "enrich_errors": [],
+  "stop_if_over_2pct_fail": false,
+  "by_pattern_type": {
+   "ATTRIBUTION": {
+    "records": 1048,
+    "no_figures_varies": 35,
+    "figures": 1013
+   },
+   "CHANGE_POINT": {
+    "records": 5,
+    "no_figures_varies": 4,
+    "figures": 1
+   },
+   "EVENNESS": {
+    "records": 1166,
+    "figures": 1165,
+    "no_figures_varies": 1
+   },
+   "LAST_TWO": {
+    "records": 243,
+    "figures": 229,
+    "no_figures_varies": 14
+   },
+   "OUTLIER": {
+    "records": 16,
+    "no_figures_varies": 16
+   },
+   "OUTSTANDING_1": {
+    "records": 493,
+    "no_figures_varies": 33,
+    "figures": 460
+   },
+   "OUTSTANDING_LAST": {
+    "records": 305,
+    "no_figures_varies": 4,
+    "figures": 301
+   },
+   "SEASONALITY": {
+    "records": 104,
+    "no_figures_varies": 83,
+    "figures": 21
+   },
+   "TOP_TWO": {
+    "records": 921,
+    "no_figures_varies": 30,
+    "figures": 891
+   },
+   "TREND": {
+    "records": 93,
+    "no_figures_varies": 74,
+    "figures": 19
+   },
+   "UNIMODALITY": {
+    "records": 10,
+    "no_figures_varies": 6,
+    "figures": 4
+   }
+  }
+ },
+ "sentence_failed": [],
+ "sentence_odd": [],
+ "figures_odd": []
+}
