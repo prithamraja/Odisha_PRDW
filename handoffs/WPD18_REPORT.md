@@ -2,16 +2,23 @@
 
 **Brief:** `handoffs/WPD18_readable_search_text.md` (the PM's file; still uncommitted, left as it is).
 **Executed:** 2026-12-08, mirror `C:\dev\odisha-d18` (`git archive HEAD` at `b5c569f`, with LF line endings as committed, plus the four view parquets from `C:\dev\odisha-d15d-pm`). Results were copied back to the Drive repo and committed there, as in WP-D17. The mirrors are not git repositories.
-**Commits (on `master`, not pushed, not deployed):** `4abb078` T0+T1 (code, gate line, tests, evidence), `1a4b736` T2 (the rebuilt store and the re-made switch-off baseline), then this report.
+**Commits (on `master`, pushed 2026-12-08):** `4abb078` T0+T1 (code, gate line, tests, evidence), `1a4b736` T2 (the first build), `cc45797` this report, `0301ec9` T2b (the second build, after the operator's ruling on the Lowest names), then this report's update.
 
-**Outcome in one line.** Arm C is built. Line 1 of the search text is now readable on 4,388 of 4,404 findings. 4,104 findings name their highest and lowest groups. Geo hit-rate rises from 44% to 68% and measure precision from 88.1% to 94.9%. No "none" question newly finds anything. Gate 52/54 (only the two D69 reds), suite 341 passed. Embedding spend: **$0.022**.
+**Final state, in one line.** Arm C is built with the operator's Lowest rule (§8). Line 1 of the search text is readable on 4,388 of 4,404 findings. 4,104 findings name their highest groups, and 3,730 of them also name their lowest. Against today's text, geo hit-rate rises from 44% to 71% and measure precision from 88.1% to 92.7%. No "none" question newly finds anything. Gate 52/54 (only the two D69 reds), suite 341 passed. Embedding spend: **$0.029** in all.
 
-**Five things the PM should look at** (§7 has the detail):
-1. The brief's example line and its rule disagree. I followed the rule. As a result 1,379 findings with 5–7 groups name no lowest group, including the brief's own example record.
-2. 73 held judge picks fall out of their question's pool (15 were already out under today's text). They are listed in full.
-3. Scores rose: the median best score per question is up by 0.027, and the median number of findings clearing 0.62 went from 7.5 to 21.5. Per the brief, nothing was retuned.
-4. `place-switch-off-identical` turned red after the rebuild because search results changed. I re-made its baseline the same way WP-D17 did, and it is green again. The brief did not foresee this.
-5. One "none" question ("Who is the current Sarpanch of Chikilli?") returns 4 findings under arm C against 1 under arm A. In the chat it never reaches search: a fixed rule sends it to Ask first. I did not treat this as a STOP.
+**How to read this report.** §0–§7 describe the first build, which followed the brief's WP-D4c rule (no lowest names under 8 groups). The operator then ruled (2026-12-08) that:
+1. a lowest group is named unless it is already named highest;
+2. C stays, rather than B;
+3. no live judge-and-writer check is run on the dropped held picks;
+4. the work is committed and pushed.
+
+§8 gives the second build and its numbers, and supersedes the first build's figures where they differ. §1, §4 and §6 are updated to the code and store as committed.
+
+**Things for the PM** (§7 and §8):
+1. 76 held judge picks fall out of their question's pool (15 were already out under today's text). They are listed in full. By ruling, no live check was run.
+2. Scores rose: the median best score per question is up by 0.025, and the median number of findings clearing 0.62 went from 7.5 to 21. Per the brief, nothing was retuned.
+3. `place-switch-off-identical` turned red after each rebuild because search results changed. I re-made its baseline the way WP-D17 did, and it is green.
+4. One "none" question ("Who is the current Sarpanch of Chikilli?") returns 4 findings under arm C against 1 under arm A. In the chat it never reaches search: a fixed rule sends it to Ask first. Not treated as a STOP.
 
 ---
 
@@ -35,7 +42,7 @@
 
 | File | Change |
 |---|---|
-| `Insights/src/phase5d_retrieval_corpus.py` | Line 1 of `build_embed_text` is `readable_sentence(c, view)`: `cleaned_sentence` on the finding's own fields, or the engine sentence when `readable_failure` rejects it. New last line from `extremes_line(figures)`: `Highest: <first 3 of top_values>.` plus ` Lowest: <bottom_values, lowest first>.` when there are 8 or more groups (through phase5e's own `_drop_degenerate_bottom`). `build_records` calls `enrich_candidates_with_stats` once per view and stores `figures` (`total`, `measure_unit`, `how_aggregated`, `count_breakdown_values`, `top_values`, `bottom_values`, `what_this_is`); it is `null` when the measure or breakdown is "(varies)". `regenerate_embed_text` passes the stored figures, so the audit command still works. The stamp gains a `search_text` block (the 16 listed records and why) and `seeded_vectors`. New `--seed-vectors F.npz`: vectors keyed by the text's SHA-256 join the cache, and a file made under another pin is refused. Header comment updated (record count, what line 1 is, new inputs) |
+| `Insights/src/phase5d_retrieval_corpus.py` | Line 1 of `build_embed_text` is `readable_sentence(c, view)`: `cleaned_sentence` on the finding's own fields, or the engine sentence when `readable_failure` rejects it. New last line from `extremes_line(figures)`: `Highest: <first 3 of top_values>.` plus ` Lowest: <bottom_values, lowest first, leaving out any group already named highest>.` when any remain (operator ruling; the first build used phase5e's `_drop_degenerate_bottom`, i.e. no list under 8 groups, see §8). `build_records` calls `enrich_candidates_with_stats` once per view and stores `figures` (`total`, `measure_unit`, `how_aggregated`, `count_breakdown_values`, `top_values`, `bottom_values`, `what_this_is`); it is `null` when the measure or breakdown is "(varies)". `regenerate_embed_text` passes the stored figures, so the audit command still works. The stamp gains a `search_text` block (the 16 listed records and why) and `seeded_vectors`. New `--seed-vectors F.npz`: vectors keyed by the text's SHA-256 join the cache, and a file made under another pin is refused. Header comment updated (record count, what line 1 is, new inputs) |
 | `DiscoverChat/gates.py` | New line `search-text-readable` (§4) |
 | `DiscoverChat/tests/test_search_text.py` (new) | 17 tests: the Highest/Lowest rules, names only, "(varies)" records get no figures, the failure rule, line 1 readable while `sentence` stays the engine's, OUTLIER fallback, stamp list = failure set, rebuilt text = stored hash, `figures` keys, seed refuses another pin, seed never replaces, and the gate failing on a changed hash, on a builder that names a group not in the record's figures, and on figures without their line |
 | `Insights/metainsights/retrieval_corpus.*` | Rebuilt from arm C |
@@ -177,7 +184,7 @@ The build: `OPENROUTER_API_KEY= python Insights/src/phase5d_retrieval_corpus.py 
 What it checks, on the stored file, with no parquet and no model:
 1. Each search text is rebuilt twice from the stored record by the builder's own function. The two builds must be the same bytes, and they must hash to the record's `embed_text_sha256`.
 2. Line 1 equals `cleaned_sentence(record)`, called by the gate itself. The exception is the records the stamp lists, whose line 1 must be the record's own `sentence`. The list must equal exactly the records the failure rule rejects.
-3. The Highest names must be the first three keys of the record's own `top_values`. The Lowest names must be its own `bottom_values`, lowest first, only at 8 or more groups, and never a group already named highest. No figure may appear in the line, and a record without figures may not have the line.
+3. The Highest names must be the first three keys of the record's own `top_values`. The Lowest names must be every key of its own `bottom_values`, lowest first, that is not already named highest. The Lowest part may be absent only when all of them are. No figure may appear in the line, and a record without figures may not have the line.
 
 A test proves point 3 is not just the hash in disguise: a builder that names some other group produces its own text with its own hash, and the gate still fails it.
 
@@ -198,7 +205,7 @@ After the rebuild, `place-switch-off-identical` was red: "66 answers differ with
 
 The full texts, with each record's stored `figures`, are in `handoffs/WPD18_search_text/samples.md`, along with one of the 16 OUTLIER records that keep the engine sentence. For each record, "before" is proved to be today's text: its SHA-256 equals the stored hash.
 
-### 1-00121: the brief's example (OUTSTANDING_LAST, 6 statuses, so no Lowest list)
+### 1-00121: the brief's example (OUTSTANDING_LAST, 6 statuses)
 
 Before:
 ```
@@ -219,8 +226,9 @@ Grouped by activity status -- Current recorded status. Heavily skewed: Activity 
 Compared across who the work is for -- Who the work is for: 4 values. 'Unknown' means the code has no decode on file.
 Within activity type Public Works.
 Named: Public Works, ALL/ General public, General, sc, st, Activity Approved.
-Highest: WORK COMPLETED, Buildings, UNDER APPROVAL.
+Highest: WORK COMPLETED, Buildings, UNDER APPROVAL. Lowest: Activity Approved, WORK ABANDONED.
 ```
+This is now exactly the brief's example line. The first build gave this record no Lowest list.
 
 ### 1-00135: EVENNESS, with exceptions, 16 blocks
 
@@ -267,7 +275,13 @@ Stored figures: total Rs -48.59 crore; lowest Ganjam Rs -17.51 crore and Bargarh
 3. **Scores rose** (§3, score shift). On the offline path this turned 9 empty answers into found ones, all in scope. Whether 0.62 now admits too much is a question for the threshold's owner; nothing was retuned.
 4. **B or C.** B is 3 points ahead on geo hit-rate (one question) and on place precision. C was built because the brief says so. Switching to B costs one line and a rebuild, with no embedding.
 5. **Readable-sentence gaps** (§2): 16 OUTLIER sentences cannot be used, 1,102 records name measures with no plain phrase, and "gp size" is ungrammatical. Fixing these belongs in phase5e's tables; it was not in this package.
-6. **Deploy.** Nothing is pushed. The live chat reads the store from git, so pushing these commits changes what the live chat finds.
+6. **Deploy.** Pushed 2026-12-08 on the operator's instruction. The live chat reads the store from git.
+
+**Operator rulings, 2026-12-08:**
+- On 1: yes, name the lowest groups unless they are already named highest ("in production, this would be useful"). Done in §8.
+- On 2: no live check.
+- On 4: keep C.
+- On 6: commit and push.
 
 Files beside the mirror:
 - `C:\dev\odisha-d18-baseline-{gates,pytest,check}.txt` and `-final-{gates,pytest,check}.txt`
@@ -276,3 +290,59 @@ Files beside the mirror:
 - `-arms\` (`arm_texts.json.gz`, `arm_vectors.npz`: the 8,492 T1 vectors, 37 MB, not committed; `embed_full.txt`)
 - `-f0c5efb\` (the tree the baseline was re-made in)
 - `-offline-baseline-before.json.gz`, `-remake-baseline.txt`, `-embed-text-audit.txt`
+
+
+---
+
+## §8 The second build: a lowest group is named unless it is already named highest
+
+**The change.** In `extremes_line`, the Lowest list is now `bottom_values`, lowest first, minus any group in the top three. The result by number of groups:
+- 5 or more groups: both lowest groups are named.
+- 4 groups: only the 4th is named.
+- 3 or fewer: none, because every group is already named highest.
+
+The gate line and the tests follow the new rule. The stored `figures` are as before; only their `what_this_is` wording changed.
+
+**What it changed.**
+- 2,356 search texts: 1,379 findings with 5–7 groups gain both lowest names, and 977 with 4 groups gain one.
+- 3,730 findings now name lowest groups (1,374 before); 374 have a Highest line only.
+- Line 1 and every other line are as in the first build. Arm B's texts are identical to the first run.
+
+**Spend.** The balance was $3.264 before. A 20-text pilot cost too little to register, then 2,336 texts in 37 calls cost **$0.0065**, with the stop-floor at $3.20. The balance is $3.257 after. WP-D18 in all: $0.029.
+
+**Re-measured against today's store** (same method and stored query vectors as §3; `t1b_measure.json`):
+
+| Threshold 0.62 | A (today) | B | C, first build | **C, built** |
+|---|---|---|---|---|
+| Geo hit-rate | 44.1% | 70.6% | 67.6% | **70.6%** |
+| Shown that name the place | 99.4% | 97.6% | 95.3% | 95.2% |
+| Measure precision | 88.1% | 95.1% | 94.9% | **92.7%** |
+| "None" questions answered | 1 of 5 | 1 of 5 | 1 of 5 | 1 of 5 (the same rule-routed Sarpanch question) |
+
+The STOP rules pass. No none question newly returns anything, and the gate's two searchable no-match questions return nothing. Geo hit-rate and measure precision are both above A.
+
+The trade, against the first build: one more place question is answered from a finding about that place (now equal to B), and measure precision is 2.2 points lower. I did not investigate why.
+
+| Pools and scores | C, first build | **C, built** |
+|---|---|---|
+| Share of today's pool kept, middle / lowest question | 78% / 66% | 78% / 66% |
+| Held picks in today's pool that drop out | 73 | **76**, across 27 questions (9 new, 6 of the first build's back) |
+| Best score moved against A, median | +0.027 | +0.025 |
+| Findings at or above 0.50 / 0.62, median per question | 805 / 21.5 | 815.5 / 21 |
+
+The full list of dropped picks is in `held_dropped.md`; "(new)" marks those the first build kept. The largest losses are MEA-03 (7 of 17), GEO-12 (5 of 20), GEO-26 (5 of 19), MEA-09 (5 of 17), and L02, T02 and T05 (4 each).
+
+**The build and its checks.**
+- `--seed-vectors` from the second T1 file, with the API key blanked: 0 to embed.
+- A second build is byte-identical, and the store's vectors equal the measured arm C matrix on 4,404 of 4,404 rows.
+- `t2b_comparison.json` against today's store: only `embed_text_sha256` (4,388) and `figures` (4,104) changed.
+- Switch-off baseline re-made from `f0c5efb` on this store: against the pre-WP-D18 recording, 66 of 76 answers differ and no route changed. 9 empty answers now find something: 8 as in §3, plus "What is unusual about water supply works?" (0 → 1). "Are the ODF and SBM works progressing?" found 1 under the first build and finds nothing again here, as today. No answer that finds something today finds nothing.
+- Gate **52/54** (D69 reds only), `search-text-readable` green, suite **341 passed**, `--check` clean, `--embed-text ALL` 4,404 MATCH, profile sheets all green.
+- Committed blobs equal the mirror files byte for byte.
+
+**What this adds to the repository:** about 10.7 MB more. That is a second 9.0 MB vector part (the first build's stays in history), the 0.67 MB record file, `arm_texts_v2.json.gz` (1.0 MB), `t1b_measure.json`, and the baseline.
+
+Files beside the mirror, for the second build:
+- `C:\dev\odisha-d18-arms2\` (texts, the 10,848 vectors, `embed_full.txt`)
+- `-store-c1\` (the first build's store)
+- `-t2b-build.txt`, `-final2-{gates,pytest}.txt`, `-remake-baseline-c2.txt`, `-offline-baseline-c1.json.gz`, `-embed-text-audit2.txt`
