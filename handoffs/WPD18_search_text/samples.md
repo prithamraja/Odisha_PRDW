@@ -22,7 +22,7 @@ Grouped by activity status -- Current recorded status. Heavily skewed: Activity 
 Compared across who the work is for -- Who the work is for: 4 values. 'Unknown' means the code has no decode on file.
 Within activity type Public Works.
 Named: Public Works, ALL/ General public, General, sc, st, Activity Approved.
-Highest: WORK COMPLETED, Buildings, UNDER APPROVAL.
+Highest: WORK COMPLETED, Buildings, UNDER APPROVAL. Lowest: Activity Approved, WORK ABANDONED.
 ```
 
 **Stored `figures`** (not in the text; `what_this_is` omitted here)

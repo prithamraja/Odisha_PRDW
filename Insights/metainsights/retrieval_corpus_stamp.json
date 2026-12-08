@@ -5,8 +5,8 @@
     "metainsights/retrieval_corpus.part0.npy"
   ],
   "candidate_set_id": "610cb3d26dff7bf3",
-  "generated_at": "2026-12-08T09:24:25Z",
-  "build_seconds": 50.1,
+  "generated_at": "2026-12-08T10:12:08Z",
+  "build_seconds": 50.4,
   "embedding_pin": {
     "model": "qwen/qwen3-embedding-8b",
     "dims": 1024,
@@ -129,8 +129,8 @@
   },
   "seeded_vectors": {
     "file": "arm_vectors.npz",
-    "sha256": "9cffe3f7170c51d44afa08660f16976d94971518e6b9a95283fa866d380bda7d",
-    "offered": 8492,
+    "sha256": "becdd718ee9576efbc3730893ccc8e5e0388a67f6a4c2b36d0fbd15272d61567",
+    "offered": 10848,
     "used": 4388
   },
   "source_files": {
@@ -211,13 +211,13 @@
       1024
     ],
     "part_max_bytes": 95000000,
-    "matrix_sha256": "237e81f004226f7a869c117f23397f45cac7549a6c98ed8c9a5bc72d522f5b16",
+    "matrix_sha256": "fb2c37685bf4bd428b78a739c386114ca3088fc558aa0b471b81b1cd6b1d142a",
     "parts": [
       {
         "file": "retrieval_corpus.part0.npy",
         "rows": 4404,
         "bytes": 9019520,
-        "sha256": "660c6b667b02d5ed1a8747db1b3a58abd6ba8d67ac24c1d7b67c899295e80988"
+        "sha256": "0f68f5576811b8417c54d59be9f9d857308dcedb5923e5a9c23a4eaa2c0a8aa6"
       }
     ]
   }

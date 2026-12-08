@@ -1,0 +1,58 @@
+{
+ "records_a": 4404,
+ "records_b": 4404,
+ "ids_same_order": true,
+ "fields_changed": {
+  "embed_text_sha256": 4388,
+  "figures": 4104
+ },
+ "header_fields_changed": [
+  "what_this_is"
+ ],
+ "candidate_set_id": [
+  "610cb3d26dff7bf3",
+  "610cb3d26dff7bf3"
+ ],
+ "vectors_identical_rows": 16,
+ "vectors_rows": 4404,
+ "files": {
+  "decompose_corpus.json.gz": "only in B",
+  "decompose_corpus.part0.npy": "only in B",
+  "decompose_corpus.part1.npy": "only in B",
+  "decompose_corpus_stamp.json": "only in B",
+  "global_feed.json": "only in B",
+  "global_feed_source_set.json": "only in B",
+  "insight_feed.md": "only in B",
+  "insight_prose.json": "only in B",
+  "profile_sheets.part0.bin": "only in B",
+  "profile_sheets_index.json.gz": "only in B",
+  "profile_sheets_stamp.json": "only in B",
+  "retrieval_corpus.json.gz": "differs",
+  "retrieval_corpus.part0.npy": "differs",
+  "retrieval_corpus_stamp.json": "differs",
+  "view1_candidates.json": "only in B",
+  "view1_data_quality.json": "only in B",
+  "view1_ranked.json": "only in B",
+  "view2_candidates.json": "only in B",
+  "view2_data_quality.json": "only in B",
+  "view2_ranked.json": "only in B",
+  "view3_candidates.json": "only in B",
+  "view3_data_quality.json": "only in B",
+  "view3_ranked.json": "only in B",
+  "view4_candidates.json": "only in B",
+  "view4_data_quality.json": "only in B",
+  "view4_ranked.json": "only in B"
+ },
+ "stamp_fields_changed": [
+  "build_seconds",
+  "embedding_calls",
+  "generated_at",
+  "search_text",
+  "seeded_vectors",
+  "source_files",
+  "texts_embedded",
+  "vector_storage"
+ ],
+ "expect": "search-text",
+ "verdict": "PASS"
+}

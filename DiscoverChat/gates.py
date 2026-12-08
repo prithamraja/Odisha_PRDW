@@ -1530,8 +1530,8 @@ def _search_text_readable(ctx):
        (`readable_failure`) rejects -- no more, no fewer.
     3. A record with `figures` ends in one "Highest: ..." line whose names are
        the first three keys of its own `top_values`, and whose "Lowest: ..."
-       part, when there is one, names keys of its own `bottom_values` (lowest
-       first), only at 8 groups or more, never a group already named highest.
+       part names every key of its own `bottom_values` (lowest first) that
+       is not already named highest, and is absent only when all are.
        A record without figures has no such line. No figure appears in it.
     """
     import hashlib
@@ -1588,15 +1588,16 @@ def _search_text_readable(ctx):
         high_part = high_part if low_part else high_part[:-1]
         if high_part != ", ".join(top[:3]):
             problems.append(f"{f.id}: the Highest names are not its own first three top_values")
+        # The operator's rule (2026-12-08): every lowest group is named unless
+        # it is already named highest.
+        lowest = [g for g in reversed(bottom) if g not in top[:3]]
         if low_part:
-            n = figs.get("count_breakdown_values")
-            lowest = list(reversed(bottom))
             if not low_part.endswith(".") or low_part[:-1] != ", ".join(lowest):
                 problems.append(f"{f.id}: the Lowest names are not its own bottom_values")
-            if not (isinstance(n, int) and n >= p5d.BOTTOM_VALUES_MIN_GROUPS):
-                problems.append(f"{f.id}: a Lowest list under {p5d.BOTTOM_VALUES_MIN_GROUPS} groups")
-            if set(lowest) & set(top[:3]):
+            if set(low_part[:-1].split(", ")) & set(top[:3]):
                 problems.append(f"{f.id}: a group named both highest and lowest")
+        elif lowest:
+            problems.append(f"{f.id}: its lowest groups {lowest} are not named")
         rupee_text = [v["value"] for v in list(figs["top_values"].values())
                       + list((figs.get("bottom_values") or {}).values())]
         if any(v and v in last for v in rupee_text if v not in top + bottom):

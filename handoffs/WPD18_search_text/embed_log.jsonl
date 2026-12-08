@@ -1,2 +1,4 @@
 {"at": "2026-12-08T14:43:04", "pilot": 20, "texts": 20, "chars": 20039, "calls": 1, "balance_before": 3.286479, "balance_after": 3.286479, "spent": 0.0, "done_total": 20, "need_total": 8492}
 {"at": "2026-12-08T14:50:59", "pilot": null, "texts": 8472, "chars": 8372181, "calls": 133, "balance_before": 3.286426, "balance_after": 3.264409, "spent": 0.022017, "done_total": 8492, "need_total": 8492}
+{"at": "2026-12-08T15:36:02", "pilot": 20, "texts": 20, "chars": 19448, "calls": 1, "balance_before": 3.263988, "balance_after": 3.263988, "spent": 0.0, "done_total": 8512, "need_total": 8492}
+{"at": "2026-12-08T15:39:56", "pilot": null, "texts": 2336, "chars": 2411568, "calls": 37, "balance_before": 3.263934, "balance_after": 3.257496, "spent": 0.006438, "done_total": 10848, "need_total": 8492}

@@ -95,7 +95,7 @@ from phase5c_global_feed import VIEW_TITLES                    # noqa: E402
 # reads no key and makes no network call (its model client is built lazily,
 # inside `Caller`, which nothing here touches).
 from phase5e_insight_prose import (                            # noqa: E402
-    cleaned_sentence, _drop_degenerate_bottom, BOTTOM_VALUES_MIN_GROUPS,
+    cleaned_sentence, BOTTOM_VALUES_MIN_GROUPS,
 )
 
 MI_DIR = os.path.join(BASE_DIR, "metainsights")
@@ -975,8 +975,9 @@ FIGURES_WHAT_THIS_IS = (
     "phase5b_report.enrich_candidates_with_stats over the view parquets, as "
     "that function returns them (top_values: the 5 highest groups, highest "
     "first; bottom_values: the 2 lowest, lowest LAST). Under "
-    f"{BOTTOM_VALUES_MIN_GROUPS} groups bottom_values repeats groups from "
-    "top_values, and the search text names no lowest group (WP-D4c). `total` "
+    f"{BOTTOM_VALUES_MIN_GROUPS} groups bottom_values can repeat groups from "
+    "top_values; the search text never names a group as both highest and "
+    "lowest. `total` "
     "is absent for an averaged measure. Stored by WP-D18; read by nothing yet."
 )
 EXTREMES_TOP_N = 3
@@ -1006,13 +1007,21 @@ def view_figures(view: str, candidates: list) -> list:
 
 def extremes_line(figures: dict | None) -> str:
     """'Highest: a, b, c. Lowest: y, z.' -- names only, no figures. '' when the
-    finding has no figures. The lowest is named first; no lowest group under
-    the WP-D4c size, so no group is ever listed as both."""
+    finding has no figures. The lowest is named first.
+
+    A LOWEST GROUP IS LEFT OUT ONLY WHEN IT IS ALREADY NAMED HIGHEST (operator
+    ruling, 2026-12-08). The first build used the feed's WP-D4c rule -- no
+    bottom list under 8 groups -- which exists because the feed shows the top
+    FIVE. With the top THREE here, a finding with 5-7 groups (every finding by
+    work status, kind of work, grant type ...) lost its lowest groups for no
+    overlap at all, the brief's own example among them. Now: at 5 or more
+    groups both lowest are named; at 4, the one that is not in the top three;
+    at 3 or fewer, none, because all of them are already named highest."""
     if not figures or not figures.get("top_values"):
         return ""
     top = list(figures["top_values"])[:EXTREMES_TOP_N]
-    kept = _drop_degenerate_bottom(figures)
-    bottom = list(reversed(list(kept.get("bottom_values") or {})))
+    bottom = [g for g in reversed(list(figures.get("bottom_values") or {}))
+              if g not in top]
     line = "Highest: " + ", ".join(top) + "."
     if bottom:
         line += " Lowest: " + ", ".join(bottom) + "."

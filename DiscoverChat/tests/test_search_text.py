@@ -53,9 +53,16 @@ class SearchText(unittest.TestCase):
         cls.by_id = {r["finding_id"]: r for r in cls.records}
 
     # -- the Highest / Lowest line -------------------------------------------
-    def test_no_lowest_under_eight_groups(self):
-        line = p5d.extremes_line(_figures(6))
-        self.assertEqual(line, "Highest: Group A, Group B, Group C.")
+    def test_lowest_named_unless_already_highest(self):
+        # 6 groups: the two lowest are not in the top three, so both are named.
+        self.assertEqual(p5d.extremes_line(_figures(6)),
+                         "Highest: Group A, Group B, Group C. Lowest: Group F, Group E.")
+        # 4 groups: the 3rd is already highest, so only the 4th is lowest.
+        self.assertEqual(p5d.extremes_line(_figures(4)),
+                         "Highest: Group A, Group B, Group C. Lowest: Group D.")
+        # 3 groups: every group is already named highest.
+        self.assertEqual(p5d.extremes_line(_figures(3)),
+                         "Highest: Group A, Group B, Group C.")
 
     def test_lowest_named_lowest_first_at_eight_groups(self):
         line = p5d.extremes_line(_figures(9))
