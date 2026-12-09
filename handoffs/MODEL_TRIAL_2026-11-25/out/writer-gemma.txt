@@ -1,0 +1,90 @@
+50 question(s) x 1; writer google/gemma-4-31b-it; prompt: the live prompt (context_brief.py); budget 9000; causal log, direction block, standing log; place facts ON (as the service); every-finding rule log
+  L01     used  5 of  8 findings   347 words  19.3 per sentence  coverage 0.469  tries 2  LOST on ['1_ids_known', '2_numerals_cited']
+  L02     used 11 of 12 findings   270 words  24.5 per sentence  coverage 0.667  tries 2  LOST on ['1_ids_known']
+  L03     used 10 of 11 findings   289 words  22.2 per sentence  coverage 0.357  tries 1  kept
+  L04     used  7 of  8 findings   349 words  23.3 per sentence  coverage 0.44  tries 1  kept
+  L05     used  8 of  8 findings   218 words  24.2 per sentence  coverage 0.594  tries 1  kept
+  L06     used  5 of  8 findings   337 words  19.8 per sentence  coverage 0.426  tries 2  kept
+  L07     used 14 of 15 findings   340 words  21.2 per sentence  coverage 0.467  tries 2  kept
+  T01     used 13 of 13 findings   305 words  23.5 per sentence  coverage 0.277  tries 1  kept
+  T02     used  3 of  8 findings   224 words  18.7 per sentence  coverage 0.241  tries 2  kept
+  T03     used 18 of 20 findings   322 words  29.3 per sentence  coverage 0.182  tries 1  kept
+  T04     used  6 of  8 findings   241 words  17.2 per sentence  coverage 0.438  tries 2  kept
+  T05     used 18 of 20 findings   347 words  23.1 per sentence  coverage 0.298  tries 1  kept
+  T06     used  1 of  1 findings    68 words  17.0 per sentence  coverage 1.0  tries 1  kept
+  T07     used 15 of 15 findings   324 words  20.2 per sentence  coverage 0.239  tries 2  kept
+  T08     used  3 of  3 findings   176 words  22.0 per sentence  coverage 0.962  tries 1  kept
+  T09     used  1 of  1 findings    66 words  16.5 per sentence  coverage 1.0  tries 1  kept
+  T10     used  9 of  9 findings   284 words  21.8 per sentence  coverage 0.368  tries 1  kept
+  T11     used  1 of  1 findings    64 words  16.0 per sentence  coverage 0.75  tries 1  kept
+  T13     used 15 of 17 findings   382 words  29.4 per sentence  coverage 0.447  tries 1  kept
+  T14     used  5 of  8 findings   240 words  18.5 per sentence  coverage 0.286  tries 2  kept
+  T15     used 20 of 20 findings   397 words  24.8 per sentence  coverage 0.33  tries 1  kept
+  GEO-06  used  6 of  8 findings   245 words  20.4 per sentence  coverage 0.308  tries 2  kept
+  GEO-07  used  3 of  8 findings   261 words  20.1 per sentence  coverage 0.278  tries 2  LOST on ['1_ids_known', '2_numerals_cited']
+  GEO-12  used  6 of  8 findings   348 words  15.8 per sentence  coverage 0.37  tries 1  kept
+  GEO-18  used  6 of  6 findings   299 words  21.4 per sentence  coverage 0.375  tries 1  kept
+  GEO-19  used  5 of  8 findings   312 words  18.4 per sentence  coverage 0.328  tries 2  LOST on ['1_ids_known', '2_numerals_cited']
+  GEO-20  used  4 of  8 findings   250 words  19.2 per sentence  coverage 0.308  tries 2  LOST on ['1_ids_known', '2_numerals_cited']
+  GEO-22  used  8 of  8 findings   282 words  18.8 per sentence  coverage 0.358  tries 2  LOST on ['1_ids_known']
+  GEO-24  used  7 of  7 findings   138 words  19.7 per sentence  coverage 0.375  tries 2  LOST on ['1_ids_known']
+  GEO-26  used  0 of  8 findings   270 words  16.9 per sentence  coverage 0.217  tries 2  kept
+  GEO-29  used  0 of  8 findings   318 words  22.7 per sentence  coverage 0.13  tries 2  kept
+  GEO-30  used  7 of  8 findings   348 words  20.5 per sentence  coverage 0.469  tries 2  kept
+  GEO-32  used  8 of  8 findings   333 words  20.8 per sentence  coverage 0.375  tries 1  kept
+  MEA-02  used 18 of 20 findings   329 words  19.4 per sentence  coverage 0.373  tries 1  kept
+  MEA-03  used 15 of 17 findings   362 words  24.1 per sentence  coverage 0.529  tries 1  kept
+  MEA-05  used 19 of 20 findings   283 words  28.3 per sentence  coverage 0.293  tries 2  kept
+  MEA-06  used 13 of 13 findings   324 words  27.0 per sentence  coverage 0.441  tries 1  kept
+  MEA-07  used 13 of 19 findings   249 words  20.8 per sentence  coverage 0.41  tries 2  LOST on ['1_ids_known', '2_numerals_cited']
+  MEA-08  used 14 of 14 findings   379 words  23.7 per sentence  coverage 0.873  tries 2  kept
+  MEA-09  used 17 of 17 findings   388 words  22.8 per sentence  coverage 0.667  tries 2  kept
+  MEA-10  used 14 of 17 findings   343 words  22.9 per sentence  coverage 0.39  tries 1  kept
+  VAG-02  used 15 of 16 findings   401 words  26.7 per sentence  coverage 0.416  tries 2  LOST on ['1_ids_known', '2_numerals_cited']
+  VAG-03  used 10 of 10 findings   294 words  21.0 per sentence  coverage 0.375  tries 1  kept
+  VAG-04  used 10 of 10 findings   285 words  28.5 per sentence  coverage 0.776  tries 2  kept
+  VAG-06  used 10 of 11 findings   315 words  26.2 per sentence  coverage 0.548  tries 2  LOST on ['1_ids_known', '2_numerals_cited']
+  OPN-01  used  9 of  9 findings   208 words  23.1 per sentence  coverage 0.44  tries 1  kept
+  OPN-03  used 12 of 12 findings   252 words  21.0 per sentence  coverage 0.511  tries 1  kept
+  TWO-01  used  0 of  8 findings   185 words  20.6 per sentence  coverage 0.213  tries 1  kept
+  TWO-02  used  8 of  8 findings   304 words  23.4 per sentence  coverage 0.696  tries 1  kept
+  TWO-03  used  8 of  8 findings   292 words  19.5 per sentence  coverage 0.528  tries 1  kept
+{
+ "questions": 50,
+ "kept": 40,
+ "lost": 10,
+ "lost_on": {
+  "1_ids_known": 10,
+  "2_numerals_cited": 7
+ },
+ "lost_ids": [
+  "L01",
+  "L02",
+  "GEO-07",
+  "GEO-19",
+  "GEO-20",
+  "GEO-22",
+  "GEO-24",
+  "MEA-07",
+  "VAG-02",
+  "VAG-06"
+ ],
+ "passed_first_try": 26,
+ "writer_calls": 74,
+ "middle_seconds": 6.4,
+ "of_the_kept_answers": {
+  "middle_findings_handed": 8.5,
+  "middle_findings_used": 8.5,
+  "middle_words": 301.5,
+  "most_words": 397,
+  "middle_sentences": 13.5,
+  "middle_words_per_sentence": 21.6,
+  "share_of_long_sentences": 0.29,
+  "middle_figures": 34.0,
+  "middle_figures_per_sentence": 2.5,
+  "share_of_sentences_with_many_figures": 0.491,
+  "middle_coverage": 0.4
+ }
+}
+google/gemma-4-31b-it: 74 calls, 247,605 tokens in, 54,831 out, price not set
+wrote C:\dev\odisha-sub-trial\writer\gemma\gemma.md

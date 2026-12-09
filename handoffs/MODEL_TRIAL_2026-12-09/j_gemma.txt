@@ -1,0 +1,3 @@
+  TWO-03  kept  6 [judge] shared with sol 3/17    3.7s
+  T03     kept 28 [judge] shared with sol 17/20    5.4s
+  L06     kept 76 [judge] shared with sol 16/18    7.9s

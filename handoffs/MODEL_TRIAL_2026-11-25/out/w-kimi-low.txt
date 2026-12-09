@@ -1,0 +1,93 @@
+50 question(s) x 1; writer moonshotai/kimi-k3.1-pro; prompt: the live prompt (context_brief.py); budget 9000; causal log, direction block, standing log; place facts ON (as the service); every-finding rule log
+  L01     used  5 of  8 findings   423 words  24.9 per sentence  coverage 0.388  tries 1  kept
+  L02     used 12 of 12 findings   400 words  26.7 per sentence  coverage 0.843  tries 2  kept
+  L03     used 11 of 11 findings   368 words  23.0 per sentence  coverage 0.714  tries 2  kept
+  L04     used  7 of  8 findings   634 words  23.5 per sentence  coverage 0.58  tries 1  kept
+  L05     used  8 of  8 findings   326 words  21.7 per sentence  coverage 0.969  tries 2  kept
+  L06     used  4 of  8 findings   489 words  23.3 per sentence  coverage 0.352  tries 2  LOST on ['2_numerals_cited']
+  L07     used 15 of 15 findings   413 words  24.3 per sentence  coverage 0.733  tries 2  LOST on ['2_numerals_cited']
+  T01     used 13 of 13 findings   449 words  29.9 per sentence  coverage 0.436  tries 1  kept
+  T02     used  7 of  8 findings   516 words  24.6 per sentence  coverage 0.481  tries 2  kept
+  T03     used 14 of 20 findings   402 words  26.8 per sentence  coverage 0.273  tries 2  kept
+  T04     used  5 of  8 findings   627 words  25.1 per sentence  coverage 0.542  tries 2  kept
+  T05     used 19 of 20 findings   548 words  27.4 per sentence  coverage 0.957  tries 2  LOST on ['2_numerals_cited']
+  T06     used  1 of  1 findings   102 words  25.5 per sentence  coverage 1.0  tries 2  kept
+  T07     used 14 of 15 findings   417 words  27.8 per sentence  coverage 0.53  tries 2  kept
+  T08     used  3 of  3 findings   150 words  21.4 per sentence  coverage 1.0  tries 2  LOST on ['2_numerals_cited']
+  T09     used  1 of  1 findings    70 words  23.3 per sentence  coverage 0.9  tries 1  kept
+  T10     used  9 of  9 findings   396 words  23.3 per sentence  coverage 0.691  tries 2  LOST on ['2_numerals_cited']
+  T11     used  1 of  1 findings    69 words  23.0 per sentence  coverage 1.0  tries 1  kept
+  T13     used 17 of 17 findings   517 words  21.5 per sentence  coverage 0.777  tries 1  kept
+  T14     used  7 of  8 findings   517 words  27.2 per sentence  coverage 0.482  tries 1  kept
+  T15     used 20 of 20 findings   465 words  23.2 per sentence  coverage 0.652  tries 2  LOST on ['2_numerals_cited']
+  GEO-06  used  7 of  8 findings   523 words  29.1 per sentence  coverage 0.5  tries 2  LOST on ['1_ids_known', '2_numerals_cited']
+  GEO-07  used  4 of  8 findings   380 words  19.0 per sentence  coverage 0.352  tries 2  LOST on ['2_numerals_cited']
+  GEO-12  used  6 of  8 findings   499 words  24.9 per sentence  coverage 0.426  tries 1  kept
+  GEO-18  used  5 of  6 findings   363 words  19.1 per sentence  coverage 0.417  tries 1  kept
+  GEO-19  used  6 of  8 findings   703 words  23.4 per sentence  coverage 0.705  tries 2  LOST on ['2_numerals_cited']
+  GEO-20  used  5 of  8 findings   511 words  23.2 per sentence  coverage 0.462  tries 1  kept
+  GEO-22  used  8 of  8 findings   619 words  23.8 per sentence  coverage 0.755  tries 2  kept
+  GEO-24  used  7 of  7 findings   255 words  23.2 per sentence  coverage 0.625  tries 1  kept
+  GEO-26  used  3 of  8 findings   574 words  23.0 per sentence  coverage 0.433  tries 2  kept
+  GEO-29  used  5 of  8 findings   491 words  24.6 per sentence  coverage 0.333  tries 1  kept
+  GEO-30  used  7 of  8 findings   583 words  24.3 per sentence  coverage 0.673  tries 1  kept
+  GEO-32  used  7 of  8 findings   513 words  22.3 per sentence  coverage 0.536  tries 1  kept
+  MEA-02  used 19 of 20 findings   390 words  24.4 per sentence  coverage 0.661  tries 2  kept
+  MEA-03  used 17 of 17 findings   444 words  26.1 per sentence  coverage 0.922  tries 1  kept
+  MEA-05  used 19 of 20 findings   496 words  27.6 per sentence  coverage 0.521  tries 1  kept
+  MEA-06  used 13 of 13 findings   451 words  26.5 per sentence  coverage 0.881  tries 2  LOST on ['2_numerals_cited']
+  MEA-07  used 19 of 19 findings   347 words  24.8 per sentence  coverage 0.53  tries 2  kept
+  MEA-08  used 14 of 14 findings   380 words  19.0 per sentence  coverage 0.709  tries 2  kept
+  MEA-09  used 17 of 17 findings   405 words  25.3 per sentence  coverage 0.895  tries 1  kept
+  MEA-10  used 17 of 17 findings   328 words  20.5 per sentence  coverage 0.597  tries 1  kept
+  VAG-02  used 16 of 16 findings   582 words  29.1 per sentence  coverage 0.653  tries 2  LOST on ['2_numerals_cited']
+  VAG-03  used 10 of 10 findings   424 words  26.5 per sentence  coverage 0.6  tries 2  LOST on ['2_numerals_cited']
+  VAG-04  used 10 of 10 findings   424 words  26.5 per sentence  coverage 0.983  tries 1  kept
+  VAG-06  used 11 of 11 findings   451 words  28.2 per sentence  coverage 0.808  tries 2  LOST on ['2_numerals_cited']
+  OPN-01  used  8 of  9 findings   267 words  26.7 per sentence  coverage 0.44  tries 1  kept
+  OPN-03  used 12 of 12 findings   376 words  22.1 per sentence  coverage 0.894  tries 2  kept
+  TWO-01  used  5 of  8 findings   305 words  25.4 per sentence  coverage 0.383  tries 2  kept
+  TWO-02  used  8 of  8 findings   425 words  26.6 per sentence  coverage 0.87  tries 2  kept
+  TWO-03  used  6 of  8 findings   304 words  20.3 per sentence  coverage 0.528  tries 1  kept
+{
+ "questions": 50,
+ "kept": 37,
+ "lost": 13,
+ "lost_on": {
+  "2_numerals_cited": 13,
+  "1_ids_known": 1
+ },
+ "lost_ids": [
+  "L06",
+  "L07",
+  "T05",
+  "T08",
+  "T10",
+  "T15",
+  "GEO-06",
+  "GEO-07",
+  "GEO-19",
+  "MEA-06",
+  "VAG-02",
+  "VAG-03",
+  "VAG-06"
+ ],
+ "passed_first_try": 21,
+ "writer_calls": 79,
+ "middle_seconds": 48.3,
+ "of_the_kept_answers": {
+  "middle_findings_handed": 8,
+  "middle_findings_used": 8,
+  "middle_words": 417,
+  "most_words": 634,
+  "middle_sentences": 16,
+  "middle_words_per_sentence": 24.6,
+  "share_of_long_sentences": 0.448,
+  "middle_figures": 59,
+  "middle_figures_per_sentence": 3.3,
+  "share_of_sentences_with_many_figures": 0.608,
+  "middle_coverage": 0.6
+ }
+}
+moonshotai/kimi-k3.1-pro: 79 calls, 214,747 tokens in, 215,274 out, price not set
+wrote C:\dev\odisha-sub-trial\writer\kimi-low\kimi-low.md

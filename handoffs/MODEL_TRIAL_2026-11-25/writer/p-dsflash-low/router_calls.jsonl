@@ -1,0 +1,5 @@
+{"ts": "2026-11-25T11:26:40", "model": "deepseek/deepseek-v4.1-flash-1017", "attempt": 1, "seconds": 25.2, "prompt_tokens": 1725, "completion_tokens": 4376, "cost": 0.00173061, "provider": "Ant Digital", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:54", "model": "deepseek/deepseek-v4.1-flash-1017", "attempt": 1, "seconds": 39.2, "prompt_tokens": 2216, "completion_tokens": 7228, "cost": 0.0022792, "provider": "Pearl Research", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:27:15", "model": "deepseek/deepseek-v4.1-flash-1017", "attempt": 1, "seconds": 60.6, "prompt_tokens": 3868, "completion_tokens": 8633, "cost": 0.0047033, "provider": "ModelRun", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:27:23", "model": "deepseek/deepseek-v4.1-flash-1017", "attempt": 1, "seconds": 28.9, "prompt_tokens": 2334, "completion_tokens": 6535, "cost": 0.0042711, "provider": "SiliconFlow", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:28:29", "model": "deepseek/deepseek-v4.1-flash-1017", "attempt": 1, "seconds": 109.1, "prompt_tokens": 1814, "completion_tokens": 6277, "cost": 0.0039476, "provider": "Inceptron", "finish_reason": "stop"}

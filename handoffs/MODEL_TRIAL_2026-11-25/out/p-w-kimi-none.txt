@@ -1,0 +1,29 @@
+3 question(s) x 1; writer moonshotai/kimi-k3.1-pro; prompt: the live prompt (context_brief.py); budget 9000; causal log, direction block, standing log; place facts ON (as the service); every-finding rule log
+  L02     used 12 of 12 findings   425 words  25.0 per sentence  coverage 0.784  tries 1  kept
+  L06     used  8 of  8 findings  1002 words  22.3 per sentence  coverage 0.815  tries 2  kept
+  TWO-01  used  6 of  8 findings   448 words  22.4 per sentence  coverage 0.574  tries 2  kept
+{
+ "questions": 3,
+ "kept": 3,
+ "lost": 0,
+ "lost_on": {},
+ "lost_ids": [],
+ "passed_first_try": 1,
+ "writer_calls": 5,
+ "middle_seconds": 15.9,
+ "of_the_kept_answers": {
+  "middle_findings_handed": 8,
+  "middle_findings_used": 8,
+  "middle_words": 448,
+  "most_words": 1002,
+  "middle_sentences": 20,
+  "middle_words_per_sentence": 22.4,
+  "share_of_long_sentences": 0.317,
+  "middle_figures": 49,
+  "middle_figures_per_sentence": 2.7,
+  "share_of_sentences_with_many_figures": 0.585,
+  "middle_coverage": 0.8
+ }
+}
+moonshotai/kimi-k3.1-pro: 5 calls, 13,919 tokens in, 6,185 out, price not set
+wrote C:\dev\odisha-sub-trial\writer\p-kimi-none\p-kimi-none.md

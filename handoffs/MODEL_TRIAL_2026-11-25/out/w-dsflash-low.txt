@@ -1,0 +1,87 @@
+50 question(s) x 1; writer deepseek/deepseek-v4.1-flash-1017; prompt: the live prompt (context_brief.py); budget 9000; causal log, direction block, standing log; place facts ON (as the service); every-finding rule log
+  L01     used  8 of  8 findings   546 words  24.8 per sentence  coverage 0.837  tries 1  kept
+  L02     used 12 of 12 findings   498 words  33.2 per sentence  coverage 1.0  tries 1  kept
+  L03     used 11 of 11 findings   497 words  38.2 per sentence  coverage 0.768  tries 1  kept
+  L04     used  8 of  8 findings   690 words  32.9 per sentence  coverage 0.94  tries 1  kept
+  L05     used  8 of  8 findings   260 words  32.5 per sentence  coverage 0.906  tries 1  kept
+  L06     used  8 of  8 findings   666 words  35.1 per sentence  coverage 0.833  tries 2  LOST on ['1_ids_known', '2_numerals_cited']
+  L07     used 15 of 15 findings   661 words  55.1 per sentence  coverage 1.0  tries 2  kept
+  T01     used 13 of 13 findings   604 words  40.3 per sentence  coverage 0.733  tries 1  kept
+  T02     used  7 of  8 findings   568 words  35.5 per sentence  coverage 0.63  tries 1  kept
+  T03     used 20 of 20 findings   557 words  39.8 per sentence  coverage 0.515  tries 1  kept
+  T04     used  0 of  8 findings   145 words  24.2 per sentence  coverage 0.167  tries 2  LOST on ['2_numerals_cited']
+  T05     used 20 of 20 findings   662 words  47.3 per sentence  coverage 1.0  tries 1  kept
+  T06     used  1 of  1 findings    97 words  24.2 per sentence  coverage 1.0  tries 1  kept
+  T07     used 15 of 15 findings   438 words  48.7 per sentence  coverage 0.573  tries 1  kept
+  T08     used  3 of  3 findings   178 words  29.7 per sentence  coverage 1.0  tries 1  kept
+  T09     used  1 of  1 findings    64 words  16.0 per sentence  coverage 1.0  tries 1  kept
+  T10     used  9 of  9 findings   530 words  37.9 per sentence  coverage 0.985  tries 1  kept
+  T11     used  1 of  1 findings    74 words  18.5 per sentence  coverage 0.875  tries 1  kept
+  T13     used 17 of 17 findings   682 words  45.5 per sentence  coverage 0.894  tries 1  kept
+  T14     used  8 of  8 findings   551 words  27.6 per sentence  coverage 0.804  tries 1  kept
+  T15     used 20 of 20 findings   550 words  36.7 per sentence  coverage 0.635  tries 2  kept
+  GEO-06  used  8 of  8 findings   597 words  37.3 per sentence  coverage 0.923  tries 1  kept
+  GEO-07  used  5 of  8 findings   411 words  25.7 per sentence  coverage 0.481  tries 2  kept
+  GEO-12  used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  GEO-18  used  6 of  6 findings   550 words  27.5 per sentence  coverage 0.812  tries 1  kept
+  GEO-19  used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  GEO-20  used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  GEO-22  used  8 of  8 findings   658 words  29.9 per sentence  coverage 0.887  tries 1  kept
+  GEO-24  used  7 of  7 findings   468 words  46.8 per sentence  coverage 0.875  tries 1  kept
+  GEO-26  used  1 of  8 findings   604 words  27.5 per sentence  coverage 0.417  tries 1  kept
+  GEO-29  used  8 of  8 findings   594 words  37.1 per sentence  coverage 0.815  tries 1  kept
+  GEO-30  used  8 of  8 findings   688 words  31.3 per sentence  coverage 0.694  tries 1  kept
+  GEO-32  used  4 of  8 findings   318 words  28.9 per sentence  coverage 0.375  tries 1  kept
+  MEA-02  used 20 of 20 findings   517 words  47.0 per sentence  coverage 0.966  tries 1  kept
+  MEA-03  used 16 of 17 findings   427 words  32.8 per sentence  coverage 0.882  tries 1  kept
+  MEA-05  used 19 of 20 findings   409 words  40.9 per sentence  coverage 0.543  tries 2  kept
+  MEA-06  used 13 of 13 findings   520 words  32.5 per sentence  coverage 0.881  tries 1  kept
+  MEA-07  used 19 of 19 findings   386 words  32.2 per sentence  coverage 0.55  tries 1  kept
+  MEA-08  used 14 of 14 findings   388 words  32.3 per sentence  coverage 1.0  tries 1  kept
+  MEA-09  used 17 of 17 findings   416 words  37.8 per sentence  coverage 0.895  tries 1  kept
+  MEA-10  used 17 of 17 findings   425 words  38.6 per sentence  coverage 0.74  tries 1  kept
+  VAG-02  used  0 of 16 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  VAG-03  used 10 of 10 findings   546 words  39.0 per sentence  coverage 0.825  tries 2  kept
+  VAG-04  used 10 of 10 findings   393 words  30.2 per sentence  coverage 0.897  tries 1  kept
+  VAG-06  used 11 of 11 findings   585 words  41.8 per sentence  coverage 1.0  tries 1  kept
+  OPN-01  used  9 of  9 findings   372 words  46.5 per sentence  coverage 0.92  tries 1  kept
+  OPN-03  used  5 of 12 findings   123 words  41.0 per sentence  coverage 0.426  tries 1  kept
+  TWO-01  used  8 of  8 findings   448 words  26.4 per sentence  coverage 0.787  tries 1  kept
+  TWO-02  used  8 of  8 findings   320 words  29.1 per sentence  coverage 1.0  tries 2  kept
+  TWO-03  used  8 of  8 findings   297 words  33.0 per sentence  coverage 0.491  tries 1  kept
+{
+ "questions": 50,
+ "kept": 44,
+ "lost": 6,
+ "lost_on": {
+  "1_ids_known": 1,
+  "2_numerals_cited": 2,
+  "empty reply": 4
+ },
+ "lost_ids": [
+  "L06",
+  "T04",
+  "GEO-12",
+  "GEO-19",
+  "GEO-20",
+  "VAG-02"
+ ],
+ "passed_first_try": 38,
+ "writer_calls": 62,
+ "middle_seconds": 38.7,
+ "of_the_kept_answers": {
+  "middle_findings_handed": 9.0,
+  "middle_findings_used": 8.5,
+  "middle_words": 497.5,
+  "most_words": 690,
+  "middle_sentences": 13.5,
+  "middle_words_per_sentence": 33.1,
+  "share_of_long_sentences": 0.664,
+  "middle_figures": 80.0,
+  "middle_figures_per_sentence": 5.8,
+  "share_of_sentences_with_many_figures": 0.735,
+  "middle_coverage": 0.9
+ }
+}
+deepseek/deepseek-v4.1-flash-1017: 62 calls, 173,627 tokens in, 409,158 out, price not set
+wrote C:\dev\odisha-sub-trial\writer\dsflash-low\dsflash-low.md

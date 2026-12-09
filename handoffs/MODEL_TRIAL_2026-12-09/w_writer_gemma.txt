@@ -1,0 +1,29 @@
+3 question(s) x 1; writer google/gemma-4-31b-it; prompt: the live prompt (context_brief.py); budget 9000; causal log, direction block, standing log; place facts ON (as the service); every-finding rule log
+  L06     used  6 of  8 findings   228 words  19.0 per sentence  coverage 0.259  tries 1  kept
+  T03     used 19 of 20 findings   427 words  22.5 per sentence  coverage 0.267  tries 1  kept
+  TWO-03  used  4 of  8 findings   217 words  18.1 per sentence  coverage 0.358  tries 1  kept
+{
+ "questions": 3,
+ "kept": 3,
+ "lost": 0,
+ "lost_on": {},
+ "lost_ids": [],
+ "passed_first_try": 3,
+ "writer_calls": 3,
+ "middle_seconds": 7.1,
+ "of_the_kept_answers": {
+  "middle_findings_handed": 8,
+  "middle_findings_used": 6,
+  "middle_words": 228,
+  "most_words": 427,
+  "middle_sentences": 12,
+  "middle_words_per_sentence": 19.0,
+  "share_of_long_sentences": 0.279,
+  "middle_figures": 30,
+  "middle_figures_per_sentence": 2.5,
+  "share_of_sentences_with_many_figures": 0.465,
+  "middle_coverage": 0.3
+ }
+}
+google/gemma-4-31b-it: 3 calls, 11,635 tokens in, 2,423 out, price not set
+wrote C:\dev\odisha-trial-1209\writer\gemma\gemma.md

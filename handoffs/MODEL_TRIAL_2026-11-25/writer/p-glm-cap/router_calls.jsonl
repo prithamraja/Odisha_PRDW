@@ -1,0 +1,6 @@
+{"ts": "2026-11-25T11:26:21", "model": "z-ai/glm-5.3", "attempt": 1, "seconds": 6.4, "prompt_tokens": 2253, "completion_tokens": 830, "cost": 0.0068062, "provider": "Modal", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:22", "model": "z-ai/glm-5.3", "attempt": 1, "seconds": 6.9, "prompt_tokens": 3959, "completion_tokens": 1356, "cost": 0.00703725, "provider": "CoreWeave", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:25", "model": "z-ai/glm-5.3", "attempt": 1, "seconds": 10.4, "prompt_tokens": 1715, "completion_tokens": 944, "cost": 0.00262184, "provider": "Cloudflare", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:28", "model": "z-ai/glm-5.3", "attempt": 1, "seconds": 7.4, "prompt_tokens": 2731, "completion_tokens": 982, "cost": 0.003764604, "provider": "InferenceNet", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:29", "model": "z-ai/glm-5.3", "attempt": 1, "seconds": 7.8, "prompt_tokens": 4090, "completion_tokens": 1443, "cost": 0.0060615, "provider": "Tenstorrent", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:32", "model": "z-ai/glm-5.3", "attempt": 1, "seconds": 7.2, "prompt_tokens": 1795, "completion_tokens": 1205, "cost": 0.0117225, "provider": "ModelRun", "finish_reason": "stop"}

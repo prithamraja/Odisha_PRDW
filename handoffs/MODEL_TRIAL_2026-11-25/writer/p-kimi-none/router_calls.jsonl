@@ -1,0 +1,5 @@
+{"ts": "2026-11-25T11:26:24", "model": "moonshotai/kimi-k3.1-pro", "attempt": 1, "seconds": 6.7, "prompt_tokens": 2196, "completion_tokens": 1022, "cost": 0.014612, "provider": "Nebius", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:24", "model": "moonshotai/kimi-k3.1-pro", "attempt": 1, "seconds": 6.8, "prompt_tokens": 3842, "completion_tokens": 1492, "cost": 0.022604, "provider": "Nebius", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:26", "model": "moonshotai/kimi-k3.1-pro", "attempt": 1, "seconds": 8.5, "prompt_tokens": 1700, "completion_tokens": 773, "cost": 0.0139125, "provider": "Fireworks", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:33", "model": "moonshotai/kimi-k3.1-pro", "attempt": 1, "seconds": 8.6, "prompt_tokens": 2264, "completion_tokens": 852, "cost": 0.01631, "provider": "Fireworks", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:35", "model": "moonshotai/kimi-k3.1-pro", "attempt": 1, "seconds": 10.9, "prompt_tokens": 3917, "completion_tokens": 2046, "cost": 0.028294, "provider": "Nebius", "finish_reason": "stop"}

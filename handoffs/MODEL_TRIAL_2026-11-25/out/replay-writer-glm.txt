@@ -1,0 +1,126 @@
+saved replies of z-ai/glm-5.3: 64
+50 question(s) x 1; writer z-ai/glm-5.3; prompt: the live prompt (context_brief.py); budget 9000; causal log, direction block, standing log; place facts ON (as the service); every-finding rule log
+  L01     used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  L02     used 12 of 12 findings   604 words  28.8 per sentence  coverage 0.843  tries 2  LOST on ['2_numerals_cited']
+  L03     used 11 of 11 findings   505 words  29.7 per sentence  coverage 0.875  tries 2  kept
+  L04     used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  L05     used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  L06     used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  L07     used  0 of 15 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  T01     used  0 of 13 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  T02     used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  T03     used  0 of 20 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  T04     used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  T05     used 20 of 20 findings   730 words  29.2 per sentence  coverage 0.766  tries 1  kept
+  T06     used  1 of  1 findings   196 words  28.0 per sentence  coverage 1.0  tries 2  kept
+  T07     used  0 of 15 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  T08     used  3 of  3 findings   241 words  24.1 per sentence  coverage 1.0  tries 2  kept
+  T09     used  0 of  1 findings     1 words   1.0 per sentence  coverage 0.0  tries 1  kept
+  T10     used  0 of  9 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  T11     used  0 of  1 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  T13     used  0 of 17 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  T14     used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  T15     used  0 of 20 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  GEO-06  used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  GEO-07  used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  GEO-12  used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  GEO-18  used  0 of  6 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  GEO-19  used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  GEO-20  used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  GEO-22  used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  GEO-24  used  7 of  7 findings   320 words  29.1 per sentence  coverage 0.75  tries 1  kept
+  GEO-26  used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 1  LOST on ['empty reply']
+  GEO-29  used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  GEO-30  used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  GEO-32  used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  MEA-02  used  0 of 20 findings     0 words     0 per sentence  coverage None  tries 1  LOST on ['empty reply']
+  MEA-03  used  0 of 17 findings     0 words     0 per sentence  coverage None  tries 1  LOST on ['empty reply']
+  MEA-05  used  0 of 20 findings     0 words     0 per sentence  coverage None  tries 0  LOST on ['writer call failed']
+  MEA-06  used  0 of 13 findings     0 words     0 per sentence  coverage None  tries 0  LOST on ['writer call failed']
+  MEA-07  used  0 of 19 findings     0 words     0 per sentence  coverage None  tries 0  LOST on ['writer call failed']
+  MEA-08  used  0 of 14 findings     0 words     0 per sentence  coverage None  tries 0  LOST on ['writer call failed']
+  MEA-09  used  0 of 17 findings     0 words     0 per sentence  coverage None  tries 0  LOST on ['writer call failed']
+  MEA-10  used  0 of 17 findings     0 words     0 per sentence  coverage None  tries 0  LOST on ['writer call failed']
+  VAG-02  used  0 of 16 findings     0 words     0 per sentence  coverage None  tries 0  LOST on ['writer call failed']
+  VAG-03  used  0 of 10 findings     0 words     0 per sentence  coverage None  tries 0  LOST on ['writer call failed']
+  VAG-04  used  0 of 10 findings     0 words     0 per sentence  coverage None  tries 0  LOST on ['writer call failed']
+  VAG-06  used  0 of 11 findings     0 words     0 per sentence  coverage None  tries 0  LOST on ['writer call failed']
+  OPN-01  used  0 of  9 findings     0 words     0 per sentence  coverage None  tries 0  LOST on ['writer call failed']
+  OPN-03  used  0 of 12 findings     0 words     0 per sentence  coverage None  tries 0  LOST on ['writer call failed']
+  TWO-01  used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 0  LOST on ['writer call failed']
+  TWO-02  used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 0  LOST on ['writer call failed']
+  TWO-03  used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 0  LOST on ['writer call failed']
+{
+ "questions": 50,
+ "kept": 6,
+ "lost": 44,
+ "lost_on": {
+  "empty reply": 28,
+  "2_numerals_cited": 1,
+  "writer call failed": 15
+ },
+ "lost_ids": [
+  "L01",
+  "L02",
+  "L04",
+  "L05",
+  "L06",
+  "L07",
+  "T01",
+  "T02",
+  "T03",
+  "T04",
+  "T07",
+  "T10",
+  "T11",
+  "T13",
+  "T14",
+  "T15",
+  "GEO-06",
+  "GEO-07",
+  "GEO-12",
+  "GEO-18",
+  "GEO-19",
+  "GEO-20",
+  "GEO-22",
+  "GEO-26",
+  "GEO-29",
+  "GEO-30",
+  "GEO-32",
+  "MEA-02",
+  "MEA-03",
+  "MEA-05",
+  "MEA-06",
+  "MEA-07",
+  "MEA-08",
+  "MEA-09",
+  "MEA-10",
+  "VAG-02",
+  "VAG-03",
+  "VAG-04",
+  "VAG-06",
+  "OPN-01",
+  "OPN-03",
+  "TWO-01",
+  "TWO-02",
+  "TWO-03"
+ ],
+ "passed_first_try": 3,
+ "writer_calls": 64,
+ "middle_seconds": 0.0,
+ "of_the_kept_answers": {
+  "middle_findings_handed": 5.0,
+  "middle_findings_used": 5.0,
+  "middle_words": 280.5,
+  "most_words": 730,
+  "middle_sentences": 10.5,
+  "middle_words_per_sentence": 28.6,
+  "share_of_long_sentences": 0.549,
+  "middle_figures": 26.0,
+  "middle_figures_per_sentence": 2.2,
+  "share_of_sentences_with_many_figures": 0.423,
+  "middle_coverage": 0.8
+ }
+}
+z-ai/glm-5.3: 64 calls, 195,355 tokens in, 515,593 out, price not set
+wrote C:\dev\odisha-sub-trial\replay-writer\glm\glm.md

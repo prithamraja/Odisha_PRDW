@@ -1,0 +1,5 @@
+{"ts": "2026-11-25T12:04:43", "model": "meta/muse-spark-open", "attempt": 1, "seconds": 4.4, "prompt_tokens": 3944, "completion_tokens": 1565, "cost": 0.01144045, "provider": "BaseTen", "finish_reason": "stop"}
+{"ts": "2026-11-25T12:04:46", "model": "meta/muse-spark-open", "attempt": 1, "seconds": 7.4, "prompt_tokens": 2288, "completion_tokens": 1474, "cost": 0.0089837, "provider": "Modal", "finish_reason": "stop"}
+{"ts": "2026-11-25T12:04:48", "model": "meta/muse-spark-open", "attempt": 1, "seconds": 9.4, "prompt_tokens": 1820, "completion_tokens": 1486, "cost": 0.0084673, "provider": "Nebius", "finish_reason": "stop"}
+{"ts": "2026-11-25T12:04:56", "model": "meta/muse-spark-open", "attempt": 1, "seconds": 9.4, "prompt_tokens": 2356, "completion_tokens": 1543, "cost": 0.00710915, "provider": "Modal", "finish_reason": "stop"}
+{"ts": "2026-11-25T12:04:57", "model": "meta/muse-spark-open", "attempt": 1, "seconds": 9.4, "prompt_tokens": 1889, "completion_tokens": 1729, "cost": 0.0092871, "provider": "Modal", "finish_reason": "stop"}

@@ -1,0 +1,3 @@
+{"ts": "2026-12-09T16:15:01", "model": "anthropic/claude-haiku-5.5", "attempt": 1, "seconds": 7.7, "prompt_tokens": 18989, "completion_tokens": 1439, "reasoning_tokens": null, "cost": 0, "provider": "Anthropic", "finish_reason": "stop"}
+{"ts": "2026-12-09T16:15:03", "model": "anthropic/claude-haiku-5.5", "attempt": 1, "seconds": 9.0, "prompt_tokens": 21183, "completion_tokens": 1556, "reasoning_tokens": null, "cost": 0, "provider": "Anthropic", "finish_reason": "stop"}
+{"ts": "2026-12-09T16:15:03", "model": "anthropic/claude-haiku-5.5", "attempt": 1, "seconds": 9.2, "prompt_tokens": 21720, "completion_tokens": 1948, "reasoning_tokens": null, "cost": 0, "provider": "Anthropic", "finish_reason": "stop"}

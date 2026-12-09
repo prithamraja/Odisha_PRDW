@@ -1,0 +1,33 @@
+3 question(s) x 1; writer meta/muse-spark-open; prompt: the live prompt (context_brief.py); budget 9000; causal log, direction block, standing log; place facts ON (as the service); every-finding rule log
+  L02     used 12 of 12 findings   583 words  41.6 per sentence  coverage 0.98  tries 2  kept
+  L06     used  5 of  8 findings   563 words  31.3 per sentence  coverage 0.426  tries 1  kept
+  TWO-01  used  6 of  8 findings   439 words  24.4 per sentence  coverage 0.617  tries 2  LOST on ['2_numerals_cited']
+{
+ "questions": 3,
+ "kept": 2,
+ "lost": 1,
+ "lost_on": {
+  "2_numerals_cited": 1
+ },
+ "lost_ids": [
+  "TWO-01"
+ ],
+ "passed_first_try": 1,
+ "writer_calls": 5,
+ "middle_seconds": 17.2,
+ "of_the_kept_answers": {
+  "middle_findings_handed": 10.0,
+  "middle_findings_used": 8.5,
+  "middle_words": 573.0,
+  "most_words": 583,
+  "middle_sentences": 16.0,
+  "middle_words_per_sentence": 36.5,
+  "share_of_long_sentences": 0.625,
+  "middle_figures": 92.0,
+  "middle_figures_per_sentence": 5.7,
+  "share_of_sentences_with_many_figures": 0.625,
+  "middle_coverage": 0.7
+ }
+}
+meta/muse-spark-open: 5 calls, 12,297 tokens in, 7,797 out, price not set
+wrote C:\dev\odisha-sub-trial\writer\p-muse-low\p-muse-low.md

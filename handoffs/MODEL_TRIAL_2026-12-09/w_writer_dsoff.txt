@@ -1,0 +1,29 @@
+3 question(s) x 1; writer deepseek/deepseek-v4.1-flash-1017; prompt: the live prompt (context_brief.py); budget 9000; causal log, direction block, standing log; place facts ON (as the service); every-finding rule log
+  L06     used  8 of  8 findings  1172 words  48.8 per sentence  coverage 0.796  tries 2  kept
+  T03     used 19 of 20 findings   701 words  36.9 per sentence  coverage 0.533  tries 1  kept
+  TWO-03  used  8 of  8 findings   371 words  24.7 per sentence  coverage 0.358  tries 1  kept
+{
+ "questions": 3,
+ "kept": 3,
+ "lost": 0,
+ "lost_on": {},
+ "lost_ids": [],
+ "passed_first_try": 2,
+ "writer_calls": 4,
+ "middle_seconds": 15.9,
+ "of_the_kept_answers": {
+  "middle_findings_handed": 8,
+  "middle_findings_used": 8,
+  "middle_words": 701,
+  "most_words": 1172,
+  "middle_sentences": 19,
+  "middle_words_per_sentence": 36.9,
+  "share_of_long_sentences": 0.707,
+  "middle_figures": 97,
+  "middle_figures_per_sentence": 5.1,
+  "share_of_sentences_with_many_figures": 0.638,
+  "middle_coverage": 0.5
+ }
+}
+deepseek/deepseek-v4.1-flash-1017: 4 calls, 14,179 tokens in, 6,606 out, price not set
+wrote C:\dev\odisha-trial-1209\writer\dsflash-off\dsflash-off.md

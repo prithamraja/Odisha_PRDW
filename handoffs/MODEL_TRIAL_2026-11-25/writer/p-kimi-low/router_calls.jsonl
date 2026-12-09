@@ -1,0 +1,4 @@
+{"ts": "2026-11-25T11:26:36", "model": "moonshotai/kimi-k3.1-pro", "attempt": 1, "seconds": 18.3, "prompt_tokens": 1768, "completion_tokens": 1665, "cost": 0.0252325, "provider": "Fireworks", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:39", "model": "moonshotai/kimi-k3.1-pro", "attempt": 1, "seconds": 21.2, "prompt_tokens": 2261, "completion_tokens": 1171, "cost": 0.0146088, "provider": "InferenceNet", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:43", "model": "moonshotai/kimi-k3.1-pro", "attempt": 1, "seconds": 26.0, "prompt_tokens": 3907, "completion_tokens": 2331, "cost": 0.0280116, "provider": "InferenceNet", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:27:04", "model": "moonshotai/kimi-k3.1-pro", "attempt": 1, "seconds": 20.6, "prompt_tokens": 4292, "completion_tokens": 2951, "cost": 0.0514269, "provider": "InferenceNet", "finish_reason": "stop"}

@@ -1,0 +1,79 @@
+====================================================================================================
+PICKING STEP (the judge): the project's own 61-question test, same candidate lists for every model
+====================================================================================================
+model                  place hit place prec measure prec false ans kept/q fallbk invented agree w/ sol extra/q    sec  cents/q
+gpt-6.2-sol               100.0%      99.4%        97.2%      0.0%   13.4      0        0         nan%     nan    9.9     3.69  none-kept 10
+Gemma 4 31B                91.2%     100.0%       100.0%      0.0%   14.0      0       25        44.5%     8.1    3.2     0.18  none-kept 13
+DeepSeek V4 Pro (off)      97.1%     100.0%        88.2%      0.0%   19.0      0      171        41.3%    13.5    2.0     0.40  none-kept 8
+DS V4.1 Flash (low)        97.1%     100.0%        98.0%      0.0%   11.0      1        1        49.5%     4.6   39.4     0.49  none-kept 9
+DS V4.1 Flash (off)       100.0%     100.0%        79.8%      0.0%   10.6      0        4        35.9%     6.1    2.1     0.14  none-kept 6
+Kimi K3.1 Pro (low)       100.0%      99.8%        98.6%      0.0%   14.3      0        0        62.3%     6.3   14.5     4.91  none-kept 6
+GLM 5.3 (low)              91.2%     100.0%        97.6%      0.0%    6.0      0        6        31.6%     1.9    5.1     0.96  none-kept 11
+Muse Spark Open (low)      70.6%     100.0%        93.5%      0.0%    3.9      0        0        24.6%     0.9    5.9     1.96  none-kept 20   transport errors retried: 21
+Inkling (low)             100.0%     100.0%        96.7%      0.0%    6.6      0        5        26.6%     3.3    5.0     1.70  none-kept 8   transport errors retried: 21
+Inkling (off)             100.0%     100.0%        95.2%      0.0%    7.6      0       10        26.2%     4.4    2.3     1.53  none-kept 8
+Gemma 8-bit (high)         97.1%     100.0%        99.2%      0.0%   11.3      0        6        47.0%     4.9   71.9     0.39  none-kept 8
+Gemma 8-bit (off)          97.1%     100.0%       100.0%      0.0%   12.1      0        3        43.5%     6.2    3.9     0.26  none-kept 7
+
+other metrics keys: ['answer_cap', 'answers_with_findings', 'cap_binding_rate', 'geo_hit_rate', 'geo_place_named_precision', 'hallucinated_ids', 'judge_fallbacks', 'kept_max', 'kept_mean', 'kept_median', 'kept_median_all', 'measure_precision', 'none_false_answer_rate', 'restatement_counts', 'restatement_share', 'shown_per_geo_question']
+
+====================================================================================================
+WRITING STEP: the 50 held questions, through the service's own checks
+====================================================================================================
+model                   kept  lost 1st try wrong nos    sec  words w/sent  cited markdown  in tok out tok reason tok  cents/q   lost on
+gpt-6.2-sol               49     1      45         0    9.3    212   19.8      7        3    2923     548         76     1.13   {"2_numerals_cited": 1}
+Gemma 4 31B               40    10      26         0    6.4  301.5   21.6    8.5       35    4952    1097          0     0.09   {"1_ids_known": 10, "2_numerals_cited": 7}
+DeepSeek V4 Pro (off)     24    26       9         0   10.4  488.5   21.5    8.0        0    4867    1754          0     0.97   {"2_numerals_cited": 26}
+DS V4.1 Flash (low)       44     6      38         0   38.7  497.5   33.1    8.5        0    3473    8183       7046     0.54   {"1_ids_known": 1, "2_numerals_cited": 2, "empty reply": 4}
+DS V4.1 Flash (off)       39    11      22         0   11.7    537   31.4      9        6    4449    2000          0     0.17   {"2_numerals_cited": 10, "1_ids_known": 3}
+Kimi K3.1 Pro (low)       37    13      21         0   48.3    417   24.6      8        3    4295    4305       2909     4.98   {"2_numerals_cited": 13, "1_ids_known": 1}
+GLM 5.3 (low)             32    18      17         0   13.5  505.5   29.9    9.0       26    4850    1994        156     0.93   {"2_numerals_cited": 18, "1_ids_known": 2}
+Muse Spark Open (low)     48     2      41         0    7.5  563.5   32.3    8.0        0    3416    1977        373     1.20   {"1_ids_known": 1, "2_numerals_cited": 2}
+Inkling (low)             27    23      21         0   15.4    340   25.6      8        0    4451    2100        633     1.42   {"2_numerals_cited": 20, "1_ids_known": 8}
+Inkling (off)             26    24      13         0   15.3  460.5   35.5    8.5        0    4936    2450          0     1.62   {"1_ids_known": 11, "2_numerals_cited": 23}
+Gemma 8-bit (high)        39    11      27         0   62.0    278   20.1      8        8    4725    4378       3269     0.24   {"2_numerals_cited": 9, "1_ids_known": 10}
+Gemma 8-bit (off)         39    11      20         0   24.4    308   20.8      7       30    5109    1800        590     0.14   {"2_numerals_cited": 8, "1_ids_known": 9}
+
+why first drafts were refused (all attempts), by model:
+  gpt-6.2-sol            {'2_numerals_cited': 5, '5_direction': 1}
+  Gemma 4 31B            {'1_ids_known': 28, '2_numerals_cited': 30}
+  DeepSeek V4 Pro (off)  {'2_numerals_cited': 67, '1_ids_known': 1}
+  DS V4.1 Flash (low)    {'2_numerals_cited': 12, '1_ids_known': 1, 'empty reply': 6}
+  DS V4.1 Flash (off)    {'1_ids_known': 6, '2_numerals_cited': 37, '5_direction': 1}
+  Kimi K3.1 Pro (low)    {'2_numerals_cited': 42, '1_ids_known': 4}
+  GLM 5.3 (low)          {'2_numerals_cited': 51, '1_ids_known': 10}
+  Muse Spark Open (low)  {'2_numerals_cited': 11, '1_ids_known': 1}
+  Inkling (low)          {'2_numerals_cited': 49, '1_ids_known': 14, '5_direction': 1}
+  Inkling (off)          {'2_numerals_cited': 60, '1_ids_known': 22}
+  Gemma 8-bit (high)     {'1_ids_known': 27, '2_numerals_cited': 30}
+  Gemma 8-bit (off)      {'1_ids_known': 35, '2_numerals_cited': 34}
+
+EVERY KEPT ANSWER, each model's own
+model                    answers  words words/sentence over 25 words  over 40 figures/sentence 4+ figures semicolons brackets data labels markdown
+gpt-6.2-sol                   49    217           19.3           21%       1%              2.1        22%          0        3           0     3 of 49
+Gemma 4 31B                   40    308           17.2           17%       0%              2.2        25%          0       10           1    35 of 40
+DeepSeek V4 Pro (off)         24    488           21.5           37%       4%              2.8        35%          2        6           2     0 of 24
+DS V4.1 Flash (low)           44    498           33.1           65%      31%              6.0        67%          5       16           4     0 of 44
+DS V4.1 Flash (off)           39    537           30.5           58%      23%              4.3        53%          3       17           5     6 of 39
+Kimi K3.1 Pro (low)           37    417           24.4           45%       5%              3.5        49%          4        4           1     3 of 37
+GLM 5.3 (low)                 32    520           28.7           57%      18%              3.4        43%          2       14           2    26 of 32
+Muse Spark Open (low)         48    564           32.0           60%      30%              5.5        64%          2       18           5     0 of 48
+Inkling (low)                 27    340           25.6           47%      15%              4.7        56%          4       13           1     0 of 27
+Inkling (off)                 26    482           35.6           61%      30%              6.6        65%          6       17           2     0 of 26
+Gemma 8-bit (high)            39    282           19.0           23%       1%              2.9        35%          0       10           0     8 of 39
+Gemma 8-bit (off)             39    308           18.5           20%       1%              2.4        29%          0       12           1    30 of 39
+
+ONLY THE 5 QUESTIONS EVERY MODEL ANSWERED: ['L03', 'MEA-10', 'T06', 'T09', 'T11']
+model                    answers  words words/sentence over 25 words  over 40 figures/sentence 4+ figures semicolons brackets data labels markdown
+gpt-6.2-sol                    5     64           17.6           10%       0%              2.1        23%          0        3           0     0 of 5
+Gemma 4 31B                    5     68           17.0           17%       0%              2.0        21%          0        3           0     2 of 5
+DeepSeek V4 Pro (off)          5    129           21.3           49%       4%              2.4        29%          0        2           0     0 of 5
+DS V4.1 Flash (low)            5     97           24.2           64%      31%              4.6        53%          1        3           0     0 of 5
+DS V4.1 Flash (off)            5    113           27.9           54%      10%              3.2        40%          1        3           0     2 of 5
+Kimi K3.1 Pro (low)            5    102           23.0           31%       2%              3.1        40%          1        3           0     1 of 5
+GLM 5.3 (low)                  5    203           26.5           51%      11%              2.2        28%          1        5           1     3 of 5
+Muse Spark Open (low)          5     87           26.0           69%      29%              5.5        62%          0        3           0     0 of 5
+Inkling (low)                  5     89           22.2           32%       9%              3.9        38%          1        3           0     0 of 5
+Inkling (off)                  5    141           32.2           59%      15%              4.2        50%          1        3           2     0 of 5
+Gemma 8-bit (high)             5     72           18.0           20%       0%              2.3        27%          0        3           0     1 of 5
+Gemma 8-bit (off)              5     71           17.8           19%       0%              2.5        30%          0        3           0     1 of 5

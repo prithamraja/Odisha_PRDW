@@ -1,0 +1,5 @@
+{"ts": "2026-11-25T12:04:47", "model": "thinkingmachines/inkling", "attempt": 1, "seconds": 8.5, "prompt_tokens": 1692, "completion_tokens": 893, "cost": 0.0066358125, "provider": "Together", "finish_reason": "stop"}
+{"ts": "2026-11-25T12:04:51", "model": "thinkingmachines/inkling", "attempt": 1, "seconds": 11.9, "prompt_tokens": 3833, "completion_tokens": 1476, "cost": 0.0098108, "provider": "Together", "finish_reason": "stop"}
+{"ts": "2026-11-25T12:04:53", "model": "thinkingmachines/inkling", "attempt": 1, "seconds": 14.0, "prompt_tokens": 2178, "completion_tokens": 1645, "cost": 0.0110503125, "provider": "Together", "finish_reason": "stop"}
+{"ts": "2026-11-25T12:04:54", "model": "thinkingmachines/inkling", "attempt": 1, "seconds": 7.0, "prompt_tokens": 1747, "completion_tokens": 982, "cost": 0.0057241, "provider": "Together", "finish_reason": "stop"}
+{"ts": "2026-11-25T12:05:00", "model": "thinkingmachines/inkling", "attempt": 1, "seconds": 7.7, "prompt_tokens": 2258, "completion_tokens": 1020, "cost": 0.00772065, "provider": "Together", "finish_reason": "stop"}

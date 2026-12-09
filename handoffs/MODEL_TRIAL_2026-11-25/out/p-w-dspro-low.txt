@@ -1,0 +1,37 @@
+3 question(s) x 1; writer deepseek/deepseek-v4-pro-0813; prompt: the live prompt (context_brief.py); budget 9000; causal log, direction block, standing log; place facts ON (as the service); every-finding rule log
+  L02     used 12 of 12 findings   529 words  23.0 per sentence  coverage 0.98  tries 2  LOST on ['2_numerals_cited']
+  L06     used  0 of  8 findings     0 words     0 per sentence  coverage None  tries 2  LOST on ['empty reply']
+  TWO-01  used  4 of  8 findings   274 words  22.8 per sentence  coverage 0.702  tries 2  LOST on ['1_ids_known', '2_numerals_cited']
+{
+ "questions": 3,
+ "kept": 0,
+ "lost": 3,
+ "lost_on": {
+  "2_numerals_cited": 2,
+  "empty reply": 1,
+  "1_ids_known": 1
+ },
+ "lost_ids": [
+  "L02",
+  "L06",
+  "TWO-01"
+ ],
+ "passed_first_try": 0,
+ "writer_calls": 6,
+ "middle_seconds": 95.9,
+ "of_the_kept_answers": {
+  "middle_findings_handed": null,
+  "middle_findings_used": null,
+  "middle_words": null,
+  "most_words": null,
+  "middle_sentences": null,
+  "middle_words_per_sentence": null,
+  "share_of_long_sentences": 0.0,
+  "middle_figures": null,
+  "middle_figures_per_sentence": null,
+  "share_of_sentences_with_many_figures": 0.0,
+  "middle_coverage": null
+ }
+}
+deepseek/deepseek-v4-pro-0813: 6 calls, 15,702 tokens in, 46,001 out, price not set
+wrote C:\dev\odisha-sub-trial\writer\p-dspro-low\p-dspro-low.md

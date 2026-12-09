@@ -1,0 +1,5 @@
+{"ts": "2026-11-25T12:44:20", "model": "google/gemma-4-31b-it", "attempt": 1, "seconds": 32.6, "prompt_tokens": 4668, "completion_tokens": 2661, "cost": 0.0017646, "provider": "Parasail", "finish_reason": "stop"}
+{"ts": "2026-11-25T12:44:29", "model": "google/gemma-4-31b-it", "attempt": 1, "seconds": 41.2, "prompt_tokens": 1851, "completion_tokens": 2497, "cost": 0.00127645, "provider": "Parasail", "finish_reason": "stop"}
+{"ts": "2026-11-25T12:44:31", "model": "google/gemma-4-31b-it", "attempt": 1, "seconds": 43.2, "prompt_tokens": 2472, "completion_tokens": 2720, "cost": 0.0014588, "provider": "Parasail", "finish_reason": "stop"}
+{"ts": "2026-11-25T12:45:08", "model": "google/gemma-4-31b-it", "attempt": 1, "seconds": 39.3, "prompt_tokens": 1922, "completion_tokens": 3458, "cost": 0.0016715, "provider": "Parasail", "finish_reason": "stop"}
+{"ts": "2026-11-25T12:46:24", "model": "google/gemma-4-31b-it", "attempt": 1, "seconds": 124.0, "prompt_tokens": 4845, "completion_tokens": 5053, "cost": 0.002661755, "provider": "PrimeIntellect", "finish_reason": "stop"}

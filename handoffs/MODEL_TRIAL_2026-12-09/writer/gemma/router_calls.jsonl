@@ -1,0 +1,3 @@
+{"ts": "2026-12-09T16:18:07", "model": "google/gemma-4-31b-it", "attempt": 1, "seconds": 6.3, "prompt_tokens": 2532, "completion_tokens": 626, "reasoning_tokens": null, "cost": 0.00071611, "provider": "PrimeIntellect", "finish_reason": "stop"}
+{"ts": "2026-12-09T16:18:07", "model": "google/gemma-4-31b-it", "attempt": 1, "seconds": 6.4, "prompt_tokens": 4438, "completion_tokens": 1064, "reasoning_tokens": null, "cost": 0.00089432, "provider": "Makora", "finish_reason": "stop"}
+{"ts": "2026-12-09T16:18:07", "model": "google/gemma-4-31b-it", "attempt": 1, "seconds": 6.5, "prompt_tokens": 4665, "completion_tokens": 733, "reasoning_tokens": null, "cost": 0.001178555, "provider": "PrimeIntellect", "finish_reason": "stop"}

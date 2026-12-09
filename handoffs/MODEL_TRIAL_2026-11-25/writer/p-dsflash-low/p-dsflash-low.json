@@ -1,0 +1,480 @@
+{
+ "label": "p-dsflash-low",
+ "generated_at": "2026-11-25T11:28:29",
+ "writer_model": "deepseek/deepseek-v4.1-flash-1017",
+ "max_completion_tokens": 9000,
+ "prompt_source": "the live prompt (context_brief.py)",
+ "prompt_sha256": "e34e2e04b0dbeb341c9959c11eff2ce431730244d92c104f8d30635bd86ec19b",
+ "prompt_text": "Turn the analytical findings below into clear, concise prose for a senior government official.\n\nDo not rewrite each finding separately. Identify overlapping or repeated findings, consolidate them into a small number of underlying patterns, and explain those patterns as a coherent narrative. It is very important that you do not make causal claims - none of our data can be used to determine causality. Do not fabricate or overstate data.\n\nPreserve important numbers and exceptions where useful. Ignore ranking metadata such as \"not in the ranked shortlist.\" Avoid database-style language and do not infer causes that are not supported by the findings.\n\nAfter every figure and every claim, tag the finding it comes from with its id in square brackets, exactly as given, e.g. [1-00235]. A sentence drawing on two findings carries both tags.\n\nUse figures exactly as they appear in the findings. Do not compute new numbers — no percentages, sums, or differences that are not stated in a finding.\n\nReturn only the finished prose.",
+ "every_finding_rule": "log",
+ "causal_mode": "log",
+ "direction_mode": "block",
+ "standing_mode": "log",
+ "place_facts": "on (as the service)",
+ "insight_cap_with_sheet": 8,
+ "repeats": 1,
+ "held_set": {
+  "updated_at": "2026-11-24T19:43:47",
+  "corpus": {
+   "candidate_set_id": "610cb3d26dff7bf3",
+   "run_stamp": "as of 2026-09-11",
+   "records": 71183
+  }
+ },
+ "summary": {
+  "questions": 3,
+  "kept": 3,
+  "lost": 0,
+  "lost_on": {},
+  "lost_ids": [],
+  "passed_first_try": 1,
+  "writer_calls": 5,
+  "middle_seconds": 68.7,
+  "of_the_kept_answers": {
+   "middle_findings_handed": 8,
+   "middle_findings_used": 8,
+   "middle_words": 556,
+   "most_words": 653,
+   "middle_sentences": 14,
+   "middle_words_per_sentence": 38.2,
+   "share_of_long_sentences": 0.762,
+   "middle_figures": 81,
+   "middle_figures_per_sentence": 6.8,
+   "share_of_sentences_with_many_figures": 0.833,
+   "middle_coverage": 0.8
+  }
+ },
+ "spend": {
+  "calls": 5,
+  "by_model": {
+   "deepseek/deepseek-v4.1-flash-1017": {
+    "calls": 5,
+    "prompt_tokens": 11957,
+    "completion_tokens": 33049,
+    "usd": null
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "L02",
+   "run": 1,
+   "question": "Which blocks stand out on expenditure?",
+   "findings": 12,
+   "findings_held": 12,
+   "seconds": 134.8,
+   "attempts": 2,
+   "lost": false,
+   "lost_on": [],
+   "reason": "",
+   "tagged": "Across the expenditure breakdowns, the consistent pattern is dispersion rather than one dominant block. In FY2020-2021, planned spending totals Rs 42.43 lakh across 16 blocks [d2-01034], with Rangeilunda largest at 38.4% (Rs 16.28 lakh), Barpali next at 25.7% (Rs 10.91 lakh), and the remaining 14 blocks together at Rs 15.24 lakh [d2-01034]. In the Gram Panchayat Report Card by Year, spending totals Rs 25.35 crore across 16 blocks [d3-00024], with Bhubaneswar largest at 13.1% (Rs 3.33 crore), Rangeilunda next at 10.8% (Rs 2.73 crore), and the remaining 14 blocks at Rs 19.29 crore [d3-00024]. In FY2021-2022, planned spending totals Rs 4.16 crore across 16 blocks [d2-01111], with Barpali largest at 18.3% (Rs 76.26 lakh), Rangeilunda next at 11.1% (Rs 46.15 lakh), and the remaining 14 blocks at Rs 2.93 crore [d2-01111]. Spending measured against plan totals Rs 51.96 crore below plan across 16 blocks [d4-00109], with Rangeilunda largest at 17.5% (Rs 9.11 crore below plan), Kalimela next at 11.3% (Rs 5.90 crore below plan), and the remaining 14 blocks at Rs 36.96 crore below plan [d4-00109]. Monthly Money Flows show spending linked to a planned activity totaling Rs 24.00 crore across 16 blocks [d2-00011], with Bhubaneswar largest at 13.6% (Rs 3.26 crore), Rangeilunda next at 10.7% (Rs 2.57 crore), and the remaining 14 blocks at Rs 18.16 crore [d2-00011].\n\nThe breakdowns caution that a group’s total grows with how much of the work it holds: Rangeilunda holds 8.7% of the 1,418 vouchers behind FY2020-2021 planned spending against 38.4% of that spending [d2-01034]; Barpali holds 4.3% of the 1,318 vouchers behind FY2021-2022 planned spending against 18.3% [d2-01111]; Bhubaneswar holds 10.4% of the 12,704 activities behind the Report Card totals against 13.1% [d3-00024]; Rangeilunda holds 9.2% of the 12,704 activities behind the plan comparison against 17.5% [d4-00109]; and Bhubaneswar holds 25.0% of the 8,529 vouchers behind Monthly Money Flows against 13.6% [d2-00011].\n\nFor directing attention, the most recurrent names are Rangeilunda and Bhubaneswar: Rangeilunda appears as largest or next in FY2020-2021 planned spending, Report Card spending, FY2021-2022 planned spending, below-plan gap, and Monthly Money Flows [d2-01034][d3-00024][d2-01111][d4-00109][d2-00011], while Bhubaneswar is largest in Report Card spending and Monthly Money Flows [d3-00024][d2-00011] and has the highest cashbook money paid out in 4/6 fiscal years [2-00260], with exceptions in 2024-2025 (no clear pattern) and 2025-2026 (different pattern) [2-00260]. Bhubaneswar and Rangeilunda lead in several measures in 5/9 measures, with exceptions: payment_amount_mean where Rangeilunda and Tangi Choudwar lead in several measures, receipt_amount_mean where there is no clear pattern, and sanction records where there is a different pattern and 1 other [2-00216].\n\nBarpali also stands out on planned spending and sanctions: it is largest in FY2021-2022 planned spending and second in FY2020-2021 [d2-01111][d2-01034], and it has the highest several measures for spending linked to a planned activity, sanction records, and sanctioned amount [2-00155]. Bheden has the highest several measures in 6/9 measures [2-00155], with those three exceptions going to Barpali [2-00155]. Across blocks, spending measured against plan is spread evenly across fund component values in 15/16 blocks, with Khallikote the only uneven case [1-00307], and spending measured against sanction is spread evenly across type of work values in 14/16 blocks, with Khallikote and Laxmipur uneven [1-00349]; these are statements about spread, not about how much any one block spends [1-00307][1-00349]. WORK ONGOING accounts for the majority of voucher-linked spending in 14/16 blocks, with Boipariguda and Laxmipur as exceptions [1-00260]. Spending linked to a planned activity is increasing over calendar quarter in 9/16 blocks, with Barpali, Bheden, Rangeilunda and 4 others as exceptions [2-00243].",
+   "shown_text": "Across the expenditure breakdowns, the consistent pattern is dispersion rather than one dominant block. In FY2020-2021, planned spending totals Rs 42.43 lakh across 16 blocks, with Rangeilunda largest at 38.4% (Rs 16.28 lakh), Barpali next at 25.7% (Rs 10.91 lakh), and the remaining 14 blocks together at Rs 15.24 lakh. In the Gram Panchayat Report Card by Year, spending totals Rs 25.35 crore across 16 blocks, with Bhubaneswar largest at 13.1% (Rs 3.33 crore), Rangeilunda next at 10.8% (Rs 2.73 crore), and the remaining 14 blocks at Rs 19.29 crore. In FY2021-2022, planned spending totals Rs 4.16 crore across 16 blocks, with Barpali largest at 18.3% (Rs 76.26 lakh), Rangeilunda next at 11.1% (Rs 46.15 lakh), and the remaining 14 blocks at Rs 2.93 crore. Spending measured against plan totals Rs 51.96 crore below plan across 16 blocks, with Rangeilunda largest at 17.5% (Rs 9.11 crore below plan), Kalimela next at 11.3% (Rs 5.90 crore below plan), and the remaining 14 blocks at Rs 36.96 crore below plan. Monthly Money Flows show spending linked to a planned activity totaling Rs 24.00 crore across 16 blocks, with Bhubaneswar largest at 13.6% (Rs 3.26 crore), Rangeilunda next at 10.7% (Rs 2.57 crore), and the remaining 14 blocks at Rs 18.16 crore.\n\nThe breakdowns caution that a group’s total grows with how much of the work it holds: Rangeilunda holds 8.7% of the 1,418 vouchers behind FY2020-2021 planned spending against 38.4% of that spending; Barpali holds 4.3% of the 1,318 vouchers behind FY2021-2022 planned spending against 18.3%; Bhubaneswar holds 10.4% of the 12,704 activities behind the Report Card totals against 13.1%; Rangeilunda holds 9.2% of the 12,704 activities behind the plan comparison against 17.5%; and Bhubaneswar holds 25.0% of the 8,529 vouchers behind Monthly Money Flows against 13.6%.\n\nFor directing attention, the most recurrent names are Rangeilunda and Bhubaneswar: Rangeilunda appears as largest or next in FY2020-2021 planned spending, Report Card spending, FY2021-2022 planned spending, below-plan gap, and Monthly Money Flows, while Bhubaneswar is largest in Report Card spending and Monthly Money Flows and has the highest cashbook money paid out in 4/6 fiscal years, with exceptions in 2024-2025 (no clear pattern) and 2025-2026 (different pattern). Bhubaneswar and Rangeilunda lead in several measures in 5/9 measures, with exceptions: payment_amount_mean where Rangeilunda and Tangi Choudwar lead in several measures, receipt_amount_mean where there is no clear pattern, and sanction records where there is a different pattern and 1 other.\n\nBarpali also stands out on planned spending and sanctions: it is largest in FY2021-2022 planned spending and second in FY2020-2021, and it has the highest several measures for spending linked to a planned activity, sanction records, and sanctioned amount. Bheden has the highest several measures in 6/9 measures, with those three exceptions going to Barpali. Across blocks, spending measured against plan is spread evenly across fund component values in 15/16 blocks, with Khallikote the only uneven case, and spending measured against sanction is spread evenly across type of work values in 14/16 blocks, with Khallikote and Laxmipur uneven; these are statements about spread, not about how much any one block spends. WORK ONGOING accounts for the majority of voucher-linked spending in 14/16 blocks, with Boipariguda and Laxmipur as exceptions. Spending linked to a planned activity is increasing over calendar quarter in 9/16 blocks, with Barpali, Bheden, Rangeilunda and 4 others as exceptions.\n\n(as of 2026-09-11)",
+   "place": {},
+   "lines_used_rows": [],
+   "uses_A6": false,
+   "uses_standing_line": false,
+   "wrong_numbers_shown": [],
+   "fallback_lines_not_verbatim": [],
+   "number_words_shown": [
+    {
+     "sentence": "Barpali also stands out on planned spending and sanctions: it is largest in FY2021-2022 planned spending and second in FY2020-2021, and it has the highest several measures for spending linked to a planned activity, sanction records, and sanctioned amount.",
+     "words": [
+      "second"
+     ]
+    },
+    {
+     "sentence": "WORK ONGOING accounts for the majority of voucher-linked spending in 14/16 blocks, with Boipariguda and Laxmipur as exceptions.",
+     "words": [
+      "majority"
+     ]
+    },
+    {
+     "sentence": "Spending linked to a planned activity is increasing over calendar quarter in 9/16 blocks, with Barpali, Bheden, Rangeilunda and 4 others as exceptions.",
+     "words": [
+      "quarter"
+     ]
+    }
+   ],
+   "two_year_series": false,
+   "layout_counts": {
+    "cards": 3,
+    "panels": 3,
+    "warnings": 0
+   },
+   "left_out": [],
+   "insights_cited": 12,
+   "names_a_place": false,
+   "measures": {
+    "findings_handed": 12,
+    "findings_used": 12,
+    "words": 556,
+    "sentences": 14,
+    "words_per_sentence": 39.7,
+    "longest_sentence_words": 86,
+    "long_sentences": 10,
+    "figures": 81,
+    "figures_per_sentence": 5.8,
+    "most_figures_in_a_sentence": 17,
+    "sentences_with_many_figures": 10,
+    "semicolons": 5,
+    "figures_handed": 51,
+    "figures_covered": 51,
+    "coverage": 1.0
+   },
+   "tokens": {
+    "prompt": 3539,
+    "completion": 10653
+   },
+   "checks": [
+    {
+     "attempt": 1,
+     "seconds": 25.2,
+     "finish_reason": "stop",
+     "prompt_tokens": 1725,
+     "completion_tokens": 4376,
+     "reasoning_tokens": 3485,
+     "failed_on": [
+      "2_numerals_cited"
+     ],
+     "standing_failures": [],
+     "standing_counts": null
+    },
+    {
+     "attempt": 2,
+     "seconds": 109.1,
+     "finish_reason": "stop",
+     "prompt_tokens": 1814,
+     "completion_tokens": 6277,
+     "reasoning_tokens": 5095,
+     "failed_on": [],
+     "standing_failures": [],
+     "standing_counts": null
+    }
+   ],
+   "attempt_prose": [
+    "On expenditure, no single block stands out across the recorded totals; the largest shares vary by year and record type [d2-01034][d3-00024][d2-01111][d4-00109][d2-00011]. In FY 2020-2021, planned-activity spending totals Rs 42.43 lakh across 16 blocks, with Rangeilunda at 38.4% (Rs 16.28 lakh), Barpali at 25.7% (Rs 10.91 lakh), and the remaining 14 together at Rs 15.24 lakh [d2-01034]. In FY 2021-2022, planned-activity spending totals Rs 4.16 crore, with Barpali at 18.3% (Rs 76.26 lakh), Rangeilunda at 11.1% (Rs 46.15 lakh), and the remaining 14 together at Rs 2.93 crore [d2-01111]. The Gram Panchayat Report Card by Year total is Rs 25.35 crore, with Bhubaneswar at 13.1% (Rs 3.33 crore), Rangeilunda at 10.8% (Rs 2.73 crore), and the remaining 14 together at Rs 19.29 crore [d3-00024]. Monthly Money Flows shows Rs 24.00 crore of planned-activity spending, with Bhubaneswar at 13.6% (Rs 3.26 crore), Rangeilunda at 10.7% (Rs 2.57 crore), and the remaining 14 together at Rs 18.16 crore [d2-00011]. Spending measured against plan is Rs 51.96 crore below plan across 16 blocks, with Rangeilunda at 17.5% (Rs 9.11 crore below plan), Kalimela at 11.3% (Rs 5.90 crore below plan), and the remaining 14 together at Rs 36.96 crore below plan [d4-00109]. These are recorded-total breakdowns, not mined patterns; the parts add to the whole [d2-01034][d3-00024][d2-01111][d4-00109][d2-00011]. Each breakdown also records the associated voucher or activity share and describes the group total as growing with how much of the work it holds [d2-01034][d3-00024][d2-01111][d4-00109][d2-00011].\n\nThe recurring names differ by measure. Bheden is highest on several measures in 6/9 measures, but not on spending linked to a planned activity, sanction records, or sanctioned amount, where Barpali is highest on several measures [2-00155]. Bhubaneswar and Rangeilunda lead on several measures in 5/9 measures, with Rangeilunda and Tangi Choudwar leading on mean payment amount, no clear pattern on mean receipt amount, a different pattern on sanction records, and 1 other exception [2-00216]. Bhubaneswar has the highest cashbook money paid out in 4/6 fiscal years, with 2024-2025 showing no clear pattern and 2025-2026 a different pattern [2-00260]. Planned-activity spending is increasing over calendar quarter in 9/16 blocks, with Barpali, Bheden, Rangeilunda, and 4 others as exceptions [2-00243]. WORK ONGOING accounts for the majority of voucher-linked spending in 14/16 blocks, with no clear pattern in Boipariguda and Laxmipur [2-00260].\n\nTwo within-total checks are mostly even but flag specific blocks for review. Spending measured against plan is spread evenly across fund component values in 15/16 blocks, uneven only in Khallikote [1-00307]; spending measured against sanction is spread evenly across type of work in 14/16 blocks, uneven in Khallikote and Laxmipur [1-00349]. These findings are about how totals are spread, not about how much any one block spends [1-00307][1-00349].",
+    "Across the expenditure breakdowns, the consistent pattern is dispersion rather than one dominant block. In FY2020-2021, planned spending totals Rs 42.43 lakh across 16 blocks [d2-01034], with Rangeilunda largest at 38.4% (Rs 16.28 lakh), Barpali next at 25.7% (Rs 10.91 lakh), and the remaining 14 blocks together at Rs 15.24 lakh [d2-01034]. In the Gram Panchayat Report Card by Year, spending totals Rs 25.35 crore across 16 blocks [d3-00024], with Bhubaneswar largest at 13.1% (Rs 3.33 crore), Rangeilunda next at 10.8% (Rs 2.73 crore), and the remaining 14 blocks at Rs 19.29 crore [d3-00024]. In FY2021-2022, planned spending totals Rs 4.16 crore across 16 blocks [d2-01111], with Barpali largest at 18.3% (Rs 76.26 lakh), Rangeilunda next at 11.1% (Rs 46.15 lakh), and the remaining 14 blocks at Rs 2.93 crore [d2-01111]. Spending measured against plan totals Rs 51.96 crore below plan across 16 blocks [d4-00109], with Rangeilunda largest at 17.5% (Rs 9.11 crore below plan), Kalimela next at 11.3% (Rs 5.90 crore below plan), and the remaining 14 blocks at Rs 36.96 crore below plan [d4-00109]. Monthly Money Flows show spending linked to a planned activity totaling Rs 24.00 crore across 16 blocks [d2-00011], with Bhubaneswar largest at 13.6% (Rs 3.26 crore), Rangeilunda next at 10.7% (Rs 2.57 crore), and the remaining 14 blocks at Rs 18.16 crore [d2-00011].\n\nThe breakdowns caution that a group’s total grows with how much of the work it holds: Rangeilunda holds 8.7% of the 1,418 vouchers behind FY2020-2021 planned spending against 38.4% of that spending [d2-01034]; Barpali holds 4.3% of the 1,318 vouchers behind FY2021-2022 planned spending against 18.3% [d2-01111]; Bhubaneswar holds 10.4% of the 12,704 activities behind the Report Card totals against 13.1% [d3-00024]; Rangeilunda holds 9.2% of the 12,704 activities behind the plan comparison against 17.5% [d4-00109]; and Bhubaneswar holds 25.0% of the 8,529 vouchers behind Monthly Money Flows against 13.6% [d2-00011].\n\nFor directing attention, the most recurrent names are Rangeilunda and Bhubaneswar: Rangeilunda appears as largest or next in FY2020-2021 planned spending, Report Card spending, FY2021-2022 planned spending, below-plan gap, and Monthly Money Flows [d2-01034][d3-00024][d2-01111][d4-00109][d2-00011], while Bhubaneswar is largest in Report Card spending and Monthly Money Flows [d3-00024][d2-00011] and has the highest cashbook money paid out in 4/6 fiscal years [2-00260], with exceptions in 2024-2025 (no clear pattern) and 2025-2026 (different pattern) [2-00260]. Bhubaneswar and Rangeilunda lead in several measures in 5/9 measures, with exceptions: payment_amount_mean where Rangeilunda and Tangi Choudwar lead in several measures, receipt_amount_mean where there is no clear pattern, and sanction records where there is a different pattern and 1 other [2-00216].\n\nBarpali also stands out on planned spending and sanctions: it is largest in FY2021-2022 planned spending and second in FY2020-2021 [d2-01111][d2-01034], and it has the highest several measures for spending linked to a planned activity, sanction records, and sanctioned amount [2-00155]. Bheden has the highest several measures in 6/9 measures [2-00155], with those three exceptions going to Barpali [2-00155]. Across blocks, spending measured against plan is spread evenly across fund component values in 15/16 blocks, with Khallikote the only uneven case [1-00307], and spending measured against sanction is spread evenly across type of work values in 14/16 blocks, with Khallikote and Laxmipur uneven [1-00349]; these are statements about spread, not about how much any one block spends [1-00307][1-00349]. WORK ONGOING accounts for the majority of voucher-linked spending in 14/16 blocks, with Boipariguda and Laxmipur as exceptions [1-00260]. Spending linked to a planned activity is increasing over calendar quarter in 9/16 blocks, with Barpali, Bheden, Rangeilunda and 4 others as exceptions [2-00243]."
+   ]
+  },
+  {
+   "id": "L06",
+   "run": 1,
+   "question": "What should I know about Kalimela?",
+   "findings": 8,
+   "findings_held": 18,
+   "seconds": 61.1,
+   "attempts": 1,
+   "lost": false,
+   "lost_on": [],
+   "reason": "",
+   "tagged": "Kalimela block has one Gram Panchayat in the data, Kalimela Gram Panchayat, with 852 activities, Rs 7.65 crore planned, Rs 1.76 crore spent and 23.0% of plan [p-block-3843-I4][p-block-3843-J-119936]. In the 16-block sample it has the 5th most planned activities (852; middle value 712) and the 2nd highest planned cost (Rs 7.65 crore; middle value Rs 4.48 crore) [p-block-3843-A1][p-block-3843-A3]. Its spending is Rs 1.76 crore, 5th highest of the 16 blocks, but only 23.0% of planned cost, the 4th lowest share (middle value 36.6%), leaving spending Rs 5.90 crore below plan [p-block-3843-A5][p-block-3843-A6][p-block-3843-A7]. Rs 2.08 crore has been sanctioned for activities with an approval on file, the 5th highest of 16 blocks (middle value Rs 1.51 crore) [p-block-3843-A4]. The recent-year record shows the same plan-heavy pattern: in 2023-2024, 335 activities (196 with no cost) had Rs 2.62 crore planned and Rs 28.94 lakh spent (11.1%); in 2024-2025, 268 activities (72 with no cost) had Rs 3.00 crore planned and Rs 31.60 lakh spent (10.5%); in 2025-2026, 169 activities (124 with no cost) had Rs 58.60 lakh planned and Rs 11.20 lakh spent (19.1%) [p-block-3843-B-2023-2024][p-block-3843-B-2024-2025][p-block-3843-B-2025-2026]. Earlier years show 93.6% in 2020-2021, 51.5% in 2021-2022 and 80.6% in 2022-2023 [p-block-3843-B-2020-2021][p-block-3843-B-2021-2022][p-block-3843-B-2022-2023].\n\nA second pattern is that key classifications are missing from large parts of the record: 392 of 852 activities (46.0%) have no cost attached [p-block-3843-A2]; 684 records carry no fund component and account for 80.3% of activities [d1-31150]; 684 records carry no scheme and account for Rs 5.57 crore (72.7%) of planned cost [d1-31128]; and 49 activities have no LSDG theme mapped, with Rs 34.90 lakh planned cost [p-block-3843-H2]. Of planned cost, Rs 92.28 lakh is tied grant (12.1%) and Rs 6.73 crore is untied grant (87.9%) [p-block-3843-D-plan]. Administrative approval is on file for 168 of 852 activities (19.7%), the 4th most of 16 blocks (middle value 104), and technical approval is also on file for 168 [p-block-3843-F1][p-block-3843-F2]; approvals by authority are BDO 91, Sarpanch 72, Engineer 3 and all others 2 [p-block-3843-D-authority]. An activity with no approval on file is not known to be unapproved, as the record may simply be missing, so this is a reconciliation point rather than a finding of unauthorised work [p-block-3843-F1].\n\nCashbook records show Rs 4.63 crore received and Rs 5.28 crore paid out [p-block-3843-G1], and 33.3% of payments are linked to a planned activity, the 6th lowest of 16 blocks (middle value 46.5%) [p-block-3843-G3]. Recorded general-component spending totals Rs 2.07 crore: Drinking water is 34.3% (Rs 70.85 lakh) and Sanitation 20.0% (Rs 41.40 lakh), with the remaining 22 focus areas together accounting for Rs 94.29 lakh [d1-30946]; Public Works accounts for 100.0% of this spending (Rs 2.06 crore), while Beneficiary Oriented Programmes accounts for Rs 5,000 [d1-31016]. Planned cost is led by Drinking water at 48.8% (Rs 3.74 crore) and Land improvement at 9.7% (Rs 73.95 lakh), with the remaining 22 focus areas at Rs 3.18 crore [d1-30939]. Tied-grant planned amount is Rs 92.28 lakh, split between Sanitation at 50.5% (Rs 46.59 lakh) and Drinking water at 49.5% (Rs 45.69 lakh), with the remaining 22 focus areas at Rs 0 [d1-30940]. At focus-area level, Drinking water has 166 activities with Rs 3.74 crore planned and Rs 60.98 lakh spent; Land improvement has 57 activities with Rs 73.95 lakh planned and nothing spent; Poverty alleviation programme has 114 activities with Rs 37.09 lakh planned and nothing spent; and Sanitation has 118 activities with Rs 52.89 lakh planned and Rs 33.62 lakh spent [p-block-3843-C-drinking-water][p-block-3843-C-land-improvement][p-block-3843-C-poverty-allevation-programme][p-block-3843-C-sanitation].\n\nWorks status and photo evidence are the specific records to reconcile next. 154 works are marked ongoing, the 5th most of 16 blocks (middle value 104); 13 works are marked completed out of 17 in the whole sample; 22 works are marked abandoned with Rs 2.72 lakh planned on them, and 21 of these were planned in 2024-2025 [p-block-3843-E1][p-block-3843-E2][p-block-3843-E3]. 55 works planned in 2022-2023 or earlier are still marked ongoing, with Rs 89.63 lakh of their Rs 1.04 crore planned cost spent (86.0%) [p-block-3843-E5]. Photo evidence exists for 129 activities (553 uploads), the 5th most of 16 blocks (middle value 83) [p-block-3843-E4].",
+   "shown_text": "This answer is about Kalimela block. For the Gram Panchayat, ask about \"Kalimela GP\".\n\nKalimela block has one Gram Panchayat in the data, Kalimela Gram Panchayat, with 852 activities, Rs 7.65 crore planned, Rs 1.76 crore spent and 23.0% of plan. In the 16-block sample it has the 5th most planned activities (852; middle value 712) and the 2nd highest planned cost (Rs 7.65 crore; middle value Rs 4.48 crore). Its spending is Rs 1.76 crore, 5th highest of the 16 blocks, but only 23.0% of planned cost, the 4th lowest share (middle value 36.6%), leaving spending Rs 5.90 crore below plan. Rs 2.08 crore has been sanctioned for activities with an approval on file, the 5th highest of 16 blocks (middle value Rs 1.51 crore). The recent-year record shows the same plan-heavy pattern: in 2023-2024, 335 activities (196 with no cost) had Rs 2.62 crore planned and Rs 28.94 lakh spent (11.1%); in 2024-2025, 268 activities (72 with no cost) had Rs 3.00 crore planned and Rs 31.60 lakh spent (10.5%); in 2025-2026, 169 activities (124 with no cost) had Rs 58.60 lakh planned and Rs 11.20 lakh spent (19.1%). Earlier years show 93.6% in 2020-2021, 51.5% in 2021-2022 and 80.6% in 2022-2023.\n\nA second pattern is that key classifications are missing from large parts of the record: 392 of 852 activities (46.0%) have no cost attached; 684 records carry no fund component and account for 80.3% of activities; 684 records carry no scheme and account for Rs 5.57 crore (72.7%) of planned cost; and 49 activities have no LSDG theme mapped, with Rs 34.90 lakh planned cost. Of planned cost, Rs 92.28 lakh is tied grant (12.1%) and Rs 6.73 crore is untied grant (87.9%). Administrative approval is on file for 168 of 852 activities (19.7%), the 4th most of 16 blocks (middle value 104), and technical approval is also on file for 168; approvals by authority are BDO 91, Sarpanch 72, Engineer 3 and all others 2. An activity with no approval on file is not known to be unapproved, as the record may simply be missing, so this is a reconciliation point rather than a finding of unauthorised work.\n\nCashbook records show Rs 4.63 crore received and Rs 5.28 crore paid out, and 33.3% of payments are linked to a planned activity, the 6th lowest of 16 blocks (middle value 46.5%). Recorded general-component spending totals Rs 2.07 crore: Drinking water is 34.3% (Rs 70.85 lakh) and Sanitation 20.0% (Rs 41.40 lakh), with the remaining 22 focus areas together accounting for Rs 94.29 lakh; Public Works accounts for 100.0% of this spending (Rs 2.06 crore), while Beneficiary Oriented Programmes accounts for Rs 5,000. Planned cost is led by Drinking water at 48.8% (Rs 3.74 crore) and Land improvement at 9.7% (Rs 73.95 lakh), with the remaining 22 focus areas at Rs 3.18 crore. Tied-grant planned amount is Rs 92.28 lakh, split between Sanitation at 50.5% (Rs 46.59 lakh) and Drinking water at 49.5% (Rs 45.69 lakh), with the remaining 22 focus areas at Rs 0. At focus-area level, Drinking water has 166 activities with Rs 3.74 crore planned and Rs 60.98 lakh spent; Land improvement has 57 activities with Rs 73.95 lakh planned and nothing spent; Poverty alleviation programme has 114 activities with Rs 37.09 lakh planned and nothing spent; and Sanitation has 118 activities with Rs 52.89 lakh planned and Rs 33.62 lakh spent.\n\nWorks status and photo evidence are the specific records to reconcile next. 154 works are marked ongoing, the 5th most of 16 blocks (middle value 104); 13 works are marked completed out of 17 in the whole sample; 22 works are marked abandoned with Rs 2.72 lakh planned on them, and 21 of these were planned in 2024-2025. 55 works planned in 2022-2023 or earlier are still marked ongoing, with Rs 89.63 lakh of their Rs 1.04 crore planned cost spent (86.0%). Photo evidence exists for 129 activities (553 uploads), the 5th most of 16 blocks (middle value 83).\n\n(as of 2026-09-11)",
+   "place": {
+    "version": 1,
+    "mode": "full",
+    "answered": [
+     {
+      "level": "block",
+      "code": "3843",
+      "name": "Kalimela",
+      "label": "Kalimela block"
+     }
+    ],
+    "alternatives": [
+     {
+      "level": "gp",
+      "code": "119936",
+      "label": "Kalimela Gram Panchayat",
+      "ask": "Kalimela GP"
+     }
+    ],
+    "note": "This answer is about Kalimela block. For the Gram Panchayat, ask about \"Kalimela GP\".",
+    "lines_offered": 61,
+    "lines_used": [
+     "p-block-3843-I4",
+     "p-block-3843-J-119936",
+     "p-block-3843-A1",
+     "p-block-3843-A3",
+     "p-block-3843-A5",
+     "p-block-3843-A6",
+     "p-block-3843-A7",
+     "p-block-3843-A4",
+     "p-block-3843-B-2023-2024",
+     "p-block-3843-B-2024-2025",
+     "p-block-3843-B-2025-2026",
+     "p-block-3843-B-2020-2021",
+     "p-block-3843-B-2021-2022",
+     "p-block-3843-B-2022-2023",
+     "p-block-3843-A2",
+     "p-block-3843-H2",
+     "p-block-3843-D-plan",
+     "p-block-3843-F1",
+     "p-block-3843-F2",
+     "p-block-3843-D-authority",
+     "p-block-3843-G1",
+     "p-block-3843-G3",
+     "p-block-3843-C-drinking-water",
+     "p-block-3843-C-land-improvement",
+     "p-block-3843-C-poverty-allevation-programme",
+     "p-block-3843-C-sanitation",
+     "p-block-3843-E1",
+     "p-block-3843-E2",
+     "p-block-3843-E3",
+     "p-block-3843-E5",
+     "p-block-3843-E4"
+    ],
+    "insights_offered": 8,
+    "insights_held_back": 10
+   },
+   "lines_used_rows": [
+    "I4",
+    "J",
+    "A1",
+    "A3",
+    "A5",
+    "A6",
+    "A7",
+    "A4",
+    "B",
+    "B",
+    "B",
+    "B",
+    "B",
+    "B",
+    "A2",
+    "H2",
+    "D",
+    "F1",
+    "F2",
+    "D",
+    "G1",
+    "G3",
+    "C",
+    "C",
+    "C",
+    "C",
+    "E1",
+    "E2",
+    "E3",
+    "E5",
+    "E4"
+   ],
+   "uses_A6": true,
+   "uses_standing_line": true,
+   "wrong_numbers_shown": [],
+   "fallback_lines_not_verbatim": [],
+   "number_words_shown": [
+    {
+     "sentence": "A second pattern is that key classifications are missing from large parts of the record: 392 of 852 activities (46.0%) have no cost attached; 684 records carry no fund component and account for 80.3% of activities; 684 records carry no scheme and account for Rs 5.57 crore (72.7%) of planned cost; and 49 activities have no LSDG theme mapped, with Rs 34.90 lakh planned cost.",
+     "words": [
+      "second"
+     ]
+    }
+   ],
+   "two_year_series": false,
+   "layout_counts": {
+    "cards": 3,
+    "panels": 3,
+    "warnings": 2
+   },
+   "left_out": [
+    "d1-30937",
+    "d1-31173"
+   ],
+   "insights_cited": 6,
+   "names_a_place": true,
+   "measures": {
+    "findings_handed": 8,
+    "findings_used": 6,
+    "words": 653,
+    "sentences": 19,
+    "words_per_sentence": 34.4,
+    "longest_sentence_words": 65,
+    "long_sentences": 13,
+    "figures": 130,
+    "figures_per_sentence": 6.8,
+    "most_figures_in_a_sentence": 18,
+    "sentences_with_many_figures": 17,
+    "semicolons": 14,
+    "figures_handed": 54,
+    "figures_covered": 34,
+    "coverage": 0.63
+   },
+   "tokens": {
+    "prompt": 3868,
+    "completion": 8633
+   },
+   "checks": [
+    {
+     "attempt": 1,
+     "seconds": 60.6,
+     "finish_reason": "stop",
+     "prompt_tokens": 3868,
+     "completion_tokens": 8633,
+     "reasoning_tokens": 7192,
+     "failed_on": [],
+     "standing_failures": [],
+     "standing_counts": false
+    }
+   ],
+   "attempt_prose": [
+    "Kalimela block has one Gram Panchayat in the data, Kalimela Gram Panchayat, with 852 activities, Rs 7.65 crore planned, Rs 1.76 crore spent and 23.0% of plan [p-block-3843-I4][p-block-3843-J-119936]. In the 16-block sample it has the 5th most planned activities (852; middle value 712) and the 2nd highest planned cost (Rs 7.65 crore; middle value Rs 4.48 crore) [p-block-3843-A1][p-block-3843-A3]. Its spending is Rs 1.76 crore, 5th highest of the 16 blocks, but only 23.0% of planned cost, the 4th lowest share (middle value 36.6%), leaving spending Rs 5.90 crore below plan [p-block-3843-A5][p-block-3843-A6][p-block-3843-A7]. Rs 2.08 crore has been sanctioned for activities with an approval on file, the 5th highest of 16 blocks (middle value Rs 1.51 crore) [p-block-3843-A4]. The recent-year record shows the same plan-heavy pattern: in 2023-2024, 335 activities (196 with no cost) had Rs 2.62 crore planned and Rs 28.94 lakh spent (11.1%); in 2024-2025, 268 activities (72 with no cost) had Rs 3.00 crore planned and Rs 31.60 lakh spent (10.5%); in 2025-2026, 169 activities (124 with no cost) had Rs 58.60 lakh planned and Rs 11.20 lakh spent (19.1%) [p-block-3843-B-2023-2024][p-block-3843-B-2024-2025][p-block-3843-B-2025-2026]. Earlier years show 93.6% in 2020-2021, 51.5% in 2021-2022 and 80.6% in 2022-2023 [p-block-3843-B-2020-2021][p-block-3843-B-2021-2022][p-block-3843-B-2022-2023].\n\nA second pattern is that key classifications are missing from large parts of the record: 392 of 852 activities (46.0%) have no cost attached [p-block-3843-A2]; 684 records carry no fund component and account for 80.3% of activities [d1-31150]; 684 records carry no scheme and account for Rs 5.57 crore (72.7%) of planned cost [d1-31128]; and 49 activities have no LSDG theme mapped, with Rs 34.90 lakh planned cost [p-block-3843-H2]. Of planned cost, Rs 92.28 lakh is tied grant (12.1%) and Rs 6.73 crore is untied grant (87.9%) [p-block-3843-D-plan]. Administrative approval is on file for 168 of 852 activities (19.7%), the 4th most of 16 blocks (middle value 104), and technical approval is also on file for 168 [p-block-3843-F1][p-block-3843-F2]; approvals by authority are BDO 91, Sarpanch 72, Engineer 3 and all others 2 [p-block-3843-D-authority]. An activity with no approval on file is not known to be unapproved, as the record may simply be missing, so this is a reconciliation point rather than a finding of unauthorised work [p-block-3843-F1].\n\nCashbook records show Rs 4.63 crore received and Rs 5.28 crore paid out [p-block-3843-G1], and 33.3% of payments are linked to a planned activity, the 6th lowest of 16 blocks (middle value 46.5%) [p-block-3843-G3]. Recorded general-component spending totals Rs 2.07 crore: Drinking water is 34.3% (Rs 70.85 lakh) and Sanitation 20.0% (Rs 41.40 lakh), with the remaining 22 focus areas together accounting for Rs 94.29 lakh [d1-30946]; Public Works accounts for 100.0% of this spending (Rs 2.06 crore), while Beneficiary Oriented Programmes accounts for Rs 5,000 [d1-31016]. Planned cost is led by Drinking water at 48.8% (Rs 3.74 crore) and Land improvement at 9.7% (Rs 73.95 lakh), with the remaining 22 focus areas at Rs 3.18 crore [d1-30939]. Tied-grant planned amount is Rs 92.28 lakh, split between Sanitation at 50.5% (Rs 46.59 lakh) and Drinking water at 49.5% (Rs 45.69 lakh), with the remaining 22 focus areas at Rs 0 [d1-30940]. At focus-area level, Drinking water has 166 activities with Rs 3.74 crore planned and Rs 60.98 lakh spent; Land improvement has 57 activities with Rs 73.95 lakh planned and nothing spent; Poverty alleviation programme has 114 activities with Rs 37.09 lakh planned and nothing spent; and Sanitation has 118 activities with Rs 52.89 lakh planned and Rs 33.62 lakh spent [p-block-3843-C-drinking-water][p-block-3843-C-land-improvement][p-block-3843-C-poverty-allevation-programme][p-block-3843-C-sanitation].\n\nWorks status and photo evidence are the specific records to reconcile next. 154 works are marked ongoing, the 5th most of 16 blocks (middle value 104); 13 works are marked completed out of 17 in the whole sample; 22 works are marked abandoned with Rs 2.72 lakh planned on them, and 21 of these were planned in 2024-2025 [p-block-3843-E1][p-block-3843-E2][p-block-3843-E3]. 55 works planned in 2022-2023 or earlier are still marked ongoing, with Rs 89.63 lakh of their Rs 1.04 crore planned cost spent (86.0%) [p-block-3843-E5]. Photo evidence exists for 129 activities (553 uploads), the 5th most of 16 blocks (middle value 83) [p-block-3843-E4]."
+   ]
+  },
+  {
+   "id": "TWO-01",
+   "run": 1,
+   "question": "Compare Kalimela and Bheden",
+   "findings": 8,
+   "findings_held": 18,
+   "seconds": 68.7,
+   "attempts": 2,
+   "lost": false,
+   "lost_on": [],
+   "reason": "",
+   "tagged": "Kalimela and Bheden are close in planned scale: Kalimela has 852 planned activities, the 5th most of 16 blocks, and Bheden has 838, the 6th most of 16 blocks [p-block-3843-A1][p-block-3678-A1]; within the six-Gram-Panchayat panchayat bhawan No group they account for 22.9% and 22.5% of 3,721 planned activities [d3-02779]. Their costed-planning profile differs: 392 Kalimela activities (46.0%) have no cost attached, compared with 466 Bheden activities (55.6%) [p-block-3843-A2][p-block-3678-A2], and among activities planned with a cost Kalimela contributes 460 (26.2%) and Bheden 372 (21.1%) of the 1,759 total [d4-06154]. Both nevertheless carry large planned costs: Kalimela Rs7.65 crore (2nd highest of 16 blocks) and Bheden Rs7.22 crore (3rd highest) [p-block-3843-A3][p-block-3678-A3], equal to 33.4% and 31.5% of the Rs22.92 crore planned cost across the six GPs [d4-06156].\n\nOn spending, Kalimela records Rs1.76 crore (5th highest of 16 blocks) and Bheden Rs1.62 crore (7th highest) [p-block-3843-A5][p-block-3678-A5], or 22.9% and 21.1% of the Rs7.68 crore spent across the six GPs [d4-06158]. Both are well below plan: Kalimela 23.0% of planned cost (4th lowest of 16 blocks) and Bheden 22.4% (2nd lowest of 16 blocks) [p-block-3843-A6][p-block-3678-A6], with shortfalls of Rs5.90 crore and Rs5.60 crore respectively [p-block-3843-A7][p-block-3678-A7], making up 38.7% and 36.7% of the Rs15.24 crore below plan across the six GPs [d4-06159]. Sanctioned amounts are Rs2.08 crore for Kalimela (5th highest of 16 blocks) and Rs1.76 crore for Bheden (7th highest) [p-block-3843-A4][p-block-3678-A4], or 23.4% and 19.8% of the Rs8.88 crore sanctioned across the six GPs [d4-06157].\n\nThe supporting breakdowns do not show one GP standing out within the six-GP group; they describe totals spread across the GPs and note that a group’s total grows with how much of the work it holds [d4-06158][d4-06156][d4-06159][d4-06154][d4-06110][d4-06157][d1-35214][d3-02779]. General-component spending is Rs2.07 crore for Kalimela and Rs1.72 crore for Bheden, or 24.2% and 20.2% of Rs8.53 crore [d1-35214], and reported population is 10,681 for Kalimela (31.0%) and 9,005 for Bheden (26.1%) of 34,462 across the six GPs [d4-06110]. The comparison therefore points attention less to a single outlier than to Bheden’s higher uncosted share (55.6% vs 46.0%) and second-lowest spending ratio among 16 blocks (22.4%), alongside Kalimela’s fourth-lowest spending ratio (23.0%) and larger planned-cost and below-plan shares within the six-GP group [p-block-3843-A2][p-block-3678-A2][p-block-3843-A6][p-block-3678-A6][d4-06156][d4-06159].",
+   "shown_text": "This answer is about Kalimela block and Bheden block. For the Gram Panchayats, ask about \"Kalimela GP\" or \"Bheden GP\".\n\nKalimela and Bheden are close in planned scale: Kalimela has 852 planned activities, the 5th most of 16 blocks, and Bheden has 838, the 6th most of 16 blocks; within the six-Gram-Panchayat panchayat bhawan No group they account for 22.9% and 22.5% of 3,721 planned activities. Their costed-planning profile differs: 392 Kalimela activities (46.0%) have no cost attached, compared with 466 Bheden activities (55.6%), and among activities planned with a cost Kalimela contributes 460 (26.2%) and Bheden 372 (21.1%) of the 1,759 total. Both nevertheless carry large planned costs: Kalimela Rs7.65 crore (2nd highest of 16 blocks) and Bheden Rs7.22 crore (3rd highest), equal to 33.4% and 31.5% of the Rs22.92 crore planned cost across the six GPs.\n\nOn spending, Kalimela records Rs1.76 crore (5th highest of 16 blocks) and Bheden Rs1.62 crore (7th highest), or 22.9% and 21.1% of the Rs7.68 crore spent across the six GPs. Both are well below plan: Kalimela 23.0% of planned cost (4th lowest of 16 blocks) and Bheden 22.4% (2nd lowest of 16 blocks), with shortfalls of Rs5.90 crore and Rs5.60 crore respectively, making up 38.7% and 36.7% of the Rs15.24 crore below plan across the six GPs. Sanctioned amounts are Rs2.08 crore for Kalimela (5th highest of 16 blocks) and Rs1.76 crore for Bheden (7th highest), or 23.4% and 19.8% of the Rs8.88 crore sanctioned across the six GPs.\n\nThe supporting breakdowns do not show one GP standing out within the six-GP group; they describe totals spread across the GPs and note that a group’s total grows with how much of the work it holds. General-component spending is Rs2.07 crore for Kalimela and Rs1.72 crore for Bheden, or 24.2% and 20.2% of Rs8.53 crore, and reported population is 10,681 for Kalimela (31.0%) and 9,005 for Bheden (26.1%) of 34,462 across the six GPs. The comparison therefore points attention less to a single outlier than to Bheden’s higher uncosted share (55.6% vs 46.0%) and second-lowest spending ratio among 16 blocks (22.4%), alongside Kalimela’s fourth-lowest spending ratio (23.0%) and larger planned-cost and below-plan shares within the six-GP group.\n\n(as of 2026-09-11)",
+   "place": {
+    "version": 1,
+    "mode": "main",
+    "answered": [
+     {
+      "level": "block",
+      "code": "3843",
+      "name": "Kalimela",
+      "label": "Kalimela block"
+     },
+     {
+      "level": "block",
+      "code": "3678",
+      "name": "Bheden",
+      "label": "Bheden block"
+     }
+    ],
+    "alternatives": [
+     {
+      "level": "gp",
+      "code": "119936",
+      "label": "Kalimela Gram Panchayat",
+      "ask": "Kalimela GP"
+     },
+     {
+      "level": "gp",
+      "code": "116438",
+      "label": "Bheden Gram Panchayat",
+      "ask": "Bheden GP"
+     }
+    ],
+    "note": "This answer is about Kalimela block and Bheden block. For the Gram Panchayats, ask about \"Kalimela GP\" or \"Bheden GP\".",
+    "lines_offered": 14,
+    "lines_used": [
+     "p-block-3843-A1",
+     "p-block-3678-A1",
+     "p-block-3843-A2",
+     "p-block-3678-A2",
+     "p-block-3843-A3",
+     "p-block-3678-A3",
+     "p-block-3843-A5",
+     "p-block-3678-A5",
+     "p-block-3843-A6",
+     "p-block-3678-A6",
+     "p-block-3843-A7",
+     "p-block-3678-A7",
+     "p-block-3843-A4",
+     "p-block-3678-A4"
+    ],
+    "insights_offered": 8,
+    "insights_held_back": 10
+   },
+   "lines_used_rows": [
+    "A1",
+    "A1",
+    "A2",
+    "A2",
+    "A3",
+    "A3",
+    "A5",
+    "A5",
+    "A6",
+    "A6",
+    "A7",
+    "A7",
+    "A4",
+    "A4"
+   ],
+   "uses_A6": true,
+   "uses_standing_line": true,
+   "wrong_numbers_shown": [],
+   "fallback_lines_not_verbatim": [],
+   "number_words_shown": [
+    {
+     "sentence": "The comparison therefore points attention less to a single outlier than to Bheden’s higher uncosted share (55.6% vs 46.0%) and second-lowest spending ratio among 16 blocks (22.4%), alongside Kalimela’s fourth-lowest spending ratio (23.0%) and larger planned-cost and below-plan shares within the six-GP group.",
+     "words": [
+      "second",
+      "fourth"
+     ]
+    }
+   ],
+   "two_year_series": false,
+   "layout_counts": {
+    "cards": 3,
+    "panels": 3,
+    "warnings": 0
+   },
+   "left_out": [],
+   "insights_cited": 8,
+   "names_a_place": true,
+   "measures": {
+    "findings_handed": 8,
+    "findings_used": 8,
+    "words": 344,
+    "sentences": 9,
+    "words_per_sentence": 38.2,
+    "longest_sentence_words": 47,
+    "long_sentences": 9,
+    "figures": 68,
+    "figures_per_sentence": 7.6,
+    "most_figures_in_a_sentence": 11,
+    "sentences_with_many_figures": 8,
+    "semicolons": 2,
+    "figures_handed": 47,
+    "figures_covered": 39,
+    "coverage": 0.83
+   },
+   "tokens": {
+    "prompt": 4550,
+    "completion": 13763
+   },
+   "checks": [
+    {
+     "attempt": 1,
+     "seconds": 39.2,
+     "finish_reason": "stop",
+     "prompt_tokens": 2216,
+     "completion_tokens": 7228,
+     "reasoning_tokens": 6161,
+     "failed_on": [
+      "2_numerals_cited"
+     ],
+     "standing_failures": [],
+     "standing_counts": false
+    },
+    {
+     "attempt": 2,
+     "seconds": 28.9,
+     "finish_reason": "stop",
+     "prompt_tokens": 2334,
+     "completion_tokens": 6535,
+     "reasoning_tokens": 5639,
+     "failed_on": [],
+     "standing_failures": [],
+     "standing_counts": false
+    }
+   ],
+   "attempt_prose": [
+    "Kalimela and Bheden are both large blocks on workload and plan measures. Kalimela has 852 planned activities, the 5th most of 16 blocks (middle value 712), and Bheden has 838, the 6th most (middle value 712) [p-block-3843-A1] [p-block-3678-A1]. Kalimela’s planned cost is Rs 7.65 crore, the 2nd highest of 16 blocks (middle Rs 4.48 crore), and Bheden’s is Rs 7.22 crore, the 3rd highest (middle Rs 4.48 crore) [p-block-3843-A3] [p-block-3678-A3]. A large share of activities has no cost attached: 392 of Kalimela’s 852 (46.0%) and 466 of Bheden’s 838 (55.6%) [p-block-3843-A2] [p-block-3678-A2].\n\nIn absolute financial terms both also sit above the middle of the 16 blocks, but both record low spending against plan and large below-plan gaps. Kalimela has Rs 2.08 crore sanctioned, the 5th highest (middle Rs 1.51 crore), and Bheden Rs 1.76 crore, the 7th highest (middle Rs 1.51 crore) [p-block-3843-A4] [p-block-3678-A4]. Spending is Rs 1.76 crore for Kalimela, the 5th highest (middle Rs 1.40 crore), and Rs 1.62 crore for Bheden, the 7th highest (middle Rs 1.40 crore) [p-block-3843-A5] [p-block-3678-A5]. Against planned cost, Kalimela has spent 23.0%, the 4th lowest of 16 blocks (middle 36.6%), and Bheden 22.4%, the 2nd lowest (middle 36.6%) [p-block-3843-A6] [p-block-3678-A6]; the reported below-plan gaps are Rs 5.90 crore for Kalimela and Rs 5.60 crore for Bheden [p-block-3843-A7] [p-block-3678-A7].\n\nIn the panchayat-bhawan-No records across six GPs, the same two blocks are the largest contributors to the group totals. Kalimela accounts for 33.4% of planned cost (Rs 7.65 crore) and Bheden 31.5% (Rs 7.22 crore), with the remaining four GPs at Rs 8.05 crore of the Rs 22.92 crore total [d4-06156]; their below-plan gaps are 38.7% (Rs 5.90 crore) and 36.7% (Rs 5.60 crore) of the Rs 15.24 crore group gap, with remaining four at Rs 3.75 crore below plan [d4-06159]. They account for 852 activities (22.9%) and 838 activities (22.5%) of 3,721, with remaining four at 2,031 [d3-02779]; 460 and 372 activities planned with a cost out of 1,759, with remaining four at 927 [d4-06154]; spending of Rs 1.76 crore (22.9%) and Rs 1.62 crore (21.1%) of Rs 7.68 crore, with remaining four at Rs 4.30 crore [d4-06158]; sanctioned amounts of Rs 2.08 crore (23.4%) and Rs 1.76 crore (19.8%) of Rs 8.88 crore, with remaining four at Rs 5.05 crore [d4-06157]; general-component spending of Rs 2.07 crore (24.2%) and Rs 1.72 crore (20.2%) of Rs 8.53 crore, with remaining four at Rs 4.75 crore [d1-35214]; and reported population of 10,681 (31.0%) and 9,005 (26.1%) of 34,462, with remaining four at 14,776 [d4-06110].\n\nOverall, the comparison points to two large blocks with high planned activity and planned cost but low recorded spending against plan and large below-plan gaps; Bheden has the lower spend-to-plan share and the higher no-cost activity share, while Kalimela is larger in absolute planned cost, spending and gap [p-block-3843-A6] [p-block-3678-A6] [p-block-3843-A2] [p-block-3678-A2] [p-block-3843-A3] [p-block-3678-A3] [p-block-3843-A5] [p-block-3678-A5] [p-block-3843-A7] [p-block-3678-A7].",
+    "Kalimela and Bheden are close in planned scale: Kalimela has 852 planned activities, the 5th most of 16 blocks, and Bheden has 838, the 6th most of 16 blocks [p-block-3843-A1][p-block-3678-A1]; within the six-Gram-Panchayat panchayat bhawan No group they account for 22.9% and 22.5% of 3,721 planned activities [d3-02779]. Their costed-planning profile differs: 392 Kalimela activities (46.0%) have no cost attached, compared with 466 Bheden activities (55.6%) [p-block-3843-A2][p-block-3678-A2], and among activities planned with a cost Kalimela contributes 460 (26.2%) and Bheden 372 (21.1%) of the 1,759 total [d4-06154]. Both nevertheless carry large planned costs: Kalimela Rs7.65 crore (2nd highest of 16 blocks) and Bheden Rs7.22 crore (3rd highest) [p-block-3843-A3][p-block-3678-A3], equal to 33.4% and 31.5% of the Rs22.92 crore planned cost across the six GPs [d4-06156].\n\nOn spending, Kalimela records Rs1.76 crore (5th highest of 16 blocks) and Bheden Rs1.62 crore (7th highest) [p-block-3843-A5][p-block-3678-A5], or 22.9% and 21.1% of the Rs7.68 crore spent across the six GPs [d4-06158]. Both are well below plan: Kalimela 23.0% of planned cost (4th lowest of 16 blocks) and Bheden 22.4% (2nd lowest of 16 blocks) [p-block-3843-A6][p-block-3678-A6], with shortfalls of Rs5.90 crore and Rs5.60 crore respectively [p-block-3843-A7][p-block-3678-A7], making up 38.7% and 36.7% of the Rs15.24 crore below plan across the six GPs [d4-06159]. Sanctioned amounts are Rs2.08 crore for Kalimela (5th highest of 16 blocks) and Rs1.76 crore for Bheden (7th highest) [p-block-3843-A4][p-block-3678-A4], or 23.4% and 19.8% of the Rs8.88 crore sanctioned across the six GPs [d4-06157].\n\nThe supporting breakdowns do not show one GP standing out within the six-GP group; they describe totals spread across the GPs and note that a group’s total grows with how much of the work it holds [d4-06158][d4-06156][d4-06159][d4-06154][d4-06110][d4-06157][d1-35214][d3-02779]. General-component spending is Rs2.07 crore for Kalimela and Rs1.72 crore for Bheden, or 24.2% and 20.2% of Rs8.53 crore [d1-35214], and reported population is 10,681 for Kalimela (31.0%) and 9,005 for Bheden (26.1%) of 34,462 across the six GPs [d4-06110]. The comparison therefore points attention less to a single outlier than to Bheden’s higher uncosted share (55.6% vs 46.0%) and second-lowest spending ratio among 16 blocks (22.4%), alongside Kalimela’s fourth-lowest spending ratio (23.0%) and larger planned-cost and below-plan shares within the six-GP group [p-block-3843-A2][p-block-3678-A2][p-block-3843-A6][p-block-3678-A6][d4-06156][d4-06159]."
+   ]
+  }
+ ]
+}

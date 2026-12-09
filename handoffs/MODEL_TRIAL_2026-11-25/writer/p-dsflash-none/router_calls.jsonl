@@ -1,0 +1,6 @@
+{"ts": "2026-11-25T11:26:22", "model": "deepseek/deepseek-v4.1-flash-1017", "attempt": 1, "seconds": 6.4, "prompt_tokens": 2190, "completion_tokens": 1045, "cost": 0.000852738, "provider": "InferenceNet", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:24", "model": "deepseek/deepseek-v4.1-flash-1017", "attempt": 1, "seconds": 8.1, "prompt_tokens": 1699, "completion_tokens": 1043, "cost": 0.00039785, "provider": "Pearl Research", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:27", "model": "deepseek/deepseek-v4.1-flash-1017", "attempt": 1, "seconds": 5.0, "prompt_tokens": 2322, "completion_tokens": 818, "cost": 0.00099478, "provider": "Ionstream", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:28", "model": "deepseek/deepseek-v4.1-flash-1017", "attempt": 1, "seconds": 12.3, "prompt_tokens": 3842, "completion_tokens": 1701, "cost": 0.00186144, "provider": "Ionstream", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:32", "model": "deepseek/deepseek-v4.1-flash-1017", "attempt": 1, "seconds": 7.6, "prompt_tokens": 1768, "completion_tokens": 834, "cost": 0.0003828, "provider": "Pareto Inference", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:37", "model": "deepseek/deepseek-v4.1-flash-1017", "attempt": 1, "seconds": 8.6, "prompt_tokens": 4047, "completion_tokens": 2144, "cost": 0.00155764, "provider": "Relace", "finish_reason": "stop"}

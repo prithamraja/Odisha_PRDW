@@ -1,0 +1,170 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash-1017",
+ "reasoning": {
+  "effort": "none"
+ },
+ "provider": null,
+ "judge_prompt_variant": "complete",
+ "questions": [
+  {
+   "id": "L06",
+   "question": "What should I know about Kalimela?",
+   "source": "judge",
+   "kept": [
+    "d2-01777",
+    "d3-01816",
+    "d3-01814",
+    "d1-30922",
+    "d1-30915",
+    "d1-30939",
+    "d1-30944",
+    "d1-30946",
+    "d1-31127",
+    "d1-31151",
+    "d1-31008",
+    "d1-30965",
+    "d1-30934",
+    "d1-31061",
+    "d1-31217",
+    "d3-01817",
+    "d1-31172",
+    "d1-31178",
+    "d1-30937",
+    "d1-10779"
+   ],
+   "handed_to_writer": [
+    "d2-01777",
+    "d3-01816",
+    "d3-01814",
+    "d1-30922",
+    "d1-30946",
+    "d1-31151",
+    "d1-30944",
+    "d1-31127",
+    "d1-30939",
+    "d1-31008",
+    "d1-30937",
+    "d1-30915",
+    "d1-31178",
+    "d1-30965",
+    "d1-31217",
+    "d1-31172",
+    "d1-10779",
+    "d1-31061",
+    "d3-01817",
+    "d1-30934"
+   ],
+   "made_up_ids": [],
+   "shared_with_sol": [
+    "d1-30934",
+    "d1-30937",
+    "d1-30939",
+    "d1-30944",
+    "d1-30946",
+    "d1-31061",
+    "d1-31217",
+    "d2-01777",
+    "d3-01817"
+   ],
+   "seconds": 3.6,
+   "judge": {
+    "kept": 20,
+    "considered": 100,
+    "attempts": 1,
+    "source": "judge",
+    "reason": "Kept Kalimela-specific findings covering its spending/sanction vs plan, theme and focus-area concentration (Drinking water), missing scheme/fund/asset records, high ongoing-work and beneficiary skew, photo evidence, and the block-vs-GP distinction; dropped duplicated slices and other-place patterns.",
+    "hallucinated_ids": []
+   }
+  },
+  {
+   "id": "T03",
+   "question": "Where is money planned but not spent?",
+   "source": "judge",
+   "kept": [
+    "d1-46759",
+    "d1-45790",
+    "d1-46308",
+    "d1-46782",
+    "d1-45814",
+    "d1-46238",
+    "d1-46285",
+    "d1-46308",
+    "d1-45570"
+   ],
+   "handed_to_writer": [
+    "d1-45570",
+    "d1-46238",
+    "d1-45790",
+    "d1-46782",
+    "d1-46759",
+    "d1-46308",
+    "d1-46285",
+    "d1-45814"
+   ],
+   "made_up_ids": [],
+   "shared_with_sol": [
+    "d1-45790"
+   ],
+   "seconds": 3.8,
+   "judge": {
+    "kept": 9,
+    "considered": 100,
+    "attempts": 1,
+    "source": "judge",
+    "reason": "Kept the clearest finding for each LSDG theme showing large planned-minus-spent gaps, plus one note on the unrecorded sanctioning authority slice, since together they locate where money is planned but not spent.",
+    "hallucinated_ids": []
+   }
+  },
+  {
+   "id": "TWO-03",
+   "question": "Compare Khordha and Cuttack districts",
+   "source": "judge",
+   "kept": [
+    "d4-02974",
+    "d4-02973",
+    "d3-01290",
+    "d2-00838",
+    "d4-02525",
+    "d4-02526",
+    "d2-00719",
+    "d3-01102",
+    "d1-14427",
+    "d1-01887",
+    "d1-05043",
+    "d4-04982"
+   ],
+   "handed_to_writer": [
+    "d2-00719",
+    "d4-02525",
+    "d4-02526",
+    "d4-02974",
+    "d3-01102",
+    "d4-02973",
+    "d3-01290",
+    "d2-00838",
+    "d1-14427",
+    "d1-01887",
+    "d1-05043",
+    "d4-04982"
+   ],
+   "made_up_ids": [],
+   "shared_with_sol": [
+    "d2-00719",
+    "d2-00838",
+    "d3-01102",
+    "d3-01290",
+    "d4-02525",
+    "d4-02973"
+   ],
+   "seconds": 3.4,
+   "judge": {
+    "kept": 12,
+    "considered": 100,
+    "attempts": 1,
+    "source": "judge",
+    "reason": "Kept district-level breakdowns for Khordha and Cuttack on spending, plan, sanction, and activity counts so the two districts can be compared directly; left out slice patterns that only list them among many districts or concern other places.",
+    "hallucinated_ids": []
+   }
+  }
+ ]
+}

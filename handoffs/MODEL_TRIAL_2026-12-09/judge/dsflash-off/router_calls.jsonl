@@ -1,0 +1,3 @@
+{"ts": "2026-12-09T16:14:56", "model": "deepseek/deepseek-v4.1-flash-1017", "attempt": 1, "seconds": 2.8, "prompt_tokens": 13413, "completion_tokens": 142, "reasoning_tokens": null, "cost": 0.000865207, "provider": "Morph", "finish_reason": "stop"}
+{"ts": "2026-12-09T16:14:57", "model": "deepseek/deepseek-v4.1-flash-1017", "attempt": 1, "seconds": 2.9, "prompt_tokens": 14511, "completion_tokens": 210, "reasoning_tokens": null, "cost": 0.000965349, "provider": "Morph", "finish_reason": "stop"}
+{"ts": "2026-12-09T16:14:57", "model": "deepseek/deepseek-v4.1-flash-1017", "attempt": 1, "seconds": 3.2, "prompt_tokens": 15096, "completion_tokens": 116, "reasoning_tokens": null, "cost": 0.000950984, "provider": "Morph", "finish_reason": "stop"}

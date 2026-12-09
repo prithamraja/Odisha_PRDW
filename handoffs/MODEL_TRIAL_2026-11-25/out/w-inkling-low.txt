@@ -1,0 +1,103 @@
+50 question(s) x 1; writer thinkingmachines/inkling; prompt: the live prompt (context_brief.py); budget 9000; causal log, direction block, standing log; place facts ON (as the service); every-finding rule log
+  L01     used  6 of  8 findings   394 words  21.9 per sentence  coverage 0.469  tries 2  LOST on ['2_numerals_cited']
+  L02     used 12 of 12 findings   311 words  23.9 per sentence  coverage 0.804  tries 2  LOST on ['2_numerals_cited']
+  L03     used 11 of 11 findings   257 words  28.6 per sentence  coverage 0.589  tries 1  kept
+  L04     used  6 of  8 findings   399 words  23.5 per sentence  coverage 0.46  tries 2  kept
+  L05     used  8 of  8 findings   206 words  29.4 per sentence  coverage 0.656  tries 1  kept
+  L06     used  7 of  8 findings   675 words  24.1 per sentence  coverage 0.519  tries 2  LOST on ['1_ids_known', '2_numerals_cited']
+  L07     used 15 of 15 findings   417 words  32.1 per sentence  coverage 0.587  tries 2  LOST on ['2_numerals_cited']
+  T01     used 13 of 13 findings   424 words  53.0 per sentence  coverage 0.634  tries 2  LOST on ['1_ids_known', '2_numerals_cited']
+  T02     used  4 of  8 findings   362 words  24.1 per sentence  coverage 0.278  tries 1  kept
+  T03     used 19 of 20 findings   481 words  37.0 per sentence  coverage 0.442  tries 2  kept
+  T04     used  6 of  8 findings   896 words  39.0 per sentence  coverage 0.625  tries 2  kept
+  T05     used 20 of 20 findings   287 words  23.9 per sentence  coverage 0.681  tries 1  kept
+  T06     used  1 of  1 findings    89 words  17.8 per sentence  coverage 1.0  tries 1  kept
+  T07     used 15 of 15 findings   315 words  31.5 per sentence  coverage 0.385  tries 2  LOST on ['2_numerals_cited']
+  T08     used  3 of  3 findings   179 words  25.6 per sentence  coverage 0.962  tries 1  kept
+  T09     used  1 of  1 findings    89 words  22.2 per sentence  coverage 1.0  tries 1  kept
+  T10     used  9 of  9 findings   337 words  24.1 per sentence  coverage 0.632  tries 2  LOST on ['2_numerals_cited']
+  T11     used  1 of  1 findings    66 words  16.5 per sentence  coverage 1.0  tries 1  kept
+  T13     used 17 of 17 findings   379 words  25.3 per sentence  coverage 0.532  tries 1  kept
+  T14     used  7 of  8 findings   472 words  21.5 per sentence  coverage 0.679  tries 2  LOST on ['2_numerals_cited']
+  T15     used 20 of 20 findings   466 words  35.8 per sentence  coverage 0.635  tries 1  kept
+  GEO-06  used  6 of  8 findings   730 words  28.1 per sentence  coverage 0.731  tries 2  LOST on ['1_ids_known', '2_numerals_cited']
+  GEO-07  used  5 of  8 findings   442 words  26.0 per sentence  coverage 0.407  tries 2  LOST on ['1_ids_known', '2_numerals_cited']
+  GEO-12  used  6 of  8 findings   490 words  28.8 per sentence  coverage 0.333  tries 1  kept
+  GEO-18  used  3 of  6 findings   307 words  27.9 per sentence  coverage 0.188  tries 2  LOST on ['2_numerals_cited']
+  GEO-19  used  7 of  8 findings   396 words  30.5 per sentence  coverage 0.393  tries 1  kept
+  GEO-20  used  5 of  8 findings   398 words  24.9 per sentence  coverage 0.423  tries 1  kept
+  GEO-22  used  7 of  8 findings   437 words  31.2 per sentence  coverage 0.472  tries 2  LOST on ['2_numerals_cited']
+  GEO-24  used  7 of  7 findings   329 words  23.5 per sentence  coverage 0.25  tries 2  kept
+  GEO-26  used  4 of  8 findings   427 words  26.7 per sentence  coverage 0.417  tries 2  LOST on ['1_ids_known']
+  GEO-29  used  8 of  8 findings   600 words  30.0 per sentence  coverage 0.37  tries 2  LOST on ['2_numerals_cited']
+  GEO-30  used  8 of  8 findings   551 words  21.2 per sentence  coverage 0.735  tries 2  LOST on ['2_numerals_cited']
+  GEO-32  used  6 of  8 findings   363 words  27.9 per sentence  coverage 0.482  tries 2  LOST on ['2_numerals_cited']
+  MEA-02  used 20 of 20 findings   415 words  24.4 per sentence  coverage 0.712  tries 2  kept
+  MEA-03  used 16 of 17 findings   500 words  31.2 per sentence  coverage 0.922  tries 2  LOST on ['1_ids_known', '2_numerals_cited']
+  MEA-05  used 20 of 20 findings   282 words  28.2 per sentence  coverage 0.436  tries 1  kept
+  MEA-06  used 13 of 13 findings   296 words  24.7 per sentence  coverage 0.831  tries 1  kept
+  MEA-07  used 19 of 19 findings   303 words  16.8 per sentence  coverage 0.68  tries 2  LOST on ['1_ids_known']
+  MEA-08  used 14 of 14 findings   352 words  32.0 per sentence  coverage 0.782  tries 1  kept
+  MEA-09  used 17 of 17 findings   233 words  23.3 per sentence  coverage 0.702  tries 2  LOST on ['2_numerals_cited']
+  MEA-10  used 17 of 17 findings   282 words  23.5 per sentence  coverage 0.558  tries 1  kept
+  VAG-02  used 16 of 16 findings   451 words  26.5 per sentence  coverage 0.554  tries 2  kept
+  VAG-03  used 10 of 10 findings   268 words  53.6 per sentence  coverage 0.425  tries 2  LOST on ['2_numerals_cited']
+  VAG-04  used 10 of 10 findings   409 words  37.2 per sentence  coverage 0.931  tries 2  LOST on ['2_numerals_cited']
+  VAG-06  used 11 of 11 findings   340 words  26.2 per sentence  coverage 0.616  tries 1  kept
+  OPN-01  used  9 of  9 findings   174 words  29.0 per sentence  coverage 0.42  tries 1  kept
+  OPN-03  used 12 of 12 findings   349 words  26.8 per sentence  coverage 0.872  tries 2  LOST on ['2_numerals_cited']
+  TWO-01  used  7 of  8 findings   280 words  28.0 per sentence  coverage 0.681  tries 2  LOST on ['1_ids_known']
+  TWO-02  used  8 of  8 findings   327 words  21.8 per sentence  coverage 0.783  tries 1  kept
+  TWO-03  used  8 of  8 findings   357 words  27.5 per sentence  coverage 0.66  tries 1  kept
+{
+ "questions": 50,
+ "kept": 27,
+ "lost": 23,
+ "lost_on": {
+  "2_numerals_cited": 20,
+  "1_ids_known": 8
+ },
+ "lost_ids": [
+  "L01",
+  "L02",
+  "L06",
+  "L07",
+  "T01",
+  "T07",
+  "T10",
+  "T14",
+  "GEO-06",
+  "GEO-07",
+  "GEO-18",
+  "GEO-22",
+  "GEO-26",
+  "GEO-29",
+  "GEO-30",
+  "GEO-32",
+  "MEA-03",
+  "MEA-07",
+  "MEA-09",
+  "VAG-03",
+  "VAG-04",
+  "OPN-03",
+  "TWO-01"
+ ],
+ "passed_first_try": 21,
+ "writer_calls": 79,
+ "middle_seconds": 15.4,
+ "of_the_kept_answers": {
+  "middle_findings_handed": 8,
+  "middle_findings_used": 8,
+  "middle_words": 340,
+  "most_words": 896,
+  "middle_sentences": 13,
+  "middle_words_per_sentence": 25.6,
+  "share_of_long_sentences": 0.473,
+  "middle_figures": 56,
+  "middle_figures_per_sentence": 4.0,
+  "share_of_sentences_with_many_figures": 0.67,
+  "middle_coverage": 0.6
+ }
+}
+thinkingmachines/inkling: 79 calls, 222,561 tokens in, 104,977 out, price not set
+wrote C:\dev\odisha-sub-trial\writer\inkling-low\inkling-low.md

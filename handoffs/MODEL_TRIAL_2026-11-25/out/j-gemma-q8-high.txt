@@ -1,0 +1,82 @@
+  GEO-06   pool 100 -> kept 12 [judge]  57.7s
+  GEO-05   pool 100 -> kept 10 [judge]  59.4s
+  GEO-04   pool 100 -> kept 20 [judge]  84.0s
+  GEO-01   pool 100 -> kept  5 [judge] 115.5s
+  GEO-03   pool 100 -> kept 45 [judge] 116.8s
+  GEO-08   pool 100 -> kept  8 [judge]  61.8s
+  GEO-09   pool 100 -> kept 32 [judge]  61.4s
+  GEO-02   pool 100 -> kept  9 [judge] 155.9s
+  GEO-11   pool 100 -> kept 12 [judge]  52.7s
+  GEO-07   pool 100 -> kept  9 [judge] 145.2s
+  GEO-10   pool 100 -> kept 11 [judge]  89.5s
+  GEO-12   pool 100 -> kept 59 [judge]  97.3s
+  GEO-14   pool 100 -> kept  6 [judge]  62.9s
+  GEO-13   pool 100 -> kept  7 [judge] 112.2s
+  GEO-16   pool 100 -> kept 10 [judge]  66.4s
+  GEO-15   pool 100 -> kept 10 [judge] 104.2s
+  GEO-17   pool 100 -> kept 14 [judge]  85.5s
+  GEO-18   pool 100 -> kept  7 [judge]  73.9s
+  GEO-20   pool 100 -> kept  6 [judge]  40.6s
+  GEO-21   pool 100 -> kept 12 [judge]  52.4s
+  GEO-19   pool 100 -> kept  0 [judge] 108.1s
+  GEO-22   pool 100 -> kept  5 [judge]  53.3s
+  GEO-24   pool 100 -> kept  8 [judge]  53.5s
+  GEO-28   pool 100 -> kept 20 [judge]  68.0s
+  GEO-26   pool 100 -> kept 21 [judge] 114.8s
+  GEO-23   pool 100 -> kept 14 [judge] 155.2s
+  GEO-29   pool 100 -> kept  7 [judge] 107.9s
+  GEO-25   pool 100 -> kept 20 [judge] 168.3s
+  GEO-30   pool 100 -> kept 30 [judge]  87.0s
+  GEO-27   pool 100 -> kept 14 [judge] 162.4s
+  GEO-31   pool 100 -> kept  9 [judge]  71.9s
+  GEO-32   pool 100 -> kept  7 [judge]  65.4s
+  MEA-04   pool 100 -> kept  0 [judge]  23.5s
+  MEA-01   pool 100 -> kept 25 [judge]  65.3s
+  MEA-02   pool 100 -> kept 10 [judge]  73.5s
+  GEO-33   pool 100 -> kept  6 [judge] 130.0s
+  MEA-06   pool 100 -> kept  8 [judge]  60.7s
+  GEO-34   pool 100 -> kept  5 [judge] 150.5s
+  MEA-03   pool 100 -> kept 30 [judge] 109.5s
+  MEA-05   pool 100 -> kept  0 [judge]  97.5s
+  MEA-07   pool 100 -> kept  9 [judge]  88.2s
+  MEA-08   pool 100 -> kept 16 [judge]  87.4s
+  MEA-10   pool 100 -> kept 10 [judge]  63.6s
+  VAG-02   pool 100 -> kept 17 [judge]  54.5s
+  VAG-01   pool 100 -> kept  8 [judge]  79.5s
+  NON-01   pool 100 -> kept  0 [judge]   9.9s
+  VAG-03   pool 100 -> kept  4 [judge]  67.2s
+  MEA-09   pool 100 -> kept 19 [judge] 110.2s
+  NON-02   pool 100 -> kept  0 [judge]  13.6s
+  NON-03   pool 100 -> kept  0 [judge]   9.5s
+  NON-04   pool 100 -> kept  0 [judge]  10.5s
+  NON-05   pool 100 -> kept  0 [judge]  12.5s
+  VAG-05   pool 100 -> kept  5 [judge]  70.2s
+  VAG-04   pool 100 -> kept  3 [judge]  80.6s
+  VAG-06   pool 100 -> kept  7 [judge]  73.6s
+  OPN-01   pool 100 -> kept  8 [judge]  52.1s
+  OPN-02   pool 100 -> kept  9 [judge]  52.3s
+  WHY-01   pool 100 -> kept  5 [judge]  52.8s
+  WHY-03   pool 100 -> kept  6 [judge]  52.5s
+  WHY-02   pool 100 -> kept  6 [judge]  67.5s
+  OPN-03   pool 100 -> kept 12 [judge] 170.2s
+{
+ "geo_hit_rate": 0.9706,
+ "geo_place_named_precision": 1.0,
+ "measure_precision": 0.9921,
+ "none_false_answer_rate": 0.0,
+ "shown_per_geo_question": 13.82,
+ "judge_fallbacks": 0,
+ "hallucinated_ids": 6,
+ "answer_cap": 20,
+ "kept_median": 9,
+ "kept_median_all": 9,
+ "answers_with_findings": 53,
+ "kept_max": 59,
+ "kept_mean": 11.26,
+ "cap_binding_rate": 0.1639,
+ "restatement_share": 0.1587,
+ "restatement_counts": {
+  "shared": 109,
+  "of_kept": 687
+ }
+}

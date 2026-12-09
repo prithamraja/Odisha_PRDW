@@ -1,0 +1,5 @@
+{"ts": "2026-11-25T11:26:22", "model": "z-ai/glm-5.3", "attempt": 1, "seconds": 4.5, "prompt_tokens": 2253, "completion_tokens": 787, "cost": 0.00389087, "provider": "AkashML", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:22", "model": "z-ai/glm-5.3", "attempt": 1, "seconds": 4.6, "prompt_tokens": 1726, "completion_tokens": 1006, "cost": 0.00821136, "provider": "Amazon Bedrock", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:24", "model": "z-ai/glm-5.3", "attempt": 1, "seconds": 6.4, "prompt_tokens": 3959, "completion_tokens": 1724, "cost": 0.00595501, "provider": "CoreWeave", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:27", "model": "z-ai/glm-5.3", "attempt": 1, "seconds": 5.3, "prompt_tokens": 2385, "completion_tokens": 788, "cost": 0.001530115, "provider": "Wafer", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:34", "model": "z-ai/glm-5.3", "attempt": 1, "seconds": 9.6, "prompt_tokens": 4150, "completion_tokens": 1744, "cost": 0.002731685, "provider": "Wafer", "finish_reason": "stop"}

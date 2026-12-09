@@ -1,0 +1,5 @@
+{"ts": "2026-11-25T11:26:22", "model": "deepseek/deepseek-v4-pro-0813", "attempt": 1, "seconds": 5.9, "prompt_tokens": 3842, "completion_tokens": 923, "cost": 0.0049988158, "provider": "Relace", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:22", "model": "deepseek/deepseek-v4-pro-0813", "attempt": 1, "seconds": 6.0, "prompt_tokens": 2190, "completion_tokens": 913, "cost": 0.00648438, "provider": "CoreWeave", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:30", "model": "deepseek/deepseek-v4-pro-0813", "attempt": 1, "seconds": 7.9, "prompt_tokens": 3944, "completion_tokens": 860, "cost": 0.00861168, "provider": "Together", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:31", "model": "deepseek/deepseek-v4-pro-0813", "attempt": 1, "seconds": 14.5, "prompt_tokens": 1699, "completion_tokens": 1009, "cost": 0.00311916, "provider": "StreamLake", "finish_reason": "stop"}
+{"ts": "2026-11-25T11:26:36", "model": "deepseek/deepseek-v4-pro-0813", "attempt": 1, "seconds": 4.6, "prompt_tokens": 1848, "completion_tokens": 891, "cost": 0.00594924, "provider": "CoreWeave", "finish_reason": "stop"}

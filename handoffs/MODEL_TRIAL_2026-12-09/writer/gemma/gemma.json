@@ -1,0 +1,380 @@
+{
+ "label": "gemma",
+ "generated_at": "2026-12-09T16:18:07",
+ "writer_model": "google/gemma-4-31b-it",
+ "max_completion_tokens": 9000,
+ "prompt_source": "the live prompt (context_brief.py)",
+ "prompt_sha256": "e34e2e04b0dbeb341c9959c11eff2ce431730244d92c104f8d30635bd86ec19b",
+ "prompt_text": "Turn the analytical findings below into clear, concise prose for a senior government official.\n\nDo not rewrite each finding separately. Identify overlapping or repeated findings, consolidate them into a small number of underlying patterns, and explain those patterns as a coherent narrative. It is very important that you do not make causal claims - none of our data can be used to determine causality. Do not fabricate or overstate data.\n\nPreserve important numbers and exceptions where useful. Ignore ranking metadata such as \"not in the ranked shortlist.\" Avoid database-style language and do not infer causes that are not supported by the findings.\n\nAfter every figure and every claim, tag the finding it comes from with its id in square brackets, exactly as given, e.g. [1-00235]. A sentence drawing on two findings carries both tags.\n\nUse figures exactly as they appear in the findings. Do not compute new numbers — no percentages, sums, or differences that are not stated in a finding.\n\nReturn only the finished prose.",
+ "every_finding_rule": "log",
+ "causal_mode": "log",
+ "direction_mode": "block",
+ "standing_mode": "log",
+ "place_facts": "on (as the service)",
+ "insight_cap_with_sheet": 8,
+ "repeats": 1,
+ "held_set": {
+  "updated_at": "2026-11-24T19:43:47",
+  "corpus": {
+   "candidate_set_id": "610cb3d26dff7bf3",
+   "run_stamp": "as of 2026-09-11",
+   "records": 71183
+  }
+ },
+ "summary": {
+  "questions": 3,
+  "kept": 3,
+  "lost": 0,
+  "lost_on": {},
+  "lost_ids": [],
+  "passed_first_try": 3,
+  "writer_calls": 3,
+  "middle_seconds": 7.1,
+  "of_the_kept_answers": {
+   "middle_findings_handed": 8,
+   "middle_findings_used": 6,
+   "middle_words": 228,
+   "most_words": 427,
+   "middle_sentences": 12,
+   "middle_words_per_sentence": 19.0,
+   "share_of_long_sentences": 0.279,
+   "middle_figures": 30,
+   "middle_figures_per_sentence": 2.5,
+   "share_of_sentences_with_many_figures": 0.465,
+   "middle_coverage": 0.3
+  }
+ },
+ "spend": {
+  "calls": 3,
+  "by_model": {
+   "google/gemma-4-31b-it": {
+    "calls": 3,
+    "prompt_tokens": 11635,
+    "completion_tokens": 2423,
+    "usd": null
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "L06",
+   "run": 1,
+   "question": "What should I know about Kalimela?",
+   "findings": 8,
+   "findings_held": 18,
+   "seconds": 7.2,
+   "attempts": 1,
+   "lost": false,
+   "lost_on": [],
+   "reason": "",
+   "tagged": "Kalimela block has 852 planned activities [p-block-3843-A1] with a planned cost of Rs 7.65 crore [p-block-3843-A3]. However, spending is Rs 5.90 crore below plan [p-block-3843-A7], with only 23.0% of the planned cost spent [p-block-3843-A6]. This follows a recent trend of low execution: spending was 11.1% of the plan in 2023-2024 [p-block-3843-B-2023-2024], 10.5% in 2024-2025 [p-block-3843-B-2024-2025], and 19.1% in 2025-2026 [p-block-3843-B-2025-2026].\n\nThere are significant gaps in the planning and financial records for the Kalimela Gram Panchayat [p-block-3843-I4]:\n*   **Missing Costing and Classification:** 392 planned activities have no cost attached [p-block-3843-A2]. Additionally, 80.3% (684 activities) have no fund component on file [d1-31150], and 72.7% (Rs 5.57 crore) of the planned cost has no associated scheme [d1-31128].\n*   **Payment Reconciliation:** Only 33.3% of payments are linked to a planned activity [p-block-3843-G3].\n*   **Asset Categorization:** 28.0% (Rs 2.14 crore) of the planned cost is listed as Uncategorised [d1-31173].\n\nIn terms of sector-specific spending, Drinking Water represents the largest share of both planned cost (48.8% or Rs 3.74 crore) [d1-30939] and general component spending (34.3% or Rs 70.85 lakh) [d1-30946]. Other sectors show varying levels of activity; for example, nothing has been spent on Land Improvement (Rs 73.95 lakh planned) [p-block-3843-C-land-improvement] or Poverty Alleviation Programmes (Rs 37.09 lakh planned) [p-block-3843-C-poverty-allevation-programme]. All recorded general component spending (Rs 2.06 crore) is attributed to Public Works [d1-31016].\n\nRegarding project status, 154 works are marked ongoing [p-block-3843-E1], including 55 works from 2022-2023 or earlier [p-block-3843-E5]. Twenty-two works are marked abandoned [p-block-3843-E3], 21 of which were planned in 2024-2025 [p-block-3843-E3].",
+   "shown_text": "This answer is about Kalimela block. For the Gram Panchayat, ask about \"Kalimela GP\".\n\nKalimela block has 852 planned activities with a planned cost of Rs 7.65 crore. However, spending is Rs 5.90 crore below plan, with only 23.0% of the planned cost spent. This follows a recent trend of low execution: spending was 11.1% of the plan in 2023-2024, 10.5% in 2024-2025, and 19.1% in 2025-2026.\n\nThere are significant gaps in the planning and financial records for the Kalimela Gram Panchayat:\n* **Missing Costing and Classification:** 392 planned activities have no cost attached. Additionally, 80.3% (684 activities) have no fund component on file, and 72.7% (Rs 5.57 crore) of the planned cost has no associated scheme.\n* **Payment Reconciliation:** Only 33.3% of payments are linked to a planned activity.\n* **Asset Categorization:** 28.0% (Rs 2.14 crore) of the planned cost is listed as Uncategorised.\n\nIn terms of sector-specific spending, Drinking Water represents the largest share of both planned cost (48.8% or Rs 3.74 crore) and general component spending (34.3% or Rs 70.85 lakh). Other sectors show varying levels of activity; for example, nothing has been spent on Land Improvement (Rs 73.95 lakh planned) or Poverty Alleviation Programmes (Rs 37.09 lakh planned). All recorded general component spending (Rs 2.06 crore) is attributed to Public Works.\n\nRegarding project status, 154 works are marked ongoing, including 55 works from 2022-2023 or earlier. Twenty-two works are marked abandoned, 21 of which were planned in 2024-2025.\n\n(as of 2026-09-11)",
+   "place": {
+    "version": 1,
+    "mode": "full",
+    "answered": [
+     {
+      "level": "block",
+      "code": "3843",
+      "name": "Kalimela",
+      "label": "Kalimela block"
+     }
+    ],
+    "alternatives": [
+     {
+      "level": "gp",
+      "code": "119936",
+      "label": "Kalimela Gram Panchayat",
+      "ask": "Kalimela GP"
+     }
+    ],
+    "note": "This answer is about Kalimela block. For the Gram Panchayat, ask about \"Kalimela GP\".",
+    "lines_offered": 61,
+    "lines_used": [
+     "p-block-3843-A1",
+     "p-block-3843-A3",
+     "p-block-3843-A7",
+     "p-block-3843-A6",
+     "p-block-3843-B-2023-2024",
+     "p-block-3843-B-2024-2025",
+     "p-block-3843-B-2025-2026",
+     "p-block-3843-I4",
+     "p-block-3843-A2",
+     "p-block-3843-G3",
+     "p-block-3843-C-land-improvement",
+     "p-block-3843-C-poverty-allevation-programme",
+     "p-block-3843-E1",
+     "p-block-3843-E5",
+     "p-block-3843-E3"
+    ],
+    "insights_offered": 8,
+    "insights_held_back": 10
+   },
+   "lines_used_rows": [
+    "A1",
+    "A3",
+    "A7",
+    "A6",
+    "B",
+    "B",
+    "B",
+    "I4",
+    "A2",
+    "G3",
+    "C",
+    "C",
+    "E1",
+    "E5",
+    "E3"
+   ],
+   "uses_A6": true,
+   "uses_standing_line": true,
+   "wrong_numbers_shown": [],
+   "fallback_lines_not_verbatim": [],
+   "number_words_shown": [],
+   "two_year_series": false,
+   "layout_counts": {
+    "cards": 3,
+    "panels": 3,
+    "warnings": 2
+   },
+   "left_out": [
+    "d1-30937",
+    "d1-30940"
+   ],
+   "insights_cited": 6,
+   "names_a_place": true,
+   "measures": {
+    "findings_handed": 8,
+    "findings_used": 6,
+    "words": 228,
+    "sentences": 12,
+    "words_per_sentence": 19.0,
+    "longest_sentence_words": 29,
+    "long_sentences": 3,
+    "figures": 30,
+    "figures_per_sentence": 2.5,
+    "most_figures_in_a_sentence": 6,
+    "sentences_with_many_figures": 4,
+    "semicolons": 1,
+    "figures_handed": 54,
+    "figures_covered": 14,
+    "coverage": 0.259
+   },
+   "tokens": {
+    "prompt": 4665,
+    "completion": 733
+   },
+   "checks": [
+    {
+     "attempt": 1,
+     "seconds": 6.5,
+     "finish_reason": "stop",
+     "prompt_tokens": 4665,
+     "completion_tokens": 733,
+     "reasoning_tokens": 0,
+     "failed_on": [],
+     "standing_failures": [],
+     "standing_counts": false
+    }
+   ],
+   "attempt_prose": [
+    "Kalimela block has 852 planned activities [p-block-3843-A1] with a planned cost of Rs 7.65 crore [p-block-3843-A3]. However, spending is Rs 5.90 crore below plan [p-block-3843-A7], with only 23.0% of the planned cost spent [p-block-3843-A6]. This follows a recent trend of low execution: spending was 11.1% of the plan in 2023-2024 [p-block-3843-B-2023-2024], 10.5% in 2024-2025 [p-block-3843-B-2024-2025], and 19.1% in 2025-2026 [p-block-3843-B-2025-2026].\n\nThere are significant gaps in the planning and financial records for the Kalimela Gram Panchayat [p-block-3843-I4]:\n*   **Missing Costing and Classification:** 392 planned activities have no cost attached [p-block-3843-A2]. Additionally, 80.3% (684 activities) have no fund component on file [d1-31150], and 72.7% (Rs 5.57 crore) of the planned cost has no associated scheme [d1-31128].\n*   **Payment Reconciliation:** Only 33.3% of payments are linked to a planned activity [p-block-3843-G3].\n*   **Asset Categorization:** 28.0% (Rs 2.14 crore) of the planned cost is listed as Uncategorised [d1-31173].\n\nIn terms of sector-specific spending, Drinking Water represents the largest share of both planned cost (48.8% or Rs 3.74 crore) [d1-30939] and general component spending (34.3% or Rs 70.85 lakh) [d1-30946]. Other sectors show varying levels of activity; for example, nothing has been spent on Land Improvement (Rs 73.95 lakh planned) [p-block-3843-C-land-improvement] or Poverty Alleviation Programmes (Rs 37.09 lakh planned) [p-block-3843-C-poverty-allevation-programme]. All recorded general component spending (Rs 2.06 crore) is attributed to Public Works [d1-31016].\n\nRegarding project status, 154 works are marked ongoing [p-block-3843-E1], including 55 works from 2022-2023 or earlier [p-block-3843-E5]. Twenty-two works are marked abandoned [p-block-3843-E3], 21 of which were planned in 2024-2025 [p-block-3843-E3]."
+   ]
+  },
+  {
+   "id": "T03",
+   "run": 1,
+   "question": "Where is money planned but not spent?",
+   "findings": 20,
+   "findings_held": 20,
+   "seconds": 7.1,
+   "attempts": 1,
+   "lost": false,
+   "lost_on": [],
+   "reason": "",
+   "tagged": "As of 2026-09-11, the analysis of 20 Gram Panchayats reveals several patterns where planned spending has not been realized.\n\n**High-Value Under-spending by Category and Theme**\nThe most significant gaps in spending are found in the \"office internet and computer Not ready\" status, which is Rs 27.80 crore below plan across 10 Gram Panchayats [d1-13071]. This is followed by \"Uncategorised\" assets, which are Rs 18.60 crore below plan [d1-07898]. \n\nRegarding LSDG themes, \"Theme 4 - Water Sufficient Village\" shows a total gap of Rs 13.11 crore [d1-45790]. Other notable gaps include \"Theme 3 - Child Friendly Village\" at Rs 2.67 crore [d1-45394] and \"Theme 8 - Village with Good Governance\" at Rs 2.41 crore [d1-47514].\n\n**Concentrated Areas of Under-spending**\nCertain locations and categories show a high concentration of unplanned spending:\n*   **Boipariguda GP:** This Gram Panchayat accounts for 95.7% (Rs 2.13 crore) of the total under-spending in \"Rural housing\" [d1-24173]. Overall, Boipariguda is Rs 4.75 crore below plan across its focus areas, with \"Rural housing\" (Rs 2.13 crore) and \"Drinking water\" (Rs 1.26 crore) as the largest contributors [d1-29024].\n*   **Ganjam District and Rangeilunda Block:** For \"Theme 3 - Child Friendly Village,\" under-spending is concentrated in Ganjam district, which accounts for 63.8% (Rs 1.71 crore) [d1-45434], and Rangeilunda block, which accounts for 50.3% (Rs 1.34 crore) [d1-45414].\n*   **Specific Asset Categories:** In \"Recreational Facilities,\" Biswamathpur accounts for 53.6% (Rs 1.55 crore) of the total Rs 2.90 crore under-spending [d1-06336]. In \"Theme 8 - Village with Good Governance,\" \"Buildings\" account for 68.6% (Rs 1.66 crore) of the total gap [d1-47514].\n\n**Widespread Under-spending Patterns**\nOther gaps are spread across multiple entities without a single dominant outlier:\n*   **Buildings:** Spending is Rs 6.06 crore below plan across 20 Gram Panchayats [d1-02753].\n*   **Water Sources & Structures:** Spending is net Rs 4.34 crore below plan across 20 Gram Panchayats, with Kalimela contributing the largest negative amount at Rs 1.52 crore [d1-08333].\n*   **Roads:** Spending is Rs 4.74 crore below plan across 20 Gram Panchayats [d1-23376].\n*   **Abandoned Work:** For activities marked \"WORK ABANDONED,\" spending is Rs 5.64 crore below plan across 18 Gram Panchayats [d1-44217].\n\n**Gram Panchayat Level Observations**\nSeveral Gram Panchayats show recurring gaps in \"Uncategorised\" assets:\n*   **Bheden:** Total under-spending is Rs 5.60 crore, with \"Uncategorised\" assets accounting for 37.3% (Rs 2.09 crore) [d1-28703].\n*   **Andhrua:** Total under-spending is Rs 1.02 crore, with \"Uncategorised\" accounting for 50.1% (Rs 51.17 lakh) [d1-27660].\n*   **Dutimendi:** Total under-spending is Rs 2.90 crore, with \"Uncategorised\" accounting for 31.5% (Rs 91.35 lakh) [d1-29842].\n*   **Bandhpali:** Total under-spending is Rs 1.94 crore, with \"Uncategorised\" at 17.9% (Rs 34.71 lakh) [d1-27925].\n*   **Barimunda:** Total under-spending is Rs 69.45 lakh, with \"Uncategorised\" at 32.8% (Rs 22.81 lakh) [d1-28178].",
+   "shown_text": "As of 2026-09-11, the analysis of 20 Gram Panchayats reveals several patterns where planned spending has not been realized.\n\n**High-Value Under-spending by Category and Theme**\nThe most significant gaps in spending are found in the \"office internet and computer Not ready\" status, which is Rs 27.80 crore below plan across 10 Gram Panchayats. This is followed by \"Uncategorised\" assets, which are Rs 18.60 crore below plan. \n\nRegarding LSDG themes, \"Theme 4 - Water Sufficient Village\" shows a total gap of Rs 13.11 crore. Other notable gaps include \"Theme 3 - Child Friendly Village\" at Rs 2.67 crore and \"Theme 8 - Village with Good Governance\" at Rs 2.41 crore.\n\n**Concentrated Areas of Under-spending**\nCertain locations and categories show a high concentration of unplanned spending:\n* **Boipariguda GP:** This Gram Panchayat accounts for 95.7% (Rs 2.13 crore) of the total under-spending in \"Rural housing\". Overall, Boipariguda is Rs 4.75 crore below plan across its focus areas, with \"Rural housing\" (Rs 2.13 crore) and \"Drinking water\" (Rs 1.26 crore) as the largest contributors.\n* **Ganjam District and Rangeilunda Block:** For \"Theme 3 - Child Friendly Village,\" under-spending is concentrated in Ganjam district, which accounts for 63.8% (Rs 1.71 crore), and Rangeilunda block, which accounts for 50.3% (Rs 1.34 crore).\n* **Specific Asset Categories:** In \"Recreational Facilities,\" Biswamathpur accounts for 53.6% (Rs 1.55 crore) of the total Rs 2.90 crore under-spending. In \"Theme 8 - Village with Good Governance,\" \"Buildings\" account for 68.6% (Rs 1.66 crore) of the total gap.\n\n**Widespread Under-spending Patterns**\nOther gaps are spread across multiple entities without a single dominant outlier:\n* **Buildings:** Spending is Rs 6.06 crore below plan across 20 Gram Panchayats.\n* **Water Sources & Structures:** Spending is net Rs 4.34 crore below plan across 20 Gram Panchayats, with Kalimela contributing the largest negative amount at Rs 1.52 crore.\n* **Roads:** Spending is Rs 4.74 crore below plan across 20 Gram Panchayats.\n* **Abandoned Work:** For activities marked \"WORK ABANDONED,\" spending is Rs 5.64 crore below plan across 18 Gram Panchayats.\n\n**Gram Panchayat Level Observations**\nSeveral Gram Panchayats show recurring gaps in \"Uncategorised\" assets:\n* **Bheden:** Total under-spending is Rs 5.60 crore, with \"Uncategorised\" assets accounting for 37.3% (Rs 2.09 crore).\n* **Andhrua:** Total under-spending is Rs 1.02 crore, with \"Uncategorised\" accounting for 50.1% (Rs 51.17 lakh).\n* **Dutimendi:** Total under-spending is Rs 2.90 crore, with \"Uncategorised\" accounting for 31.5% (Rs 91.35 lakh).\n* **Bandhpali:** Total under-spending is Rs 1.94 crore, with \"Uncategorised\" at 17.9% (Rs 34.71 lakh).\n* **Barimunda:** Total under-spending is Rs 69.45 lakh, with \"Uncategorised\" at 32.8% (Rs 22.81 lakh).\n\n(as of 2026-09-11)",
+   "place": {},
+   "lines_used_rows": [],
+   "uses_A6": false,
+   "uses_standing_line": false,
+   "wrong_numbers_shown": [],
+   "fallback_lines_not_verbatim": [],
+   "number_words_shown": [],
+   "two_year_series": false,
+   "layout_counts": {
+    "cards": 1,
+    "panels": 3,
+    "warnings": 0
+   },
+   "left_out": [
+    "d1-32203"
+   ],
+   "insights_cited": 19,
+   "names_a_place": false,
+   "measures": {
+    "findings_handed": 20,
+    "findings_used": 19,
+    "words": 427,
+    "sentences": 19,
+    "words_per_sentence": 22.5,
+    "longest_sentence_words": 36,
+    "long_sentences": 8,
+    "figures": 52,
+    "figures_per_sentence": 2.7,
+    "most_figures_in_a_sentence": 5,
+    "sentences_with_many_figures": 12,
+    "semicolons": 0,
+    "figures_handed": 165,
+    "figures_covered": 44,
+    "coverage": 0.267
+   },
+   "tokens": {
+    "prompt": 4438,
+    "completion": 1064
+   },
+   "checks": [
+    {
+     "attempt": 1,
+     "seconds": 6.4,
+     "finish_reason": "stop",
+     "prompt_tokens": 4438,
+     "completion_tokens": 1064,
+     "reasoning_tokens": 0,
+     "failed_on": [],
+     "standing_failures": [],
+     "standing_counts": null
+    }
+   ],
+   "attempt_prose": [
+    "As of 2026-09-11, the analysis of 20 Gram Panchayats reveals several patterns where planned spending has not been realized.\n\n**High-Value Under-spending by Category and Theme**\nThe most significant gaps in spending are found in the \"office internet and computer Not ready\" status, which is Rs 27.80 crore below plan across 10 Gram Panchayats [d1-13071]. This is followed by \"Uncategorised\" assets, which are Rs 18.60 crore below plan [d1-07898]. \n\nRegarding LSDG themes, \"Theme 4 - Water Sufficient Village\" shows a total gap of Rs 13.11 crore [d1-45790]. Other notable gaps include \"Theme 3 - Child Friendly Village\" at Rs 2.67 crore [d1-45394] and \"Theme 8 - Village with Good Governance\" at Rs 2.41 crore [d1-47514].\n\n**Concentrated Areas of Under-spending**\nCertain locations and categories show a high concentration of unplanned spending:\n*   **Boipariguda GP:** This Gram Panchayat accounts for 95.7% (Rs 2.13 crore) of the total under-spending in \"Rural housing\" [d1-24173]. Overall, Boipariguda is Rs 4.75 crore below plan across its focus areas, with \"Rural housing\" (Rs 2.13 crore) and \"Drinking water\" (Rs 1.26 crore) as the largest contributors [d1-29024].\n*   **Ganjam District and Rangeilunda Block:** For \"Theme 3 - Child Friendly Village,\" under-spending is concentrated in Ganjam district, which accounts for 63.8% (Rs 1.71 crore) [d1-45434], and Rangeilunda block, which accounts for 50.3% (Rs 1.34 crore) [d1-45414].\n*   **Specific Asset Categories:** In \"Recreational Facilities,\" Biswamathpur accounts for 53.6% (Rs 1.55 crore) of the total Rs 2.90 crore under-spending [d1-06336]. In \"Theme 8 - Village with Good Governance,\" \"Buildings\" account for 68.6% (Rs 1.66 crore) of the total gap [d1-47514].\n\n**Widespread Under-spending Patterns**\nOther gaps are spread across multiple entities without a single dominant outlier:\n*   **Buildings:** Spending is Rs 6.06 crore below plan across 20 Gram Panchayats [d1-02753].\n*   **Water Sources & Structures:** Spending is net Rs 4.34 crore below plan across 20 Gram Panchayats, with Kalimela contributing the largest negative amount at Rs 1.52 crore [d1-08333].\n*   **Roads:** Spending is Rs 4.74 crore below plan across 20 Gram Panchayats [d1-23376].\n*   **Abandoned Work:** For activities marked \"WORK ABANDONED,\" spending is Rs 5.64 crore below plan across 18 Gram Panchayats [d1-44217].\n\n**Gram Panchayat Level Observations**\nSeveral Gram Panchayats show recurring gaps in \"Uncategorised\" assets:\n*   **Bheden:** Total under-spending is Rs 5.60 crore, with \"Uncategorised\" assets accounting for 37.3% (Rs 2.09 crore) [d1-28703].\n*   **Andhrua:** Total under-spending is Rs 1.02 crore, with \"Uncategorised\" accounting for 50.1% (Rs 51.17 lakh) [d1-27660].\n*   **Dutimendi:** Total under-spending is Rs 2.90 crore, with \"Uncategorised\" accounting for 31.5% (Rs 91.35 lakh) [d1-29842].\n*   **Bandhpali:** Total under-spending is Rs 1.94 crore, with \"Uncategorised\" at 17.9% (Rs 34.71 lakh) [d1-27925].\n*   **Barimunda:** Total under-spending is Rs 69.45 lakh, with \"Uncategorised\" at 32.8% (Rs 22.81 lakh) [d1-28178]."
+   ]
+  },
+  {
+   "id": "TWO-03",
+   "run": 1,
+   "question": "Compare Khordha and Cuttack districts",
+   "findings": 8,
+   "findings_held": 19,
+   "seconds": 7.0,
+   "attempts": 1,
+   "lost": false,
+   "lost_on": [],
+   "reason": "",
+   "tagged": "As of 2026-09-11, a comparison between Khordha and Cuttack districts shows the following patterns:\n\n**Planning and Sanctions**\nKhordha district has 1,316 planned activities [p-district-321-A1] with a planned cost of Rs 5.95 crore [p-district-321-A3], of which 546 activities (41.5%) have no cost attached [p-district-321-A2]. In Khordha, Rs 4.06 crore has been sanctioned for activities with an approval on file [p-district-321-A4].\n\nCuttack district has 1,104 planned activities [p-district-309-A1] with a planned cost of Rs 5.35 crore [p-district-309-A3], and 465 activities (42.1%) have no cost attached [p-district-309-A2]. Sanctions for activities with an approval on file in Cuttack total Rs 2.33 crore [p-district-309-A4].\n\n**Spending and Budget Variance**\nKhordha spent Rs 3.33 crore on planned activities [p-district-321-A5], which is 55.9% of its planned cost [p-district-321-A6]. This leaves the district Rs 2.63 crore below plan [p-district-321-A7]. Within its sampled Gram Panchayats, spending is distributed across Andhrua (Rs 1.49 crore), Barimunda (Rs 1.08 crore), and Itipur (Rs 76.58 lakh) [d4-02973]. The variance below plan is primarily driven by Andhrua (Rs 1.02 crore), Itipur (Rs 90.99 lakh), and Barimunda (Rs 69.45 lakh) [d3-01293].\n\nCuttack spent Rs 2.17 crore on planned activities [p-district-309-A5], which is 40.5% of its planned cost [p-district-309-A6]. This leaves the district Rs 3.18 crore below plan [p-district-309-A7]. Spending in Cuttack is spread across Dadhapatna (Rs 1.24 crore) and Govindapur (Rs 92.85 lakh) [d4-02525]. The variance below plan is concentrated in Govindapur (Rs 2.07 crore) and Dadhapatna (Rs 1.10 crore) [d3-01105].",
+   "shown_text": "As of 2026-09-11, a comparison between Khordha and Cuttack districts shows the following patterns:\n\n**Planning and Sanctions**\nKhordha district has 1,316 planned activities with a planned cost of Rs 5.95 crore, of which 546 activities (41.5%) have no cost attached. In Khordha, Rs 4.06 crore has been sanctioned for activities with an approval on file.\n\nCuttack district has 1,104 planned activities with a planned cost of Rs 5.35 crore, and 465 activities (42.1%) have no cost attached. Sanctions for activities with an approval on file in Cuttack total Rs 2.33 crore.\n\n**Spending and Budget Variance**\nKhordha spent Rs 3.33 crore on planned activities, which is 55.9% of its planned cost. This leaves the district Rs 2.63 crore below plan. Within its sampled Gram Panchayats, spending is distributed across Andhrua (Rs 1.49 crore), Barimunda (Rs 1.08 crore), and Itipur (Rs 76.58 lakh). The variance below plan is primarily driven by Andhrua (Rs 1.02 crore), Itipur (Rs 90.99 lakh), and Barimunda (Rs 69.45 lakh).\n\nCuttack spent Rs 2.17 crore on planned activities, which is 40.5% of its planned cost. This leaves the district Rs 3.18 crore below plan. Spending in Cuttack is spread across Dadhapatna (Rs 1.24 crore) and Govindapur (Rs 92.85 lakh). The variance below plan is concentrated in Govindapur (Rs 2.07 crore) and Dadhapatna (Rs 1.10 crore).\n\n(as of 2026-09-11)",
+   "place": {
+    "version": 1,
+    "mode": "main",
+    "answered": [
+     {
+      "level": "district",
+      "code": "321",
+      "name": "Khordha",
+      "label": "Khordha district"
+     },
+     {
+      "level": "district",
+      "code": "309",
+      "name": "Cuttack",
+      "label": "Cuttack district"
+     }
+    ],
+    "alternatives": [],
+    "note": "",
+    "lines_offered": 14,
+    "lines_used": [
+     "p-district-321-A1",
+     "p-district-321-A3",
+     "p-district-321-A2",
+     "p-district-321-A4",
+     "p-district-309-A1",
+     "p-district-309-A3",
+     "p-district-309-A2",
+     "p-district-309-A4",
+     "p-district-321-A5",
+     "p-district-321-A6",
+     "p-district-321-A7",
+     "p-district-309-A5",
+     "p-district-309-A6",
+     "p-district-309-A7"
+    ],
+    "insights_offered": 8,
+    "insights_held_back": 11
+   },
+   "lines_used_rows": [
+    "A1",
+    "A3",
+    "A2",
+    "A4",
+    "A1",
+    "A3",
+    "A2",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A5",
+    "A6",
+    "A7"
+   ],
+   "uses_A6": true,
+   "uses_standing_line": true,
+   "wrong_numbers_shown": [],
+   "fallback_lines_not_verbatim": [],
+   "number_words_shown": [],
+   "two_year_series": false,
+   "layout_counts": {
+    "cards": 2,
+    "panels": 3,
+    "warnings": 0
+   },
+   "left_out": [
+    "d2-00719",
+    "d3-01102",
+    "d3-01290",
+    "d2-00838"
+   ],
+   "insights_cited": 4,
+   "names_a_place": true,
+   "measures": {
+    "findings_handed": 8,
+    "findings_used": 4,
+    "words": 217,
+    "sentences": 12,
+    "words_per_sentence": 18.1,
+    "longest_sentence_words": 40,
+    "long_sentences": 1,
+    "figures": 28,
+    "figures_per_sentence": 2.3,
+    "most_figures_in_a_sentence": 6,
+    "sentences_with_many_figures": 4,
+    "semicolons": 0,
+    "figures_handed": 53,
+    "figures_covered": 19,
+    "coverage": 0.358
+   },
+   "tokens": {
+    "prompt": 2532,
+    "completion": 626
+   },
+   "checks": [
+    {
+     "attempt": 1,
+     "seconds": 6.3,
+     "finish_reason": "stop",
+     "prompt_tokens": 2532,
+     "completion_tokens": 626,
+     "reasoning_tokens": 0,
+     "failed_on": [],
+     "standing_failures": [],
+     "standing_counts": false
+    }
+   ],
+   "attempt_prose": [
+    "As of 2026-09-11, a comparison between Khordha and Cuttack districts shows the following patterns:\n\n**Planning and Sanctions**\nKhordha district has 1,316 planned activities [p-district-321-A1] with a planned cost of Rs 5.95 crore [p-district-321-A3], of which 546 activities (41.5%) have no cost attached [p-district-321-A2]. In Khordha, Rs 4.06 crore has been sanctioned for activities with an approval on file [p-district-321-A4].\n\nCuttack district has 1,104 planned activities [p-district-309-A1] with a planned cost of Rs 5.35 crore [p-district-309-A3], and 465 activities (42.1%) have no cost attached [p-district-309-A2]. Sanctions for activities with an approval on file in Cuttack total Rs 2.33 crore [p-district-309-A4].\n\n**Spending and Budget Variance**\nKhordha spent Rs 3.33 crore on planned activities [p-district-321-A5], which is 55.9% of its planned cost [p-district-321-A6]. This leaves the district Rs 2.63 crore below plan [p-district-321-A7]. Within its sampled Gram Panchayats, spending is distributed across Andhrua (Rs 1.49 crore), Barimunda (Rs 1.08 crore), and Itipur (Rs 76.58 lakh) [d4-02973]. The variance below plan is primarily driven by Andhrua (Rs 1.02 crore), Itipur (Rs 90.99 lakh), and Barimunda (Rs 69.45 lakh) [d3-01293].\n\nCuttack spent Rs 2.17 crore on planned activities [p-district-309-A5], which is 40.5% of its planned cost [p-district-309-A6]. This leaves the district Rs 3.18 crore below plan [p-district-309-A7]. Spending in Cuttack is spread across Dadhapatna (Rs 1.24 crore) and Govindapur (Rs 92.85 lakh) [d4-02525]. The variance below plan is concentrated in Govindapur (Rs 2.07 crore) and Dadhapatna (Rs 1.10 crore) [d3-01105]."
+   ]
+  }
+ ]
+}

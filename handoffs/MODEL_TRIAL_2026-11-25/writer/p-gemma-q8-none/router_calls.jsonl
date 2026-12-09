@@ -1,0 +1,5 @@
+{"ts": "2026-11-25T12:43:58", "model": "google/gemma-4-31b-it", "attempt": 1, "seconds": 10.2, "prompt_tokens": 2469, "completion_tokens": 508, "cost": 0.00057355, "provider": "Parasail", "finish_reason": "stop"}
+{"ts": "2026-11-25T12:44:01", "model": "google/gemma-4-31b-it", "attempt": 1, "seconds": 13.0, "prompt_tokens": 4665, "completion_tokens": 892, "cost": 0.00105655, "provider": "Parasail", "finish_reason": "stop"}
+{"ts": "2026-11-25T12:44:04", "model": "google/gemma-4-31b-it", "attempt": 1, "seconds": 16.0, "prompt_tokens": 1848, "completion_tokens": 653, "cost": 0.0005384, "provider": "Parasail", "finish_reason": "stop"}
+{"ts": "2026-11-25T12:44:05", "model": "google/gemma-4-31b-it", "attempt": 1, "seconds": 7.3, "prompt_tokens": 3383, "completion_tokens": 480, "cost": 0.00069945, "provider": "Parasail", "finish_reason": "stop"}
+{"ts": "2026-11-25T12:44:12", "model": "google/gemma-4-31b-it", "attempt": 1, "seconds": 8.5, "prompt_tokens": 1919, "completion_tokens": 811, "cost": 0.00045097, "provider": "Parasail", "finish_reason": "stop"}

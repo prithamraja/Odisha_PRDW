@@ -1,0 +1,151 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "reasoning": null,
+ "provider": null,
+ "judge_prompt_variant": "complete",
+ "questions": [
+  {
+   "id": "L06",
+   "question": "What should I know about Kalimela?",
+   "source": "judge",
+   "kept": [
+    "d3-01814",
+    "d3-01815",
+    "d3-01816",
+    "d3-01817",
+    "d1-31127",
+    "d1-31172",
+    "d1-31008",
+    "d1-30928",
+    "d1-30934",
+    "d1-30941",
+    "d4-08840"
+   ],
+   "handed_to_writer": [
+    "d3-01815",
+    "d3-01816",
+    "d3-01814",
+    "d1-30941",
+    "d1-31127",
+    "d1-31008",
+    "d1-30928",
+    "d1-31172",
+    "d4-08840",
+    "d3-01817",
+    "d1-30934"
+   ],
+   "made_up_ids": [],
+   "shared_with_sol": [
+    "d1-30928",
+    "d1-30934",
+    "d3-01817"
+   ],
+   "seconds": 9.7,
+   "judge": {
+    "kept": 11,
+    "considered": 100,
+    "attempts": 1,
+    "source": "judge",
+    "reason": "Kept Kalimela's planned, sanctioned and spent totals with the spending-below-plan gap, the large share of activities missing scheme and asset-category data, the Public Works and completion profile, photo-evidence coverage, its water-focused untied spending (an exception to the general pattern), and its share of ST-majority planned cost; dropped repeated breakdowns of the same totals.",
+    "hallucinated_ids": [
+     "d1-01794"
+    ]
+   }
+  },
+  {
+   "id": "T03",
+   "question": "Where is money planned but not spent?",
+   "source": "judge",
+   "kept": [
+    "d1-28967",
+    "d1-29024",
+    "d1-24173",
+    "d1-07898",
+    "d1-02753",
+    "d1-08333",
+    "d1-13071",
+    "d1-49758",
+    "d1-44217",
+    "d1-46759",
+    "d1-45790"
+   ],
+   "handed_to_writer": [
+    "d1-24173",
+    "d1-07898",
+    "d1-02753",
+    "d1-29024",
+    "d1-13071",
+    "d1-28967",
+    "d1-08333",
+    "d1-45790",
+    "d1-49758",
+    "d1-44217",
+    "d1-46759"
+   ],
+   "made_up_ids": [],
+   "shared_with_sol": [
+    "d1-02753",
+    "d1-07898",
+    "d1-08333",
+    "d1-13071",
+    "d1-24173",
+    "d1-29024",
+    "d1-44217",
+    "d1-45790"
+   ],
+   "seconds": 10.0,
+   "judge": {
+    "kept": 11,
+    "considered": 100,
+    "attempts": 1,
+    "source": "judge",
+    "reason": "Kept the signed 'spending against plan' findings that show where planned money is most under-spent, by panchayat, focus area, asset category, work type, status, and theme, dropping near-duplicate slices and the unrelated pattern-shape findings.",
+    "hallucinated_ids": []
+   }
+  },
+  {
+   "id": "TWO-03",
+   "question": "Compare Khordha and Cuttack districts",
+   "source": "judge",
+   "kept": [
+    "d4-02973",
+    "d4-02974",
+    "d3-01290",
+    "d4-02525",
+    "d4-02526",
+    "d3-01102",
+    "d1-14427",
+    "2-00160",
+    "2-00245"
+   ],
+   "handed_to_writer": [
+    "d4-02525",
+    "d4-02526",
+    "d4-02974",
+    "d3-01102",
+    "d4-02973",
+    "d3-01290",
+    "d1-14427",
+    "2-00245",
+    "2-00160"
+   ],
+   "made_up_ids": [],
+   "shared_with_sol": [
+    "2-00245",
+    "d3-01102",
+    "d3-01290",
+    "d4-02525",
+    "d4-02973"
+   ],
+   "seconds": 8.4,
+   "judge": {
+    "kept": 9,
+    "considered": 100,
+    "attempts": 1,
+    "source": "judge",
+    "reason": "Kept the Khordha and Cuttack totals for spending, spending against plan, and planned cost, plus Cuttack's spending against sanction, so the two districts can be set side by side. Also kept the finding that Khordha ranks highest across most measures and the one showing Cuttack's activity-linked spending follows a different quarterly pattern. Duplicate slices of the same totals were dropped.",
+    "hallucinated_ids": []
+   }
+  }
+ ]
+}

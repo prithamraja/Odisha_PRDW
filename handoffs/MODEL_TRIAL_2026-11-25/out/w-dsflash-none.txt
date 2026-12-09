@@ -1,0 +1,91 @@
+50 question(s) x 1; writer deepseek/deepseek-v4.1-flash-1017; prompt: the live prompt (context_brief.py); budget 9000; causal log, direction block, standing log; place facts ON (as the service); every-finding rule log
+  L01     used  6 of  8 findings  1051 words  37.5 per sentence  coverage 0.898  tries 2  kept
+  L02     used 12 of 12 findings   527 words  37.6 per sentence  coverage 0.824  tries 1  kept
+  L03     used 11 of 11 findings   503 words  27.9 per sentence  coverage 0.839  tries 1  kept
+  L04     used  8 of  8 findings   874 words  29.1 per sentence  coverage 0.82  tries 1  kept
+  L05     used  8 of  8 findings   383 words  31.9 per sentence  coverage 0.844  tries 1  kept
+  L06     used  8 of  8 findings  1038 words  35.8 per sentence  coverage 0.87  tries 2  kept
+  L07     used 15 of 15 findings   615 words  30.8 per sentence  coverage 0.827  tries 2  LOST on ['2_numerals_cited']
+  T01     used 13 of 13 findings   622 words  32.7 per sentence  coverage 0.693  tries 2  kept
+  T02     used  8 of  8 findings   783 words  35.6 per sentence  coverage 0.759  tries 2  kept
+  T03     used 20 of 20 findings   623 words  27.1 per sentence  coverage 0.345  tries 2  kept
+  T04     used  8 of  8 findings   885 words  27.7 per sentence  coverage 0.896  tries 2  kept
+  T05     used 20 of 20 findings   546 words  32.1 per sentence  coverage 0.638  tries 1  kept
+  T06     used  1 of  1 findings   106 words  35.3 per sentence  coverage 1.0  tries 2  kept
+  T07     used 15 of 15 findings   547 words  36.5 per sentence  coverage 0.624  tries 2  kept
+  T08     used  3 of  3 findings   271 words  33.9 per sentence  coverage 0.962  tries 1  kept
+  T09     used  1 of  1 findings   111 words  27.8 per sentence  coverage 1.0  tries 1  kept
+  T10     used  9 of  9 findings   384 words  34.9 per sentence  coverage 0.529  tries 1  kept
+  T11     used  1 of  1 findings   113 words  28.2 per sentence  coverage 0.875  tries 1  kept
+  T13     used 17 of 17 findings   563 words  40.2 per sentence  coverage 0.66  tries 1  kept
+  T14     used  8 of  8 findings   644 words  28.0 per sentence  coverage 0.714  tries 1  kept
+  T15     used 20 of 20 findings   961 words  41.8 per sentence  coverage 0.791  tries 2  kept
+  GEO-06  used  8 of  8 findings   743 words  24.8 per sentence  coverage 0.769  tries 2  LOST on ['1_ids_known', '2_numerals_cited']
+  GEO-07  used  8 of  8 findings   826 words  23.6 per sentence  coverage 0.759  tries 2  kept
+  GEO-12  used  8 of  8 findings   969 words  35.9 per sentence  coverage 0.852  tries 2  kept
+  GEO-18  used  6 of  6 findings   782 words  29.0 per sentence  coverage 0.833  tries 2  kept
+  GEO-19  used  8 of  8 findings   957 words  41.6 per sentence  coverage 0.82  tries 2  LOST on ['2_numerals_cited']
+  GEO-20  used  8 of  8 findings   642 words  26.8 per sentence  coverage 0.731  tries 2  LOST on ['2_numerals_cited']
+  GEO-22  used  8 of  8 findings  1011 words  30.6 per sentence  coverage 0.774  tries 1  kept
+  GEO-24  used  7 of  7 findings   870 words  29.0 per sentence  coverage 0.875  tries 1  kept
+  GEO-26  used  8 of  8 findings  1293 words  38.0 per sentence  coverage 0.9  tries 2  LOST on ['2_numerals_cited']
+  GEO-29  used  8 of  8 findings   761 words  30.4 per sentence  coverage 0.574  tries 2  LOST on ['1_ids_known']
+  GEO-30  used  8 of  8 findings   679 words  25.1 per sentence  coverage 0.796  tries 2  LOST on ['2_numerals_cited']
+  GEO-32  used  8 of  8 findings   734 words  29.4 per sentence  coverage 0.732  tries 2  LOST on ['2_numerals_cited']
+  MEA-02  used 20 of 20 findings   771 words  32.1 per sentence  coverage 0.763  tries 2  kept
+  MEA-03  used 17 of 17 findings   537 words  31.6 per sentence  coverage 0.588  tries 1  kept
+  MEA-05  used 20 of 20 findings   495 words  30.9 per sentence  coverage 0.357  tries 1  kept
+  MEA-06  used 13 of 13 findings   600 words  37.5 per sentence  coverage 0.881  tries 2  kept
+  MEA-07  used 16 of 19 findings   443 words  29.5 per sentence  coverage 0.49  tries 2  kept
+  MEA-08  used 14 of 14 findings   432 words  28.8 per sentence  coverage 0.909  tries 1  kept
+  MEA-09  used 17 of 17 findings   533 words  25.4 per sentence  coverage 0.789  tries 2  kept
+  MEA-10  used 17 of 17 findings   515 words  28.6 per sentence  coverage 0.571  tries 1  kept
+  VAG-02  used 15 of 16 findings   629 words  28.6 per sentence  coverage 0.594  tries 2  LOST on ['1_ids_known', '2_numerals_cited']
+  VAG-03  used 10 of 10 findings   502 words  31.4 per sentence  coverage 0.713  tries 1  kept
+  VAG-04  used 10 of 10 findings   377 words  31.4 per sentence  coverage 0.948  tries 2  LOST on ['2_numerals_cited']
+  VAG-06  used 11 of 11 findings   519 words  28.8 per sentence  coverage 0.753  tries 1  kept
+  OPN-01  used  9 of  9 findings   437 words  39.7 per sentence  coverage 0.84  tries 1  kept
+  OPN-03  used 12 of 12 findings   451 words  28.2 per sentence  coverage 0.745  tries 1  kept
+  TWO-01  used  8 of  8 findings   465 words  33.2 per sentence  coverage 0.766  tries 2  kept
+  TWO-02  used  8 of  8 findings   375 words  22.1 per sentence  coverage 0.522  tries 1  kept
+  TWO-03  used  8 of  8 findings   620 words  28.2 per sentence  coverage 0.849  tries 2  LOST on ['2_numerals_cited']
+{
+ "questions": 50,
+ "kept": 39,
+ "lost": 11,
+ "lost_on": {
+  "2_numerals_cited": 10,
+  "1_ids_known": 3
+ },
+ "lost_ids": [
+  "L07",
+  "GEO-06",
+  "GEO-19",
+  "GEO-20",
+  "GEO-26",
+  "GEO-29",
+  "GEO-30",
+  "GEO-32",
+  "VAG-02",
+  "VAG-04",
+  "TWO-03"
+ ],
+ "passed_first_try": 22,
+ "writer_calls": 78,
+ "middle_seconds": 11.7,
+ "of_the_kept_answers": {
+  "middle_findings_handed": 9,
+  "middle_findings_used": 9,
+  "middle_words": 537,
+  "most_words": 1051,
+  "middle_sentences": 17,
+  "middle_words_per_sentence": 31.4,
+  "share_of_long_sentences": 0.592,
+  "middle_figures": 68,
+  "middle_figures_per_sentence": 3.9,
+  "share_of_sentences_with_many_figures": 0.607,
+  "middle_coverage": 0.8
+ }
+}
+deepseek/deepseek-v4.1-flash-1017: 78 calls, 222,433 tokens in, 99,987 out, price not set
+wrote C:\dev\odisha-sub-trial\writer\dsflash-none\dsflash-none.md
