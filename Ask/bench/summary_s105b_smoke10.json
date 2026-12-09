@@ -1,0 +1,101 @@
+{
+ "mode": "s105b",
+ "model": "sarvam-105b",
+ "questions": 10,
+ "verdicts": {
+  "clarify": 3,
+  "clarify_gold_offered": 1,
+  "hit": 6
+ },
+ "wall_s_median": 1.225,
+ "wall_s_p90": 1.48,
+ "wall_s_total": 13.2,
+ "chat_calls": 20,
+ "chat_call_s_median": 0.385,
+ "transport_errors": 0,
+ "empty_responses": 0,
+ "truncated": 0,
+ "fenced_replies_unwrapped": 0,
+ "providers": {
+  "Sarvam": 20
+ },
+ "openrouter_cost_usd": 0,
+ "sarvam_cost_inr": 0.08,
+ "usage": {
+  "totals": {
+   "calls": 30,
+   "prompt_tokens": 96864,
+   "completion_tokens": 1095,
+   "reasoning_tokens": 0,
+   "cached_prompt_tokens": 93504,
+   "total_tokens": 97959
+  },
+  "by_site": {
+   "embed_query": {
+    "calls": 10,
+    "model": "text-embedding-3-large",
+    "prompt_tokens": 407,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 0,
+    "total_tokens": 407
+   },
+   "rerank": {
+    "calls": 10,
+    "model": "sarvam-105b",
+    "prompt_tokens": 74528,
+    "completion_tokens": 229,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 74080,
+    "total_tokens": 74757
+   },
+   "extraction": {
+    "calls": 10,
+    "model": "sarvam-105b",
+    "prompt_tokens": 21929,
+    "completion_tokens": 866,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 19424,
+    "total_tokens": 22795
+   }
+  },
+  "extraction": {
+   "extraction_calls": 10,
+   "unavailable_calls": 0,
+   "unavailable_causes": {},
+   "all_none_answered": 6,
+   "all_none_rate_answered": 0.6,
+   "by_slot_family": {
+    "place": {
+     "asked": 24,
+     "null": 20,
+     "null_rate": 0.8333
+    },
+    "categorical": {
+     "asked": 5,
+     "null": 5,
+     "null_rate": 1.0
+    },
+    "other": {
+     "asked": 1,
+     "null": 1,
+     "null_rate": 1.0
+    }
+   },
+   "reasoning_tokens_when_all_none": {
+    "n": 6,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "mean": 0.0
+   },
+   "reasoning_tokens_when_read": {
+    "n": 4,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "mean": 0.0
+   }
+  }
+ }
+}

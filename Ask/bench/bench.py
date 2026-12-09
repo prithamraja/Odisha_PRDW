@@ -43,6 +43,26 @@ OPENROUTER_MODELS = {"gemma": "google/gemma-4-31b-it",
                      "haiku": "anthropic/claude-haiku-4.5",
                      "geminilite": "google/gemini-3.5-flash-lite"}
 OPENAI_MODELS = {"luna": "gpt-5.6-luna"}      # reasoning models, called like gpt-5.4-mini
+# Sarvam Token Factory (https://api.sarvam.ai/v2, OpenAI-compatible). The key
+# must go in the `api-subscription-key` header: a Bearer token alone is
+# rejected (tested 2026-11-25), despite the docs. Sarvam does not say what
+# precision it serves at, and returns no per-call cost, so cost is computed
+# from tokens at the list price (INR per 1M: input, cached input, output).
+SARVAM_MODELS = {"sgemma": "gemma4", "s105b": "sarvam-105b", "s105bthink": "sarvam-105b"}
+# JSON MODE SWITCHES OFF SARVAM-105B'S THINKING. With response_format
+# json_object it returns 0 reasoning tokens at ANY reasoning_effort (tested
+# 2026-11-25: 923 reasoning tokens without it, 0 with it at "low" and "high").
+# s105b runs it as Ask would call it (JSON mode, so no thinking); s105bthink
+# drops response_format so it thinks -- pair it with --reasoning-budget 4000,
+# or the rerank call's 500-token cap cuts the thinking off.
+SARVAM_NO_JSON_MODE = {"s105bthink"}
+SARVAM_PRICE_INR = {"gemma4": (35.0, 10.0, 90.0),
+                    "sarvam-105b": (10.0, 0.25, 25.0)}   # introductory, to end-2026
+# sarvam-105b thinks by default (effort "low"), so it takes Ask's reasoning
+# branch: max_completion_tokens + reasoning_effort "low", like gpt-5.4-mini.
+REASONING_SARVAM = {"s105b", "s105bthink"}
+DROP_RESPONSE_FORMAT = False   # set by configure() for SARVAM_NO_JSON_MODE
+SARVAM_STOP_INR = 150.0   # stop-floor: abort the run once spend passes this
 # OpenRouter models that MUST take the reasoning branch. gpt-oss-120b reasons by
 # default: on the plain temperature-0/max_tokens path it spent the whole 500-token
 # budget thinking and returned EMPTY content (finish_reason="length") — the F1
@@ -168,6 +188,8 @@ class Completions:
                     kw[field] = max(kw[field], REASONING_BUDGET)
         if TEMPERATURE is not None:
             kw["temperature"] = TEMPERATURE
+        if DROP_RESPONSE_FORMAT:
+            kw.pop("response_format", None)
         if self.provider:
             # Pin OpenRouter to ONE host. Some hosts serve the same model badly:
             # ModelRun returns {"query_id":-0} for the template-picking prompt,
@@ -205,11 +227,30 @@ class Completions:
                         fenced = True
                     except Exception:
                         pass
-                self.log.append({"n": n, "s": round(time.time() - t0, 2), "attempt": attempt,
-                                 "provider": extra.get("provider"), "fenced": fenced,
-                                 "finish": getattr(ch, "finish_reason", None),
-                                 "empty": not (ch and (ch.message.content or "").strip()),
-                                 "cost": getattr(r.usage, "cost", None) if r.usage else None})
+                entry = {"n": n, "s": round(time.time() - t0, 2), "attempt": attempt,
+                         "provider": extra.get("provider"), "fenced": fenced,
+                         "finish": getattr(ch, "finish_reason", None),
+                         "empty": not (ch and (ch.message.content or "").strip()),
+                         "cost": getattr(r.usage, "cost", None) if r.usage else None}
+                if os.environ.get("BENCH_DUMP"):   # debug: keep the raw reply
+                    entry["content"] = (ch.message.content or "")[:600] if ch else None
+                    entry["reasoning"] = (getattr(ch.message, "reasoning_content", None)
+                                          or (ch.message.model_extra or {}).get("reasoning_content")
+                                          or "")[:300] if ch else None
+                    entry["kw"] = {k: v for k, v in kw.items() if k != "messages"}
+                price = SARVAM_PRICE_INR.get(kw.get("model"))
+                if price and r.usage:
+                    cached = getattr(getattr(r.usage, "prompt_tokens_details", None),
+                                     "cached_tokens", 0) or 0
+                    entry["provider"] = "Sarvam"
+                    entry["cost_inr"] = ((r.usage.prompt_tokens - cached) * price[0]
+                                         + cached * price[1]
+                                         + r.usage.completion_tokens * price[2]) / 1e6
+                self.log.append(entry)
+                spent = sum(c.get("cost_inr") or 0 for c in self.log)
+                if spent > SARVAM_STOP_INR:
+                    raise SystemExit(f"STOP-FLOOR: Sarvam spend Rs {spent:.2f} "
+                                     f"passed Rs {SARVAM_STOP_INR}")
                 return r
             except Exception as ex:          # transport / HTTP errors only
                 last = ex
@@ -259,6 +300,103 @@ def use_model(model, reasoning=False):
         c.REASONING_MODELS.add(model)
 
 
+# -- Sarvam Prism as the template picker --------------------------------------
+# Prism (POST /v2/systemone) is a decision model: no text out, one probability
+# per option. It replaces ONLY rerank(); entity extraction and follow-up
+# classification stay on Sarvam gemma4, so `prism` differs from `sgemma` in the
+# template pick alone. Options = the candidates, described exactly as Ask's
+# reranker lists them, plus a "no_match" option. Prism's top option is taken
+# as-is (no threshold); on no_match the next three by probability become the
+# near-miss chips. Every probability is logged so a threshold can be studied
+# afterwards without another run. Billed on input tokens only, Rs 4 / 1M.
+PRISM_PRICE_INR = 4.0
+PRISM_NO_MATCH = ("None of the candidates can answer the user's question exactly, "
+                  "or the question is off-topic for this database.")
+
+
+DECISION_MODEL = "prism"   # set by configure(): "prism" or "msdecision"
+
+
+def _decision_backend():
+    """(model id, url, headers, label) for the decision model under test.
+    Both speak the same schema: state + questions{type: choice, criteria}."""
+    if DECISION_MODEL == "msdecision":
+        key = _env(ROOT / "Insights" / ".env")["OPENROUTER_API_KEY"]
+        return ("microsoft/microsoft-decision-1.1",
+                "https://openrouter.ai/api/alpha/decisions",
+                {"Authorization": f"Bearer {key}"}, "OpenRouter-MSDecision")
+    key = _env(ROOT / "Insights" / ".env")["SARVAM_API_KEY"]
+    return ("sarvam-prism", "https://api.sarvam.ai/v2/systemone",
+            {"api-subscription-key": key}, "Sarvam-Prism")
+
+
+def prism_rerank(query, candidates, client, examples=None):
+    import httpx
+    import query_router.reranker as rr
+    if not candidates:
+        return "no_match", []
+    rr._CALL_COUNT += 1
+    options = {}
+    for qid, question in candidates:
+        line = f"{question}"
+        ctx = rr._QID_TO_CONTEXT.get(qid)
+        if ctx:
+            desc, filters = ctx
+            if desc:
+                line += f"\n↳ {desc}"
+            line += f"\naccepts filters: {filters}"
+        if examples and examples.get(qid):
+            line += rr._found_by(examples[qid])
+        options[qid] = line
+    options["no_match"] = PRISM_NO_MATCH
+    rules = rr._RERANK_SYS if examples is None else rr._RERANK_SYS_WITH_EXAMPLES
+    # Drop the two output-format lines written for a chat model's JSON reply.
+    rules = "\n".join(l for l in rules.splitlines()
+                      if not l.startswith(("Return ONLY a JSON", "- If NONE of the candidates",
+                                           "- If the query is entirely off-topic")))
+    rules += ("\n- If NONE of the candidates can answer the query exactly, or the query "
+              "is off-topic for this database, choose no_match.")
+    model, url, headers, label = _decision_backend()
+    body = {"model": model, "state": f'User question: "{query}"',
+            "questions": {"pick": {"type": "choice", "instructions": rules,
+                                   "criteria": options}}}
+    log = client.chat.completions.log
+    n = CURRENT_N.get()
+    for attempt in range(3):
+        t0 = time.time()
+        try:
+            r = httpx.post(url, json=body, timeout=60, headers=headers)
+            r.raise_for_status()
+            d = r.json()
+            ans = d["answers"]["pick"]
+            probs = ans["probabilities"]
+            usage = d.get("usage") or {}
+            tokens = usage.get("input_tokens", 0)
+            entry = {"n": n, "s": round(time.time() - t0, 2), "attempt": attempt,
+                     "provider": d.get("provider") or label, "site": "rerank",
+                     "finish": "stop", "empty": False, "prism_choice": ans["choice"],
+                     "prism_probs": dict(sorted(probs.items(), key=lambda kv: -kv[1])),
+                     "prism_input_tokens": tokens}
+            if label == "Sarvam-Prism":
+                entry["cost_inr"] = tokens * PRISM_PRICE_INR / 1e6
+            else:
+                entry["cost"] = usage.get("cost")      # OpenRouter USD
+            log.append(entry)
+            ranked = [q for q, _ in sorted(probs.items(), key=lambda kv: -kv[1])
+                      if q != "no_match"]
+            if ans["choice"] == "no_match":
+                return "no_match", ranked[:3]
+            return ans["choice"], []
+        except Exception as ex:
+            log.append({"n": n, "s": round(time.time() - t0, 2), "attempt": attempt,
+                        "provider": label, "site": "rerank",
+                        "error": f"{type(ex).__name__}: {str(ex)[:200]} "
+                                 f"{getattr(getattr(ex, 'response', None), 'text', '')[:200]}"})
+            if "429" in str(ex):
+                time.sleep(5 * (attempt + 1))
+    return "no_match", []
+
+
 def configure(mode):
     """(model label, chat backend or None for the app's own OpenAI client)."""
     from openai import OpenAI
@@ -267,6 +405,20 @@ def configure(mode):
         use_model(model, reasoning=mode in REASONING_OPENROUTER)
         key = _env(ROOT / "Insights" / ".env")["OPENROUTER_API_KEY"]
         return model, OpenAI(api_key=key, base_url="https://openrouter.ai/api/v1")
+    if mode in ("prism", "msdecision"):
+        import query_router.router as router
+        global DECISION_MODEL
+        DECISION_MODEL = mode
+        router.rerank = prism_rerank
+        mode = "sgemma"   # everything except the template pick runs on gemma4
+    if mode in SARVAM_MODELS:
+        model = SARVAM_MODELS[mode]
+        use_model(model, reasoning=mode in REASONING_SARVAM)   # gemma4: thinking off
+        global DROP_RESPONSE_FORMAT
+        DROP_RESPONSE_FORMAT = mode in SARVAM_NO_JSON_MODE
+        key = _env(ROOT / "Insights" / ".env")["SARVAM_API_KEY"]
+        return model, OpenAI(api_key=key, base_url="https://api.sarvam.ai/v2",
+                             default_headers={"api-subscription-key": key})
     if mode in OPENAI_MODELS:
         model = OPENAI_MODELS[mode]
         use_model(model, reasoning=True)
@@ -335,6 +487,7 @@ def write_outputs(tag, mode, model, records, call_log, extra=None):
         "providers": {p: sum(c.get("provider") == p for c in call_log)
                       for p in {c.get("provider") for c in call_log if "error" not in c}},
         "openrouter_cost_usd": round(sum(c.get("cost") or 0 for c in call_log), 5),
+        "sarvam_cost_inr": round(sum(c.get("cost_inr") or 0 for c in call_log), 3),
         **(extra or {}),
         "usage": meter().snapshot(),
     }
@@ -503,7 +656,8 @@ def run_parallel(mode, workers, limit=None):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--select", action="store_true")
-    ap.add_argument("--mode", choices=("openai", *OPENROUTER_MODELS, *OPENAI_MODELS))
+    ap.add_argument("--mode", choices=("openai", *OPENROUTER_MODELS, *OPENAI_MODELS,
+                                       *SARVAM_MODELS, "prism", "msdecision"))
     ap.add_argument("--limit", type=int)
     ap.add_argument("--workers", type=int, help="run in parallel on a local server")
     ap.add_argument("--provider", help="pin OpenRouter to one host, e.g. CoreWeave")

@@ -1,0 +1,126 @@
+{
+ "mode": "s105bthink",
+ "model": "sarvam-105b",
+ "questions": 100,
+ "verdicts": {
+  "clarify": 11,
+  "clarify_as_ratified": 1,
+  "hit": 87,
+  "wrong_entities": 1
+ },
+ "wall_s_median": 13.555,
+ "wall_s_p90": 29.22,
+ "wall_s_total": 1617.0,
+ "chat_calls": 190,
+ "chat_call_s_median": 5.66,
+ "transport_errors": 0,
+ "empty_responses": 0,
+ "truncated": 0,
+ "fenced_replies_unwrapped": 2,
+ "providers": {
+  "Sarvam": 190
+ },
+ "openrouter_cost_usd": 0,
+ "sarvam_cost_inr": 15.768,
+ "workers": 10,
+ "run_wall_s": 180.3,
+ "provider_pin": null,
+ "quantization_pin": null,
+ "untagged_calls": 0,
+ "usage": {
+  "totals": {
+   "calls": 287,
+   "prompt_tokens": 959540,
+   "completion_tokens": 585013,
+   "reasoning_tokens": 574692,
+   "cached_prompt_tokens": 864224,
+   "total_tokens": 1544553
+  },
+  "by_site": {
+   "embed_query": {
+    "calls": 97,
+    "model": "text-embedding-3-large",
+    "prompt_tokens": 2680,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 0,
+    "total_tokens": 2680
+   },
+   "rerank": {
+    "calls": 93,
+    "model": "sarvam-105b",
+    "prompt_tokens": 746254,
+    "completion_tokens": 177831,
+    "reasoning_tokens": 175530,
+    "cached_prompt_tokens": 708448,
+    "total_tokens": 924085
+   },
+   "extraction": {
+    "calls": 92,
+    "model": "sarvam-105b",
+    "prompt_tokens": 203659,
+    "completion_tokens": 392550,
+    "reasoning_tokens": 385050,
+    "cached_prompt_tokens": 149440,
+    "total_tokens": 596209
+   },
+   "followup": {
+    "calls": 5,
+    "model": "sarvam-105b",
+    "prompt_tokens": 6947,
+    "completion_tokens": 14632,
+    "reasoning_tokens": 14112,
+    "cached_prompt_tokens": 6336,
+    "total_tokens": 21579
+   }
+  },
+  "extraction": {
+   "extraction_calls": 92,
+   "unavailable_calls": 0,
+   "unavailable_causes": {},
+   "all_none_answered": 44,
+   "all_none_rate_answered": 0.4783,
+   "by_slot_family": {
+    "date": {
+     "asked": 5,
+     "null": 4,
+     "null_rate": 0.8
+    },
+    "place": {
+     "asked": 248,
+     "null": 206,
+     "null_rate": 0.8306
+    },
+    "categorical": {
+     "asked": 340,
+     "null": 331,
+     "null_rate": 0.9735
+    },
+    "numeric": {
+     "asked": 27,
+     "null": 18,
+     "null_rate": 0.6667
+    },
+    "other": {
+     "asked": 1,
+     "null": 0,
+     "null_rate": 0.0
+    }
+   },
+   "reasoning_tokens_when_all_none": {
+    "n": 44,
+    "min": 851,
+    "max": 11537,
+    "median": 4862,
+    "mean": 5116.8
+   },
+   "reasoning_tokens_when_read": {
+    "n": 48,
+    "min": 1324,
+    "max": 9038,
+    "median": 2713,
+    "mean": 3331.5
+   }
+  }
+ }
+}

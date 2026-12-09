@@ -1,0 +1,103 @@
+{
+ "mode": "sgemma",
+ "model": "gemma4",
+ "questions": 3,
+ "verdicts": {
+  "hit": 3
+ },
+ "wall_s_median": 2.22,
+ "wall_s_p90": 2.22,
+ "wall_s_total": 9.2,
+ "chat_calls": 6,
+ "chat_call_s_median": 0.84,
+ "transport_errors": 0,
+ "empty_responses": 0,
+ "truncated": 0,
+ "fenced_replies_unwrapped": 0,
+ "providers": {
+  "Sarvam": 6
+ },
+ "openrouter_cost_usd": 0,
+ "sarvam_cost_inr": 1.062,
+ "usage": {
+  "totals": {
+   "calls": 23,
+   "prompt_tokens": 103351,
+   "completion_tokens": 487,
+   "reasoning_tokens": 0,
+   "cached_prompt_tokens": 0,
+   "total_tokens": 103838
+  },
+  "by_site": {
+   "embed_index": {
+    "calls": 14,
+    "model": "text-embedding-3-large",
+    "prompt_tokens": 74187,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 0,
+    "total_tokens": 74187
+   },
+   "embed_query": {
+    "calls": 3,
+    "model": "text-embedding-3-large",
+    "prompt_tokens": 80,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 0,
+    "total_tokens": 80
+   },
+   "rerank": {
+    "calls": 3,
+    "model": "gemma4",
+    "prompt_tokens": 22525,
+    "completion_tokens": 75,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 0,
+    "total_tokens": 22600
+   },
+   "extraction": {
+    "calls": 3,
+    "model": "gemma4",
+    "prompt_tokens": 6559,
+    "completion_tokens": 412,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 0,
+    "total_tokens": 6971
+   }
+  },
+  "extraction": {
+   "extraction_calls": 3,
+   "unavailable_calls": 0,
+   "unavailable_causes": {},
+   "all_none_answered": 2,
+   "all_none_rate_answered": 0.6667,
+   "by_slot_family": {
+    "place": {
+     "asked": 7,
+     "null": 6,
+     "null_rate": 0.8571
+    },
+    "categorical": {
+     "asked": 1,
+     "null": 1,
+     "null_rate": 1.0
+    }
+   },
+   "reasoning_tokens_when_all_none": {
+    "n": 2,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "mean": 0.0
+   },
+   "reasoning_tokens_when_read": {
+    "n": 1,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "mean": 0.0
+   }
+  }
+ }
+}

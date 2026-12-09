@@ -1,0 +1,95 @@
+{
+ "mode": "s105bthink",
+ "model": "sarvam-105b",
+ "questions": 10,
+ "verdicts": {
+  "hit": 10
+ },
+ "wall_s_median": 10.74,
+ "wall_s_p90": 11.6,
+ "wall_s_total": 107.1,
+ "chat_calls": 20,
+ "chat_call_s_median": 4.955,
+ "transport_errors": 0,
+ "empty_responses": 6,
+ "truncated": 6,
+ "fenced_replies_unwrapped": 0,
+ "providers": {
+  "Sarvam": 20
+ },
+ "openrouter_cost_usd": 0,
+ "sarvam_cost_inr": 1.244,
+ "usage": {
+  "totals": {
+   "calls": 30,
+   "prompt_tokens": 96864,
+   "completion_tokens": 46863,
+   "reasoning_tokens": 46448,
+   "cached_prompt_tokens": 91456,
+   "total_tokens": 143727
+  },
+  "by_site": {
+   "embed_query": {
+    "calls": 10,
+    "model": "text-embedding-3-large",
+    "prompt_tokens": 407,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 0,
+    "total_tokens": 407
+   },
+   "rerank": {
+    "calls": 10,
+    "model": "sarvam-105b",
+    "prompt_tokens": 74528,
+    "completion_tokens": 13464,
+    "reasoning_tokens": 13224,
+    "cached_prompt_tokens": 74080,
+    "total_tokens": 87992
+   },
+   "extraction": {
+    "calls": 10,
+    "model": "sarvam-105b",
+    "prompt_tokens": 21929,
+    "completion_tokens": 33399,
+    "reasoning_tokens": 33224,
+    "cached_prompt_tokens": 17376,
+    "total_tokens": 55328
+   }
+  },
+  "extraction": {
+   "extraction_calls": 10,
+   "unavailable_calls": 6,
+   "unavailable_causes": {
+    "truncated": 6
+   },
+   "all_none_answered": 0,
+   "all_none_rate_answered": 0.0,
+   "by_slot_family": {
+    "place": {
+     "asked": 23,
+     "null": 19,
+     "null_rate": 0.8261
+    },
+    "categorical": {
+     "asked": 6,
+     "null": 6,
+     "null_rate": 1.0
+    },
+    "other": {
+     "asked": 1,
+     "null": 0,
+     "null_rate": 0.0
+    }
+   },
+   "reasoning_tokens_when_all_none": null,
+   "reasoning_tokens_when_read": {
+    "n": 4,
+    "min": 1853,
+    "max": 2649,
+    "median": 2498,
+    "mean": 2307.5
+   }
+  }
+ }
+}

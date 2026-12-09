@@ -1,0 +1,91 @@
+{
+ "mode": "prism",
+ "model": "gemma4",
+ "questions": 10,
+ "verdicts": {
+  "hit": 10
+ },
+ "wall_s_median": 7.04,
+ "wall_s_p90": 14.85,
+ "wall_s_total": 88.1,
+ "chat_calls": 20,
+ "chat_call_s_median": 3.575,
+ "transport_errors": 0,
+ "empty_responses": 0,
+ "truncated": 0,
+ "fenced_replies_unwrapped": 0,
+ "providers": {
+  "Sarvam-Prism": 10,
+  "Sarvam": 10
+ },
+ "openrouter_cost_usd": 0,
+ "sarvam_cost_inr": 1.124,
+ "usage": {
+  "totals": {
+   "calls": 20,
+   "prompt_tokens": 22335,
+   "completion_tokens": 630,
+   "reasoning_tokens": 0,
+   "cached_prompt_tokens": 0,
+   "total_tokens": 22965
+  },
+  "by_site": {
+   "embed_query": {
+    "calls": 10,
+    "model": "text-embedding-3-large",
+    "prompt_tokens": 407,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 0,
+    "total_tokens": 407
+   },
+   "extraction": {
+    "calls": 10,
+    "model": "gemma4",
+    "prompt_tokens": 21928,
+    "completion_tokens": 630,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 0,
+    "total_tokens": 22558
+   }
+  },
+  "extraction": {
+   "extraction_calls": 10,
+   "unavailable_calls": 0,
+   "unavailable_causes": {},
+   "all_none_answered": 3,
+   "all_none_rate_answered": 0.3,
+   "by_slot_family": {
+    "place": {
+     "asked": 23,
+     "null": 16,
+     "null_rate": 0.6957
+    },
+    "categorical": {
+     "asked": 6,
+     "null": 6,
+     "null_rate": 1.0
+    },
+    "other": {
+     "asked": 1,
+     "null": 0,
+     "null_rate": 0.0
+    }
+   },
+   "reasoning_tokens_when_all_none": {
+    "n": 3,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "mean": 0.0
+   },
+   "reasoning_tokens_when_read": {
+    "n": 7,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "mean": 0.0
+   }
+  }
+ }
+}

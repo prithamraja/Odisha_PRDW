@@ -1,0 +1,118 @@
+{
+ "mode": "prism",
+ "model": "gemma4",
+ "questions": 100,
+ "verdicts": {
+  "clarify": 11,
+  "clarify_as_ratified": 1,
+  "hit": 85,
+  "wrong_template": 3
+ },
+ "wall_s_median": 9.16,
+ "wall_s_p90": 14.66,
+ "wall_s_total": 908.8,
+ "chat_calls": 190,
+ "chat_call_s_median": 4.06,
+ "transport_errors": 0,
+ "empty_responses": 0,
+ "truncated": 0,
+ "fenced_replies_unwrapped": 0,
+ "providers": {
+  "Sarvam-Prism": 93,
+  "Sarvam": 97
+ },
+ "openrouter_cost_usd": 0,
+ "sarvam_cost_inr": 11.123,
+ "workers": 10,
+ "run_wall_s": 99.2,
+ "provider_pin": null,
+ "quantization_pin": null,
+ "untagged_calls": 0,
+ "usage": {
+  "totals": {
+   "calls": 194,
+   "prompt_tokens": 213284,
+   "completion_tokens": 8677,
+   "reasoning_tokens": 0,
+   "cached_prompt_tokens": 1152,
+   "total_tokens": 221961
+  },
+  "by_site": {
+   "embed_query": {
+    "calls": 97,
+    "model": "text-embedding-3-large",
+    "prompt_tokens": 2680,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 0,
+    "total_tokens": 2680
+   },
+   "extraction": {
+    "calls": 92,
+    "model": "gemma4",
+    "prompt_tokens": 203682,
+    "completion_tokens": 8220,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 0,
+    "total_tokens": 211902
+   },
+   "followup": {
+    "calls": 5,
+    "model": "gemma4",
+    "prompt_tokens": 6922,
+    "completion_tokens": 457,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 1152,
+    "total_tokens": 7379
+   }
+  },
+  "extraction": {
+   "extraction_calls": 92,
+   "unavailable_calls": 0,
+   "unavailable_causes": {},
+   "all_none_answered": 42,
+   "all_none_rate_answered": 0.4565,
+   "by_slot_family": {
+    "date": {
+     "asked": 6,
+     "null": 6,
+     "null_rate": 1.0
+    },
+    "place": {
+     "asked": 250,
+     "null": 205,
+     "null_rate": 0.82
+    },
+    "categorical": {
+     "asked": 346,
+     "null": 335,
+     "null_rate": 0.9682
+    },
+    "numeric": {
+     "asked": 27,
+     "null": 17,
+     "null_rate": 0.6296
+    },
+    "other": {
+     "asked": 1,
+     "null": 0,
+     "null_rate": 0.0
+    }
+   },
+   "reasoning_tokens_when_all_none": {
+    "n": 42,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "mean": 0.0
+   },
+   "reasoning_tokens_when_read": {
+    "n": 50,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "mean": 0.0
+   }
+  }
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "mode": "sgemma",
+ "model": "gemma4",
+ "questions": 100,
+ "verdicts": {
+  "clarify": 10,
+  "clarify_as_ratified": 1,
+  "hit": 89
+ },
+ "wall_s_median": 2.835,
+ "wall_s_p90": 32.89,
+ "wall_s_total": 1024.9,
+ "chat_calls": 189,
+ "chat_call_s_median": 0.86,
+ "transport_errors": 51,
+ "empty_responses": 0,
+ "truncated": 0,
+ "fenced_replies_unwrapped": 0,
+ "providers": {
+  "Sarvam": 189
+ },
+ "openrouter_cost_usd": 0,
+ "sarvam_cost_inr": 32.9,
+ "workers": 10,
+ "run_wall_s": 116.7,
+ "provider_pin": null,
+ "quantization_pin": null,
+ "untagged_calls": 0,
+ "usage": {
+  "totals": {
+   "calls": 286,
+   "prompt_tokens": 956835,
+   "completion_tokens": 10926,
+   "reasoning_tokens": 0,
+   "cached_prompt_tokens": 59136,
+   "total_tokens": 967761
+  },
+  "by_site": {
+   "embed_query": {
+    "calls": 97,
+    "model": "text-embedding-3-large",
+    "prompt_tokens": 2680,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 0,
+    "total_tokens": 2680
+   },
+   "rerank": {
+    "calls": 93,
+    "model": "gemma4",
+    "prompt_tokens": 745879,
+    "completion_tokens": 2361,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 59136,
+    "total_tokens": 748240
+   },
+   "extraction": {
+    "calls": 91,
+    "model": "gemma4",
+    "prompt_tokens": 201354,
+    "completion_tokens": 8195,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 0,
+    "total_tokens": 209549
+   },
+   "followup": {
+    "calls": 5,
+    "model": "gemma4",
+    "prompt_tokens": 6922,
+    "completion_tokens": 370,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 0,
+    "total_tokens": 7292
+   }
+  },
+  "extraction": {
+   "extraction_calls": 94,
+   "unavailable_calls": 3,
+   "unavailable_causes": {
+    "rate_limit": 3
+   },
+   "all_none_answered": 42,
+   "all_none_rate_answered": 0.4615,
+   "by_slot_family": {
+    "date": {
+     "asked": 5,
+     "null": 5,
+     "null_rate": 1.0
+    },
+    "place": {
+     "asked": 259,
+     "null": 215,
+     "null_rate": 0.8301
+    },
+    "categorical": {
+     "asked": 334,
+     "null": 324,
+     "null_rate": 0.9701
+    },
+    "numeric": {
+     "asked": 31,
+     "null": 21,
+     "null_rate": 0.6774
+    },
+    "other": {
+     "asked": 1,
+     "null": 0,
+     "null_rate": 0.0
+    }
+   },
+   "reasoning_tokens_when_all_none": {
+    "n": 42,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "mean": 0.0
+   },
+   "reasoning_tokens_when_read": {
+    "n": 49,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "mean": 0.0
+   }
+  }
+ }
+}

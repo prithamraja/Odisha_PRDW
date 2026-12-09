@@ -1,0 +1,132 @@
+{
+ "mode": "s105b",
+ "model": "sarvam-105b",
+ "questions": 100,
+ "verdicts": {
+  "clarify": 18,
+  "clarify_as_ratified": 1,
+  "clarify_gold_offered": 23,
+  "declined_generically": 2,
+  "hit": 47,
+  "partial": 2,
+  "wrong_entities": 1,
+  "wrong_template": 6
+ },
+ "wall_s_median": 2.245,
+ "wall_s_p90": 30.79,
+ "wall_s_total": 896.2,
+ "chat_calls": 196,
+ "chat_call_s_median": 0.51,
+ "transport_errors": 48,
+ "empty_responses": 0,
+ "truncated": 0,
+ "fenced_replies_unwrapped": 0,
+ "providers": {
+  "Sarvam": 196
+ },
+ "openrouter_cost_usd": 0,
+ "sarvam_cost_inr": 8.538,
+ "workers": 10,
+ "run_wall_s": 103.1,
+ "provider_pin": null,
+ "quantization_pin": null,
+ "untagged_calls": 0,
+ "usage": {
+  "totals": {
+   "calls": 293,
+   "prompt_tokens": 957584,
+   "completion_tokens": 11410,
+   "reasoning_tokens": 0,
+   "cached_prompt_tokens": 132960,
+   "total_tokens": 968994
+  },
+  "by_site": {
+   "embed_query": {
+    "calls": 97,
+    "model": "text-embedding-3-large",
+    "prompt_tokens": 2679,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 0,
+    "total_tokens": 2679
+   },
+   "rerank": {
+    "calls": 90,
+    "model": "sarvam-105b",
+    "prompt_tokens": 722768,
+    "completion_tokens": 2870,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 122496,
+    "total_tokens": 725638
+   },
+   "extraction": {
+    "calls": 103,
+    "model": "sarvam-105b",
+    "prompt_tokens": 227996,
+    "completion_tokens": 8375,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 8032,
+    "total_tokens": 236371
+   },
+   "followup": {
+    "calls": 3,
+    "model": "sarvam-105b",
+    "prompt_tokens": 4141,
+    "completion_tokens": 165,
+    "reasoning_tokens": 0,
+    "cached_prompt_tokens": 2432,
+    "total_tokens": 4306
+   }
+  },
+  "extraction": {
+   "extraction_calls": 105,
+   "unavailable_calls": 2,
+   "unavailable_causes": {
+    "rate_limit": 2
+   },
+   "all_none_answered": 87,
+   "all_none_rate_answered": 0.8447,
+   "by_slot_family": {
+    "date": {
+     "asked": 6,
+     "null": 6,
+     "null_rate": 1.0
+    },
+    "place": {
+     "asked": 296,
+     "null": 279,
+     "null_rate": 0.9426
+    },
+    "categorical": {
+     "asked": 357,
+     "null": 354,
+     "null_rate": 0.9916
+    },
+    "numeric": {
+     "asked": 55,
+     "null": 53,
+     "null_rate": 0.9636
+    },
+    "other": {
+     "asked": 2,
+     "null": 2,
+     "null_rate": 1.0
+    }
+   },
+   "reasoning_tokens_when_all_none": {
+    "n": 87,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "mean": 0.0
+   },
+   "reasoning_tokens_when_read": {
+    "n": 16,
+    "min": 0,
+    "max": 0,
+    "median": 0,
+    "mean": 0.0
+   }
+  }
+ }
+}
