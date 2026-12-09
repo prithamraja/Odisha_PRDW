@@ -1,8 +1,9 @@
 // TRIAL (2026-11-26): AppHeader for pages/DiscoverFirst.tsx — Discover first,
 // then Report (the question box and insight report), then Ask.
-import { Landmark } from "lucide-react";
+import { CircleHelp, Landmark } from "lucide-react";
 
-export type ModeV2 = "discover" | "report" | "ask";
+// "guide" is the How to use page: opened from its own link, not a tab.
+export type ModeV2 = "discover" | "report" | "ask" | "guide";
 type Mode = ModeV2;
 
 interface AppHeaderV2Props {
@@ -41,9 +42,23 @@ export function AppHeaderV2({ activeView, onViewChange }: AppHeaderV2Props) {
 
       {/* Segmented nav — on the right: with three tabs, a centred bar runs
           into the department name on a laptop-width screen. */}
+      <button
+        type="button"
+        onClick={() => onViewChange("guide")}
+        aria-current={activeView === "guide" ? "page" : undefined}
+        className={`ml-auto mr-4 inline-flex items-center gap-1.5 text-sm transition-colors ${
+          activeView === "guide"
+            ? "text-ink font-medium"
+            : "text-muted-design hover:text-ink"
+        }`}
+      >
+        <CircleHelp size={15} />
+        How to use
+      </button>
+
       <nav
         role="tablist"
-        className="ml-auto flex items-center gap-0.5 bg-ivory border border-line rounded-lg p-1"
+        className="flex items-center gap-0.5 bg-ivory border border-line rounded-lg p-1"
       >
         {navItems.map((item) => {
           const active = activeView === item.id;

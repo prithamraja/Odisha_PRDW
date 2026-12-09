@@ -1,8 +1,9 @@
 /**
  * TRIAL (2026-11-26), served at /v2: the same app with three tabs — Discover
- * (the findings; the landing page), Report (the question box, the insight
- * report and an Ask chat under it) and Ask. Built from pages/Index.tsx -- the
- * Ask logic is unchanged, now in hooks/use-ask-chat.ts.
+ * (the findings; the landing page), Research (the question box, the insight
+ * report and an Ask chat under it; view id "report") and Ask — plus a How to
+ * use page (view id "guide") opened from the header. Built from
+ * pages/Index.tsx -- the Ask logic is unchanged, now in hooks/use-ask-chat.ts.
  * pages/Index.tsx at / is untouched.
  */
 import { useState } from "react";
@@ -10,6 +11,7 @@ import { ChatArea } from "@/components/chat/ChatArea";
 import { AppHeaderV2, type ModeV2 } from "@/components/layout/AppHeaderV2";
 import { DiscoverLanding } from "@/components/insights/DiscoverLanding";
 import { DiscoverReportPage } from "@/components/insights/DiscoverReportPage";
+import { HowToGuide } from "@/components/guide/HowToGuide";
 import { useAskChat } from "@/hooks/use-ask-chat";
 
 type ActiveView = ModeV2;
@@ -52,6 +54,7 @@ const DiscoverFirst = () => {
           <div className={activeView === "report" ? "flex-1 min-h-0 flex flex-col" : "hidden"}>
             <DiscoverReportPage />
           </div>
+          {activeView === "guide" && <HowToGuide onOpen={setActiveView} />}
         </div>
       </main>
     </div>
