@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Odisha PR&amp;DW works</title>
+<meta name="claude:search" content="A page of diagrams showing how a panchayat data question-answering system works. An overview map shows the records, a batch step that finds patterns ahead of time, two live answering services and the three tabs of the web page. Three detailed flowcharts follow, one per part. Clicking any box opens a panel listing the code files behind it, with a button to copy the paths. It reads like an architecture overview or system map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact, plain English for a non-technical reader.
+   IDEA: a journal article's lead figure: one map of the system, then numbered notes.
+   PICTURE: a hand-drawn flow: records, the ahead-of-time pass, two live services, the web page.
+   COLOUR and TYPE: white and ink, ultramarine only where an AI model does work; Spectral titles, Inter text.
+   LAYOUT: one reading column, the figure breaks out wide, three step lists in columns below. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e8ee);--mute:light-dark(#5d6170,#9a9db0);--line:light-dark(#d9dbe2,#2a2d40);--lane:light-dark(#f3f4f7,#151726);--box:light-dark(#ffffff,#0f1120);--acc:light-dark(#1d2bd8,#7f8bff);--accink:light-dark(#ffffff,#0d0e18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:500;text-wrap:balance;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);max-width:20ch}
+h2{font-size:26px;margin-bottom:14px}
+.lede{max-width:68ch;margin:16px 0 0;font-size:17px}
+.lede b{font-weight:600}
+figure{margin:28px 0 0}
+.scroll{overflow-x:auto}
+.map{display:block;width:100%;min-width:880px;height:auto;color:var(--ink)}
+.map .lane{fill:var(--lane)}
+.map .bx{fill:var(--box);stroke:currentColor;stroke-width:1.2}
+.map .web{fill:none;stroke:var(--mute);stroke-width:1.2;stroke-dasharray:4 4}
+.map .t{font:600 13px Inter,sans-serif;fill:currentColor}
+.map .s{font:400 11.5px Inter,sans-serif;fill:var(--mute)}
+.map .ln{font:500 12px Inter,sans-serif;fill:var(--mute)}
+.map .al{font:500 11px Inter,sans-serif;fill:var(--mute)}
+.map .ar{fill:none;stroke:currentColor;stroke-width:1.3}
+.map .ai{fill:var(--acc)}
+.map .ait{font:600 10px Inter,sans-serif;fill:var(--accink)}
+.map.tall{min-width:820px}
+.map .st{fill:var(--lane);stroke:var(--mute);stroke-width:1.1;stroke-dasharray:4 3}
+.map .rp{fill:var(--box);stroke:currentColor;stroke-width:1.8}
+.map .t2{font:500 12.5px Inter,sans-serif;fill:currentColor}
+.map .sep{stroke:var(--line);stroke-width:1}
+.toc{display:flex;gap:10px;margin-top:28px;padding-bottom:4px}
+.toc a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:22px;padding:10px 16px;font-size:15px;font-weight:500}
+.toc a:hover,.toc a:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
+.detail{border-top:1px solid var(--line)}
+h2.big{font-size:clamp(28px,3.4vw,38px);margin-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;color:var(--mute);font-size:14px;margin:18px 0 0}
+.k{display:inline-block;width:22px;height:14px;margin-right:6px;vertical-align:-2px;border:1.2px solid var(--ink);border-radius:3px;background:var(--box)}
+.k-reply{border-width:2px;border-radius:8px}
+.k-store{border:1.2px dashed var(--mute);background:var(--lane)}
+.files{margin-top:24px;max-width:960px}
+.files td:first-child{white-space:nowrap;padding-right:18px;font-weight:500}
+p.when{color:var(--mute);font-size:15px;max-width:80ch;margin-top:12px}
+.map .hit{fill:transparent;stroke:transparent;stroke-width:3;cursor:pointer;pointer-events:all}
+.map .hit:hover{stroke:var(--acc);stroke-opacity:.45}
+.map .hit.on,.map .hit:focus-visible{stroke:var(--acc);stroke-opacity:1;outline:none}
+.fp{position:fixed;right:20px;bottom:20px;z-index:10;width:min(440px,calc(100vw - 32px));max-height:min(72vh,620px);overflow:auto;background:var(--box);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px rgba(10,12,30,.22);padding:18px 20px 20px}
+.fp[hidden]{display:none}
+.fp-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.fp-k{margin:0;color:var(--mute);font-size:13px}
+.fp h3{margin:2px 0 0;font:600 18px/1.3 Inter,sans-serif}
+.fp button{font:500 15px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+.fp button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#fp-x{min-width:44px;padding:0;font-size:22px;line-height:1}
+#fp-d{margin:10px 0 0;font-size:15px;color:var(--mute)}
+#fp-l{list-style:none;margin:12px 0 14px;padding:0}
+#fp-l li{padding:9px 0;border-top:1px solid var(--line)}
+#fp-l code{display:block;font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+#fp-l span{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.fp-n{margin:10px 0 0;font-size:13px;color:var(--mute)}
+@media(max-width:600px){.fp{right:8px;left:8px;bottom:8px;width:auto;max-height:60vh}}
+figcaption{color:var(--mute);font-size:14px;margin-top:12px;max-width:80ch}
+.phone{display:none}
+@media(max-width:900px){.phone{display:inline}}
+.key{display:inline-block;background:var(--acc);color:var(--accink);font-size:11px;font-weight:600;border-radius:8px;padding:0 7px;line-height:16px;vertical-align:1px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;border-top:1px solid var(--line);padding-top:32px}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col p.when{color:var(--mute);margin:-6px 0 14px;font-size:15px}
+ol{list-style:none;margin:0;padding:0;counter-reset:s}
+ol li{counter-increment:s;position:relative;padding:0 0 14px 34px}
+ol li::before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-size:12px;font-weight:600;display:grid;place-items:center;color:var(--mute)}
+li .f{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.ai-step::before{background:var(--acc);color:var(--accink)!important;border-color:var(--acc)!important}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;border-top:1px solid var(--line);padding-top:32px}
+@media(max-width:800px){.notes{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+td code,li code{font-size:13px;color:var(--mute)}
+ul.plain{margin:0;padding-left:18px}
+ul.plain li{margin-bottom:6px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band wrap" id="overview">
+<h1>Panchayat records in, plain answers out</h1>
+<p class="lede">The system turns Gram Panchayat records into answers an officer can read. It has <b>one batch step, Discover</b>, that runs only when the data changes and finds patterns ahead of time. It has <b>two live services</b> that answer questions: <b>Ask</b> for figures and lists, and <b>DiscoverChat</b> for patterns. And it has <b>one web page</b> with three tabs. Wherever an AI model is used <span class="key">AI</span>, plain code checks its work or limits what it may do. <b>Click any box</b> in a diagram to see the files behind it.</p>
+
+<figure>
+<div class="scroll">
+<svg class="map" viewBox="0 0 1160 600" role="img" aria-label="Records feed the Discover batch step that finds and stores patterns, and a database. The DiscoverChat service searches the stored patterns; the Ask service runs ready-made queries on the database. The web page has three tabs: Discover shows stored findings, Research talks to the DiscoverChat service, Ask talks to the Ask service.">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+</defs>
+
+<!-- lanes -->
+<rect class="lane" x="190" y="16" width="610" height="250" rx="10"/>
+<text class="ln" x="206" y="44">Discover: prepared ahead, runs only when the data changes</text>
+<rect class="lane" x="190" y="290" width="610" height="294" rx="10"/>
+<text class="ln" x="206" y="316">Live: answers each question as it is asked</text>
+
+<!-- records -->
+<rect data-k="records" class="bx" x="16" y="180" width="150" height="200" rx="8"/>
+<text class="t" x="30" y="208">Panchayat records</text>
+<text class="s" x="30" y="232">20 tables: plans,</text>
+<text class="s" x="30" y="250">works, approvals,</text>
+<text class="s" x="30" y="268">spending, funds,</text>
+<text class="s" x="30" y="286">vouchers, GP profiles</text>
+<text class="s" x="30" y="316">Sample in Data/</text>
+<text class="s" x="30" y="334">(20 GPs)</text>
+
+<!-- batch steps -->
+<path class="ar" d="M166 220H180V102H204" marker-end="url(#ah)"/>
+<rect data-k="tables" class="bx" x="206" y="70" width="134" height="64" rx="8"/>
+<text class="t" x="220" y="97">Flat tables</text>
+<text class="s" x="220" y="117">joins the records</text>
+<path class="ar" d="M340 102H352" marker-end="url(#ah)"/>
+<rect data-k="patterns" class="bx" x="354" y="70" width="134" height="64" rx="8"/>
+<text class="t" x="368" y="97">Pattern search</text>
+<text class="s" x="368" y="117">tests every slice</text>
+<path class="ar" d="M488 102H500" marker-end="url(#ah)"/>
+<rect data-k="rank" class="bx" x="502" y="70" width="134" height="64" rx="8"/>
+<text class="t" x="516" y="97">Rank</text>
+<text class="s" x="516" y="117">keeps the strongest</text>
+<path class="ar" d="M636 102H648" marker-end="url(#ah)"/>
+<rect data-k="prose" class="bx" x="650" y="70" width="134" height="64" rx="8"/>
+<text class="t" x="664" y="97">Plain sentences</text>
+<text class="s" x="664" y="117">written, then checked</text>
+<rect class="ai" x="752" y="62" width="26" height="16" rx="8"/><text class="ait" x="765" y="74" text-anchor="middle">AI</text>
+
+<path class="ar" d="M717 134V178" marker-end="url(#ah)"/>
+<rect data-k="pack" class="bx" x="354" y="180" width="410" height="66" rx="8"/>
+<text class="t" x="368" y="206">Stored findings pack</text>
+<text class="s" x="368" y="228">top findings · search index · breakdowns · place profile sheets</text>
+
+<!-- live services -->
+<path class="ar" d="M640 246V328" marker-end="url(#ah)"/>
+<text class="al" x="650" y="302">searched</text>
+
+<rect data-k="dchat" class="bx" x="420" y="330" width="350" height="104" rx="8"/>
+<text class="t" x="436" y="358">DiscoverChat service</text>
+<text class="s" x="436" y="382">Finds patterns already mined and</text>
+<text class="s" x="436" y="400">writes a short report about them.</text>
+<text class="s" x="436" y="418">Code checks every number in it.</text>
+<rect class="ai" x="736" y="340" width="26" height="16" rx="8"/><text class="ait" x="749" y="352" text-anchor="middle">AI</text>
+
+<path class="ar" d="M500 434V464" marker-end="url(#ah)"/>
+<text class="al" x="510" y="454">number questions are sent to Ask</text>
+
+<rect data-k="ask" class="bx" x="420" y="466" width="350" height="104" rx="8"/>
+<text class="t" x="436" y="494">Ask service</text>
+<text class="s" x="436" y="518">Answers figures, counts and lists.</text>
+<text class="s" x="436" y="536">Picks a ready-made question, then</text>
+<text class="s" x="436" y="554">code runs its stored query.</text>
+<rect class="ai" x="736" y="476" width="26" height="16" rx="8"/><text class="ait" x="749" y="488" text-anchor="middle">AI</text>
+
+<rect data-k="names" class="bx" x="210" y="348" width="150" height="68" rx="8"/>
+<text class="t" x="224" y="374">Place-name list</text>
+<text class="s" x="224" y="396">Ask's, shared</text>
+<path class="ar" d="M360 382H418" marker-end="url(#ah)"/>
+<text class="al" x="389" y="374" text-anchor="middle">reads</text>
+
+<path class="ar" d="M91 380V518H208" marker-end="url(#ah)"/>
+<text class="al" x="99" y="452">copied into</text>
+<rect data-k="db" class="bx" x="210" y="484" width="150" height="68" rx="8"/>
+<text class="t" x="224" y="510">Records database</text>
+<text class="s" x="224" y="532">same tables</text>
+<path class="ar" d="M418 518H360" marker-end="url(#ah)"/>
+<text class="al" x="389" y="510" text-anchor="middle">queries</text>
+
+<!-- web page -->
+<rect data-k="web" class="web" x="840" y="16" width="180" height="568" rx="10"/>
+<text class="t" x="930" y="48" text-anchor="middle">Web page</text>
+<text class="s" x="930" y="66" text-anchor="middle">/v2 · three tabs</text>
+
+<rect data-k="dtab" class="bx" x="852" y="178" width="156" height="70" rx="8"/>
+<text class="t" x="866" y="205">Discover tab</text>
+<text class="s" x="866" y="226">top findings to browse</text>
+<path class="ar" d="M764 213H850" marker-end="url(#ah)"/>
+<text class="al" x="802" y="205" text-anchor="middle">copied in</text>
+
+<rect data-k="rtab" class="bx" x="852" y="347" width="156" height="70" rx="8"/>
+<text class="t" x="866" y="374">Research tab</text>
+<text class="s" x="866" y="395">ask about patterns</text>
+<path class="ar" d="M772 382H850" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text class="al" x="811" y="374" text-anchor="middle">question</text>
+<text class="al" x="811" y="398" text-anchor="middle">report</text>
+
+<rect data-k="atab" class="bx" x="852" y="483" width="156" height="70" rx="8"/>
+<text class="t" x="866" y="510">Ask tab</text>
+<text class="s" x="866" y="531">ask for figures</text>
+<path class="ar" d="M772 518H850" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text class="al" x="811" y="510" text-anchor="middle">question</text>
+<text class="al" x="811" y="534" text-anchor="middle">table</text>
+
+<!-- officer -->
+<path class="ar" d="M1022 300H1070" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<circle cx="1108" cy="268" r="14" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<path d="M1082 326c0-20 12-34 26-34s26 14 26 34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text class="t" x="1108" y="352" text-anchor="middle">Officer</text>
+<text class="s" x="1108" y="370" text-anchor="middle">reads and asks</text>
+</svg>
+</div>
+<figcaption>Click a box to see its files. Data moves left to right. The top band runs once each time the records change. The bottom band runs for every question. The Discover tab needs no live service: a copy of the top findings is built into the page. <span class="phone">On a phone, scroll the drawing sideways.</span></figcaption>
+</figure>
+<nav class="scroll toc" aria-label="Sections"><a href="#ask">Ask, step by step</a><a href="#discover">Discover, step by step</a><a href="#discoverchat">DiscoverChat, step by step</a><a href="#where">Where each part runs</a></nav>
+</header>
+
+<section class="band wrap detail" id="ask">
+<h2 class="big">Ask, step by step</h2>
+<p class="lede">Ask answers figures, counts and lists. It never makes up a database query: it matches the question to one of 358 ready-made questions, fills in the blanks, and runs that question's stored query. Each step can stop early and reply, shown on the right.</p>
+<p class="legend"><span class="k k-step"></span>a step <span class="k k-reply"></span>a reply to the officer <span class="k k-store"></span>stored data <span class="key">AI</span> an AI model does this step</p>
+<figure>
+<div class="scroll">
+<svg class="map tall" viewBox="0 0 960 1032" role="img" aria-label="Ask's path for one question: check for a waiting reply, check for a follow-up, tidy the wording, search the catalogue, check how close the match is, let an AI pick the question, check its kind, fill in place and year, run the stored query, reply. Each step can stop early with a reply.">
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+
+<rect data-k="a-q" class="bx" x="24" y="16" width="400" height="56" rx="8"/>
+<text class="t" x="40" y="40">Officer's question</text>
+<text class="s" x="40" y="60">typed on the Ask tab, or a button tapped; with the year range</text>
+<rect data-k="a-mem" class="st" x="500" y="16" width="436" height="56" rx="8"/>
+<text class="t" x="516" y="40">Session memory</text>
+<text class="s" x="516" y="60">the table on screen, and any question we are waiting on</text>
+<path class="ar" d="M498 44H426" marker-end="url(#ah2)"/><text class="al" x="462" y="36" text-anchor="middle">reads</text>
+
+<path class="ar" d="M224 72V104" marker-end="url(#ah2)"/>
+<rect data-k="a-1" class="bx" x="24" y="106" width="400" height="60" rx="8"/>
+<text class="t" x="40" y="131">1  Is this a reply to our last question?</text>
+<text class="s" x="40" y="151">e.g. we had asked "For which district?"</text>
+<rect data-k="a-1r" class="rp" x="500" y="106" width="436" height="60" rx="20"/>
+<text class="t" x="520" y="131">Fill the gap and finish that question</text>
+<text class="s" x="520" y="151">goes straight to step 9</text>
+<path class="ar" d="M424 136H498" marker-end="url(#ah2)"/><text class="al" x="462" y="128" text-anchor="middle">yes</text>
+
+<path class="ar" d="M224 166V198" marker-end="url(#ah2)"/><text class="al" x="232" y="187">no</text>
+<rect data-k="a-2" class="bx" x="24" y="200" width="400" height="60" rx="8"/>
+<text class="t" x="40" y="225">2  Is it a follow-up to the table on screen?</text>
+<text class="s" x="40" y="245">an AI model decides</text>
+<rect class="ai" x="390" y="208" width="26" height="16" rx="8"/><text class="ait" x="403" y="220" text-anchor="middle">AI</text>
+<rect data-k="a-2edit" class="rp" x="500" y="190" width="436" height="40" rx="20"/>
+<text class="t2" x="520" y="215">Change a value ("only 2023") → re-run the same question</text>
+<rect data-k="a-2op" class="rp" x="500" y="238" width="436" height="40" rx="20"/>
+<text class="t2" x="520" y="263">Work on the table (sum, sort, top 5, share) → code works it out</text>
+<path class="ar" d="M424 214H498" marker-end="url(#ah2)"/><text class="al" x="462" y="206" text-anchor="middle">edit</text>
+<path class="ar" d="M424 250L440 250L440 258H498" marker-end="url(#ah2)"/><text class="al" x="470" y="275" text-anchor="middle">on table</text>
+
+<path class="ar" d="M224 260V298" marker-end="url(#ah2)"/><text class="al" x="232" y="284">new question</text>
+<rect data-k="a-3" class="bx" x="24" y="300" width="400" height="56" rx="8"/>
+<text class="t" x="40" y="324">3  Tidy the wording for search</text>
+<text class="s" x="40" y="344">short forms like GPDP, SBM and IHHL spelled out</text>
+
+<path class="ar" d="M224 356V388" marker-end="url(#ah2)"/>
+<rect data-k="a-4" class="bx" x="24" y="390" width="400" height="56" rx="8"/>
+<text class="t" x="40" y="414">4  Search the question catalogue</text>
+<text class="s" x="40" y="434">finds the closest questions by meaning, each with a score</text>
+<rect data-k="a-cat" class="st" x="500" y="378" width="436" height="86" rx="8"/>
+<text class="t" x="516" y="402">Question catalogue</text>
+<text class="s" x="516" y="420">358 ready-made questions, each with a stored query</text>
+<text class="s" x="516" y="436">15 questions the data can't answer, each with the reason</text>
+<text class="s" x="516" y="452">ready-made dashboards: built, but switched off</text>
+<path class="ar" d="M424 418H498" marker-end="url(#ah2)"/><text class="al" x="462" y="410" text-anchor="middle">searches</text>
+
+<path class="ar" d="M224 446V478" marker-end="url(#ah2)"/>
+<rect data-k="a-5" class="bx" x="24" y="480" width="400" height="56" rx="8"/>
+<text class="t" x="40" y="504">5  How close is the best match?</text>
+<text class="s" x="40" y="524">sorted into three zones by score</text>
+<rect data-k="a-5far" class="rp" x="500" y="470" width="436" height="36" rx="18"/>
+<text class="t2" x="520" y="493">Too far: "no match", with suggestions</text>
+<rect data-k="a-5unclear" class="rp" x="500" y="512" width="436" height="36" rx="18"/>
+<text class="t2" x="520" y="535">Several close: "Which of these did you mean?" buttons</text>
+<path class="ar" d="M424 496L440 496L440 488H498" marker-end="url(#ah2)"/><text class="al" x="470" y="480" text-anchor="middle">too far</text>
+<path class="ar" d="M424 522L440 522L440 530H498" marker-end="url(#ah2)"/><text class="al" x="470" y="558" text-anchor="middle">unclear</text>
+
+<path class="ar" d="M224 536V568" marker-end="url(#ah2)"/><text class="al" x="232" y="557">clear</text>
+<rect data-k="a-6" class="bx" x="24" y="570" width="400" height="56" rx="8"/>
+<text class="t" x="40" y="594">6  AI picks the one question that fits</text>
+<text class="s" x="40" y="614">from the closest few; it may pick a "can't answer" entry</text>
+<rect class="ai" x="390" y="578" width="26" height="16" rx="8"/><text class="ait" x="403" y="590" text-anchor="middle">AI</text>
+<rect data-k="a-6none" class="rp" x="500" y="572" width="436" height="52" rx="20"/>
+<text class="t2" x="520" y="603">None fits: the near misses are offered as buttons</text>
+<path class="ar" d="M424 598H498" marker-end="url(#ah2)"/><text class="al" x="462" y="590" text-anchor="middle">none</text>
+
+<path class="ar" d="M224 626V658" marker-end="url(#ah2)"/>
+<rect data-k="a-7" class="bx" x="24" y="660" width="400" height="56" rx="8"/>
+<text class="t" x="40" y="684">7  What kind of entry is it?</text>
+<text class="s" x="40" y="704">a ready-made question, or a known gap in the data</text>
+<rect data-k="a-7gap" class="rp" x="500" y="662" width="436" height="52" rx="20"/>
+<text class="t2" x="520" y="693">Known gap: says why the data can't answer it</text>
+<path class="ar" d="M424 688H498" marker-end="url(#ah2)"/><text class="al" x="462" y="680" text-anchor="middle">gap</text>
+
+<path class="ar" d="M224 716V748" marker-end="url(#ah2)"/><text class="al" x="232" y="737">question</text>
+<rect data-k="a-8" class="bx" x="24" y="750" width="400" height="70" rx="8"/>
+<text class="t" x="40" y="774">8  Fill in the place, year, scheme or number</text>
+<text class="s" x="40" y="794">AI reads them; code checks each one against the real</text>
+<text class="s" x="40" y="810">list and turns place names into official codes</text>
+<rect class="ai" x="390" y="758" width="26" height="16" rx="8"/><text class="ait" x="403" y="770" text-anchor="middle">AI</text>
+<rect data-k="a-8miss" class="rp" x="500" y="744" width="436" height="36" rx="18"/>
+<text class="t2" x="520" y="767">Missing: asks "For which district?" and remembers</text>
+<rect data-k="a-8two" class="rp" x="500" y="788" width="436" height="36" rx="18"/>
+<text class="t2" x="520" y="811">Two places share a name: buttons to choose</text>
+<path class="ar" d="M424 772L440 772L440 762H498" marker-end="url(#ah2)"/><text class="al" x="470" y="754" text-anchor="middle">missing</text>
+<path class="ar" d="M424 798L440 798L440 806H498" marker-end="url(#ah2)"/><text class="al" x="470" y="836" text-anchor="middle">unclear</text>
+
+<path class="ar" d="M224 820V852" marker-end="url(#ah2)"/><text class="al" x="232" y="841">all filled</text>
+<rect data-k="a-9" class="bx" x="24" y="854" width="400" height="56" rx="8"/>
+<text class="t" x="40" y="878">9  Run the stored query</text>
+<text class="s" x="40" y="898">values plugged in; the AI never writes the query</text>
+<rect data-k="a-db" class="st" x="500" y="854" width="436" height="56" rx="8"/>
+<text class="t" x="516" y="878">Records database</text>
+<text class="s" x="516" y="898">a DuckDB file shipped with Ask (Supabase also supported)</text>
+<path class="ar" d="M424 882H498" marker-end="url(#ah2)"/><text class="al" x="462" y="874" text-anchor="middle">runs on</text>
+
+<path class="ar" d="M224 910V942" marker-end="url(#ah2)"/>
+<rect data-k="a-reply" class="rp" x="24" y="944" width="400" height="74" rx="22"/>
+<text class="t" x="44" y="968">Reply</text>
+<text class="s" x="44" y="988">the table or figure, and a line saying what was looked up</text>
+<text class="s" x="44" y="1004">buttons for likely next questions; saved to session memory</text>
+</svg>
+</div>
+<figcaption>Click a box to see its files. Steps 1 and 2 only matter inside a conversation. A brand-new question starts at step 3.</figcaption>
+</figure>
+<table class="stack files">
+<thead><tr><th>Step</th><th>What to read</th></tr></thead>
+<tbody>
+<tr><td>Start, and the reply</td><td><code>Ask/main.py</code> (endpoint /query), <code>context_store.py</code>, <code>echo.py</code>, <code>suggestions.py</code></td></tr>
+<tr><td>1 Waiting reply</td><td><code>pending_resolver.py</code>, <code>threshold_reply.py</code></td></tr>
+<tr><td>2 Follow-up</td><td><code>followup_classifier.py</code>, <code>operations.py</code> (18 table operations), <code>fragment_reroute.py</code></td></tr>
+<tr><td>3–7 Matching</td><td><code>preprocessor.py</code>, <code>vector_retriever.py</code>, <code>zones.py</code>, <code>reranker.py</code>, <code>template_catalog.py</code>, <code>unanswerable_catalog.py</code>, <code>dashboard_catalog.py</code></td></tr>
+<tr><td>8 Filling blanks</td><td><code>entity_extractor.py</code>, <code>entity_validator.py</code>, <code>subject_reader.py</code>, <code>year_ask.py</code></td></tr>
+<tr><td>9 Running</td><td><code>router.py</code> (function _route_vector), <code>db_factory.py</code>, <code>Ask/data/panchayat_1.duckdb</code></td></tr>
+</tbody>
+</table>
+<p class="when">All files are in <code>Ask/query_router</code> unless shown otherwise. The AI model for steps 2, 6 and 8 is gpt-5.4-mini.</p>
+</section>
+
+<section class="band wrap detail" id="discover">
+<h2 class="big">Discover, step by step</h2>
+<p class="lede">Discover is the batch step that finds patterns before anyone asks. It runs on a laptop when the data changes. It writes the top findings for the Discover tab and three more packs that the Research tab searches. Apart from turning the top findings into plain sentences, everything here is plain code.</p>
+<figure>
+<div class="scroll">
+<svg class="map" viewBox="0 0 1170 620" role="img" aria-label="Discover's batch step: records are cleaned and joined into four flat tables, every slice is tested for patterns, findings are ranked within and across tables, and the top findings become plain sentences for the Discover tab. The flat tables and findings also produce place profile sheets, breakdowns and a search index, all read by DiscoverChat.">
+<defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect class="lane" x="16" y="16" width="1140" height="294" rx="10"/>
+<text class="ln" x="32" y="38">Finding patterns</text>
+<rect class="lane" x="16" y="330" width="1140" height="274" rx="10"/>
+<text class="ln" x="32" y="352">What it leaves behind</text>
+
+<rect data-k="d-rec" class="bx" x="24" y="120" width="110" height="100" rx="8"/>
+<text class="t" x="38" y="146">Records</text>
+<text class="s" x="38" y="168">20 tables</text>
+<text class="s" x="38" y="186">in Data/</text>
+<path class="ar" d="M134 170H152" marker-end="url(#ah3)"/>
+
+<rect data-k="d-clean" class="bx" x="154" y="120" width="120" height="100" rx="8"/>
+<text class="t" x="168" y="146">Clean, join</text>
+<text class="s" x="168" y="168">fix types,</text>
+<text class="s" x="168" y="186">check counts,</text>
+<text class="s" x="168" y="204">add columns</text>
+<path class="ar" d="M274 170H292" marker-end="url(#ah3)"/>
+
+<rect data-k="d-tables" class="bx" x="294" y="52" width="230" height="238" rx="8"/>
+<text class="t" x="308" y="76">Four flat tables</text>
+<text class="t2" x="308" y="104">Activities</text>
+<text class="s" x="308" y="120">one row per planned work · 12,704</text>
+<line class="sep" x1="308" y1="134" x2="510" y2="134"/>
+<text class="t2" x="308" y="154">Money by month</text>
+<text class="s" x="308" y="170">GP × month payments · 1,440</text>
+<line class="sep" x1="308" y1="184" x2="510" y2="184"/>
+<text class="t2" x="308" y="204">GP by year</text>
+<text class="s" x="308" y="220">GP × fiscal year · 120</text>
+<line class="sep" x1="308" y1="234" x2="510" y2="234"/>
+<text class="t2" x="308" y="254">GP profile</text>
+<text class="s" x="308" y="270">one row per GP · 20</text>
+<path class="ar" d="M524 170H542" marker-end="url(#ah3)"/>
+
+<rect data-k="d-pat" class="bx" x="544" y="52" width="230" height="238" rx="8"/>
+<text class="t" x="558" y="76">Pattern search</text>
+<text class="s" x="558" y="96">tests every slice of every table</text>
+<text class="t2" x="558" y="122">Comparing groups</text>
+<text class="s" x="558" y="139">top one, bottom one, top two,</text>
+<text class="s" x="558" y="155">bottom two, evenness, share</text>
+<text class="t2" x="558" y="181">Over time (money by month)</text>
+<text class="s" x="558" y="198">trend, outlier, season,</text>
+<text class="s" x="558" y="214">change point, single peak</text>
+<line class="sep" x1="558" y1="230" x2="760" y2="230"/>
+<text class="s" x="558" y="252">a pattern shared by sibling slices</text>
+<text class="s" x="558" y="268">is one finding, with its exceptions</text>
+<path class="ar" d="M774 104H792" marker-end="url(#ah3)"/>
+
+<rect data-k="d-rank1" class="bx" x="794" y="52" width="170" height="104" rx="8"/>
+<text class="t" x="808" y="78">Rank in each table</text>
+<text class="s" x="808" y="100">high score, little</text>
+<text class="s" x="808" y="116">overlap with others</text>
+<path class="ar" d="M879 156V184" marker-end="url(#ah3)"/>
+<rect data-k="d-rank2" class="bx" x="794" y="186" width="170" height="104" rx="8"/>
+<text class="t" x="808" y="212">Rank across tables</text>
+<text class="s" x="808" y="234">best 50 at most; each</text>
+<text class="s" x="808" y="250">table's top one is kept</text>
+<path class="ar" d="M964 238H982" marker-end="url(#ah3)"/>
+
+<rect data-k="d-top" class="bx" x="984" y="186" width="164" height="104" rx="8"/>
+<text class="t" x="998" y="212">Top findings</text>
+<text class="s" x="998" y="234">one list across all</text>
+<text class="s" x="998" y="250">tables; 46 right now</text>
+<path class="ar" d="M1066 290V358" marker-end="url(#ah3)"/>
+
+<rect data-k="d-prose" class="bx" x="984" y="360" width="164" height="96" rx="8"/>
+<text class="t" x="998" y="386">Plain sentences</text>
+<text class="s" x="998" y="408">AI writes each one;</text>
+<text class="s" x="998" y="424">code and a second</text>
+<text class="s" x="998" y="440">AI check it</text>
+<rect class="ai" x="1114" y="368" width="26" height="16" rx="8"/><text class="ait" x="1127" y="380" text-anchor="middle">AI</text>
+<path class="ar" d="M1066 456V500" marker-end="url(#ah3)"/>
+<text class="al" x="1074" y="483">copied in</text>
+<rect data-k="d-tab" class="rp" x="984" y="502" width="164" height="84" rx="20"/>
+<text class="t" x="1002" y="534">Discover tab</text>
+<text class="s" x="1002" y="554">on the web page</text>
+
+<path class="ar" d="M320 290V358" marker-end="url(#ah3)"/>
+<path class="ar" d="M450 290V358" marker-end="url(#ah3)"/>
+<path class="ar" d="M660 290V358" marker-end="url(#ah3)"/>
+<text class="al" x="668" y="374">every finding</text>
+
+<rect data-k="d-sheets" class="st" x="154" y="360" width="180" height="100" rx="8"/>
+<text class="t" x="168" y="386">Place profile sheets</text>
+<text class="s" x="168" y="408">one per GP, block,</text>
+<text class="s" x="168" y="424">district, and the whole</text>
+<text class="s" x="168" y="440">area; every figure ready</text>
+<rect data-k="d-break" class="st" x="354" y="360" width="180" height="100" rx="8"/>
+<text class="t" x="368" y="386">Breakdowns</text>
+<text class="s" x="368" y="408">splits worked out in</text>
+<text class="s" x="368" y="424">advance, e.g. which</text>
+<text class="s" x="368" y="440">blocks make up a gap</text>
+<rect data-k="d-index" class="st" x="554" y="384" width="220" height="76" rx="8"/>
+<text class="t" x="568" y="408">Search index</text>
+<text class="s" x="568" y="428">4,239 findings, not just the</text>
+<text class="s" x="568" y="444">top ones; searchable by meaning</text>
+
+<path class="ar" d="M244 460V490H879V462" marker-end="url(#ah3)"/>
+<path class="ar" d="M444 460V490"/>
+<path class="ar" d="M664 460V490"/>
+<text class="al" x="560" y="510" text-anchor="middle">all three are read by DiscoverChat</text>
+<rect data-k="d-dchat" class="rp" x="794" y="372" width="170" height="88" rx="20"/>
+<text class="t" x="812" y="404">DiscoverChat</text>
+<text class="s" x="812" y="424">answers on the</text>
+<text class="s" x="812" y="440">Research tab</text>
+</svg>
+</div>
+<figcaption>Click a box to see its files. Row counts are for the 20-GP sample. Patterns over time are looked for only in the money-by-month table, because it is the only one with a steady monthly record.</figcaption>
+</figure>
+<table class="stack files">
+<thead><tr><th>Box</th><th>What to read</th></tr></thead>
+<tbody>
+<tr><td>Clean, join</td><td><code>build_views.py</code>; rules in <code>domain_pack_prdw/</code> (<code>sources.yaml</code>, <code>derived_columns.sql</code>, <code>validation.yaml</code>)</td></tr>
+<tr><td>Four flat tables</td><td><code>domain_pack_prdw/views/view1…view4.sql</code>, written to <code>Insights/views_prdw</code></td></tr>
+<tr><td>Pattern search</td><td><code>phase4b_engine.py</code>, with the pattern tests in <code>phase2_engine.py</code> and <code>phase4a_engine.py</code></td></tr>
+<tr><td>Rank</td><td><code>phase5_ranking.py</code> (in each table), <code>phase5c_global_feed.py</code> (across tables)</td></tr>
+<tr><td>Plain sentences</td><td><code>phase5e_insight_prose.py</code>; writer gpt-6.2-sol, second check gpt-5.6-luna; a sentence that fails twice keeps the original wording</td></tr>
+<tr><td>Packs for Research</td><td><code>phase5g_profile_sheets.py</code>, <code>phase5f_decompose.py</code>, <code>phase5d_retrieval_corpus.py</code></td></tr>
+</tbody>
+</table>
+<p class="when">All scripts are in <code>Insights/src</code>; everything they write lands in <code>Insights/metainsights</code>. The same step can also write longer reports for the team (<code>phase5b_report.py</code>, in <code>Insights/reports_prdw</code>). These reports can mention dated real events, such as the COVID window in <code>known_events.csv</code>, but only as a date overlap, never as a cause.</p>
+</section>
+
+<section class="band wrap detail" id="discoverchat">
+<h2 class="big">DiscoverChat, step by step</h2>
+<p class="lede">DiscoverChat is the live service behind the Research tab. It works out nothing new. It finds patterns the Discover step already stored, has an AI write them up, and lets code check every number before the officer sees it.</p>
+<figure>
+<div class="scroll">
+<svg class="map tall" viewBox="0 0 960 966" role="img" aria-label="DiscoverChat's path for one question: sort it, search the stored findings, let an AI judge keep the relevant ones, open place profile sheets, let an AI writer draft a report, check every number in code, draw cards and charts, reply. Number lookups go to Ask, why questions get an honest reframe, follow-ups walk from what is on screen.">
+<defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+
+<rect data-k="c-q" class="bx" x="24" y="16" width="400" height="56" rx="8"/>
+<text class="t" x="40" y="40">Officer's question</text>
+<text class="s" x="40" y="60">typed on the Research tab</text>
+<rect data-k="c-mem" class="st" x="500" y="16" width="436" height="56" rx="8"/>
+<text class="t" x="516" y="40">Session memory</text>
+<text class="s" x="516" y="60">the findings on screen, and the last question</text>
+<path class="ar" d="M498 44H426" marker-end="url(#ah4)"/><text class="al" x="462" y="36" text-anchor="middle">reads</text>
+
+<path class="ar" d="M224 72V104" marker-end="url(#ah4)"/>
+<rect data-k="c-1" class="bx" x="24" y="106" width="400" height="64" rx="8"/>
+<text class="t" x="40" y="132">1  Sort the question</text>
+<text class="s" x="40" y="152">fixed rules first; a small AI model for the rest</text>
+<rect class="ai" x="390" y="114" width="26" height="16" rx="8"/><text class="ait" x="403" y="126" text-anchor="middle">AI</text>
+<rect data-k="c-num" class="rp" x="500" y="92" width="436" height="36" rx="18"/>
+<text class="t2" x="520" y="115">Number lookup → "Ask answers this", with a link</text>
+<rect data-k="c-why" class="rp" x="500" y="134" width="436" height="36" rx="18"/>
+<text class="t2" x="520" y="157">"Why?" → what the data shows together, never a cause</text>
+<rect data-k="c-nav" class="rp" x="500" y="176" width="436" height="52" rx="20"/>
+<text class="t2" x="520" y="198">Follow-up → walk from what is on screen: an exception,</text>
+<text class="t2" x="520" y="216">the same measure elsewhere, or similar findings</text>
+<path class="ar" d="M424 124L440 124L440 110H498" marker-end="url(#ah4)"/><text class="al" x="470" y="102" text-anchor="middle">number</text>
+<path class="ar" d="M424 140L440 140L440 152H498" marker-end="url(#ah4)"/>
+<path class="ar" d="M424 156L432 156L432 202H498" marker-end="url(#ah4)"/><text class="al" x="466" y="196" text-anchor="middle">follow-up</text>
+<text class="al" x="470" y="146" text-anchor="middle">why</text>
+
+<path class="ar" d="M224 170V248" marker-end="url(#ah4)"/><text class="al" x="232" y="204">pattern or</text><text class="al" x="232" y="220">breakdown question</text>
+<rect data-k="c-2" class="bx" x="24" y="250" width="400" height="78" rx="8"/>
+<text class="t" x="40" y="274">2  Search the stored findings</text>
+<text class="s" x="40" y="294">closeness in meaning, plus a bonus when the place or</text>
+<text class="s" x="40" y="310">measure matches; repeats merged; the best 100 kept</text>
+<rect data-k="c-idx" class="st" x="500" y="250" width="436" height="78" rx="8"/>
+<text class="t" x="516" y="274">Search index and breakdowns</text>
+<text class="s" x="516" y="294">4,239 findings and the ready-made splits,</text>
+<text class="s" x="516" y="310">from the Discover step</text>
+<path class="ar" d="M424 289H498" marker-end="url(#ah4)"/><text class="al" x="462" y="281" text-anchor="middle">searches</text>
+
+<path class="ar" d="M224 328V358" marker-end="url(#ah4)"/>
+<rect data-k="c-3" class="bx" x="24" y="360" width="400" height="64" rx="8"/>
+<text class="t" x="40" y="386">3  AI judge keeps only what answers it</text>
+<text class="s" x="40" y="406">it can drop findings but never add one; at most 20</text>
+<rect class="ai" x="390" y="368" width="26" height="16" rx="8"/><text class="ait" x="403" y="380" text-anchor="middle">AI</text>
+<rect data-k="c-none" class="rp" x="500" y="350" width="436" height="36" rx="18"/>
+<text class="t2" x="520" y="373">Nothing kept → "the analysis has nothing on this"</text>
+<rect data-k="c-nojudge" class="bx" x="500" y="394" width="436" height="36" rx="8"/>
+<text class="t2" x="516" y="417">Judge not reachable → a stricter plain score cut-off instead</text>
+<path class="ar" d="M424 380L440 380L440 368H498" marker-end="url(#ah4)"/><text class="al" x="470" y="360" text-anchor="middle">none</text>
+<path class="ar" d="M424 404L440 404L440 412H498" marker-end="url(#ah4)"/><text class="al" x="470" y="442" text-anchor="middle">no judge</text>
+
+<path class="ar" d="M224 424V456" marker-end="url(#ah4)"/>
+<rect data-k="c-4" class="bx" x="24" y="458" width="400" height="64" rx="8"/>
+<text class="t" x="40" y="484">4  Names 1–3 places? Open their profile sheets</text>
+<text class="s" x="40" y="504">and say how a loosely spelled name was read</text>
+<rect data-k="c-sheets" class="st" x="500" y="458" width="436" height="64" rx="8"/>
+<text class="t" x="516" y="484">Place profile sheets</text>
+<text class="s" x="516" y="504">one per GP, block, district, and the whole area</text>
+<path class="ar" d="M424 490H498" marker-end="url(#ah4)"/><text class="al" x="462" y="482" text-anchor="middle">opens</text>
+
+<path class="ar" d="M224 522V554" marker-end="url(#ah4)"/>
+<rect data-k="c-5" class="bx" x="24" y="556" width="400" height="64" rx="8"/>
+<text class="t" x="40" y="582">5  AI writer drafts one short report</text>
+<text class="s" x="40" y="602">each figure tagged with the finding it came from</text>
+<rect class="ai" x="390" y="564" width="26" height="16" rx="8"/><text class="ait" x="403" y="576" text-anchor="middle">AI</text>
+
+<path class="ar" d="M224 620V652" marker-end="url(#ah4)"/>
+<rect data-k="c-6" class="bx" x="24" y="654" width="400" height="100" rx="8"/>
+<text class="t" x="40" y="680">6  Code checks the report</text>
+<text class="s" x="40" y="700">every tag points to a finding that was kept</text>
+<text class="s" x="40" y="716">every number appears in the finding it cites</text>
+<text class="s" x="40" y="732">no cause words such as "led to"; every finding used</text>
+<rect data-k="c-fall" class="rp" x="500" y="664" width="436" height="60" rx="20"/>
+<text class="t2" x="520" y="689">Fails twice → shows the stored sentences instead,</text>
+<text class="t2" x="520" y="707">with column names put into plain words</text>
+<path class="ar" d="M424 694H498" marker-end="url(#ah4)"/><text class="al" x="462" y="686" text-anchor="middle">fails twice</text>
+
+<path class="ar" d="M224 754V786" marker-end="url(#ah4)"/><text class="al" x="232" y="775">passes</text>
+<rect data-k="c-7" class="bx" x="24" y="788" width="400" height="56" rx="8"/>
+<text class="t" x="40" y="812">7  Cards, charts and warnings drawn by code</text>
+<text class="s" x="40" y="832">from the stored records only; no AI in this step</text>
+
+<path class="ar" d="M224 844V876" marker-end="url(#ah4)"/>
+<rect data-k="c-reply" class="rp" x="24" y="878" width="400" height="72" rx="22"/>
+<text class="t" x="44" y="902">Reply</text>
+<text class="s" x="44" y="922">the report, stamped with the date of the data run</text>
+<text class="s" x="44" y="938">hover any number to see the record it came from</text>
+<rect data-k="c-off" class="st" x="500" y="878" width="436" height="72" rx="8"/>
+<text class="t" x="516" y="902">Later, offline</text>
+<text class="s" x="516" y="922">a second AI rereads saved reports and counts how</text>
+<text class="s" x="516" y="938">often the meaning drifted from the findings</text>
+<path class="ar" d="M424 914H498" marker-end="url(#ah4)"/><text class="al" x="462" y="906" text-anchor="middle">saved</text>
+</svg>
+</div>
+<figcaption>Click a box to see its files. When the step 6 check fails, the reply still gets the cards and charts from step 7. The offline check is the only one that looks at meaning rather than numbers.</figcaption>
+</figure>
+<table class="stack files">
+<thead><tr><th>Step</th><th>What to read</th></tr></thead>
+<tbody>
+<tr><td>Start, and the reply</td><td><code>DiscoverChat/main.py</code> (endpoints /chat and /record), <code>assemble.py</code>, <code>session.py</code></td></tr>
+<tr><td>1 Sorting</td><td><code>classifier.py</code> (model gpt-6-luna), <code>navigate.py</code> for follow-ups</td></tr>
+<tr><td>2 Searching</td><td><code>retrieval.py</code>, <code>corpus.py</code>, <code>slots.py</code></td></tr>
+<tr><td>3 Judge</td><td><code>judge.py</code> (model gpt-6.2-sol)</td></tr>
+<tr><td>4 Places</td><td><code>place.py</code>, <code>profile_store.py</code></td></tr>
+<tr><td>5 Writer</td><td><code>writer.py</code> (model gpt-6.2-sol)</td></tr>
+<tr><td>6 Checks</td><td><code>checks.py</code>, <code>causal_gate.py</code> (word list shared with <code>Insights/src/prose_gate.py</code>), <code>glossary.py</code></td></tr>
+<tr><td>7 Layout</td><td><code>layout.py</code>, <code>render.py</code></td></tr>
+<tr><td>Offline check</td><td><code>verifier.py</code>, run by <code>experiments/run_prose_audit.py</code></td></tr>
+</tbody>
+</table>
+</section>
+
+
+<section class="band wrap" id="where">
+<div class="notes">
+<div>
+<h2>Where each part runs</h2>
+<table class="stack">
+<thead><tr><th>Part</th><th>Runs on</th><th>Code</th></tr></thead>
+<tbody>
+<tr><td>Ask service</td><td>Railway, service <code>Odisha_PRDW</code></td><td><code>Ask/main.py</code></td></tr>
+<tr><td>DiscoverChat service</td><td>Railway, service <code>discover-api</code></td><td><code>DiscoverChat/main.py</code></td></tr>
+<tr><td>Web page</td><td>Railway, service <code>ask-web</code></td><td><code>frontend/ab-dashboard-main</code></td></tr>
+<tr><td>Discover batch step</td><td>A laptop, by hand</td><td><code>Insights/src</code></td></tr>
+</tbody>
+</table>
+<p class="when" style="margin-top:14px">The older page at "/" uses the same Ask service. The newer page at "/v2" has the three tabs shown above, plus a How to use page.</p>
+</div>
+<div>
+<h2>Not part of the running system</h2>
+<ul class="plain">
+<li><code>handoffs/</code>: work plans, reports and trial results from building the system.</li>
+<li><code>eval/</code>, <code>Ask/tests</code>, <code>DiscoverChat/tests</code>: test questions with known right answers, and the scripts that grade them.</li>
+<li><code>Ask/bench</code>, <code>DiscoverChat/experiments</code>: trials that compare AI models.</li>
+<li><code>Other_analysis/</code>: one-off experimental analyses.</li>
+</ul>
+</div>
+</div>
+</section>
+<aside class="fp" id="fp" hidden aria-live="polite" aria-label="Files for the chosen box">
+<div class="fp-h"><div><p class="fp-k">Files for</p><h3 id="fp-t"></h3></div><button id="fp-x" type="button" aria-label="Close">×</button></div>
+<p id="fp-d" hidden></p>
+<ul id="fp-l"></ul>
+<button id="fp-c" type="button">Copy file paths</button>
+<p class="fp-n">Paths start at the repo folder, Odisha_PRDW.</p>
+</aside>
+<script>
+{
+const AQ='Ask/query_router/',DC='DiscoverChat/',IS='Insights/src/',DP='Insights/domain_pack_prdw/',MI='Insights/metainsights/',FE='frontend/ab-dashboard-main/src/',FI=FE+'components/insights/',FC=FE+'components/chat/';
+const records=[['Data/','the sample records: 20 CSV files, e.g. plan.csv, planned_activity.csv, activity_expenditure.csv, voucher.csv, gram_panchayat.csv'],['Data/create_views.sql','views laid over the sample tables'],['panchayat_database_description_v2.docx','describes every table and column'],['table_sources_and_changes.docx','where each table came from, and what was changed']];
+const db=[['Ask/data/panchayat_1.duckdb','the records database file used on the server'],['Ask/db_factory.py','picks the database type from the settings'],['Ask/db_adapters.py','talks to DuckDB, Supabase or in-memory tables'],['Ask/sql/create_views.sql','views added on top of the tables'],['Ask/sql/cache_tables.sql','tables that hold ready-made results'],['Ask/startup.py','run once when the data changes'],['Ask/init_supabase.py','one-time Supabase set-up'],['deploy/railway.env.example','server settings that pick the DuckDB file']];
+const clean=[[IS+'build_views.py','loads the records, checks them, builds the flat tables'],[DP+'sources.yaml','the source tables and the type of each column'],[DP+'derived_columns.sql','extra columns worked out before joining'],[DP+'validation.yaml','row-count and other checks that must pass'],[DP+'crosswalk.csv','the role of each column (place, measure, date …)'],[DP+'check_ask_parity.py','checks the activities table against Ask’s own view']];
+const tables=[[DP+'views/view1_activity_lifecycle.sql','Activities: one row per planned work'],[DP+'views/view2_geo_month_cube.sql','Money by month: GP × month payments'],[DP+'views/view3_gp_performance.sql','GP by year'],[DP+'views/view4_gp_profile.sql','GP profile: one row per GP'],['Insights/DISCOVER_VIEW_MAPPING.md','the design behind the four tables'],['Insights/views_prdw/','where the built tables are written (made when the step runs)']];
+const pattern=[[IS+'phase2_engine.py','the core pattern-search engine'],[IS+'phase4a_engine.py','the 11 pattern tests'],[IS+'phase4b_engine.py','runs the search over every flat table'],[MI+'view1_candidates.json … view4_candidates.json','every finding found, per table'],[MI+'view1_data_quality.json … view4_data_quality.json','data-quality notes per table'],['Insights/README_MetaInsight_System.md','how the method works']];
+const rank=[[IS+'phase5_ranking.py','ranks findings within each table, and writes each finding’s stored sentence'],[IS+'phase5c_global_feed.py','picks the top findings across all tables'],[MI+'view1_ranked.json … view4_ranked.json','the ranked list per table'],[MI+'global_feed.json','the top findings (46 now)'],[MI+'global_feed_source_set.json','the run stamp that ties every pack to one run'],['Insights/reports_prdw/global_feed.md','a readable copy of the top findings']];
+const prose=[[IS+'phase5e_insight_prose.py','writes, checks and reviews the plain sentences'],[IS+'insight_prose_config.py','its settings, including the second-check model'],[IS+'discover_config.py','which AI model writes Discover text'],[IS+'prose_gate.py','word checks, including the banned cause words'],[MI+'insight_prose.json','the sentences, with how each one fared'],[MI+'insight_feed.md','the sentences laid out for the Discover tab']];
+const sheets=[[IS+'phase5g_profile_sheets.py','builds one sheet per GP, block, district and the whole area'],[MI+'profile_sheets.part0.bin','the sheets'],[MI+'profile_sheets_index.json.gz','where each sheet sits in the file'],[MI+'profile_sheets_stamp.json','which run the sheets belong to'],['handoffs/PROFILE_SHEET_SPEC.md','what a sheet must hold']];
+const breaks=[[IS+'phase5f_decompose.py','works out the splits in advance'],[MI+'decompose_corpus.json.gz','the splits'],[MI+'decompose_corpus.part0.npy, .part1.npy','their search fingerprints'],[MI+'decompose_corpus_stamp.json','which run and tables they came from']];
+const index=[[IS+'phase5d_retrieval_corpus.py','builds the search index of every finding'],[MI+'retrieval_corpus.json.gz','one record per finding'],[MI+'retrieval_corpus.part0.npy','search fingerprints, one per finding'],[MI+'retrieval_corpus_stamp.json','which run, and which search model']];
+const dtab=[[FI+'DiscoverLanding.tsx','the Discover tab'],[FE+'lib/insights-report.ts','reads the findings file'],[FE+'data/insights/insight_feed.md','the copy of the top findings built into the page'],[FI+'RichText.tsx','bold and other text styling']];
+const rtab=[[FI+'DiscoverReportPage.tsx','the Research tab'],[FI+'InsightReport.tsx','draws one report'],[FI+'ReportCards.tsx','the cards'],[FI+'ReportPanel.tsx','the side panel'],[FI+'ReportWarnings.tsx','the warning box'],[FI+'CitationSpan.tsx','a number you can hover'],[FI+'ReportRecordLink.tsx','the link from a number to its record'],[FI+'ReportFooter.tsx','the report footer'],[FE+'lib/discover-answer.ts','reads the service’s answer'],[FE+'lib/discover-answer-layout.ts','reads the cards-and-charts layout'],[FE+'services/discover-api.ts','calls DiscoverChat']];
+const atab=[[FC+'ChatArea.tsx','the Ask chat'],[FC+'ChatInput.tsx','the question box'],[FC+'MessageBubble.tsx','one answer, with its table and buttons'],[FC+'ContextHistory.tsx','what the conversation is about'],[FC+'TypingIndicator.tsx','the “thinking” dots'],[FE+'hooks/use-ask-chat.ts','keeps the conversation'],[FE+'services/api.ts','calls Ask'],[FE+'types/chat.ts','the shape of Ask’s answers']];
+const pend=[[AQ+'pending_resolver.py','decides whether a reply answers our waiting question'],[AQ+'threshold_reply.py','reads a number out of a reply, e.g. “1 lakh”'],[AQ+'router.py','finishes the paused question (serve_pending_answer)']];
+const names=[[AQ+'entity_validator.py','the real names of places, schemes and more, with other spellings; places become official codes'],[AQ+'entity_extractor.py','reads the names out of the question']];
+const F={
+records:{t:'Panchayat records',f:records},
+tables:{t:'Flat tables',f:clean.concat(tables.slice(0,4))},
+patterns:{t:'Pattern search',f:pattern},
+rank:{t:'Rank',f:rank},
+prose:{t:'Plain sentences',f:prose},
+pack:{t:'Stored findings pack',d:'Everything the Discover step writes, in Insights/metainsights.',f:[rank[3],prose[4],index[1],breaks[1],sheets[1]]},
+dchat:{t:'DiscoverChat service',f:[[DC+'main.py','the service: /chat, /record, /finding, /ask-route'],[DC+'assemble.py','runs one question through every step'],[DC+'config.py','every setting and AI model in one place'],[DC+'README.md','how it works and how to run it'],[DC+'gates.py','the behaviour checks to run after a change']]},
+ask:{t:'Ask service',f:[['Ask/main.py','the service: /query, /operation, /context'],[AQ+'router.py','runs one question through every step'],[AQ+'config.py','AI models and settings'],['Ask/railway.json','how the server starts it']]},
+names:{t:'Place-name list',d:'Kept by Ask. DiscoverChat reads the same list so the two never disagree about a place.',f:[names[0],[DC+'slots.py','where DiscoverChat reads that list'],[IS+'phase5d_retrieval_corpus.py','uses the list to tag findings with official place codes']]},
+db:{t:'Records database',f:db},
+web:{t:'Web page',f:[[FE+'App.tsx','page addresses: / and /v2'],[FE+'pages/DiscoverFirst.tsx','the /v2 page with three tabs'],[FE+'components/layout/AppHeaderV2.tsx','the tab bar'],[FE+'components/guide/HowToGuide.tsx','the How to use page (not committed yet)'],[FE+'pages/Index.tsx','the older page at /']]},
+dtab:{t:'Discover tab',f:dtab},rtab:{t:'Research tab',f:rtab},atab:{t:'Ask tab',f:atab},
+
+'a-q':{t:'Officer’s question (Ask)',f:[['Ask/main.py','the /query endpoint; sets the year range'],[AQ+'date_phrase.py','reads a year named in the question'],atab[6]]},
+'a-mem':{t:'Session memory (Ask)',f:[[AQ+'context_store.py','keeps the table on screen and any waiting question, per conversation'],[AQ+'models.py','the shapes of a question, an answer and a table']]},
+'a-1':{t:'1 Is this a reply to our last question?',f:pend.slice(0,2)},
+'a-1r':{t:'Finish the waiting question',f:pend},
+'a-2':{t:'2 Is it a follow-up?',f:[[AQ+'followup_classifier.py','AI decides: change a value, work on the table, or new question'],[AQ+'fragment_reroute.py','short follow-ups such as “and Ganjam?”'],['Ask/main.py','acts on the decision']]},
+'a-2edit':{t:'Change a value, re-run',f:[[AQ+'followup_classifier.py','spots the change'],[AQ+'fragment_reroute.py','keeps the question on screen and swaps the value'],[AQ+'router.py','re-runs the same ready-made question']]},
+'a-2op':{t:'Work on the table',f:[[AQ+'operations.py','the 18 table operations; code does the maths'],[AQ+'column_metadata.py','which columns may be added up'],[AQ+'column_types.json','rules for which result columns are money, counts or labels']]},
+'a-3':{t:'3 Tidy the wording',f:[[AQ+'preprocessor.py','spells out short forms for search only']]},
+'a-4':{t:'4 Search the question catalogue',f:[[AQ+'vector_retriever.py','search by meaning over the catalogue'],[AQ+'config.py','the search model and how many matches to keep']]},
+'a-cat':{t:'Question catalogue',f:[[AQ+'template_catalog.py','358 ready-made questions, each with its stored query'],[AQ+'unanswerable_catalog.py','15 questions the data can’t answer, with the reason'],[AQ+'dashboard_catalog.py','ready-made dashboards (switched off)'],['Ask/validate_catalog.py','checks the catalogue after a change'],['Ask/tools/derive_catalog.py','rebuilds the generated parts of the catalogue']]},
+'a-5':{t:'5 How close is the best match?',f:[[AQ+'zones.py','three zones by score: too far, unclear, clear']]},
+'a-5far':{t:'Too far: no match',f:[[AQ+'fallback.py','what to offer when nothing matches'],[AQ+'suggestions.py','suggested questions']]},
+'a-5unclear':{t:'Several close: buttons',f:[[AQ+'router.py','builds the “Which did you mean?” buttons']]},
+'a-6':{t:'6 AI picks the question',f:[[AQ+'reranker.py','AI picks one question from the closest few'],[AQ+'rerank_context.py','the short description shown to the AI for each question']]},
+'a-6none':{t:'None fits: near misses',f:[[AQ+'reranker.py','returns the near misses'],[AQ+'router.py','turns them into buttons']]},
+'a-7':{t:'7 What kind of entry is it?',f:[[AQ+'router.py','sends each kind its own way (_serve_query_id)']]},
+'a-7gap':{t:'Known gap',f:[[AQ+'unanswerable_catalog.py','the reason shown for each known gap']]},
+'a-8':{t:'8 Fill in place, year, scheme',f:[names[1],names[0],[AQ+'subject_reader.py','reads the subject named, e.g. “road construction”'],[AQ+'breakdown.py','the “by block / by year” choice'],[AQ+'date_phrase.py','reads fiscal years']]},
+'a-8miss':{t:'Missing: ask and remember',f:[[AQ+'year_ask.py','how a missing year is asked for'],[AQ+'router.py','asks for the missing value'],[AQ+'context_store.py','remembers the waiting question']]},
+'a-8two':{t:'Two places share a name',f:[names[0],[AQ+'router.py','offers the choice as buttons']]},
+'a-9':{t:'9 Run the stored query',f:[[AQ+'router.py','runs the query (_serve_query_id)'],[AQ+'sql_params.py','plugs the values into the query'],db[1]]},
+'a-db':{t:'Records database',f:db},
+'a-reply':{t:'Reply (Ask)',f:[['Ask/main.py','builds the reply'],[AQ+'echo.py','the “what was looked up” line'],[AQ+'interpretation.py','says how a follow-up was read'],[AQ+'suggestions.py','next-question buttons'],[AQ+'context_store.py','saves the table for follow-ups'],[FC+'MessageBubble.tsx','shows it on the page']]},
+
+'d-rec':{t:'Records',f:records},
+'d-clean':{t:'Clean, join',f:clean},
+'d-tables':{t:'Four flat tables',f:tables},
+'d-pat':{t:'Pattern search',f:pattern},
+'d-rank1':{t:'Rank in each table',f:[rank[0],rank[2]]},
+'d-rank2':{t:'Rank across tables',f:[rank[1],rank[3],rank[4]]},
+'d-top':{t:'Top findings',f:[rank[3],rank[5]]},
+'d-prose':{t:'Plain sentences',f:prose},
+'d-tab':{t:'Discover tab',f:dtab},
+'d-sheets':{t:'Place profile sheets',f:sheets},
+'d-break':{t:'Breakdowns',f:breaks},
+'d-index':{t:'Search index',f:index},
+'d-dchat':{t:'DiscoverChat',f:[[DC+'corpus.py','loads the search index and breakdowns'],[DC+'profile_store.py','opens the profile sheets'],[DC+'main.py','the service']]},
+
+'c-q':{t:'Officer’s question (Research)',f:[[DC+'main.py','the /chat endpoint'],rtab[10]]},
+'c-mem':{t:'Session memory (DiscoverChat)',f:[[DC+'session.py','what is on screen, so a follow-up has an anchor']]},
+'c-1':{t:'1 Sort the question',f:[[DC+'classifier.py','rules first, then a small AI model'],[DC+'decompose_triggers.json','phrases that mean “break it down”'],[DC+'llm.py','every AI call goes through here, logged and capped']]},
+'c-num':{t:'Number lookup → Ask',f:[[DC+'assemble.py','the message pointing to Ask'],[DC+'main.py','the /ask-route endpoint']]},
+'c-why':{t:'“Why?” questions',f:[[DC+'assemble.py','the honest reply (why_reframe)'],[DC+'causal_gate.py','the banned cause words']]},
+'c-nav':{t:'Follow-up walk',f:[[DC+'navigate.py','the three walks: an exception, same measure elsewhere, similar findings'],[DC+'session.py','the findings on screen']]},
+'c-2':{t:'2 Search the stored findings',f:[[DC+'retrieval.py','scores every finding against the question'],[DC+'slots.py','reads place and measure from the question'],[DC+'query_expansion.json','extra words added for search'],[DC+'measure_keywords.json','words that point to a measure'],[DC+'ordinary_words.json','everyday words, never mistaken for a misspelt place']]},
+'c-idx':{t:'Search index and breakdowns',f:[[DC+'corpus.py','loads both once, read-only'],index[1],breaks[1]]},
+'c-3':{t:'3 AI judge',f:[[DC+'judge.py','AI keeps only findings that answer the question'],[DC+'config.py','judge model; floor 0.50; pool 100; at most 20 kept']]},
+'c-none':{t:'Nothing kept',f:[[DC+'assemble.py','the “nothing on this” reply (nothing_found)']]},
+'c-nojudge':{t:'Judge not reachable',f:[[DC+'retrieval.py','the stricter 0.62 score cut-off'],[DC+'assemble.py','switches to it (_retrieve)']]},
+'c-4':{t:'4 Open profile sheets',f:[[DC+'place.py','finds the places named and picks their sheet lines'],[DC+'profile_store.py','reads the sheets']]},
+'c-sheets':{t:'Place profile sheets',f:[sheets[1],sheets[2],[DC+'profile_store.py','the reader']]},
+'c-5':{t:'5 AI writer',f:[[DC+'writer.py','writes the report and tags every figure'],[DC+'context_brief.py','background on the programme, given to the AI steps'],[DC+'llm.py','the logged AI call']]},
+'c-6':{t:'6 Code checks the report',f:[[DC+'checks.py','tags, numbers and coverage checks'],[DC+'causal_gate.py','the cause-word ban'],[IS+'prose_gate.py','where the cause-word list lives'],[DC+'number_words.json','number words such as “lakh” and “crore”']]},
+'c-fall':{t:'Fallback: stored sentences',f:[[DC+'writer.py','gives up after the second failure'],[DC+'glossary.py','puts column names into plain words'],[DC+'assemble.py','shows the stored sentences']]},
+'c-7':{t:'7 Cards, charts, warnings',f:[[DC+'layout.py','builds cards, charts and warnings from the stored records'],[FI+'ReportCards.tsx','draws them on the page'],[FI+'ReportWarnings.tsx','draws the warning box']]},
+'c-reply':{t:'Reply (Research)',f:[[DC+'main.py','returns the reply; /record shows a number’s source'],[DC+'render.py','ties each number to its record'],[FI+'CitationSpan.tsx','the hover on the page']]},
+'c-off':{t:'Later, offline',f:[[DC+'verifier.py','the second AI that rereads reports'],[DC+'experiments/run_prose_audit.py','runs it over saved reports'],[DC+'experiments/prose_audit_results.json','the latest results']]}
+};
+const ns='http://www.w3.org/2000/svg',fp=document.getElementById('fp'),ft=document.getElementById('fp-t'),fd=document.getElementById('fp-d'),fl=document.getElementById('fp-l'),fc=document.getElementById('fp-c');
+let cur=null;
+const shut=()=>{fp.hidden=true;if(cur){cur.classList.remove('on');cur.focus({preventScroll:true});cur=null}};
+const show=h=>{
+  const e=F[h.dataset.k];if(!e)return;
+  if(cur)cur.classList.remove('on');cur=h;h.classList.add('on');
+  ft.textContent=e.t;fd.textContent=e.d||'';fd.hidden=!e.d;
+  fl.replaceChildren(...e.f.map(([p,r])=>{const li=document.createElement('li'),c=document.createElement('code'),s=document.createElement('span');c.textContent=p;s.textContent=r;li.append(c,s);return li}));
+  fc.textContent='Copy file paths';fp.hidden=false;fp.scrollTop=0;
+};
+for(const svg of document.querySelectorAll('svg.map')){
+  for(const r of svg.querySelectorAll('rect[data-k]')){
+    const k=r.dataset.k;if(!F[k])continue;
+    const h=document.createElementNS(ns,'rect');
+    for(const a of ['x','y','width','height','rx'])h.setAttribute(a,r.getAttribute(a));
+    h.setAttribute('class','hit');h.setAttribute('tabindex','0');h.setAttribute('role','button');h.setAttribute('aria-label','Show files for '+F[k].t);h.dataset.k=k;
+    svg.appendChild(h);
+  }
+  svg.addEventListener('click',ev=>{const h=ev.target.closest('.hit');if(h)show(h)});
+  svg.addEventListener('keydown',ev=>{const h=ev.target.closest('.hit');if(h&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();show(h)}});
+}
+document.getElementById('fp-x').addEventListener('click',shut);
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!fp.hidden)shut()});
+fc.addEventListener('click',()=>{
+  const e=cur&&F[cur.dataset.k];if(!e)return;
+  const txt=e.f.map(([p])=>p).join('\n');
+  try{navigator.clipboard.writeText(txt).then(()=>{fc.textContent='Copied'},()=>{fc.textContent='Copy blocked: select the paths above'})}catch(err){fc.textContent='Copy blocked: select the paths above'}
+});
+}
+</script>
+</body>
+</html>
