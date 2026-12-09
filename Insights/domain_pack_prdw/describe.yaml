@@ -25,6 +25,11 @@ views:
       status_label: [UNDER APPROVAL, Activity Approved, WORK ONGOING, WORK COMPLETED, WORK ABANDONED]
     # Earliest link first. Gaps are last link minus each earlier link.
     money_chain: [total_cost, fund_sanctioned_total, total_expenditure]
+    # Stored gap columns, if the view has them. Gaps are always worked out from
+    # the chain; these are only read to check the two agree.
+    stored_gaps:
+      total_cost: overspend_vs_plan
+      fund_sanctioned_total: overspend_vs_sanction
     # The groupings the make-up facts split by. Omit to use the engine view's
     # dimensions.
     groupings_from_engine: VIEW1_CONFIG
