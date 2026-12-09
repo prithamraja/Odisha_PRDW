@@ -1,0 +1,245 @@
+{
+ "reference": [
+  {
+   "name": "Drinking water",
+   "fact": "size: activities, planned cr, spent cr",
+   "want": [
+    1381,
+    17.4,
+    6.71
+   ],
+   "got": [
+    1381.0,
+    17.4016,
+    6.7111
+   ],
+   "ok": true
+  },
+  {
+   "name": "Drinking water",
+   "fact": "share of theme = Theme 4 - Water Sufficient Village: activities %, general spending %",
+   "want": [
+    87.7,
+    95.8
+   ],
+   "got": [
+    87.6825,
+    95.7749
+   ],
+   "ok": true
+  },
+  {
+   "name": "Drinking water",
+   "fact": "make-up, kind of work: top group share %",
+   "want": [
+    99.5
+   ],
+   "got": [
+    99.4931
+   ],
+   "ok": true
+  },
+  {
+   "name": "Drinking water",
+   "fact": "make-up, GP, activities: Bandhpali, Kalimela, Bheden",
+   "want": [
+    214,
+    166,
+    140
+   ],
+   "got": [
+    214.0,
+    166.0,
+    140.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "Drinking water",
+   "fact": "make-up, GP, planned cr: Kalimela, Boipariguda",
+   "want": [
+    3.74,
+    1.65
+   ],
+   "got": [
+    3.7376,
+    1.6509
+   ],
+   "ok": true
+  },
+  {
+   "name": "Drinking water",
+   "fact": "stages: ongoing, completed; abandoned money cr",
+   "want": [
+    546,
+    2,
+    1.02
+   ],
+   "got": [
+    546.0,
+    2.0,
+    1.0193
+   ],
+   "ok": true
+  },
+  {
+   "name": "Drinking water",
+   "fact": "gap against plan: below cr; Kalimela below cr",
+   "want": [
+    10.69,
+    3.13
+   ],
+   "got": [
+    10.6905,
+    3.1278
+   ],
+   "ok": true
+  },
+  {
+   "name": "Drinking water",
+   "fact": "blanks: no-sanction rows; their gap cr; share %",
+   "want": [
+    841,
+    -9.35,
+    87.5
+   ],
+   "got": [
+    841.0,
+    -9.3517,
+    87.4769
+   ],
+   "ok": true
+  },
+  {
+   "name": "Drinking water",
+   "fact": "over time, spending: years with rows; largest year; its value cr",
+   "want": [
+    6,
+    2024,
+    1.33
+   ],
+   "got": [
+    6.0,
+    2024.0,
+    1.3331
+   ],
+   "ok": true
+  },
+  {
+   "name": "Water Conservation",
+   "fact": "mismatch: activities %, expected beneficiaries %, parent rows with figure",
+   "want": [
+    12.3,
+    69.5,
+    36
+   ],
+   "got": [
+    12.3175,
+    69.4627,
+    36.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "Whole table",
+   "fact": "size: activities; planned, sanctioned, spent cr",
+   "want": [
+    12704,
+    77.31,
+    28.84,
+    25.35
+   ],
+   "got": [
+    12704.0,
+    77.3089,
+    28.8439,
+    25.3475
+   ],
+   "ok": true
+  },
+  {
+   "name": "Whole table",
+   "fact": "blanks: rows, share %, planned cr, spent cr, gap cr, whole gap cr",
+   "want": [
+    10603,
+    83.5,
+    48.4,
+    1.5,
+    46.9,
+    52.0
+   ],
+   "got": [
+    10603.0,
+    83.4619,
+    48.4316,
+    1.5272,
+    46.9043,
+    51.9613
+   ],
+   "ok": true
+  }
+ ],
+ "place_sheets": {
+  "places": 46,
+  "pairs_per_place": [
+   "activities",
+   "planned cost",
+   "sanctioned",
+   "spent",
+   "gap against plan",
+   "ongoing",
+   "completed",
+   "abandoned",
+   "with evidence"
+  ],
+  "compared": 414,
+  "mismatches": [
+   {
+    "place": "Chikilli",
+    "level": "gp",
+    "pair": "sanctioned",
+    "sheet": 0.0,
+    "plain_facts": null,
+    "explained": "no row of the place has a figure for this measure: the sheet writes 0, the plain facts write no figure"
+   },
+   {
+    "place": "Khallikote",
+    "level": "block",
+    "pair": "sanctioned",
+    "sheet": 0.0,
+    "plain_facts": null,
+    "explained": "no row of the place has a figure for this measure: the sheet writes 0, the plain facts write no figure"
+   }
+  ],
+  "skipped": []
+ },
+ "add_up": {
+  "make_up_facts": 10065,
+  "not_adding_up": []
+ },
+ "stored_gaps": {
+  "gap_facts": 366,
+  "differ_from_stored": []
+ },
+ "sizes": {
+  "file_bytes": 12632766,
+  "sheets": 183,
+  "facts": 22520,
+  "facts_per_name_middle": 137,
+  "facts_per_name_largest": 147,
+  "facts_per_name_smallest": 34,
+  "facts_by_type": {
+   "size": 183,
+   "make_up": 10065,
+   "members": 102,
+   "over_time": 531,
+   "stages": 177,
+   "gap": 366,
+   "gap_members": 5915,
+   "blanks": 1022,
+   "share": 4004,
+   "mismatch": 155
+  },
+  "facts_tagged_basic_insight": 9878
+ }
+}

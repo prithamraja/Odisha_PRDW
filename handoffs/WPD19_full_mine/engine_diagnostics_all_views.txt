@@ -1,0 +1,32 @@
+======================================================================
+METAINSIGHT ENGINE DIAGNOSTICS -- ALL VIEWS
+======================================================================
+
+--- view1 ---
+  Time:             8310.0s   (214.9 scopes/s, 6 worker(s))
+  Queue drained:    True
+  Scopes evaluated: 1,785,956
+  Patterns found:   1,213,996
+  HDPs evaluated:   2,040,441
+  HDPs skipped:     2,012,242  (49.7% dedup rate)
+  Candidates:       116,662  (store bound K=5000000, 0 dropped, 0 duplicates)
+  Data-quality (A7):0
+  Query cache HR:   94.7%   (11,268,056 evictions)
+  Pattern cache HR: 14.9%   (22,773,379 evictions)
+  Peak worker RSS:  0.73 GB
+  Candidate hash:   1b8f8890bd9eb4a8d3f9a3da3f3b52b0a4a838601c1f6dd24ec203b37904d8a9
+  Candidates by pattern type:
+    OUTSTANDING_1       : 39,151
+    ATTRIBUTION         : 29,730
+    TOP_TWO             : 20,507
+    EVENNESS            : 14,367
+    OUTSTANDING_LAST    : 7,123
+    LAST_TWO            : 5,784
+  Zero-candidate types: ['TREND', 'OUTLIER', 'SEASONALITY', 'CHANGE_POINT', 'UNIMODALITY']
+
+--- TOTALS ---
+  Total candidates: 116,662
+  Total scopes:     1,785,956
+  Total patterns:   1,213,996
+  Total HDPs eval:  2,040,441
+  Total HDPs skip:  2,012,242  (49.7% overall dedup rate)

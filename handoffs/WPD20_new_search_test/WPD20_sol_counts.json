@@ -1,0 +1,196 @@
+{
+ "totals": {
+  "A_facts_matched": 66.0,
+  "A_fact_groups_matched": 32.0,
+  "A_records_cited": 117.0,
+  "A_writer_usd": 0.3114,
+  "A_lost": 0.0,
+  "B_facts_matched": 466.0,
+  "B_fact_groups_matched": 167.0,
+  "B_records_cited": 118.0,
+  "B_writer_usd": 0.8476,
+  "B_lost": 0.0,
+  "B_round1_usd": 0.4009,
+  "facts": 7050.0,
+  "fact_groups": 1470.0,
+  "B_broad10": 212,
+  "B_left_out": 80,
+  "B_left_out_not_in_60": 45
+ },
+ "kept": {
+  "sol_A": "24/24",
+  "sol_B": "24/24"
+ },
+ "usd": 1.5598,
+ "calls": 74,
+ "per_question": {
+  "L01": {
+   "groups": 141,
+   "A_groups": 0,
+   "B_groups": 23,
+   "A_words": 235,
+   "B_words": 255
+  },
+  "L04": {
+   "groups": 48,
+   "A_groups": 7,
+   "B_groups": 7,
+   "A_words": 263,
+   "B_words": 276
+  },
+  "L06": {
+   "groups": 93,
+   "A_groups": 0,
+   "B_groups": 18,
+   "A_words": 201,
+   "B_words": 253
+  },
+  "T02": {
+   "groups": 59,
+   "A_groups": 0,
+   "B_groups": 0,
+   "A_words": 223,
+   "B_words": 269
+  },
+  "T04": {
+   "groups": 20,
+   "A_groups": 0,
+   "B_groups": 0,
+   "A_words": 215,
+   "B_words": 272
+  },
+  "T13": {
+   "groups": 16,
+   "A_groups": 1,
+   "B_groups": 3,
+   "A_words": 196,
+   "B_words": 236
+  },
+  "T14": {
+   "groups": 38,
+   "A_groups": 0,
+   "B_groups": 1,
+   "A_words": 216,
+   "B_words": 194
+  },
+  "GEO-06": {
+   "groups": 23,
+   "A_groups": 0,
+   "B_groups": 0,
+   "A_words": 220,
+   "B_words": 211
+  },
+  "GEO-07": {
+   "groups": 61,
+   "A_groups": 0,
+   "B_groups": 0,
+   "A_words": 201,
+   "B_words": 254
+  },
+  "GEO-12": {
+   "groups": 76,
+   "A_groups": 8,
+   "B_groups": 0,
+   "A_words": 202,
+   "B_words": 307
+  },
+  "GEO-18": {
+   "groups": 48,
+   "A_groups": 0,
+   "B_groups": 10,
+   "A_words": 187,
+   "B_words": 213
+  },
+  "GEO-19": {
+   "groups": 25,
+   "A_groups": 0,
+   "B_groups": 0,
+   "A_words": 255,
+   "B_words": 272
+  },
+  "GEO-20": {
+   "groups": 69,
+   "A_groups": 0,
+   "B_groups": 2,
+   "A_words": 171,
+   "B_words": 216
+  },
+  "GEO-22": {
+   "groups": 62,
+   "A_groups": 0,
+   "B_groups": 2,
+   "A_words": 214,
+   "B_words": 263
+  },
+  "GEO-24": {
+   "groups": 76,
+   "A_groups": 4,
+   "B_groups": 9,
+   "A_words": 189,
+   "B_words": 289
+  },
+  "GEO-26": {
+   "groups": 69,
+   "A_groups": 6,
+   "B_groups": 0,
+   "A_words": 249,
+   "B_words": 252
+  },
+  "GEO-29": {
+   "groups": 67,
+   "A_groups": 0,
+   "B_groups": 3,
+   "A_words": 198,
+   "B_words": 283
+  },
+  "GEO-30": {
+   "groups": 40,
+   "A_groups": 5,
+   "B_groups": 12,
+   "A_words": 257,
+   "B_words": 324
+  },
+  "GEO-32": {
+   "groups": 43,
+   "A_groups": 0,
+   "B_groups": 16,
+   "A_words": 222,
+   "B_words": 292
+  },
+  "OPN-01": {
+   "groups": 2,
+   "A_groups": 0,
+   "B_groups": 0,
+   "A_words": 145,
+   "B_words": 251
+  },
+  "OPN-03": {
+   "groups": 3,
+   "A_groups": 0,
+   "B_groups": 0,
+   "A_words": 147,
+   "B_words": 202
+  },
+  "TWO-01": {
+   "groups": 155,
+   "A_groups": 0,
+   "B_groups": 36,
+   "A_words": 170,
+   "B_words": 295
+  },
+  "TWO-02": {
+   "groups": 121,
+   "A_groups": 0,
+   "B_groups": 4,
+   "A_words": 178,
+   "B_words": 250
+  },
+  "TWO-03": {
+   "groups": 115,
+   "A_groups": 1,
+   "B_groups": 21,
+   "A_words": 197,
+   "B_words": 245
+  }
+ }
+}

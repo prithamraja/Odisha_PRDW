@@ -1,0 +1,67 @@
+column,name,rows,parent_column,parent,code,not_recorded,unlabelled_code
+gp_name,Andhrua,6,,(whole table),,False,False
+gp_name,Bandhpali,6,,(whole table),,False,False
+gp_name,Barimunda,6,,(whole table),,False,False
+gp_name,Bhatigaon,6,,(whole table),,False,False
+gp_name,Bheden,6,,(whole table),,False,False
+gp_name,Biswamathpur,6,,(whole table),,False,False
+gp_name,Boipariguda,6,,(whole table),,False,False
+gp_name,Chikilli,6,,(whole table),,False,False
+gp_name,Dadhapatna,6,,(whole table),,False,False
+gp_name,Dutimendi,6,,(whole table),,False,False
+gp_name,Govindapur,6,,(whole table),,False,False
+gp_name,Haldikudar,6,,(whole table),,False,False
+gp_name,Hirlipali,6,,(whole table),,False,False
+gp_name,Itipur,6,,(whole table),,False,False
+gp_name,Kalimela,6,,(whole table),,False,False
+gp_name,Kalyansinghpur,6,,(whole table),,False,False
+gp_name,Karuabahal,6,,(whole table),,False,False
+gp_name,Laxmipur,6,,(whole table),,False,False
+gp_name,Mendarajpur,6,,(whole table),,False,False
+gp_name,Sharagada,6,,(whole table),,False,False
+block_name,Attabira,6,,(whole table),,False,False
+block_name,Balisankara,6,,(whole table),,False,False
+block_name,Baranga,6,,(whole table),,False,False
+block_name,Barpali,12,,(whole table),,False,False
+block_name,Bheden,6,,(whole table),,False,False
+block_name,Bhubaneswar,18,,(whole table),,False,False
+block_name,Boipariguda,6,,(whole table),,False,False
+block_name,Kalimela,6,,(whole table),,False,False
+block_name,Kalyansingpur,6,,(whole table),,False,False
+block_name,Khajuripada,6,,(whole table),,False,False
+block_name,Khallikote,6,,(whole table),,False,False
+block_name,Lahunipara,6,,(whole table),,False,False
+block_name,Laxmipur,6,,(whole table),,False,False
+block_name,Rangeilunda,12,,(whole table),,False,False
+block_name,Sheragada,6,,(whole table),,False,False
+block_name,Tangi Choudwar,6,,(whole table),,False,False
+district_name,Bargarh,24,,(whole table),,False,False
+district_name,Cuttack,12,,(whole table),,False,False
+district_name,Ganjam,24,,(whole table),,False,False
+district_name,Kandhamal,6,,(whole table),,False,False
+district_name,Khordha,18,,(whole table),,False,False
+district_name,Koraput,12,,(whole table),,False,False
+district_name,Malkangiri,6,,(whole table),,False,False
+district_name,Rayagada,6,,(whole table),,False,False
+district_name,Sundargarh,12,,(whole table),,False,False
+social_composition,Mixed,90,,(whole table),,False,False
+social_composition,SC-majority,18,,(whole table),,False,False
+social_composition,ST-majority,12,,(whole table),,False,False
+gp_size,"10,000 and above",12,,(whole table),,False,False
+gp_size,"2,500 to 5,000",54,,(whole table),,False,False
+gp_size,"5,000 to 10,000",42,,(whole table),,False,False
+gp_size,"Under 2,500",12,,(whole table),,False,False
+remoteness,Far,36,,(whole table),,False,False
+remoteness,Near,84,,(whole table),,False,False
+digital_readiness,Not ready,60,,(whole table),,False,False
+digital_readiness,Ready,60,,(whole table),,False,False
+has_panchayat_bhawan,No,36,,(whole table),,False,False
+has_panchayat_bhawan,Yes,84,,(whole table),,False,False
+has_csc,No,48,,(whole table),,False,False
+has_csc,Yes,72,,(whole table),,False,False
+fiscal_year,2020-2021,20,,(whole table),,False,False
+fiscal_year,2021-2022,20,,(whole table),,False,False
+fiscal_year,2022-2023,20,,(whole table),,False,False
+fiscal_year,2023-2024,20,,(whole table),,False,False
+fiscal_year,2024-2025,20,,(whole table),,False,False
+fiscal_year,2025-2026,20,,(whole table),,False,False

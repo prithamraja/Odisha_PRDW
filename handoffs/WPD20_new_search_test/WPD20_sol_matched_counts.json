@@ -1,0 +1,21 @@
+{
+ "matched_totals": {
+  "A_facts_matched": 115.0,
+  "A_fact_groups_matched": 68.0,
+  "A_records_cited": 111.0,
+  "A_writer_usd": 0.4119,
+  "A_lost": 0.0,
+  "B_facts_matched": 438.0,
+  "B_fact_groups_matched": 138.0,
+  "B_records_cited": 104.0,
+  "B_writer_usd": 0.6725,
+  "B_lost": 1.0,
+  "B_round1_usd": 0.4009,
+  "facts": 7050.0,
+  "fact_groups": 1470.0,
+  "B_broad10": 212,
+  "B_left_out": 102,
+  "B_left_out_not_in_60": 45
+ },
+ "usd_parts0_0b": 2.6444
+}

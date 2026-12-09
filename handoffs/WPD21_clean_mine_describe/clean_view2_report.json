@@ -1,0 +1,17 @@
+{
+ "rows_in": 1440,
+ "cells_changed": {},
+ "rows_out": 1440,
+ "measure_totals_unchanged": 7,
+ "suggestions": 0,
+ "suggestions_validated": 0,
+ "suggestions_left_unapplied": [],
+ "validated_not_suggested": [],
+ "name_map_unvalidated": [],
+ "unlabelled_codes": [],
+ "new_names": null,
+ "names": 162,
+ "written": "copied unchanged",
+ "source": "Insights\\views_prdw\\view2_geo_month_cube.parquet",
+ "output": "local_only\\views_clean\\view2_geo_month_cube.parquet"
+}

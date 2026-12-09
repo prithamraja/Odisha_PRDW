@@ -1,0 +1,403 @@
+DISCOVER_SCALE=sample
+
+======================================================================
+VIEW: Activity Lifecycle
+======================================================================
+Loading C:\dev\odisha-d19\Insights\views_prdw\view1_activity_lifecycle.parquet ...
+  12,704 rows x 77 cols  (canonical row order, fingerprint 9ce00331d5c88594)
+
+Pattern types: 6 categorical, 5 temporal  (11 total)
+Excluded (measure, breakdown) pairs: 32  (A1)
+
+Generating subspaces ...
+  depth-0: 1  depth-1: 187  depth-2: 15994  total: 16,182
+Building priority queue ...
+  3,759 subspaces retained after impact pruning (min=0.01); 1,785,956 data scopes behind them
+
+Mining (budget: 36000s, workers: 6, top-K: 5000000) ...
+  queue sharded 6 ways: [627, 627, 627, 626, 626, 626] subspaces per worker
+  5,000 scopes | 5,070 patterns | 834 MetaInsights | 129.9s elapsed
+  10,000 scopes | 11,071 patterns | 2,654 MetaInsights | 414.9s elapsed
+  5,000 scopes | 4,161 patterns | 3,038 MetaInsights | 427.6s elapsed
+  5,000 scopes | 5,445 patterns | 4,724 MetaInsights | 549.2s elapsed
+  5,000 scopes | 5,824 patterns | 4,705 MetaInsights | 549.5s elapsed
+  15,000 scopes | 16,546 patterns | 3,177 MetaInsights | 565.2s elapsed
+  5,000 scopes | 6,258 patterns | 7,960 MetaInsights | 742.1s elapsed
+  5,000 scopes | 4,875 patterns | 7,116 MetaInsights | 803.6s elapsed
+  10,000 scopes | 9,330 patterns | 7,912 MetaInsights | 892.7s elapsed
+  20,000 scopes | 22,123 patterns | 7,397 MetaInsights | 957.1s elapsed
+  10,000 scopes | 11,401 patterns | 7,789 MetaInsights | 981.6s elapsed
+  10,000 scopes | 11,590 patterns | 9,195 MetaInsights | 1021.1s elapsed
+  15,000 scopes | 14,495 patterns | 8,208 MetaInsights | 1023.8s elapsed
+  10,000 scopes | 10,948 patterns | 10,070 MetaInsights | 1051.1s elapsed
+  25,000 scopes | 27,572 patterns | 8,298 MetaInsights | 1088.7s elapsed
+  20,000 scopes | 19,426 patterns | 8,804 MetaInsights | 1190.7s elapsed
+  10,000 scopes | 9,542 patterns | 10,490 MetaInsights | 1228.5s elapsed
+  30,000 scopes | 32,744 patterns | 9,613 MetaInsights | 1256.4s elapsed
+  15,000 scopes | 14,854 patterns | 11,408 MetaInsights | 1283.6s elapsed
+  25,000 scopes | 23,925 patterns | 9,557 MetaInsights | 1322.8s elapsed
+  15,000 scopes | 17,111 patterns | 10,841 MetaInsights | 1366.0s elapsed
+  15,000 scopes | 16,745 patterns | 11,885 MetaInsights | 1390.9s elapsed
+  20,000 scopes | 20,329 patterns | 12,395 MetaInsights | 1436.6s elapsed
+  30,000 scopes | 28,625 patterns | 10,730 MetaInsights | 1452.3s elapsed
+  35,000 scopes | 37,750 patterns | 10,781 MetaInsights | 1475.2s elapsed
+  15,000 scopes | 14,375 patterns | 12,248 MetaInsights | 1489.9s elapsed
+  20,000 scopes | 22,236 patterns | 12,439 MetaInsights | 1535.9s elapsed
+  35,000 scopes | 33,252 patterns | 11,940 MetaInsights | 1587.1s elapsed
+  20,000 scopes | 19,242 patterns | 12,744 MetaInsights | 1646.1s elapsed
+  40,000 scopes | 41,906 patterns | 12,187 MetaInsights | 1693.1s elapsed
+  20,000 scopes | 21,706 patterns | 13,118 MetaInsights | 1703.9s elapsed
+  40,000 scopes | 36,845 patterns | 12,911 MetaInsights | 1740.6s elapsed
+  25,000 scopes | 27,122 patterns | 14,420 MetaInsights | 1774.7s elapsed
+  45,000 scopes | 46,203 patterns | 12,615 MetaInsights | 1819.1s elapsed
+  25,000 scopes | 23,666 patterns | 13,893 MetaInsights | 1863.9s elapsed
+  45,000 scopes | 40,895 patterns | 13,180 MetaInsights | 1864.2s elapsed
+  25,000 scopes | 24,862 patterns | 15,027 MetaInsights | 1875.8s elapsed
+  25,000 scopes | 26,753 patterns | 13,783 MetaInsights | 1880.4s elapsed
+  50,000 scopes | 50,476 patterns | 12,806 MetaInsights | 1926.3s elapsed
+  30,000 scopes | 28,108 patterns | 14,554 MetaInsights | 2004.1s elapsed
+  30,000 scopes | 32,005 patterns | 14,997 MetaInsights | 2028.0s elapsed
+  55,000 scopes | 54,809 patterns | 13,171 MetaInsights | 2039.9s elapsed
+  50,000 scopes | 44,480 patterns | 13,788 MetaInsights | 2042.4s elapsed
+  30,000 scopes | 33,037 patterns | 15,998 MetaInsights | 2045.0s elapsed
+  30,000 scopes | 29,584 patterns | 17,028 MetaInsights | 2145.0s elapsed
+  60,000 scopes | 58,697 patterns | 13,457 MetaInsights | 2154.9s elapsed
+  55,000 scopes | 48,602 patterns | 14,597 MetaInsights | 2229.1s elapsed
+  65,000 scopes | 62,931 patterns | 13,684 MetaInsights | 2262.7s elapsed
+  35,000 scopes | 38,649 patterns | 18,182 MetaInsights | 2287.4s elapsed
+  35,000 scopes | 34,879 patterns | 17,421 MetaInsights | 2287.8s elapsed
+  35,000 scopes | 36,375 patterns | 17,170 MetaInsights | 2322.8s elapsed
+  35,000 scopes | 33,135 patterns | 16,066 MetaInsights | 2336.4s elapsed
+  60,000 scopes | 52,496 patterns | 15,631 MetaInsights | 2350.5s elapsed
+  70,000 scopes | 66,849 patterns | 14,295 MetaInsights | 2382.5s elapsed
+  40,000 scopes | 42,762 patterns | 18,503 MetaInsights | 2435.7s elapsed
+  40,000 scopes | 40,363 patterns | 18,223 MetaInsights | 2475.3s elapsed
+  75,000 scopes | 70,571 patterns | 14,590 MetaInsights | 2508.2s elapsed
+  65,000 scopes | 56,609 patterns | 16,375 MetaInsights | 2525.1s elapsed
+  40,000 scopes | 38,088 patterns | 16,564 MetaInsights | 2540.1s elapsed
+  40,000 scopes | 39,799 patterns | 19,226 MetaInsights | 2549.8s elapsed
+  45,000 scopes | 47,506 patterns | 18,723 MetaInsights | 2580.8s elapsed
+  80,000 scopes | 73,759 patterns | 14,751 MetaInsights | 2615.9s elapsed
+  70,000 scopes | 60,775 patterns | 17,060 MetaInsights | 2663.5s elapsed
+  45,000 scopes | 44,529 patterns | 19,167 MetaInsights | 2676.2s elapsed
+  50,000 scopes | 52,935 patterns | 18,951 MetaInsights | 2699.4s elapsed
+  45,000 scopes | 43,114 patterns | 17,346 MetaInsights | 2726.3s elapsed
+  85,000 scopes | 78,012 patterns | 14,888 MetaInsights | 2729.0s elapsed
+  45,000 scopes | 43,902 patterns | 20,506 MetaInsights | 2770.1s elapsed
+  50,000 scopes | 48,549 patterns | 19,445 MetaInsights | 2788.6s elapsed
+  90,000 scopes | 82,489 patterns | 15,706 MetaInsights | 2852.9s elapsed
+  75,000 scopes | 64,537 patterns | 17,952 MetaInsights | 2880.9s elapsed
+  55,000 scopes | 51,634 patterns | 19,766 MetaInsights | 2896.8s elapsed
+  50,000 scopes | 47,396 patterns | 18,007 MetaInsights | 2899.5s elapsed
+  95,000 scopes | 86,071 patterns | 16,119 MetaInsights | 2962.0s elapsed
+  50,000 scopes | 48,425 patterns | 21,106 MetaInsights | 3001.0s elapsed
+  80,000 scopes | 68,117 patterns | 18,325 MetaInsights | 3012.1s elapsed
+  60,000 scopes | 56,950 patterns | 19,982 MetaInsights | 3030.9s elapsed
+  55,000 scopes | 58,282 patterns | 20,709 MetaInsights | 3031.2s elapsed
+  55,000 scopes | 51,650 patterns | 18,674 MetaInsights | 3047.6s elapsed
+  100,000 scopes | 90,147 patterns | 16,612 MetaInsights | 3074.2s elapsed
+  85,000 scopes | 71,659 patterns | 18,815 MetaInsights | 3124.1s elapsed
+  65,000 scopes | 61,681 patterns | 20,402 MetaInsights | 3145.9s elapsed
+  105,000 scopes | 93,241 patterns | 16,990 MetaInsights | 3185.1s elapsed
+  60,000 scopes | 56,014 patterns | 18,931 MetaInsights | 3232.4s elapsed
+  60,000 scopes | 63,540 patterns | 21,303 MetaInsights | 3237.3s elapsed
+  70,000 scopes | 65,718 patterns | 20,805 MetaInsights | 3265.5s elapsed
+  110,000 scopes | 96,892 patterns | 17,340 MetaInsights | 3290.6s elapsed
+  90,000 scopes | 74,462 patterns | 19,385 MetaInsights | 3294.6s elapsed
+  55,000 scopes | 52,670 patterns | 23,302 MetaInsights | 3317.5s elapsed
+  75,000 scopes | 69,238 patterns | 20,890 MetaInsights | 3358.4s elapsed
+  65,000 scopes | 59,564 patterns | 19,422 MetaInsights | 3364.7s elapsed
+  65,000 scopes | 68,259 patterns | 21,752 MetaInsights | 3374.4s elapsed
+  115,000 scopes | 100,305 patterns | 17,696 MetaInsights | 3405.7s elapsed
+  95,000 scopes | 78,364 patterns | 19,737 MetaInsights | 3418.4s elapsed
+  70,000 scopes | 63,174 patterns | 19,962 MetaInsights | 3482.4s elapsed
+  70,000 scopes | 72,187 patterns | 21,962 MetaInsights | 3495.3s elapsed
+  120,000 scopes | 103,908 patterns | 17,777 MetaInsights | 3495.6s elapsed
+  60,000 scopes | 57,054 patterns | 24,041 MetaInsights | 3513.5s elapsed
+  125,000 scopes | 107,251 patterns | 17,977 MetaInsights | 3599.6s elapsed
+  75,000 scopes | 75,683 patterns | 22,078 MetaInsights | 3605.2s elapsed
+  75,000 scopes | 66,503 patterns | 20,154 MetaInsights | 3611.0s elapsed
+  80,000 scopes | 73,224 patterns | 22,066 MetaInsights | 3645.7s elapsed
+  100,000 scopes | 82,795 patterns | 21,129 MetaInsights | 3650.4s elapsed
+  130,000 scopes | 110,923 patterns | 18,237 MetaInsights | 3712.7s elapsed
+  80,000 scopes | 79,636 patterns | 22,245 MetaInsights | 3719.1s elapsed
+  105,000 scopes | 85,514 patterns | 21,452 MetaInsights | 3742.4s elapsed
+  80,000 scopes | 70,509 patterns | 20,501 MetaInsights | 3753.2s elapsed
+  135,000 scopes | 114,278 patterns | 18,652 MetaInsights | 3827.0s elapsed
+  85,000 scopes | 76,992 patterns | 22,980 MetaInsights | 3848.8s elapsed
+  85,000 scopes | 74,388 patterns | 20,733 MetaInsights | 3863.3s elapsed
+  65,000 scopes | 61,895 patterns | 25,806 MetaInsights | 3864.5s elapsed
+  85,000 scopes | 84,101 patterns | 22,768 MetaInsights | 3865.7s elapsed
+  110,000 scopes | 88,871 patterns | 21,990 MetaInsights | 3901.5s elapsed
+  140,000 scopes | 117,793 patterns | 18,890 MetaInsights | 3936.0s elapsed
+  90,000 scopes | 80,219 patterns | 23,079 MetaInsights | 3941.1s elapsed
+  90,000 scopes | 86,907 patterns | 22,891 MetaInsights | 3954.8s elapsed
+  145,000 scopes | 120,110 patterns | 19,228 MetaInsights | 4023.7s elapsed
+  90,000 scopes | 78,528 patterns | 21,043 MetaInsights | 4030.3s elapsed
+  95,000 scopes | 84,126 patterns | 23,679 MetaInsights | 4059.0s elapsed
+  115,000 scopes | 92,571 patterns | 22,695 MetaInsights | 4067.1s elapsed
+  70,000 scopes | 66,935 patterns | 26,320 MetaInsights | 4073.0s elapsed
+  150,000 scopes | 123,555 patterns | 19,592 MetaInsights | 4126.7s elapsed
+  95,000 scopes | 82,301 patterns | 21,276 MetaInsights | 4165.5s elapsed
+  100,000 scopes | 86,840 patterns | 23,814 MetaInsights | 4167.6s elapsed
+  95,000 scopes | 89,849 patterns | 23,975 MetaInsights | 4185.5s elapsed
+  120,000 scopes | 95,618 patterns | 22,981 MetaInsights | 4199.8s elapsed
+  155,000 scopes | 126,740 patterns | 19,774 MetaInsights | 4215.9s elapsed
+  75,000 scopes | 71,078 patterns | 27,236 MetaInsights | 4228.5s elapsed
+  100,000 scopes | 86,490 patterns | 21,704 MetaInsights | 4282.3s elapsed
+  160,000 scopes | 130,119 patterns | 19,989 MetaInsights | 4313.0s elapsed
+  100,000 scopes | 92,994 patterns | 24,335 MetaInsights | 4322.8s elapsed
+  125,000 scopes | 98,366 patterns | 23,257 MetaInsights | 4334.9s elapsed
+  105,000 scopes | 91,112 patterns | 24,206 MetaInsights | 4340.1s elapsed
+  80,000 scopes | 74,623 patterns | 27,684 MetaInsights | 4384.1s elapsed
+  105,000 scopes | 90,432 patterns | 21,806 MetaInsights | 4384.8s elapsed
+  165,000 scopes | 133,044 patterns | 20,422 MetaInsights | 4411.8s elapsed
+  105,000 scopes | 96,168 patterns | 24,686 MetaInsights | 4420.2s elapsed
+  110,000 scopes | 94,214 patterns | 24,360 MetaInsights | 4443.7s elapsed
+  170,000 scopes | 135,878 patterns | 20,529 MetaInsights | 4500.3s elapsed
+  130,000 scopes | 101,594 patterns | 23,723 MetaInsights | 4514.3s elapsed
+  110,000 scopes | 94,626 patterns | 22,546 MetaInsights | 4534.9s elapsed
+  115,000 scopes | 97,074 patterns | 24,716 MetaInsights | 4557.2s elapsed
+  85,000 scopes | 78,894 patterns | 28,258 MetaInsights | 4581.7s elapsed
+  175,000 scopes | 138,534 patterns | 20,597 MetaInsights | 4583.1s elapsed
+  110,000 scopes | 99,882 patterns | 25,022 MetaInsights | 4603.7s elapsed
+  135,000 scopes | 105,527 patterns | 23,861 MetaInsights | 4651.9s elapsed
+  90,000 scopes | 80,696 patterns | 28,296 MetaInsights | 4656.5s elapsed
+  120,000 scopes | 100,980 patterns | 24,839 MetaInsights | 4657.8s elapsed
+  180,000 scopes | 142,168 patterns | 20,754 MetaInsights | 4679.6s elapsed
+  115,000 scopes | 98,509 patterns | 22,831 MetaInsights | 4681.8s elapsed
+  115,000 scopes | 104,566 patterns | 25,160 MetaInsights | 4720.9s elapsed
+  125,000 scopes | 104,194 patterns | 25,216 MetaInsights | 4761.3s elapsed
+  185,000 scopes | 144,907 patterns | 20,936 MetaInsights | 4762.6s elapsed
+  95,000 scopes | 84,357 patterns | 28,539 MetaInsights | 4765.0s elapsed
+  120,000 scopes | 102,003 patterns | 23,469 MetaInsights | 4810.6s elapsed
+  120,000 scopes | 108,533 patterns | 25,417 MetaInsights | 4826.9s elapsed
+  140,000 scopes | 109,111 patterns | 24,387 MetaInsights | 4846.9s elapsed
+  190,000 scopes | 148,234 patterns | 21,487 MetaInsights | 4848.9s elapsed
+  130,000 scopes | 107,794 patterns | 25,298 MetaInsights | 4857.5s elapsed
+  125,000 scopes | 112,039 patterns | 25,626 MetaInsights | 4924.7s elapsed
+  135,000 scopes | 109,926 patterns | 25,356 MetaInsights | 4929.6s elapsed
+  195,000 scopes | 151,468 patterns | 21,720 MetaInsights | 4947.7s elapsed
+  145,000 scopes | 112,296 patterns | 24,605 MetaInsights | 4953.2s elapsed
+  100,000 scopes | 87,923 patterns | 29,313 MetaInsights | 4955.7s elapsed
+  125,000 scopes | 105,783 patterns | 24,011 MetaInsights | 4958.4s elapsed
+  140,000 scopes | 112,213 patterns | 25,530 MetaInsights | 5009.8s elapsed
+  130,000 scopes | 114,963 patterns | 25,708 MetaInsights | 5020.8s elapsed
+  200,000 scopes | 153,824 patterns | 22,003 MetaInsights | 5030.4s elapsed
+  150,000 scopes | 115,583 patterns | 24,774 MetaInsights | 5048.0s elapsed
+  105,000 scopes | 91,491 patterns | 29,522 MetaInsights | 5070.0s elapsed
+  130,000 scopes | 109,094 patterns | 24,631 MetaInsights | 5086.4s elapsed
+  135,000 scopes | 118,233 patterns | 25,784 MetaInsights | 5101.5s elapsed
+  205,000 scopes | 156,818 patterns | 22,151 MetaInsights | 5114.5s elapsed
+  110,000 scopes | 94,040 patterns | 29,622 MetaInsights | 5144.2s elapsed
+  155,000 scopes | 118,449 patterns | 25,031 MetaInsights | 5156.1s elapsed
+  145,000 scopes | 115,439 patterns | 25,962 MetaInsights | 5157.5s elapsed
+  210,000 scopes | 158,888 patterns | 22,361 MetaInsights | 5184.7s elapsed
+  135,000 scopes | 112,693 patterns | 24,859 MetaInsights | 5196.0s elapsed
+  140,000 scopes | 121,676 patterns | 26,331 MetaInsights | 5229.4s elapsed
+  160,000 scopes | 121,879 patterns | 25,244 MetaInsights | 5251.5s elapsed
+  115,000 scopes | 97,280 patterns | 29,731 MetaInsights | 5253.9s elapsed
+  215,000 scopes | 161,376 patterns | 22,661 MetaInsights | 5254.5s elapsed
+  150,000 scopes | 119,189 patterns | 26,337 MetaInsights | 5255.4s elapsed
+  145,000 scopes | 125,197 patterns | 26,526 MetaInsights | 5334.5s elapsed
+  120,000 scopes | 100,647 patterns | 29,818 MetaInsights | 5350.0s elapsed
+  220,000 scopes | 164,774 patterns | 22,946 MetaInsights | 5351.8s elapsed
+  165,000 scopes | 125,570 patterns | 25,661 MetaInsights | 5388.5s elapsed
+  140,000 scopes | 116,692 patterns | 25,726 MetaInsights | 5419.2s elapsed
+  225,000 scopes | 167,421 patterns | 23,081 MetaInsights | 5429.9s elapsed
+  150,000 scopes | 129,271 patterns | 26,746 MetaInsights | 5433.9s elapsed
+  155,000 scopes | 123,254 patterns | 27,076 MetaInsights | 5434.5s elapsed
+  125,000 scopes | 104,456 patterns | 29,956 MetaInsights | 5436.8s elapsed
+  170,000 scopes | 128,635 patterns | 26,162 MetaInsights | 5481.6s elapsed
+  230,000 scopes | 169,441 patterns | 23,128 MetaInsights | 5499.1s elapsed
+  145,000 scopes | 120,589 patterns | 25,853 MetaInsights | 5516.9s elapsed
+  160,000 scopes | 126,031 patterns | 27,240 MetaInsights | 5530.2s elapsed
+  155,000 scopes | 132,904 patterns | 26,893 MetaInsights | 5541.3s elapsed
+  175,000 scopes | 130,061 patterns | 26,264 MetaInsights | 5559.3s elapsed
+  235,000 scopes | 173,001 patterns | 23,445 MetaInsights | 5590.6s elapsed
+  165,000 scopes | 128,606 patterns | 27,300 MetaInsights | 5620.5s elapsed
+  130,000 scopes | 108,692 patterns | 30,480 MetaInsights | 5623.3s elapsed
+  160,000 scopes | 136,217 patterns | 27,134 MetaInsights | 5634.8s elapsed
+  150,000 scopes | 124,400 patterns | 26,500 MetaInsights | 5635.8s elapsed
+  180,000 scopes | 133,093 patterns | 26,645 MetaInsights | 5647.2s elapsed
+  240,000 scopes | 175,528 patterns | 23,643 MetaInsights | 5664.6s elapsed
+  170,000 scopes | 131,738 patterns | 27,396 MetaInsights | 5706.8s elapsed
+  155,000 scopes | 127,975 patterns | 26,878 MetaInsights | 5734.3s elapsed
+  245,000 scopes | 178,621 patterns | 23,849 MetaInsights | 5750.2s elapsed
+  185,000 scopes | 136,910 patterns | 26,792 MetaInsights | 5752.4s elapsed
+  165,000 scopes | 139,080 patterns | 27,529 MetaInsights | 5772.6s elapsed
+  135,000 scopes | 112,462 patterns | 31,130 MetaInsights | 5791.4s elapsed
+  175,000 scopes | 135,323 patterns | 27,636 MetaInsights | 5809.4s elapsed
+  160,000 scopes | 131,089 patterns | 26,992 MetaInsights | 5824.0s elapsed
+  250,000 scopes | 181,067 patterns | 24,015 MetaInsights | 5827.0s elapsed
+  190,000 scopes | 140,079 patterns | 26,977 MetaInsights | 5841.4s elapsed
+  255,000 scopes | 183,494 patterns | 24,180 MetaInsights | 5895.5s elapsed
+  180,000 scopes | 138,653 patterns | 27,724 MetaInsights | 5901.6s elapsed
+  140,000 scopes | 115,939 patterns | 31,316 MetaInsights | 5906.4s elapsed
+  170,000 scopes | 142,835 patterns | 27,782 MetaInsights | 5907.7s elapsed
+  165,000 scopes | 133,969 patterns | 27,407 MetaInsights | 5913.1s elapsed
+  185,000 scopes | 140,658 patterns | 27,774 MetaInsights | 5967.9s elapsed
+  195,000 scopes | 143,034 patterns | 27,200 MetaInsights | 5980.2s elapsed
+  145,000 scopes | 119,239 patterns | 31,400 MetaInsights | 5991.5s elapsed
+  170,000 scopes | 136,882 patterns | 27,557 MetaInsights | 6018.3s elapsed
+  260,000 scopes | 186,400 patterns | 24,408 MetaInsights | 6036.9s elapsed
+  175,000 scopes | 146,305 patterns | 27,983 MetaInsights | 6037.7s elapsed
+  190,000 scopes | 143,567 patterns | 27,982 MetaInsights | 6056.2s elapsed
+  200,000 scopes | 146,088 patterns | 27,393 MetaInsights | 6077.0s elapsed
+  150,000 scopes | 122,021 patterns | 31,734 MetaInsights | 6083.3s elapsed
+  180,000 scopes | 148,101 patterns | 28,140 MetaInsights | 6108.5s elapsed
+  175,000 scopes | 139,982 patterns | 27,700 MetaInsights | 6114.0s elapsed
+  265,000 scopes | 189,063 patterns | 24,464 MetaInsights | 6118.2s elapsed
+  195,000 scopes | 146,675 patterns | 28,401 MetaInsights | 6150.4s elapsed
+  205,000 scopes | 149,375 patterns | 27,518 MetaInsights | 6163.9s elapsed
+  155,000 scopes | 124,551 patterns | 31,833 MetaInsights | 6170.4s elapsed
+  270,000 scopes | 191,483 patterns | 24,504 MetaInsights | 6194.5s elapsed
+  185,000 scopes | 151,185 patterns | 28,225 MetaInsights | 6199.4s elapsed
+  180,000 scopes | 143,776 patterns | 28,203 MetaInsights | 6213.9s elapsed
+  200,000 scopes | 148,966 patterns | 28,562 MetaInsights | 6237.8s elapsed
+  210,000 scopes | 152,485 patterns | 27,730 MetaInsights | 6245.2s elapsed
+  275,000 scopes | 193,703 patterns | 24,600 MetaInsights | 6260.1s elapsed
+  190,000 scopes | 154,359 patterns | 28,429 MetaInsights | 6302.6s elapsed
+  185,000 scopes | 147,080 patterns | 28,447 MetaInsights | 6311.6s elapsed
+  215,000 scopes | 154,987 patterns | 27,811 MetaInsights | 6321.2s elapsed
+  160,000 scopes | 128,611 patterns | 32,204 MetaInsights | 6330.6s elapsed
+  280,000 scopes | 196,106 patterns | 24,720 MetaInsights | 6332.7s elapsed
+  205,000 scopes | 152,023 patterns | 28,768 MetaInsights | 6343.7s elapsed
+  190,000 scopes | 150,356 patterns | 28,786 MetaInsights | 6396.9s elapsed
+  285,000 scopes | 198,450 patterns | 24,774 MetaInsights | 6403.5s elapsed
+  220,000 scopes | 158,237 patterns | 28,163 MetaInsights | 6413.4s elapsed
+  210,000 scopes | 154,513 patterns | 28,840 MetaInsights | 6418.2s elapsed
+  195,000 scopes | 157,169 patterns | 28,917 MetaInsights | 6448.2s elapsed
+  290,000 scopes | 201,062 patterns | 24,911 MetaInsights | 6477.4s elapsed
+  195,000 scopes | 153,530 patterns | 28,908 MetaInsights | 6487.8s elapsed
+  225,000 scopes | 161,765 patterns | 28,272 MetaInsights | 6505.4s elapsed
+  165,000 scopes | 131,643 patterns | 32,676 MetaInsights | 6506.2s elapsed
+  215,000 scopes | 157,667 patterns | 28,931 MetaInsights | 6511.1s elapsed
+  200,000 scopes | 160,570 patterns | 29,026 MetaInsights | 6547.0s elapsed
+  295,000 scopes | 203,269 patterns | 25,052 MetaInsights | 6551.8s elapsed
+  200,000 scopes | 156,156 patterns | 29,139 MetaInsights | 6574.4s elapsed
+  220,000 scopes | 159,992 patterns | 28,989 MetaInsights | 6588.9s elapsed
+  230,000 scopes | 164,674 patterns | 28,410 MetaInsights | 6590.4s elapsed
+  205,000 scopes | 163,489 patterns | 29,417 MetaInsights | 6624.1s elapsed
+  205,000 scopes | 158,902 patterns | 29,306 MetaInsights | 6651.2s elapsed
+  235,000 scopes | 167,595 patterns | 28,570 MetaInsights | 6664.4s elapsed
+  225,000 scopes | 162,638 patterns | 29,206 MetaInsights | 6670.5s elapsed
+  170,000 scopes | 135,479 patterns | 33,100 MetaInsights | 6691.6s elapsed
+  210,000 scopes | 166,562 patterns | 29,686 MetaInsights | 6701.3s elapsed
+  210,000 scopes | 162,836 patterns | 29,549 MetaInsights | 6735.5s elapsed
+  240,000 scopes | 170,706 patterns | 28,830 MetaInsights | 6744.3s elapsed
+  215,000 scopes | 169,129 patterns | 30,052 MetaInsights | 6772.7s elapsed
+  230,000 scopes | 165,266 patterns | 29,484 MetaInsights | 6787.0s elapsed
+  175,000 scopes | 138,589 patterns | 33,303 MetaInsights | 6815.7s elapsed
+  245,000 scopes | 174,027 patterns | 29,046 MetaInsights | 6816.0s elapsed
+  220,000 scopes | 171,977 patterns | 30,281 MetaInsights | 6836.7s elapsed
+  235,000 scopes | 167,323 patterns | 29,547 MetaInsights | 6845.3s elapsed
+  215,000 scopes | 165,876 patterns | 29,932 MetaInsights | 6852.4s elapsed
+  250,000 scopes | 176,726 patterns | 29,147 MetaInsights | 6878.6s elapsed
+  180,000 scopes | 141,334 patterns | 33,370 MetaInsights | 6889.2s elapsed
+  240,000 scopes | 168,751 patterns | 29,662 MetaInsights | 6909.2s elapsed
+  220,000 scopes | 168,338 patterns | 30,131 MetaInsights | 6927.3s elapsed
+  225,000 scopes | 174,715 patterns | 30,706 MetaInsights | 6940.3s elapsed
+  255,000 scopes | 179,191 patterns | 29,228 MetaInsights | 6942.6s elapsed
+  185,000 scopes | 144,352 patterns | 33,589 MetaInsights | 6969.2s elapsed
+  245,000 scopes | 170,587 patterns | 29,854 MetaInsights | 6974.4s elapsed
+  225,000 scopes | 171,801 patterns | 30,358 MetaInsights | 7006.1s elapsed
+  260,000 scopes | 182,042 patterns | 29,352 MetaInsights | 7014.1s elapsed
+  230,000 scopes | 177,380 patterns | 30,793 MetaInsights | 7015.8s elapsed
+  250,000 scopes | 172,374 patterns | 29,871 MetaInsights | 7032.9s elapsed
+  190,000 scopes | 146,824 patterns | 33,683 MetaInsights | 7048.8s elapsed
+  230,000 scopes | 174,967 patterns | 30,512 MetaInsights | 7078.9s elapsed
+  265,000 scopes | 184,908 patterns | 29,484 MetaInsights | 7079.4s elapsed
+  235,000 scopes | 179,362 patterns | 30,948 MetaInsights | 7081.7s elapsed
+  255,000 scopes | 174,404 patterns | 30,026 MetaInsights | 7094.3s elapsed
+  195,000 scopes | 149,930 patterns | 33,858 MetaInsights | 7127.1s elapsed
+  235,000 scopes | 177,816 patterns | 30,582 MetaInsights | 7142.2s elapsed
+  270,000 scopes | 187,829 patterns | 29,601 MetaInsights | 7144.5s elapsed
+  240,000 scopes | 182,201 patterns | 31,108 MetaInsights | 7150.4s elapsed
+  260,000 scopes | 177,276 patterns | 30,088 MetaInsights | 7169.0s elapsed
+  275,000 scopes | 190,721 patterns | 29,796 MetaInsights | 7214.1s elapsed
+  245,000 scopes | 185,173 patterns | 31,258 MetaInsights | 7222.6s elapsed
+  240,000 scopes | 181,313 patterns | 30,767 MetaInsights | 7232.4s elapsed
+  200,000 scopes | 152,502 patterns | 34,129 MetaInsights | 7236.3s elapsed
+  265,000 scopes | 179,457 patterns | 30,209 MetaInsights | 7241.5s elapsed
+  280,000 scopes | 193,337 patterns | 29,915 MetaInsights | 7290.1s elapsed
+  270,000 scopes | 181,055 patterns | 30,243 MetaInsights | 7306.3s elapsed
+  245,000 scopes | 184,153 patterns | 30,868 MetaInsights | 7314.8s elapsed
+  250,000 scopes | 187,825 patterns | 31,539 MetaInsights | 7343.0s elapsed
+  285,000 scopes | 195,338 patterns | 30,053 MetaInsights | 7365.5s elapsed
+  275,000 scopes | 182,544 patterns | 30,285 MetaInsights | 7369.8s elapsed
+  205,000 scopes | 155,500 patterns | 34,377 MetaInsights | 7383.8s elapsed
+  250,000 scopes | 186,937 patterns | 30,979 MetaInsights | 7390.2s elapsed
+  255,000 scopes | 189,855 patterns | 31,686 MetaInsights | 7434.6s elapsed
+  290,000 scopes | 197,804 patterns | 30,113 MetaInsights | 7437.4s elapsed
+  280,000 scopes | 184,935 patterns | 30,357 MetaInsights | 7446.1s elapsed
+  255,000 scopes | 189,801 patterns | 31,041 MetaInsights | 7471.7s elapsed
+  210,000 scopes | 157,595 patterns | 34,477 MetaInsights | 7488.4s elapsed
+  295,000 scopes | 199,537 patterns | 30,163 MetaInsights | 7503.1s elapsed
+  260,000 scopes | 192,014 patterns | 32,000 MetaInsights | 7529.8s elapsed
+  285,000 scopes | 186,677 patterns | 30,426 MetaInsights | 7534.5s elapsed
+  260,000 scopes | 191,866 patterns | 31,117 MetaInsights | 7588.0s elapsed
+  215,000 scopes | 160,467 patterns | 34,599 MetaInsights | 7628.5s elapsed
+  290,000 scopes | 188,711 patterns | 30,515 MetaInsights | 7639.7s elapsed
+  265,000 scopes | 194,450 patterns | 32,214 MetaInsights | 7658.4s elapsed
+  265,000 scopes | 194,463 patterns | 31,359 MetaInsights | 7699.3s elapsed
+  295,000 scopes | 191,188 patterns | 30,602 MetaInsights | 7712.7s elapsed
+  220,000 scopes | 163,105 patterns | 34,649 MetaInsights | 7715.9s elapsed
+  270,000 scopes | 196,369 patterns | 32,415 MetaInsights | 7722.6s elapsed
+  270,000 scopes | 196,899 patterns | 31,419 MetaInsights | 7762.7s elapsed
+  225,000 scopes | 165,552 patterns | 34,694 MetaInsights | 7775.0s elapsed
+  275,000 scopes | 198,645 patterns | 32,462 MetaInsights | 7783.3s elapsed
+  275,000 scopes | 199,787 patterns | 31,470 MetaInsights | 7824.9s elapsed
+  230,000 scopes | 168,023 patterns | 34,746 MetaInsights | 7835.3s elapsed
+  280,000 scopes | 200,687 patterns | 32,517 MetaInsights | 7839.2s elapsed
+  280,000 scopes | 201,658 patterns | 31,518 MetaInsights | 7878.0s elapsed
+  235,000 scopes | 170,321 patterns | 34,833 MetaInsights | 7888.8s elapsed
+  285,000 scopes | 203,451 patterns | 32,630 MetaInsights | 7920.9s elapsed
+  285,000 scopes | 204,043 patterns | 31,573 MetaInsights | 7928.4s elapsed
+  240,000 scopes | 172,961 patterns | 35,014 MetaInsights | 7961.1s elapsed
+  290,000 scopes | 206,479 patterns | 31,617 MetaInsights | 7977.5s elapsed
+  290,000 scopes | 205,990 patterns | 32,789 MetaInsights | 7994.8s elapsed
+  245,000 scopes | 175,030 patterns | 35,067 MetaInsights | 8004.3s elapsed
+  295,000 scopes | 209,501 patterns | 31,786 MetaInsights | 8028.9s elapsed
+  295,000 scopes | 207,921 patterns | 32,844 MetaInsights | 8034.3s elapsed
+  250,000 scopes | 176,326 patterns | 35,137 MetaInsights | 8038.6s elapsed
+  255,000 scopes | 178,360 patterns | 35,192 MetaInsights | 8068.0s elapsed
+  260,000 scopes | 180,031 patterns | 35,242 MetaInsights | 8090.4s elapsed
+  265,000 scopes | 182,424 patterns | 35,434 MetaInsights | 8140.5s elapsed
+  270,000 scopes | 184,186 patterns | 35,470 MetaInsights | 8164.6s elapsed
+  275,000 scopes | 186,152 patterns | 35,542 MetaInsights | 8187.7s elapsed
+  280,000 scopes | 187,928 patterns | 35,571 MetaInsights | 8219.6s elapsed
+  285,000 scopes | 190,050 patterns | 35,621 MetaInsights | 8244.6s elapsed
+  290,000 scopes | 192,470 patterns | 35,712 MetaInsights | 8270.2s elapsed
+  295,000 scopes | 194,154 patterns | 35,741 MetaInsights | 8290.0s elapsed
+
+Mining complete in 8310.0s
+  Queue drained:         True
+  Scopes evaluated:      1,785,956
+  Throughput:            214.9 scopes/s
+  Patterns found:        1,213,996
+  HDPs evaluated:        2,040,441
+  HDPs skipped (dedup):  2,012,242
+  HDP dedup hit rate:    49.7%
+  MetaInsights found:    116,662
+  Data-quality (A7):     0
+  Query cache hit rate:  94.7%
+  Pattern cache rate:    14.9%
+  Cache evictions:       11,268,056 query / 22,773,379 pattern
+  Store dropped / dup:   0 / 0
+  Peak worker memory:    0.73 GB
+  Top score:             0.8760
+  Candidate hash:        1b8f8890bd9eb4a8d3f9a3da3f3b52b0
+
+  Candidates by pattern type:
+    OUTSTANDING_1       : 39,151
+    ATTRIBUTION         : 29,730
+    TOP_TWO             : 20,507
+    EVENNESS            : 14,367
+    OUTSTANDING_LAST    : 7,123
+    LAST_TWO            : 5,784
+Saved 116,662 candidates -> C:\dev\odisha-d19\Insights\metainsights\view1_full_candidates.json
+Saved 0 displaced findings and 0 sub-support measures -> C:\dev\odisha-d19\Insights\metainsights\view1_full_data_quality.json
+
+Combined diagnostics -> C:\dev\odisha-d19\Insights\reports\engine_diagnostics_all_views.txt
+EXIT=0

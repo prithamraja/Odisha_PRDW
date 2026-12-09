@@ -1,0 +1,17 @@
+{
+ "rows_in": 20,
+ "cells_changed": {},
+ "rows_out": 20,
+ "measure_totals_unchanged": 60,
+ "suggestions": 0,
+ "suggestions_validated": 0,
+ "suggestions_left_unapplied": [],
+ "validated_not_suggested": [],
+ "name_map_unvalidated": [],
+ "unlabelled_codes": [],
+ "new_names": null,
+ "names": 60,
+ "written": "copied unchanged",
+ "source": "Insights\\views_prdw\\view4_gp_profile.parquet",
+ "output": "local_only\\views_clean\\view4_gp_profile.parquet"
+}

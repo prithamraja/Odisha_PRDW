@@ -1,0 +1,3603 @@
+{
+ "T1_clean": {
+  "input_findings": 116662,
+  "slices_with_no_rows_in_table": 0,
+  "step1_dropped_overspend_findings": 20634,
+  "step1b_across_measure_findings_touched": 29520,
+  "step1b_overspend_followers_removed": 522,
+  "step1b_overspend_odd_ones_removed": 58518,
+  "step2_fake_odd_ones_removed": {
+   "other": 4173,
+   "place": 4671
+  },
+  "step2_findings_touched": {
+   "other": 3743,
+   "place": 1603
+  },
+  "step3_empty_measure_odd_ones_removed": 105142,
+  "step3_findings_touched": 27937,
+  "after_steps_1_to_3": 96028,
+  "step4_findings_merged_away": 12604,
+  "step4_same_rows_but_different_result_kept_apart": 0,
+  "after_step4": 83424,
+  "dropped_fewer_than_half_follow": 0,
+  "dropped_exactly_half_kept": 0,
+  "clean_findings": 83424,
+  "clean_by_pattern": {
+   "OUTSTANDING_1": 33918,
+   "TOP_TWO": 17788,
+   "ATTRIBUTION": 25871,
+   "LAST_TWO": 3497,
+   "OUTSTANDING_LAST": 2254,
+   "EVENNESS": 96
+  },
+  "real_odd_ones_out": 149009,
+  "real_odd_ones_by_kind": {
+   "TYPE_CHANGE": 66106,
+   "NO_PATTERN": 51775,
+   "HIGHLIGHT_CHANGE": 31128
+  },
+  "seconds": 9.5
+ },
+ "T1_clean_with_no_data_rule_not_used": {
+  "input_findings": 116662,
+  "slices_with_no_rows_in_table": 0,
+  "step1_dropped_overspend_findings": 20634,
+  "step1b_across_measure_findings_touched": 29520,
+  "step1b_overspend_followers_removed": 522,
+  "step1b_overspend_odd_ones_removed": 58518,
+  "step2_fake_odd_ones_removed": {
+   "other": 4173,
+   "place": 4671
+  },
+  "step2_findings_touched": {
+   "other": 3743,
+   "place": 1603
+  },
+  "step2b_no_data_odd_ones_removed": {
+   "place": 3222,
+   "other": 10848
+  },
+  "step2b_findings_touched": 9853,
+  "step3_empty_measure_odd_ones_removed": 105142,
+  "step3_findings_touched": 27937,
+  "after_steps_1_to_3": 96028,
+  "step4_findings_merged_away": 12604,
+  "step4_same_rows_but_different_result_kept_apart": 0,
+  "after_step4": 83424,
+  "dropped_fewer_than_half_follow": 0,
+  "dropped_exactly_half_kept": 0,
+  "clean_findings": 83424,
+  "clean_by_pattern": {
+   "OUTSTANDING_1": 33918,
+   "TOP_TWO": 17788,
+   "ATTRIBUTION": 25871,
+   "LAST_TWO": 3497,
+   "OUTSTANDING_LAST": 2254,
+   "EVENNESS": 96
+  },
+  "real_odd_ones_out": 136102,
+  "real_odd_ones_by_kind": {
+   "TYPE_CHANGE": 66106,
+   "NO_PATTERN": 38868,
+   "HIGHLIGHT_CHANGE": 31128
+  },
+  "seconds": 12.6
+ },
+ "T2_cards": {
+  "input": "clean",
+  "clean_findings": 83424,
+  "source_findings_incl_merged": 96028,
+  "cards": 1561,
+  "cards_by_family": {
+   "across measures": 160,
+   "money": 515,
+   "approvals and evidence": 361,
+   "counts and stages": 436,
+   "people": 89
+  },
+  "cards_by_direction": {
+   "top": 1272,
+   "bottom": 273,
+   "even": 16
+  },
+  "lines_per_card": {
+   "median": 6,
+   "p90": 70,
+   "max": 2984
+  },
+  "chars_per_card": {
+   "median": 1773,
+   "p90": 18841,
+   "max": 927944,
+   "total": 14966853
+  },
+  "cards_with_one_line": 273,
+  "check": {
+   "odd_ones_checked": 176771,
+   "failures": 0,
+   "examples": []
+  },
+  "seconds": 5.6
+ },
+ "T3_index": {
+  "input": "clean",
+  "build_seconds": 3.8,
+  "file_mb": 19.9,
+  "rows": {
+   "names": 209,
+   "aliases": 231,
+   "cards": 1561,
+   "mentions": 348024
+  },
+  "mentions_by_role": {
+   "slice": 78634,
+   "odd one out": 107983,
+   "leader": 99181,
+   "measure": 62226
+  },
+  "twin_groups_with_more_than_one_name": 22,
+  "values_on_cards_not_in_names": []
+ },
+ "T4_rev1_cards_per_question": {
+  "input": "clean",
+  "questions": [
+   {
+    "id": "L01",
+    "names": [
+     [
+      "gp_name=Dutimendi",
+      "block_name=Khajuripada",
+      "district_name=Kandhamal"
+     ]
+    ],
+    "cards": 241,
+    "cards_by_level": {
+     "0": 38,
+     "2": 203
+    },
+    "lines_all": 16793,
+    "lines_about_names": 2168,
+    "tokens_whole": 1185388,
+    "tokens_trimmed": 206598,
+    "query_ms": 68.7
+   },
+   {
+    "id": "L04",
+    "names": [
+     [
+      "district_name=Cuttack"
+     ]
+    ],
+    "cards": 159,
+    "cards_by_level": {
+     "0": 66,
+     "2": 93
+    },
+    "lines_all": 19421,
+    "lines_about_names": 1039,
+    "tokens_whole": 1289251,
+    "tokens_trimmed": 83855,
+    "query_ms": 9.9
+   },
+   {
+    "id": "L06",
+    "names": [
+     [
+      "gp_name=Kalimela",
+      "block_name=Kalimela",
+      "district_name=Malkangiri"
+     ]
+    ],
+    "cards": 280,
+    "cards_by_level": {
+     "0": 68,
+     "2": 212
+    },
+    "lines_all": 23482,
+    "lines_about_names": 2091,
+    "tokens_whole": 1668631,
+    "tokens_trimmed": 195425,
+    "query_ms": 8.2
+   },
+   {
+    "id": "T02",
+    "names": [
+     [
+      "gp_name=Chikilli",
+      "block_name=Khallikote"
+     ]
+    ],
+    "cards": 132,
+    "cards_by_level": {
+     "0": 15,
+     "2": 117
+    },
+    "lines_all": 5345,
+    "lines_about_names": 1599,
+    "tokens_whole": 440300,
+    "tokens_trimmed": 167782,
+    "query_ms": 7.2
+   },
+   {
+    "id": "T04",
+    "names": [
+     [
+      "block_name=Barpali"
+     ]
+    ],
+    "cards": 129,
+    "cards_by_level": {
+     "0": 75,
+     "2": 54
+    },
+    "lines_all": 18713,
+    "lines_about_names": 778,
+    "tokens_whole": 1293339,
+    "tokens_trimmed": 63215,
+    "query_ms": 2.5
+   },
+   {
+    "id": "T14",
+    "names": [
+     [
+      "district_name=Ganjam"
+     ]
+    ],
+    "cards": 256,
+    "cards_by_level": {
+     "0": 152,
+     "2": 104
+    },
+    "lines_all": 23608,
+    "lines_about_names": 1955,
+    "tokens_whole": 1550800,
+    "tokens_trimmed": 144364,
+    "query_ms": 3.7
+   },
+   {
+    "id": "GEO-06",
+    "names": [
+     [
+      "gp_name=Biswamathpur"
+     ]
+    ],
+    "cards": 86,
+    "cards_by_level": {
+     "0": 42,
+     "2": 44
+    },
+    "lines_all": 14056,
+    "lines_about_names": 488,
+    "tokens_whole": 987445,
+    "tokens_trimmed": 47677,
+    "query_ms": 2.9
+   },
+   {
+    "id": "GEO-07",
+    "names": [
+     [
+      "gp_name=Boipariguda",
+      "block_name=Boipariguda"
+     ]
+    ],
+    "cards": 126,
+    "cards_by_level": {
+     "0": 30,
+     "2": 96
+    },
+    "lines_all": 12530,
+    "lines_about_names": 2043,
+    "tokens_whole": 951793,
+    "tokens_trimmed": 205096,
+    "query_ms": 6.3
+   },
+   {
+    "id": "GEO-12",
+    "names": [
+     [
+      "gp_name=Haldikudar",
+      "block_name=Lahunipara"
+     ]
+    ],
+    "cards": 125,
+    "cards_by_level": {
+     "0": 23,
+     "2": 102
+    },
+    "lines_all": 14849,
+    "lines_about_names": 1148,
+    "tokens_whole": 1086186,
+    "tokens_trimmed": 125530,
+    "query_ms": 5.9
+   },
+   {
+    "id": "GEO-18",
+    "names": [
+     [
+      "gp_name=Laxmipur",
+      "block_name=Laxmipur"
+     ]
+    ],
+    "cards": 113,
+    "cards_by_level": {
+     "0": 25,
+     "2": 88
+    },
+    "lines_all": 12878,
+    "lines_about_names": 1375,
+    "tokens_whole": 990963,
+    "tokens_trimmed": 136693,
+    "query_ms": 6.2
+   },
+   {
+    "id": "GEO-19",
+    "names": [
+     [
+      "gp_name=Mendarajpur"
+     ]
+    ],
+    "cards": 86,
+    "cards_by_level": {
+     "0": 31,
+     "2": 55
+    },
+    "lines_all": 12029,
+    "lines_about_names": 614,
+    "tokens_whole": 875705,
+    "tokens_trimmed": 64781,
+    "query_ms": 3.0
+   },
+   {
+    "id": "GEO-20",
+    "names": [
+     [
+      "gp_name=Sharagada",
+      "block_name=Sheragada"
+     ]
+    ],
+    "cards": 183,
+    "cards_by_level": {
+     "0": 48,
+     "2": 135
+    },
+    "lines_all": 16996,
+    "lines_about_names": 2116,
+    "tokens_whole": 1242599,
+    "tokens_trimmed": 207157,
+    "query_ms": 6.6
+   },
+   {
+    "id": "GEO-22",
+    "names": [
+     [
+      "gp_name=Hirlipali",
+      "block_name=Attabira"
+     ]
+    ],
+    "cards": 152,
+    "cards_by_level": {
+     "0": 53,
+     "2": 99
+    },
+    "lines_all": 16710,
+    "lines_about_names": 1635,
+    "tokens_whole": 1195814,
+    "tokens_trimmed": 171637,
+    "query_ms": 6.7
+   },
+   {
+    "id": "GEO-24",
+    "names": [
+     [
+      "gp_name=Haldikudar",
+      "block_name=Lahunipara"
+     ]
+    ],
+    "cards": 125,
+    "cards_by_level": {
+     "0": 23,
+     "2": 102
+    },
+    "lines_all": 14849,
+    "lines_about_names": 1148,
+    "tokens_whole": 1086186,
+    "tokens_trimmed": 125530,
+    "query_ms": 5.3
+   },
+   {
+    "id": "GEO-26",
+    "names": [
+     [
+      "gp_name=Sharagada",
+      "block_name=Sheragada"
+     ]
+    ],
+    "cards": 183,
+    "cards_by_level": {
+     "0": 48,
+     "2": 135
+    },
+    "lines_all": 16996,
+    "lines_about_names": 2116,
+    "tokens_whole": 1242599,
+    "tokens_trimmed": 207157,
+    "query_ms": 6.5
+   },
+   {
+    "id": "GEO-29",
+    "names": [
+     [
+      "block_name=Bhubaneswar",
+      "district_name=Khordha"
+     ]
+    ],
+    "cards": 217,
+    "cards_by_level": {
+     "0": 57,
+     "2": 160
+    },
+    "lines_all": 20624,
+    "lines_about_names": 1870,
+    "tokens_whole": 1419684,
+    "tokens_trimmed": 160666,
+    "query_ms": 7.5
+   },
+   {
+    "id": "GEO-30",
+    "names": [
+     [
+      "district_name=Koraput"
+     ]
+    ],
+    "cards": 139,
+    "cards_by_level": {
+     "0": 42,
+     "2": 97
+    },
+    "lines_all": 13569,
+    "lines_about_names": 1470,
+    "tokens_whole": 943394,
+    "tokens_trimmed": 109385,
+    "query_ms": 3.3
+   },
+   {
+    "id": "GEO-32",
+    "names": [
+     [
+      "district_name=Sundargarh"
+     ]
+    ],
+    "cards": 157,
+    "cards_by_level": {
+     "0": 73,
+     "2": 84
+    },
+    "lines_all": 20799,
+    "lines_about_names": 1015,
+    "tokens_whole": 1323341,
+    "tokens_trimmed": 80524,
+    "query_ms": 3.5
+   },
+   {
+    "id": "TWO-01",
+    "names": [
+     [
+      "gp_name=Kalimela",
+      "block_name=Kalimela",
+      "district_name=Malkangiri"
+     ],
+     [
+      "gp_name=Bheden",
+      "block_name=Bheden"
+     ]
+    ],
+    "cards": 341,
+    "cards_by_level": {
+     "0": 32,
+     "2": 69,
+     "3": 61,
+     "4": 179
+    },
+    "lines_all": 26338,
+    "lines_about_names": 2703,
+    "tokens_whole": 1878106,
+    "tokens_trimmed": 252786,
+    "query_ms": 12.1
+   },
+   {
+    "id": "TWO-02",
+    "names": [
+     [
+      "gp_name=Chikilli",
+      "block_name=Khallikote"
+     ],
+     [
+      "gp_name=Hirlipali",
+      "block_name=Attabira"
+     ]
+    ],
+    "cards": 217,
+    "cards_by_level": {
+     "0": 7,
+     "2": 60,
+     "3": 54,
+     "4": 96
+    },
+    "lines_all": 18286,
+    "lines_about_names": 2578,
+    "tokens_whole": 1310218,
+    "tokens_trimmed": 265790,
+    "query_ms": 9.0
+   },
+   {
+    "id": "TWO-03",
+    "names": [
+     [
+      "block_name=Bhubaneswar",
+      "district_name=Khordha"
+     ],
+     [
+      "district_name=Cuttack"
+     ]
+    ],
+    "cards": 270,
+    "cards_by_level": {
+     "0": 38,
+     "2": 68,
+     "3": 47,
+     "4": 117
+    },
+    "lines_all": 23840,
+    "lines_about_names": 2625,
+    "tokens_whole": 1648010,
+    "tokens_trimmed": 220620,
+    "query_ms": 8.7
+   },
+   {
+    "id": "OPN-01",
+    "names": [
+     [
+      "sanctioned_scheme_name=XV Finance Commission"
+     ]
+    ],
+    "cards": 346,
+    "cards_by_level": {
+     "0": 322,
+     "2": 24
+    },
+    "lines_all": 37552,
+    "lines_about_names": 3094,
+    "tokens_whole": 2505726,
+    "tokens_trimmed": 224217,
+    "query_ms": 4.9
+   },
+   {
+    "id": "OPN-03",
+    "names": [
+     [
+      "focus_area_name=Drinking water"
+     ]
+    ],
+    "cards": 340,
+    "cards_by_level": {
+     "0": 265,
+     "2": 75
+    },
+    "lines_all": 34283,
+    "lines_about_names": 3017,
+    "tokens_whole": 2238149,
+    "tokens_trimmed": 218509,
+    "query_ms": 5.4
+   },
+   {
+    "id": "T13",
+    "names": [
+     [
+      "tied_untied=Untied"
+     ]
+    ],
+    "cards": 276,
+    "cards_by_level": {
+     "0": 228,
+     "2": 48
+    },
+    "lines_all": 32766,
+    "lines_about_names": 1954,
+    "tokens_whole": 2221590,
+    "tokens_trimmed": 138766,
+    "query_ms": 3.8
+   }
+  ],
+  "total_tokens_whole": 32575217,
+  "total_tokens_trimmed": 3823760,
+  "seconds": 11.5
+ },
+ "T4_rev1_trimmed_sizes": {
+  "lines_about_names": [
+   {
+    "id": "L01",
+    "odd_one_out_facts": 647,
+    "leader": 5610,
+    "leader (across measures)": 5416,
+    "odd one out": 180596,
+    "slice": 6220,
+    "slice (across measures)": 8756,
+    "odd+leader, no across-measures": 186206,
+    "all roles, no across-measures": 192426,
+    "odd one out only (incl. across)": 180596
+   },
+   {
+    "id": "L04",
+    "odd_one_out_facts": 219,
+    "leader": 3883,
+    "leader (across measures)": 3714,
+    "odd one out": 46835,
+    "slice": 9689,
+    "slice (across measures)": 19734,
+    "odd+leader, no across-measures": 50718,
+    "all roles, no across-measures": 60407,
+    "odd one out only (incl. across)": 46835
+   },
+   {
+    "id": "L06",
+    "odd_one_out_facts": 451,
+    "leader": 16715,
+    "leader (across measures)": 21865,
+    "odd one out": 119988,
+    "slice": 12451,
+    "slice (across measures)": 24406,
+    "odd+leader, no across-measures": 136703,
+    "all roles, no across-measures": 149154,
+    "odd one out only (incl. across)": 119988
+   },
+   {
+    "id": "T02",
+    "odd_one_out_facts": 373,
+    "leader": 3207,
+    "leader (across measures)": 787,
+    "odd one out": 160516,
+    "slice": 3272,
+    "odd+leader, no across-measures": 163723,
+    "all roles, no across-measures": 166995,
+    "odd one out only (incl. across)": 160516
+   },
+   {
+    "id": "T04",
+    "odd_one_out_facts": 52,
+    "leader": 4725,
+    "leader (across measures)": 8891,
+    "odd one out": 15562,
+    "slice": 11494,
+    "slice (across measures)": 22543,
+    "odd+leader, no across-measures": 20287,
+    "all roles, no across-measures": 31781,
+    "odd one out only (incl. across)": 15562
+   },
+   {
+    "id": "T14",
+    "odd_one_out_facts": 170,
+    "leader": 21125,
+    "leader (across measures)": 12965,
+    "odd one out": 52305,
+    "slice": 20155,
+    "slice (across measures)": 37814,
+    "odd+leader, no across-measures": 73430,
+    "all roles, no across-measures": 93585,
+    "odd one out only (incl. across)": 52305
+   },
+   {
+    "id": "GEO-06",
+    "odd_one_out_facts": 76,
+    "leader": 1175,
+    "leader (across measures)": 2734,
+    "odd one out": 28496,
+    "slice": 5785,
+    "slice (across measures)": 9487,
+    "odd+leader, no across-measures": 29671,
+    "all roles, no across-measures": 35456,
+    "odd one out only (incl. across)": 28496
+   },
+   {
+    "id": "GEO-07",
+    "odd_one_out_facts": 360,
+    "leader (across measures)": 4023,
+    "odd one out": 193417,
+    "slice": 3265,
+    "slice (across measures)": 4391,
+    "odd+leader, no across-measures": 193417,
+    "all roles, no across-measures": 196682,
+    "odd one out only (incl. across)": 193417
+   },
+   {
+    "id": "GEO-12",
+    "odd_one_out_facts": 302,
+    "leader": 500,
+    "leader (across measures)": 3153,
+    "odd one out": 111118,
+    "slice": 4737,
+    "slice (across measures)": 6022,
+    "odd+leader, no across-measures": 111618,
+    "all roles, no across-measures": 116355,
+    "odd one out only (incl. across)": 111118
+   },
+   {
+    "id": "GEO-18",
+    "odd_one_out_facts": 249,
+    "leader": 341,
+    "leader (across measures)": 1325,
+    "odd one out": 122034,
+    "slice": 3276,
+    "slice (across measures)": 9717,
+    "odd+leader, no across-measures": 122375,
+    "all roles, no across-measures": 125651,
+    "odd one out only (incl. across)": 122034
+   },
+   {
+    "id": "GEO-19",
+    "odd_one_out_facts": 95,
+    "leader": 1343,
+    "leader (across measures)": 2306,
+    "odd one out": 48094,
+    "slice": 4092,
+    "slice (across measures)": 8946,
+    "odd+leader, no across-measures": 49437,
+    "all roles, no across-measures": 53529,
+    "odd one out only (incl. across)": 48094
+   },
+   {
+    "id": "GEO-20",
+    "odd_one_out_facts": 340,
+    "leader": 8975,
+    "leader (across measures)": 6368,
+    "odd one out": 168322,
+    "slice": 5757,
+    "slice (across measures)": 17735,
+    "odd+leader, no across-measures": 177297,
+    "all roles, no across-measures": 183054,
+    "odd one out only (incl. across)": 168322
+   },
+   {
+    "id": "GEO-22",
+    "odd_one_out_facts": 295,
+    "leader": 3669,
+    "leader (across measures)": 5663,
+    "odd one out": 145093,
+    "slice": 7243,
+    "slice (across measures)": 9969,
+    "odd+leader, no across-measures": 148762,
+    "all roles, no across-measures": 156005,
+    "odd one out only (incl. across)": 145093
+   },
+   {
+    "id": "GEO-24",
+    "odd_one_out_facts": 302,
+    "leader": 500,
+    "leader (across measures)": 3153,
+    "odd one out": 111118,
+    "slice": 4737,
+    "slice (across measures)": 6022,
+    "odd+leader, no across-measures": 111618,
+    "all roles, no across-measures": 116355,
+    "odd one out only (incl. across)": 111118
+   },
+   {
+    "id": "GEO-26",
+    "odd_one_out_facts": 340,
+    "leader": 8975,
+    "leader (across measures)": 6368,
+    "odd one out": 168322,
+    "slice": 5757,
+    "slice (across measures)": 17735,
+    "odd+leader, no across-measures": 177297,
+    "all roles, no across-measures": 183054,
+    "odd one out only (incl. across)": 168322
+   },
+   {
+    "id": "GEO-29",
+    "odd_one_out_facts": 323,
+    "leader": 9688,
+    "leader (across measures)": 19529,
+    "odd one out": 100922,
+    "slice": 8255,
+    "slice (across measures)": 22272,
+    "odd+leader, no across-measures": 110610,
+    "all roles, no across-measures": 118865,
+    "odd one out only (incl. across)": 100922
+   },
+   {
+    "id": "GEO-30",
+    "odd_one_out_facts": 285,
+    "leader": 5972,
+    "leader (across measures)": 6606,
+    "odd one out": 83215,
+    "slice": 4768,
+    "slice (across measures)": 8824,
+    "odd+leader, no across-measures": 89187,
+    "all roles, no across-measures": 93955,
+    "odd one out only (incl. across)": 83215
+   },
+   {
+    "id": "GEO-32",
+    "odd_one_out_facts": 244,
+    "leader": 4036,
+    "leader (across measures)": 3892,
+    "odd one out": 50054,
+    "slice": 11180,
+    "slice (across measures)": 11362,
+    "odd+leader, no across-measures": 54090,
+    "all roles, no across-measures": 65270,
+    "odd one out only (incl. across)": 50054
+   },
+   {
+    "id": "TWO-01",
+    "odd_one_out_facts": 557,
+    "leader": 18949,
+    "leader (across measures)": 24698,
+    "odd one out": 145480,
+    "slice": 22408,
+    "slice (across measures)": 41251,
+    "odd+leader, no across-measures": 164429,
+    "all roles, no across-measures": 186837,
+    "odd one out only (incl. across)": 145480
+   },
+   {
+    "id": "TWO-02",
+    "odd_one_out_facts": 570,
+    "leader": 6876,
+    "leader (across measures)": 6289,
+    "odd one out": 232461,
+    "slice": 10195,
+    "slice (across measures)": 9969,
+    "odd+leader, no across-measures": 239337,
+    "all roles, no across-measures": 249532,
+    "odd one out only (incl. across)": 232461
+   },
+   {
+    "id": "TWO-03",
+    "odd_one_out_facts": 463,
+    "leader": 12866,
+    "leader (across measures)": 22248,
+    "odd one out": 128675,
+    "slice": 16424,
+    "slice (across measures)": 40407,
+    "odd+leader, no across-measures": 141541,
+    "all roles, no across-measures": 157965,
+    "odd one out only (incl. across)": 128675
+   },
+   {
+    "id": "OPN-01",
+    "odd_one_out_facts": 7,
+    "leader": 16761,
+    "leader (across measures)": 73757,
+    "odd one out": 1046,
+    "slice": 55158,
+    "slice (across measures)": 77495,
+    "odd+leader, no across-measures": 17807,
+    "all roles, no across-measures": 72965,
+    "odd one out only (incl. across)": 1046
+   },
+   {
+    "id": "OPN-03",
+    "odd_one_out_facts": 14,
+    "leader": 51171,
+    "leader (across measures)": 40537,
+    "odd one out": 4236,
+    "slice": 52023,
+    "slice (across measures)": 70542,
+    "odd+leader, no across-measures": 55407,
+    "all roles, no across-measures": 107430,
+    "odd one out only (incl. across)": 4236
+   },
+   {
+    "id": "T13",
+    "odd_one_out_facts": 72,
+    "leader": 4849,
+    "leader (across measures)": 10038,
+    "odd one out": 7846,
+    "slice": 39865,
+    "slice (across measures)": 76168,
+    "odd+leader, no across-measures": 12695,
+    "all roles, no across-measures": 52560,
+    "odd one out only (incl. across)": 7846
+   }
+  ],
+  "named_odd_ones_only": [
+   {
+    "id": "L01",
+    "tokens": 118024,
+    "tokens_no_across_measures": 111105
+   },
+   {
+    "id": "L04",
+    "tokens": 51389,
+    "tokens_no_across_measures": 39417
+   },
+   {
+    "id": "L06",
+    "tokens": 108601,
+    "tokens_no_across_measures": 86178
+   },
+   {
+    "id": "T02",
+    "tokens": 83501,
+    "tokens_no_across_measures": 83066
+   },
+   {
+    "id": "T04",
+    "tokens": 32005,
+    "tokens_no_across_measures": 18068
+   },
+   {
+    "id": "T14",
+    "tokens": 81844,
+    "tokens_no_across_measures": 58956
+   },
+   {
+    "id": "GEO-06",
+    "tokens": 22459,
+    "tokens_no_across_measures": 16599
+   },
+   {
+    "id": "GEO-07",
+    "tokens": 107392,
+    "tokens_no_across_measures": 102824
+   },
+   {
+    "id": "GEO-12",
+    "tokens": 63569,
+    "tokens_no_across_measures": 57589
+   },
+   {
+    "id": "GEO-18",
+    "tokens": 72247,
+    "tokens_no_across_measures": 64726
+   },
+   {
+    "id": "GEO-19",
+    "tokens": 30011,
+    "tokens_no_across_measures": 24894
+   },
+   {
+    "id": "GEO-20",
+    "tokens": 105145,
+    "tokens_no_across_measures": 91541
+   },
+   {
+    "id": "GEO-22",
+    "tokens": 84315,
+    "tokens_no_across_measures": 76571
+   },
+   {
+    "id": "GEO-24",
+    "tokens": 63569,
+    "tokens_no_across_measures": 57589
+   },
+   {
+    "id": "GEO-26",
+    "tokens": 105145,
+    "tokens_no_across_measures": 91541
+   },
+   {
+    "id": "GEO-29",
+    "tokens": 90939,
+    "tokens_no_across_measures": 72328
+   },
+   {
+    "id": "GEO-30",
+    "tokens": 72698,
+    "tokens_no_across_measures": 64542
+   },
+   {
+    "id": "GEO-32",
+    "tokens": 51497,
+    "tokens_no_across_measures": 42678
+   },
+   {
+    "id": "TWO-01",
+    "tokens": 139147,
+    "tokens_no_across_measures": 106414
+   },
+   {
+    "id": "TWO-02",
+    "tokens": 139906,
+    "tokens_no_across_measures": 131845
+   },
+   {
+    "id": "TWO-03",
+    "tokens": 128179,
+    "tokens_no_across_measures": 98988
+   },
+   {
+    "id": "OPN-01",
+    "tokens": 103669,
+    "tokens_no_across_measures": 46626
+   },
+   {
+    "id": "OPN-03",
+    "tokens": 93150,
+    "tokens_no_across_measures": 58274
+   },
+   {
+    "id": "T13",
+    "tokens": 73951,
+    "tokens_no_across_measures": 37482
+   }
+  ]
+ },
+ "T3b_fact_lines": {
+  "input": "clean",
+  "with_instead": true,
+  "build_seconds": 2.9,
+  "names": 210,
+  "names_with_lines": 208,
+  "lines": 24473,
+  "lines_by_kind": {
+   "inside": 13747,
+   "differs-instead": 3319,
+   "differs": 6249,
+   "leads": 1158
+  },
+  "lines_per_kind_of_name": {
+   "activity_for_label": {
+    "names": 4,
+    "fewest": 33,
+    "middle": 158.5,
+    "most": 333
+   },
+   "activity_type_label": {
+    "names": 2,
+    "fewest": 49,
+    "middle": 240.5,
+    "most": 432
+   },
+   "asset_category_label": {
+    "names": 28,
+    "fewest": 6,
+    "middle": 22.5,
+    "most": 252
+   },
+   "block_name": {
+    "names": 16,
+    "fewest": 70,
+    "middle": 90.5,
+    "most": 107
+   },
+   "digital_readiness": {
+    "names": 2,
+    "fewest": 223,
+    "middle": 267.5,
+    "most": 312
+   },
+   "district_name": {
+    "names": 9,
+    "fewest": 125,
+    "middle": 160,
+    "most": 214
+   },
+   "fiscal_year": {
+    "names": 6,
+    "fewest": 261,
+    "middle": 287.0,
+    "most": 320
+   },
+   "focus_area_name": {
+    "names": 30,
+    "fewest": 4,
+    "middle": 18.0,
+    "most": 184
+   },
+   "fund_component_name": {
+    "names": 8,
+    "fewest": 2,
+    "middle": 3.5,
+    "most": 134
+   },
+   "gp_name": {
+    "names": 20,
+    "fewest": 60,
+    "middle": 75.5,
+    "most": 109
+   },
+   "gp_size": {
+    "names": 4,
+    "fewest": 234,
+    "middle": 243.0,
+    "most": 277
+   },
+   "has_csc": {
+    "names": 2,
+    "fewest": 293,
+    "middle": 296.0,
+    "most": 299
+   },
+   "has_panchayat_bhawan": {
+    "names": 2,
+    "fewest": 283,
+    "middle": 297.0,
+    "most": 311
+   },
+   "is_costless": {
+    "names": 2,
+    "fewest": 39,
+    "middle": 227.0,
+    "most": 415
+   },
+   "measure": {
+    "names": 22,
+    "fewest": 15,
+    "middle": 134.0,
+    "most": 518
+   },
+   "output_type_label": {
+    "names": 8,
+    "fewest": 38,
+    "middle": 64.5,
+    "most": 273
+   },
+   "remoteness": {
+    "names": 2,
+    "fewest": 155,
+    "middle": 259.5,
+    "most": 364
+   },
+   "sanction_authority": {
+    "names": 14,
+    "fewest": 0,
+    "middle": 2.0,
+    "most": 248
+   },
+   "sanctioned_scheme_name": {
+    "names": 5,
+    "fewest": 8,
+    "middle": 11,
+    "most": 239
+   },
+   "social_composition": {
+    "names": 3,
+    "fewest": 300,
+    "middle": 327,
+    "most": 424
+   },
+   "status_label": {
+    "names": 6,
+    "fewest": 18,
+    "middle": 65.5,
+    "most": 306
+   },
+   "theme": {
+    "names": 7,
+    "fewest": 164,
+    "middle": 259,
+    "most": 300
+   },
+   "tied_untied": {
+    "names": 3,
+    "fewest": 183,
+    "middle": 195,
+    "most": 205
+   },
+   "whole table": {
+    "names": 1,
+    "fewest": 324,
+    "middle": 324,
+    "most": 324
+   },
+   "work_type_label": {
+    "names": 4,
+    "fewest": 116,
+    "middle": 184.5,
+    "most": 351
+   }
+  },
+  "kalimela_gp_lines": 102,
+  "kalimela_gp_block_district_lines": 372,
+  "kalimela_gp_block_district_findings": 2787,
+  "check": {
+   "name_role_findings_checked": 392066,
+   "failures": 0,
+   "examples": []
+  }
+ },
+ "T3b_fact_lines_without_instead_case": {
+  "input": "clean",
+  "with_instead": false,
+  "build_seconds": 2.8,
+  "names": 210,
+  "names_with_lines": 206,
+  "lines": 24191,
+  "lines_by_kind": {
+   "inside": 13747,
+   "differs-instead": 3319,
+   "differs": 6249,
+   "leads": 876
+  },
+  "lines_per_kind_of_name": {
+   "activity_for_label": {
+    "names": 4,
+    "fewest": 32,
+    "middle": 157.0,
+    "most": 332
+   },
+   "activity_type_label": {
+    "names": 2,
+    "fewest": 49,
+    "middle": 240.5,
+    "most": 432
+   },
+   "asset_category_label": {
+    "names": 28,
+    "fewest": 6,
+    "middle": 20.0,
+    "most": 252
+   },
+   "block_name": {
+    "names": 16,
+    "fewest": 69,
+    "middle": 89.0,
+    "most": 107
+   },
+   "digital_readiness": {
+    "names": 2,
+    "fewest": 223,
+    "middle": 267.5,
+    "most": 312
+   },
+   "district_name": {
+    "names": 9,
+    "fewest": 123,
+    "middle": 159,
+    "most": 214
+   },
+   "fiscal_year": {
+    "names": 6,
+    "fewest": 260,
+    "middle": 286.0,
+    "most": 319
+   },
+   "focus_area_name": {
+    "names": 30,
+    "fewest": 4,
+    "middle": 15.0,
+    "most": 184
+   },
+   "fund_component_name": {
+    "names": 8,
+    "fewest": 2,
+    "middle": 2.5,
+    "most": 131
+   },
+   "gp_name": {
+    "names": 20,
+    "fewest": 58,
+    "middle": 75.5,
+    "most": 109
+   },
+   "gp_size": {
+    "names": 4,
+    "fewest": 231,
+    "middle": 239.0,
+    "most": 273
+   },
+   "has_csc": {
+    "names": 2,
+    "fewest": 293,
+    "middle": 296.0,
+    "most": 299
+   },
+   "has_panchayat_bhawan": {
+    "names": 2,
+    "fewest": 283,
+    "middle": 297.0,
+    "most": 311
+   },
+   "is_costless": {
+    "names": 2,
+    "fewest": 39,
+    "middle": 227.0,
+    "most": 415
+   },
+   "measure": {
+    "names": 22,
+    "fewest": 15,
+    "middle": 134.0,
+    "most": 518
+   },
+   "output_type_label": {
+    "names": 8,
+    "fewest": 35,
+    "middle": 58.5,
+    "most": 272
+   },
+   "remoteness": {
+    "names": 2,
+    "fewest": 155,
+    "middle": 259.5,
+    "most": 364
+   },
+   "sanction_authority": {
+    "names": 14,
+    "fewest": 0,
+    "middle": 1.0,
+    "most": 248
+   },
+   "sanctioned_scheme_name": {
+    "names": 5,
+    "fewest": 6,
+    "middle": 11,
+    "most": 239
+   },
+   "social_composition": {
+    "names": 3,
+    "fewest": 295,
+    "middle": 321,
+    "most": 423
+   },
+   "status_label": {
+    "names": 6,
+    "fewest": 16,
+    "middle": 62.0,
+    "most": 306
+   },
+   "theme": {
+    "names": 7,
+    "fewest": 160,
+    "middle": 259,
+    "most": 299
+   },
+   "tied_untied": {
+    "names": 3,
+    "fewest": 183,
+    "middle": 194,
+    "most": 204
+   },
+   "whole table": {
+    "names": 1,
+    "fewest": 324,
+    "middle": 324,
+    "most": 324
+   },
+   "work_type_label": {
+    "names": 4,
+    "fewest": 108,
+    "middle": 183.0,
+    "most": 350
+   }
+  },
+  "kalimela_gp_lines": 102,
+  "kalimela_gp_block_district_lines": 371,
+  "kalimela_gp_block_district_findings": 2579,
+  "check": {
+   "name_role_findings_checked": 367613,
+   "failures": 0,
+   "examples": []
+  }
+ },
+ "T4_fact_lines_per_question": {
+  "questions": [
+   {
+    "id": "L01",
+    "names": [
+     [
+      "district_name=Kandhamal",
+      "gp_name=Dutimendi",
+      "block_name=Khajuripada"
+     ]
+    ],
+    "lines": 284,
+    "lines_by_kind": {
+     "differs-instead": 110,
+     "differs": 130,
+     "leads": 13,
+     "inside": 31
+    },
+    "tokens_lines": 21844,
+    "tokens_sheet": 2213,
+    "sheet_places": [
+     "Kandhamal"
+    ],
+    "over_prompt_limit": true
+   },
+   {
+    "id": "L04",
+    "names": [
+     [
+      "district_name=Cuttack"
+     ]
+    ],
+    "lines": 153,
+    "lines_by_kind": {
+     "differs-instead": 37,
+     "differs": 55,
+     "leads": 8,
+     "inside": 53
+    },
+    "tokens_lines": 9442,
+    "tokens_sheet": 2275,
+    "sheet_places": [
+     "Cuttack"
+    ],
+    "over_prompt_limit": false
+   },
+   {
+    "id": "L06",
+    "names": [
+     [
+      "gp_name=Kalimela",
+      "block_name=Kalimela",
+      "district_name=Malkangiri"
+     ]
+    ],
+    "lines": 250,
+    "lines_by_kind": {
+     "differs-instead": 64,
+     "differs": 105,
+     "leads": 20,
+     "inside": 61
+    },
+    "tokens_lines": 19670,
+    "tokens_sheet": 2219,
+    "sheet_places": [
+     "Kalimela"
+    ],
+    "over_prompt_limit": true
+   },
+   {
+    "id": "T02",
+    "names": [
+     [
+      "gp_name=Chikilli",
+      "block_name=Khallikote"
+     ]
+    ],
+    "lines": 129,
+    "lines_by_kind": {
+     "differs-instead": 31,
+     "differs": 72,
+     "leads": 14,
+     "inside": 12
+    },
+    "tokens_lines": 9170,
+    "tokens_sheet": 2324,
+    "sheet_places": [
+     "Chikilli"
+    ],
+    "over_prompt_limit": false
+   },
+   {
+    "id": "T04",
+    "names": [
+     [
+      "block_name=Barpali"
+     ]
+    ],
+    "lines": 102,
+    "lines_by_kind": {
+     "differs-instead": 10,
+     "differs": 24,
+     "leads": 9,
+     "inside": 59
+    },
+    "tokens_lines": 6315,
+    "tokens_sheet": 2239,
+    "sheet_places": [
+     "Barpali"
+    ],
+    "over_prompt_limit": false
+   },
+   {
+    "id": "T14",
+    "names": [
+     [
+      "district_name=Ganjam"
+     ]
+    ],
+    "lines": 214,
+    "lines_by_kind": {
+     "differs-instead": 23,
+     "differs": 52,
+     "leads": 12,
+     "inside": 127
+    },
+    "tokens_lines": 13206,
+    "tokens_sheet": 2529,
+    "sheet_places": [
+     "Ganjam"
+    ],
+    "over_prompt_limit": false
+   },
+   {
+    "id": "GEO-06",
+    "names": [
+     [
+      "gp_name=Biswamathpur"
+     ]
+    ],
+    "lines": 74,
+    "lines_by_kind": {
+     "differs-instead": 9,
+     "differs": 26,
+     "leads": 5,
+     "inside": 34
+    },
+    "tokens_lines": 4761,
+    "tokens_sheet": 2303,
+    "sheet_places": [
+     "Biswamathpur"
+    ],
+    "over_prompt_limit": false,
+    "money_lines_first": 40
+   },
+   {
+    "id": "GEO-07",
+    "names": [
+     [
+      "gp_name=Boipariguda",
+      "block_name=Boipariguda"
+     ]
+    ],
+    "lines": 136,
+    "lines_by_kind": {
+     "differs-instead": 40,
+     "differs": 69,
+     "leads": 4,
+     "inside": 23
+    },
+    "tokens_lines": 10278,
+    "tokens_sheet": 2108,
+    "sheet_places": [
+     "Boipariguda"
+    ],
+    "over_prompt_limit": false
+   },
+   {
+    "id": "GEO-12",
+    "names": [
+     [
+      "gp_name=Haldikudar",
+      "block_name=Lahunipara"
+     ]
+    ],
+    "lines": 130,
+    "lines_by_kind": {
+     "differs-instead": 49,
+     "differs": 58,
+     "leads": 6,
+     "inside": 17
+    },
+    "tokens_lines": 9461,
+    "tokens_sheet": 2350,
+    "sheet_places": [
+     "Haldikudar"
+    ],
+    "over_prompt_limit": false
+   },
+   {
+    "id": "GEO-18",
+    "names": [
+     [
+      "gp_name=Laxmipur",
+      "block_name=Laxmipur"
+     ]
+    ],
+    "lines": 112,
+    "lines_by_kind": {
+     "differs-instead": 22,
+     "differs": 63,
+     "leads": 4,
+     "inside": 23
+    },
+    "tokens_lines": 8078,
+    "tokens_sheet": 2214,
+    "sheet_places": [
+     "Laxmipur"
+    ],
+    "over_prompt_limit": false
+   },
+   {
+    "id": "GEO-19",
+    "names": [
+     [
+      "gp_name=Mendarajpur"
+     ]
+    ],
+    "lines": 74,
+    "lines_by_kind": {
+     "differs-instead": 11,
+     "differs": 30,
+     "leads": 5,
+     "inside": 28
+    },
+    "tokens_lines": 4852,
+    "tokens_sheet": 2314,
+    "sheet_places": [
+     "Mendarajpur"
+    ],
+    "over_prompt_limit": false
+   },
+   {
+    "id": "GEO-20",
+    "names": [
+     [
+      "gp_name=Sharagada",
+      "block_name=Sheragada"
+     ]
+    ],
+    "lines": 172,
+    "lines_by_kind": {
+     "differs-instead": 46,
+     "differs": 68,
+     "leads": 14,
+     "inside": 44
+    },
+    "tokens_lines": 12366,
+    "tokens_sheet": 2278,
+    "sheet_places": [
+     "Sharagada"
+    ],
+    "over_prompt_limit": false
+   },
+   {
+    "id": "GEO-22",
+    "names": [
+     [
+      "block_name=Attabira",
+      "gp_name=Hirlipali"
+     ]
+    ],
+    "lines": 142,
+    "lines_by_kind": {
+     "differs-instead": 37,
+     "differs": 54,
+     "leads": 12,
+     "inside": 39
+    },
+    "tokens_lines": 10404,
+    "tokens_sheet": 2257,
+    "sheet_places": [
+     "Attabira"
+    ],
+    "over_prompt_limit": false
+   },
+   {
+    "id": "GEO-24",
+    "names": [
+     [
+      "block_name=Lahunipara",
+      "gp_name=Haldikudar"
+     ]
+    ],
+    "lines": 130,
+    "lines_by_kind": {
+     "differs-instead": 49,
+     "differs": 58,
+     "leads": 6,
+     "inside": 17
+    },
+    "tokens_lines": 9461,
+    "tokens_sheet": 2138,
+    "sheet_places": [
+     "Lahunipara"
+    ],
+    "over_prompt_limit": false
+   },
+   {
+    "id": "GEO-26",
+    "names": [
+     [
+      "block_name=Sheragada",
+      "gp_name=Sharagada"
+     ]
+    ],
+    "lines": 172,
+    "lines_by_kind": {
+     "differs-instead": 46,
+     "differs": 68,
+     "leads": 14,
+     "inside": 44
+    },
+    "tokens_lines": 12366,
+    "tokens_sheet": 2154,
+    "sheet_places": [
+     "Sheragada"
+    ],
+    "over_prompt_limit": false
+   },
+   {
+    "id": "GEO-29",
+    "names": [
+     [
+      "district_name=Khordha",
+      "block_name=Bhubaneswar"
+     ]
+    ],
+    "lines": 192,
+    "lines_by_kind": {
+     "differs-instead": 41,
+     "differs": 80,
+     "leads": 18,
+     "inside": 53
+    },
+    "tokens_lines": 14122,
+    "tokens_sheet": 2281,
+    "sheet_places": [
+     "Khordha"
+    ],
+    "over_prompt_limit": true
+   },
+   {
+    "id": "GEO-30",
+    "names": [
+     [
+      "district_name=Koraput"
+     ]
+    ],
+    "lines": 125,
+    "lines_by_kind": {
+     "differs-instead": 23,
+     "differs": 56,
+     "leads": 9,
+     "inside": 37
+    },
+    "tokens_lines": 7976,
+    "tokens_sheet": 2289,
+    "sheet_places": [
+     "Koraput"
+    ],
+    "over_prompt_limit": false
+   },
+   {
+    "id": "GEO-32",
+    "names": [
+     [
+      "district_name=Sundargarh"
+     ]
+    ],
+    "lines": 151,
+    "lines_by_kind": {
+     "differs-instead": 31,
+     "differs": 58,
+     "leads": 6,
+     "inside": 56
+    },
+    "tokens_lines": 9268,
+    "tokens_sheet": 2319,
+    "sheet_places": [
+     "Sundargarh"
+    ],
+    "over_prompt_limit": false
+   },
+   {
+    "id": "TWO-01",
+    "names": [
+     [
+      "gp_name=Kalimela",
+      "block_name=Kalimela",
+      "district_name=Malkangiri"
+     ],
+     [
+      "gp_name=Bheden",
+      "block_name=Bheden"
+     ]
+    ],
+    "lines": 387,
+    "lines_by_kind": {
+     "differs-instead": 100,
+     "differs": 151,
+     "leads": 33,
+     "inside": 103
+    },
+    "tokens_lines": 29392,
+    "tokens_sheet": 510,
+    "sheet_places": [
+     "Kalimela",
+     "Bheden"
+    ],
+    "over_prompt_limit": true,
+    "two_names": {
+     "findings_mentioning_both": 239,
+     "cross_lines_a": 41,
+     "cross_lines_b": 42,
+     "same_fact_pairs": 48,
+     "inside_dropped_as_other_side": 0,
+     "cross_lines_kept": 83
+    }
+   },
+   {
+    "id": "TWO-02",
+    "names": [
+     [
+      "gp_name=Chikilli",
+      "block_name=Khallikote"
+     ],
+     [
+      "gp_name=Hirlipali",
+      "block_name=Attabira"
+     ]
+    ],
+    "lines": 271,
+    "lines_by_kind": {
+     "differs-instead": 68,
+     "differs": 126,
+     "leads": 26,
+     "inside": 51
+    },
+    "tokens_lines": 19574,
+    "tokens_sheet": 535,
+    "sheet_places": [
+     "Chikilli",
+     "Hirlipali"
+    ],
+    "over_prompt_limit": true,
+    "two_names": {
+     "findings_mentioning_both": 979,
+     "cross_lines_a": 58,
+     "cross_lines_b": 53,
+     "same_fact_pairs": 75,
+     "inside_dropped_as_other_side": 0,
+     "cross_lines_kept": 111
+    }
+   },
+   {
+    "id": "TWO-03",
+    "names": [
+     [
+      "district_name=Khordha",
+      "block_name=Bhubaneswar"
+     ],
+     [
+      "district_name=Cuttack"
+     ]
+    ],
+    "lines": 345,
+    "lines_by_kind": {
+     "differs-instead": 78,
+     "differs": 135,
+     "leads": 26,
+     "inside": 106
+    },
+    "tokens_lines": 23564,
+    "tokens_sheet": 518,
+    "sheet_places": [
+     "Khordha",
+     "Cuttack"
+    ],
+    "over_prompt_limit": true,
+    "two_names": {
+     "findings_mentioning_both": 325,
+     "cross_lines_a": 49,
+     "cross_lines_b": 46,
+     "same_fact_pairs": 58,
+     "inside_dropped_as_other_side": 0,
+     "cross_lines_kept": 95
+    }
+   },
+   {
+    "id": "OPN-01",
+    "names": [
+     [
+      "sanctioned_scheme_name=XV Finance Commission"
+     ]
+    ],
+    "lines": 239,
+    "lines_by_kind": {
+     "differs": 2,
+     "leads": 6,
+     "inside": 231
+    },
+    "tokens_lines": 14632,
+    "tokens_sheet": 0,
+    "sheet_places": [],
+    "over_prompt_limit": false
+   },
+   {
+    "id": "OPN-03",
+    "names": [
+     [
+      "focus_area_name=Drinking water"
+     ]
+    ],
+    "lines": 184,
+    "lines_by_kind": {
+     "differs": 5,
+     "leads": 13,
+     "inside": 166
+    },
+    "tokens_lines": 11337,
+    "tokens_sheet": 0,
+    "sheet_places": [],
+    "over_prompt_limit": false
+   },
+   {
+    "id": "T13",
+    "names": [
+     [
+      "tied_untied=Untied"
+     ]
+    ],
+    "lines": 195,
+    "lines_by_kind": {
+     "differs-instead": 3,
+     "differs": 23,
+     "leads": 5,
+     "inside": 164
+    },
+    "tokens_lines": 13040,
+    "tokens_sheet": 0,
+    "sheet_places": [],
+    "over_prompt_limit": false
+   }
+  ],
+  "total_lines": 4363,
+  "total_tokens_lines": 304579,
+  "total_tokens_lines_and_sheet": 346946,
+  "prompt_limit": 16000,
+  "questions_over_limit": [
+   "L01",
+   "L06",
+   "GEO-29",
+   "TWO-01",
+   "TWO-02",
+   "TWO-03"
+  ],
+  "seconds": 2.4
+ },
+ "T5_round1": {
+  "GEO-06": {
+   "lines_offered": 74,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 11035,
+    "completion_tokens": 973,
+    "total_tokens": 12008,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0318
+  },
+  "GEO-07": {
+   "lines_offered": 136,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 18346,
+    "completion_tokens": 969,
+    "total_tokens": 19315,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0464
+  },
+  "GEO-12": {
+   "lines_offered": 130,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 18052,
+    "completion_tokens": 902,
+    "total_tokens": 18954,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0451
+  },
+  "GEO-18": {
+   "lines_offered": 112,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 15614,
+    "completion_tokens": 946,
+    "total_tokens": 16560,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0407
+  },
+  "GEO-19": {
+   "lines_offered": 74,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 11218,
+    "completion_tokens": 1069,
+    "total_tokens": 12287,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0331
+  },
+  "GEO-20": {
+   "lines_offered": 172,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 22388,
+    "completion_tokens": 854,
+    "total_tokens": 23242,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0533
+  },
+  "GEO-22": {
+   "lines_offered": 142,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 19059,
+    "completion_tokens": 764,
+    "total_tokens": 19823,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0458
+  },
+  "GEO-24": {
+   "lines_offered": 130,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 17745,
+    "completion_tokens": 857,
+    "total_tokens": 18602,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0441
+  },
+  "GEO-26": {
+   "lines_offered": 172,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 22214,
+    "completion_tokens": 885,
+    "total_tokens": 23099,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0533
+  },
+  "GEO-29": {
+   "lines_offered": 192,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 24714,
+    "completion_tokens": 992,
+    "total_tokens": 25706,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0593
+  },
+  "GEO-30": {
+   "lines_offered": 125,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 15240,
+    "completion_tokens": 899,
+    "total_tokens": 16139,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0395
+  },
+  "GEO-32": {
+   "lines_offered": 151,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 17729,
+    "completion_tokens": 780,
+    "total_tokens": 18509,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0433
+  },
+  "L01": {
+   "lines_offered": 284,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 36641,
+    "completion_tokens": 1036,
+    "total_tokens": 37677,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0836
+  },
+  "L04": {
+   "lines_offered": 153,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 17793,
+    "completion_tokens": 877,
+    "total_tokens": 18670,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0444
+  },
+  "L06": {
+   "lines_offered": 250,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 32873,
+    "completion_tokens": 1250,
+    "total_tokens": 34123,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0782
+  },
+  "OPN-01": {
+   "lines_offered": 239,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 23755,
+    "completion_tokens": 832,
+    "total_tokens": 24587,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0558
+  },
+  "OPN-03": {
+   "lines_offered": 184,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 17114,
+    "completion_tokens": 753,
+    "total_tokens": 17867,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0418
+  },
+  "T02": {
+   "lines_offered": 129,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 17292,
+    "completion_tokens": 931,
+    "total_tokens": 18223,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0439
+  },
+  "T04": {
+   "lines_offered": 102,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 12915,
+    "completion_tokens": 833,
+    "total_tokens": 13748,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0342
+  },
+  "T13": {
+   "lines_offered": 195,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 18943,
+    "completion_tokens": 670,
+    "total_tokens": 19613,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0446
+  },
+  "T14": {
+   "lines_offered": 214,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 23639,
+    "completion_tokens": 965,
+    "total_tokens": 24604,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0569
+  },
+  "TWO-01": {
+   "lines_offered": 387,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 44981,
+    "completion_tokens": 1489,
+    "total_tokens": 46470,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.1049
+  },
+  "TWO-02": {
+   "lines_offered": 271,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 29781,
+    "completion_tokens": 924,
+    "total_tokens": 30705,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0688
+  },
+  "TWO-03": {
+   "lines_offered": 345,
+   "picked": 20,
+   "dropped": 0,
+   "usage": {
+    "prompt_tokens": 36077,
+    "completion_tokens": 1327,
+    "total_tokens": 37404,
+    "reasoning_tokens": null
+   },
+   "finish_reason": "stop",
+   "usd": 0.0854
+  }
+ },
+ "T6_measures": {
+  "text_rule": "kept answer, else the writer's last try (lost)",
+  "questions": {
+   "L06": {
+    "facts": 451,
+    "fact_groups": 93,
+    "A": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 503,
+     "facts_matched": 0,
+     "fact_groups_matched": 0,
+     "records_cited": 3,
+     "sheet_lines_cited": 26,
+     "records_handed": 8,
+     "writer_calls": 2,
+     "writer_in": 11943,
+     "writer_out": 5174,
+     "writer_usd": 0.0756,
+     "slice_check": {
+      "checked": 0,
+      "failed": 0
+     }
+    },
+    "B": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 521,
+     "facts_matched": 90,
+     "fact_groups_matched": 15,
+     "records_cited": 4,
+     "sheet_lines_cited": 27,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 29155,
+     "writer_out": 5301,
+     "writer_usd": 0.1113,
+     "slice_check": {
+      "checked": 0,
+      "failed": 0
+     },
+     "round1_in": 32873,
+     "round1_out": 1250,
+     "round1_usd": 0.0782,
+     "left_out": 7,
+     "picked_by_kind": {
+      "differs-instead": 4,
+      "differs": 2,
+      "leads": 2,
+      "inside": 12
+     }
+    }
+   },
+   "OPN-03": {
+    "facts": 14,
+    "fact_groups": 3,
+    "A": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 391,
+     "facts_matched": 1,
+     "fact_groups_matched": 1,
+     "records_cited": 12,
+     "sheet_lines_cited": 0,
+     "records_handed": 12,
+     "writer_calls": 2,
+     "writer_in": 5528,
+     "writer_out": 3824,
+     "writer_usd": 0.0493,
+     "slice_check": {
+      "checked": 3,
+      "failed": 3
+     }
+    },
+    "B": {
+     "state": "kept",
+     "attempts": 1,
+     "lost_on": [],
+     "words": 366,
+     "facts_matched": 0,
+     "fact_groups_matched": 0,
+     "records_cited": 16,
+     "sheet_lines_cited": 0,
+     "records_handed": 20,
+     "writer_calls": 1,
+     "writer_in": 10273,
+     "writer_out": 2442,
+     "writer_usd": 0.045,
+     "slice_check": {
+      "checked": 7,
+      "failed": 4
+     },
+     "round1_in": 17114,
+     "round1_out": 753,
+     "round1_usd": 0.0418,
+     "left_out": 0,
+     "picked_by_kind": {
+      "leads": 12,
+      "inside": 8
+     }
+    }
+   },
+   "TWO-01": {
+    "facts": 624,
+    "fact_groups": 155,
+    "A": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 406,
+     "facts_matched": 0,
+     "fact_groups_matched": 0,
+     "records_cited": 5,
+     "sheet_lines_cited": 14,
+     "records_handed": 8,
+     "writer_calls": 2,
+     "writer_in": 6442,
+     "writer_out": 3735,
+     "writer_usd": 0.0502,
+     "slice_check": {
+      "checked": 0,
+      "failed": 0
+     }
+    },
+    "B": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 802,
+     "facts_matched": 150,
+     "fact_groups_matched": 49,
+     "records_cited": 19,
+     "sheet_lines_cited": 14,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 28802,
+     "writer_out": 7842,
+     "writer_usd": 0.136,
+     "slice_check": {
+      "checked": 16,
+      "failed": 12
+     },
+     "round1_in": 44981,
+     "round1_out": 1489,
+     "round1_usd": 0.1049,
+     "left_out": 5,
+     "picked_by_kind": {
+      "differs-instead": 9,
+      "differs": 4,
+      "leads": 5,
+      "inside": 2
+     }
+    }
+   },
+   "L01": {
+    "facts": 647,
+    "fact_groups": 141,
+    "A": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 485,
+     "facts_matched": 0,
+     "fact_groups_matched": 0,
+     "records_cited": 7,
+     "sheet_lines_cited": 26,
+     "records_handed": 8,
+     "writer_calls": 2,
+     "writer_in": 11326,
+     "writer_out": 5178,
+     "writer_usd": 0.0744,
+     "slice_check": {
+      "checked": 0,
+      "failed": 0
+     }
+    },
+    "B": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 789,
+     "facts_matched": 6,
+     "fact_groups_matched": 5,
+     "records_cited": 13,
+     "sheet_lines_cited": 27,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 32883,
+     "writer_out": 8083,
+     "writer_usd": 0.1466,
+     "slice_check": {
+      "checked": 3,
+      "failed": 2
+     },
+     "round1_in": 36641,
+     "round1_out": 1036,
+     "round1_usd": 0.0836,
+     "left_out": 6,
+     "picked_by_kind": {
+      "differs-instead": 11,
+      "differs": 1,
+      "leads": 1,
+      "inside": 7
+     }
+    }
+   },
+   "L04": {
+    "facts": 219,
+    "fact_groups": 48,
+    "A": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 481,
+     "facts_matched": 0,
+     "fact_groups_matched": 0,
+     "records_cited": 7,
+     "sheet_lines_cited": 26,
+     "records_handed": 8,
+     "writer_calls": 2,
+     "writer_in": 11728,
+     "writer_out": 5128,
+     "writer_usd": 0.0747,
+     "slice_check": {
+      "checked": 0,
+      "failed": 0
+     }
+    },
+    "B": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 481,
+     "facts_matched": 14,
+     "fact_groups_matched": 5,
+     "records_cited": 5,
+     "sheet_lines_cited": 24,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 29947,
+     "writer_out": 5628,
+     "writer_usd": 0.1162,
+     "slice_check": {
+      "checked": 2,
+      "failed": 2
+     },
+     "round1_in": 17793,
+     "round1_out": 877,
+     "round1_usd": 0.0444,
+     "left_out": 5,
+     "picked_by_kind": {
+      "differs-instead": 9,
+      "differs": 1,
+      "inside": 10
+     }
+    }
+   },
+   "T02": {
+    "facts": 373,
+    "fact_groups": 59,
+    "A": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 535,
+     "facts_matched": 0,
+     "fact_groups_matched": 0,
+     "records_cited": 5,
+     "sheet_lines_cited": 33,
+     "records_handed": 8,
+     "writer_calls": 2,
+     "writer_in": 12076,
+     "writer_out": 5137,
+     "writer_usd": 0.0755,
+     "slice_check": {
+      "checked": 0,
+      "failed": 0
+     }
+    },
+    "B": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 720,
+     "facts_matched": 4,
+     "fact_groups_matched": 4,
+     "records_cited": 11,
+     "sheet_lines_cited": 32,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 28874,
+     "writer_out": 6785,
+     "writer_usd": 0.1256,
+     "slice_check": {
+      "checked": 11,
+      "failed": 8
+     },
+     "round1_in": 17292,
+     "round1_out": 931,
+     "round1_usd": 0.0439,
+     "left_out": 7,
+     "picked_by_kind": {
+      "differs-instead": 9,
+      "differs": 2,
+      "leads": 3,
+      "inside": 6
+     }
+    }
+   },
+   "T04": {
+    "facts": 52,
+    "fact_groups": 20,
+    "A": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 570,
+     "facts_matched": 0,
+     "fact_groups_matched": 0,
+     "records_cited": 7,
+     "sheet_lines_cited": 25,
+     "records_handed": 8,
+     "writer_calls": 2,
+     "writer_in": 11793,
+     "writer_out": 6623,
+     "writer_usd": 0.0898,
+     "slice_check": {
+      "checked": 0,
+      "failed": 0
+     }
+    },
+    "B": {
+     "state": "kept",
+     "attempts": 2,
+     "lost_on": [],
+     "words": 499,
+     "facts_matched": 0,
+     "fact_groups_matched": 0,
+     "records_cited": 5,
+     "sheet_lines_cited": 31,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 26306,
+     "writer_out": 6867,
+     "writer_usd": 0.1213,
+     "slice_check": {
+      "checked": 5,
+      "failed": 5
+     },
+     "round1_in": 12915,
+     "round1_out": 833,
+     "round1_usd": 0.0342,
+     "left_out": 6,
+     "picked_by_kind": {
+      "differs-instead": 4,
+      "leads": 5,
+      "inside": 11
+     }
+    }
+   },
+   "T13": {
+    "facts": 72,
+    "fact_groups": 16,
+    "A": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 518,
+     "facts_matched": 4,
+     "fact_groups_matched": 3,
+     "records_cited": 17,
+     "sheet_lines_cited": 0,
+     "records_handed": 17,
+     "writer_calls": 2,
+     "writer_in": 7231,
+     "writer_out": 6250,
+     "writer_usd": 0.077,
+     "slice_check": {
+      "checked": 7,
+      "failed": 7
+     }
+    },
+    "B": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 558,
+     "facts_matched": 9,
+     "fact_groups_matched": 4,
+     "records_cited": 17,
+     "sheet_lines_cited": 0,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 21907,
+     "writer_out": 6633,
+     "writer_usd": 0.1101,
+     "slice_check": {
+      "checked": 25,
+      "failed": 14
+     },
+     "round1_in": 18943,
+     "round1_out": 670,
+     "round1_usd": 0.0446,
+     "left_out": 2,
+     "picked_by_kind": {
+      "differs-instead": 1,
+      "leads": 4,
+      "inside": 15
+     }
+    }
+   },
+   "T14": {
+    "facts": 170,
+    "fact_groups": 38,
+    "A": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 404,
+     "facts_matched": 0,
+     "fact_groups_matched": 0,
+     "records_cited": 8,
+     "sheet_lines_cited": 15,
+     "records_handed": 8,
+     "writer_calls": 2,
+     "writer_in": 12975,
+     "writer_out": 4898,
+     "writer_usd": 0.0749,
+     "slice_check": {
+      "checked": 0,
+      "failed": 0
+     }
+    },
+    "B": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 629,
+     "facts_matched": 15,
+     "fact_groups_matched": 5,
+     "records_cited": 10,
+     "sheet_lines_cited": 23,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 31679,
+     "writer_out": 6697,
+     "writer_usd": 0.1303,
+     "slice_check": {
+      "checked": 11,
+      "failed": 9
+     },
+     "round1_in": 23639,
+     "round1_out": 965,
+     "round1_usd": 0.0569,
+     "left_out": 5,
+     "picked_by_kind": {
+      "differs-instead": 8,
+      "leads": 4,
+      "inside": 8
+     }
+    }
+   },
+   "GEO-06": {
+    "facts": 76,
+    "fact_groups": 23,
+    "A": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 510,
+     "facts_matched": 0,
+     "fact_groups_matched": 0,
+     "records_cited": 6,
+     "sheet_lines_cited": 24,
+     "records_handed": 8,
+     "writer_calls": 2,
+     "writer_in": 12082,
+     "writer_out": 5288,
+     "writer_usd": 0.077,
+     "slice_check": {
+      "checked": 0,
+      "failed": 0
+     }
+    },
+    "B": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 556,
+     "facts_matched": 1,
+     "fact_groups_matched": 1,
+     "records_cited": 6,
+     "sheet_lines_cited": 27,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 30326,
+     "writer_out": 6270,
+     "writer_usd": 0.1234,
+     "slice_check": {
+      "checked": 5,
+      "failed": 4
+     },
+     "round1_in": 11035,
+     "round1_out": 973,
+     "round1_usd": 0.0318,
+     "left_out": 7,
+     "picked_by_kind": {
+      "differs-instead": 2,
+      "differs": 6,
+      "leads": 4,
+      "inside": 8
+     }
+    }
+   },
+   "GEO-07": {
+    "facts": 360,
+    "fact_groups": 61,
+    "A": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 464,
+     "facts_matched": 0,
+     "fact_groups_matched": 0,
+     "records_cited": 3,
+     "sheet_lines_cited": 27,
+     "records_handed": 8,
+     "writer_calls": 2,
+     "writer_in": 11749,
+     "writer_out": 5254,
+     "writer_usd": 0.076,
+     "slice_check": {
+      "checked": 0,
+      "failed": 0
+     }
+    },
+    "B": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 491,
+     "facts_matched": 6,
+     "fact_groups_matched": 4,
+     "records_cited": 7,
+     "sheet_lines_cited": 24,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 34651,
+     "writer_out": 7072,
+     "writer_usd": 0.14,
+     "slice_check": {
+      "checked": 3,
+      "failed": 2
+     },
+     "round1_in": 18346,
+     "round1_out": 969,
+     "round1_usd": 0.0464,
+     "left_out": 7,
+     "picked_by_kind": {
+      "differs-instead": 13,
+      "differs": 5,
+      "leads": 2
+     }
+    }
+   },
+   "GEO-12": {
+    "facts": 302,
+    "fact_groups": 76,
+    "A": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 518,
+     "facts_matched": 0,
+     "fact_groups_matched": 0,
+     "records_cited": 6,
+     "sheet_lines_cited": 23,
+     "records_handed": 8,
+     "writer_calls": 2,
+     "writer_in": 12562,
+     "writer_out": 5559,
+     "writer_usd": 0.0807,
+     "slice_check": {
+      "checked": 0,
+      "failed": 0
+     }
+    },
+    "B": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 665,
+     "facts_matched": 20,
+     "fact_groups_matched": 8,
+     "records_cited": 8,
+     "sheet_lines_cited": 25,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 29721,
+     "writer_out": 7808,
+     "writer_usd": 0.1375,
+     "slice_check": {
+      "checked": 5,
+      "failed": 5
+     },
+     "round1_in": 18052,
+     "round1_out": 902,
+     "round1_usd": 0.0451,
+     "left_out": 7,
+     "picked_by_kind": {
+      "differs-instead": 6,
+      "differs": 3,
+      "leads": 3,
+      "inside": 8
+     }
+    }
+   },
+   "GEO-18": {
+    "facts": 249,
+    "fact_groups": 48,
+    "A": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 396,
+     "facts_matched": 0,
+     "fact_groups_matched": 0,
+     "records_cited": 5,
+     "sheet_lines_cited": 16,
+     "records_handed": 6,
+     "writer_calls": 2,
+     "writer_in": 11675,
+     "writer_out": 4527,
+     "writer_usd": 0.0686,
+     "slice_check": {
+      "checked": 0,
+      "failed": 0
+     }
+    },
+    "B": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 541,
+     "facts_matched": 6,
+     "fact_groups_matched": 6,
+     "records_cited": 4,
+     "sheet_lines_cited": 28,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 32562,
+     "writer_out": 6262,
+     "writer_usd": 0.1277,
+     "slice_check": {
+      "checked": 3,
+      "failed": 1
+     },
+     "round1_in": 15614,
+     "round1_out": 946,
+     "round1_usd": 0.0407,
+     "left_out": 10,
+     "picked_by_kind": {
+      "differs-instead": 4,
+      "differs": 15,
+      "inside": 1
+     }
+    }
+   },
+   "GEO-19": {
+    "facts": 95,
+    "fact_groups": 25,
+    "A": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 577,
+     "facts_matched": 0,
+     "fact_groups_matched": 0,
+     "records_cited": 7,
+     "sheet_lines_cited": 26,
+     "records_handed": 8,
+     "writer_calls": 2,
+     "writer_in": 12544,
+     "writer_out": 5575,
+     "writer_usd": 0.0808,
+     "slice_check": {
+      "checked": 0,
+      "failed": 0
+     }
+    },
+    "B": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 525,
+     "facts_matched": 0,
+     "fact_groups_matched": 0,
+     "records_cited": 11,
+     "sheet_lines_cited": 23,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 30813,
+     "writer_out": 7074,
+     "writer_usd": 0.1324,
+     "slice_check": {
+      "checked": 10,
+      "failed": 6
+     },
+     "round1_in": 11218,
+     "round1_out": 1069,
+     "round1_usd": 0.0331,
+     "left_out": 6,
+     "picked_by_kind": {
+      "differs-instead": 5,
+      "differs": 5,
+      "leads": 3,
+      "inside": 7
+     }
+    }
+   },
+   "GEO-20": {
+    "facts": 340,
+    "fact_groups": 69,
+    "A": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 507,
+     "facts_matched": 0,
+     "fact_groups_matched": 0,
+     "records_cited": 5,
+     "sheet_lines_cited": 23,
+     "records_handed": 8,
+     "writer_calls": 2,
+     "writer_in": 12021,
+     "writer_out": 5679,
+     "writer_usd": 0.0808,
+     "slice_check": {
+      "checked": 0,
+      "failed": 0
+     }
+    },
+    "B": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 400,
+     "facts_matched": 33,
+     "fact_groups_matched": 2,
+     "records_cited": 5,
+     "sheet_lines_cited": 19,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 32373,
+     "writer_out": 5609,
+     "writer_usd": 0.1208,
+     "slice_check": {
+      "checked": 1,
+      "failed": 1
+     },
+     "round1_in": 22388,
+     "round1_out": 854,
+     "round1_usd": 0.0533,
+     "left_out": 5,
+     "picked_by_kind": {
+      "differs-instead": 7,
+      "differs": 2,
+      "leads": 4,
+      "inside": 7
+     }
+    }
+   },
+   "GEO-22": {
+    "facts": 295,
+    "fact_groups": 62,
+    "A": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 494,
+     "facts_matched": 0,
+     "fact_groups_matched": 0,
+     "records_cited": 7,
+     "sheet_lines_cited": 24,
+     "records_handed": 8,
+     "writer_calls": 2,
+     "writer_in": 11684,
+     "writer_out": 4815,
+     "writer_usd": 0.0715,
+     "slice_check": {
+      "checked": 0,
+      "failed": 0
+     }
+    },
+    "B": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 676,
+     "facts_matched": 73,
+     "fact_groups_matched": 9,
+     "records_cited": 11,
+     "sheet_lines_cited": 24,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 31123,
+     "writer_out": 7226,
+     "writer_usd": 0.1345,
+     "slice_check": {
+      "checked": 7,
+      "failed": 6
+     },
+     "round1_in": 19059,
+     "round1_out": 764,
+     "round1_usd": 0.0458,
+     "left_out": 6,
+     "picked_by_kind": {
+      "differs-instead": 8,
+      "differs": 3,
+      "inside": 9
+     }
+    }
+   },
+   "GEO-24": {
+    "facts": 302,
+    "fact_groups": 76,
+    "A": {
+     "state": "kept",
+     "attempts": 2,
+     "lost_on": [],
+     "words": 357,
+     "facts_matched": 13,
+     "fact_groups_matched": 11,
+     "records_cited": 7,
+     "sheet_lines_cited": 5,
+     "records_handed": 7,
+     "writer_calls": 2,
+     "writer_in": 9367,
+     "writer_out": 3722,
+     "writer_usd": 0.056,
+     "slice_check": {
+      "checked": 9,
+      "failed": 9
+     }
+    },
+    "B": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 479,
+     "facts_matched": 62,
+     "fact_groups_matched": 21,
+     "records_cited": 7,
+     "sheet_lines_cited": 15,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 37224,
+     "writer_out": 6399,
+     "writer_usd": 0.1384,
+     "slice_check": {
+      "checked": 4,
+      "failed": 1
+     },
+     "round1_in": 17745,
+     "round1_out": 857,
+     "round1_usd": 0.0441,
+     "left_out": 6,
+     "picked_by_kind": {
+      "differs-instead": 6,
+      "differs": 12,
+      "leads": 2
+     }
+    }
+   },
+   "GEO-26": {
+    "facts": 340,
+    "fact_groups": 69,
+    "A": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 577,
+     "facts_matched": 0,
+     "fact_groups_matched": 0,
+     "records_cited": 1,
+     "sheet_lines_cited": 32,
+     "records_handed": 8,
+     "writer_calls": 2,
+     "writer_in": 11431,
+     "writer_out": 6253,
+     "writer_usd": 0.0854,
+     "slice_check": {
+      "checked": 0,
+      "failed": 0
+     }
+    },
+    "B": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 788,
+     "facts_matched": 91,
+     "fact_groups_matched": 14,
+     "records_cited": 7,
+     "sheet_lines_cited": 34,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 32543,
+     "writer_out": 7128,
+     "writer_usd": 0.1364,
+     "slice_check": {
+      "checked": 2,
+      "failed": 2
+     },
+     "round1_in": 22214,
+     "round1_out": 885,
+     "round1_usd": 0.0533,
+     "left_out": 5,
+     "picked_by_kind": {
+      "differs-instead": 5,
+      "differs": 4,
+      "leads": 3,
+      "inside": 8
+     }
+    }
+   },
+   "GEO-29": {
+    "facts": 323,
+    "fact_groups": 67,
+    "A": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 464,
+     "facts_matched": 0,
+     "fact_groups_matched": 0,
+     "records_cited": 5,
+     "sheet_lines_cited": 21,
+     "records_handed": 8,
+     "writer_calls": 2,
+     "writer_in": 11877,
+     "writer_out": 5235,
+     "writer_usd": 0.0761,
+     "slice_check": {
+      "checked": 0,
+      "failed": 0
+     }
+    },
+    "B": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 544,
+     "facts_matched": 6,
+     "fact_groups_matched": 2,
+     "records_cited": 6,
+     "sheet_lines_cited": 25,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 31023,
+     "writer_out": 5811,
+     "writer_usd": 0.1202,
+     "slice_check": {
+      "checked": 2,
+      "failed": 1
+     },
+     "round1_in": 24714,
+     "round1_out": 992,
+     "round1_usd": 0.0593,
+     "left_out": 7,
+     "picked_by_kind": {
+      "differs-instead": 5,
+      "differs": 4,
+      "leads": 1,
+      "inside": 10
+     }
+    }
+   },
+   "GEO-30": {
+    "facts": 285,
+    "fact_groups": 40,
+    "A": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 473,
+     "facts_matched": 3,
+     "fact_groups_matched": 3,
+     "records_cited": 8,
+     "sheet_lines_cited": 23,
+     "records_handed": 8,
+     "writer_calls": 2,
+     "writer_in": 11804,
+     "writer_out": 5379,
+     "writer_usd": 0.0774,
+     "slice_check": {
+      "checked": 0,
+      "failed": 0
+     }
+    },
+    "B": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 454,
+     "facts_matched": 26,
+     "fact_groups_matched": 15,
+     "records_cited": 9,
+     "sheet_lines_cited": 25,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 29635,
+     "writer_out": 6632,
+     "writer_usd": 0.1256,
+     "slice_check": {
+      "checked": 7,
+      "failed": 3
+     },
+     "round1_in": 15240,
+     "round1_out": 899,
+     "round1_usd": 0.0395,
+     "left_out": 5,
+     "picked_by_kind": {
+      "differs-instead": 6,
+      "differs": 2,
+      "leads": 4,
+      "inside": 8
+     }
+    }
+   },
+   "GEO-32": {
+    "facts": 244,
+    "fact_groups": 43,
+    "A": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 456,
+     "facts_matched": 0,
+     "fact_groups_matched": 0,
+     "records_cited": 5,
+     "sheet_lines_cited": 20,
+     "records_handed": 8,
+     "writer_calls": 2,
+     "writer_in": 12613,
+     "writer_out": 5083,
+     "writer_usd": 0.0761,
+     "slice_check": {
+      "checked": 0,
+      "failed": 0
+     }
+    },
+    "B": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 664,
+     "facts_matched": 8,
+     "fact_groups_matched": 7,
+     "records_cited": 13,
+     "sheet_lines_cited": 27,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 32164,
+     "writer_out": 6981,
+     "writer_usd": 0.1341,
+     "slice_check": {
+      "checked": 7,
+      "failed": 5
+     },
+     "round1_in": 17729,
+     "round1_out": 780,
+     "round1_usd": 0.0433,
+     "left_out": 5,
+     "picked_by_kind": {
+      "differs-instead": 6,
+      "differs": 5,
+      "leads": 2,
+      "inside": 7
+     }
+    }
+   },
+   "OPN-01": {
+    "facts": 7,
+    "fact_groups": 2,
+    "A": {
+     "state": "kept",
+     "attempts": 2,
+     "lost_on": [],
+     "words": 383,
+     "facts_matched": 0,
+     "fact_groups_matched": 0,
+     "records_cited": 9,
+     "sheet_lines_cited": 0,
+     "records_handed": 9,
+     "writer_calls": 2,
+     "writer_in": 5066,
+     "writer_out": 3693,
+     "writer_usd": 0.0471,
+     "slice_check": {
+      "checked": 0,
+      "failed": 0
+     }
+    },
+    "B": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 568,
+     "facts_matched": 0,
+     "fact_groups_matched": 0,
+     "records_cited": 18,
+     "sheet_lines_cited": 0,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 22273,
+     "writer_out": 5823,
+     "writer_usd": 0.1028,
+     "slice_check": {
+      "checked": 14,
+      "failed": 12
+     },
+     "round1_in": 23755,
+     "round1_out": 832,
+     "round1_usd": 0.0558,
+     "left_out": 0,
+     "picked_by_kind": {
+      "differs": 1,
+      "leads": 6,
+      "inside": 13
+     }
+    }
+   },
+   "TWO-02": {
+    "facts": 668,
+    "fact_groups": 121,
+    "A": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 419,
+     "facts_matched": 8,
+     "fact_groups_matched": 6,
+     "records_cited": 8,
+     "sheet_lines_cited": 14,
+     "records_handed": 8,
+     "writer_calls": 2,
+     "writer_in": 5031,
+     "writer_out": 4486,
+     "writer_usd": 0.0549,
+     "slice_check": {
+      "checked": 6,
+      "failed": 6
+     }
+    },
+    "B": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 631,
+     "facts_matched": 108,
+     "fact_groups_matched": 31,
+     "records_cited": 18,
+     "sheet_lines_cited": 14,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 29387,
+     "writer_out": 6874,
+     "writer_usd": 0.1275,
+     "slice_check": {
+      "checked": 7,
+      "failed": 1
+     },
+     "round1_in": 29781,
+     "round1_out": 924,
+     "round1_usd": 0.0688,
+     "left_out": 5,
+     "picked_by_kind": {
+      "differs-instead": 13,
+      "differs": 6,
+      "leads": 1
+     }
+    }
+   },
+   "TWO-03": {
+    "facts": 542,
+    "fact_groups": 115,
+    "A": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 503,
+     "facts_matched": 1,
+     "fact_groups_matched": 1,
+     "records_cited": 6,
+     "sheet_lines_cited": 14,
+     "records_handed": 8,
+     "writer_calls": 2,
+     "writer_in": 6597,
+     "writer_out": 4919,
+     "writer_usd": 0.0624,
+     "slice_check": {
+      "checked": 0,
+      "failed": 0
+     }
+    },
+    "B": {
+     "state": "lost",
+     "attempts": 2,
+     "lost_on": [
+      "2_numerals_cited"
+     ],
+     "words": 609,
+     "facts_matched": 81,
+     "fact_groups_matched": 21,
+     "records_cited": 15,
+     "sheet_lines_cited": 14,
+     "records_handed": 20,
+     "writer_calls": 2,
+     "writer_in": 27045,
+     "writer_out": 6749,
+     "writer_usd": 0.1216,
+     "slice_check": {
+      "checked": 9,
+      "failed": 4
+     },
+     "round1_in": 36077,
+     "round1_out": 1327,
+     "round1_usd": 0.0854,
+     "left_out": 4,
+     "picked_by_kind": {
+      "differs-instead": 7,
+      "differs": 3,
+      "leads": 4,
+      "inside": 6
+     }
+    }
+   }
+  },
+  "totals": {
+   "A_facts_matched": 30.0,
+   "A_fact_groups_matched": 25.0,
+   "A_records_cited": 159.0,
+   "A_writer_usd": 1.7122,
+   "A_lost": 22.0,
+   "B_facts_matched": 809.0,
+   "B_fact_groups_matched": 228.0,
+   "B_records_cited": 245.0,
+   "B_writer_usd": 2.9653,
+   "B_lost": 22.0,
+   "B_round1_usd": 1.2782,
+   "facts": 7050.0,
+   "fact_groups": 1470.0
+  }
+ }
+}

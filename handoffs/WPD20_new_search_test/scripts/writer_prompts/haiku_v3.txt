@@ -1,0 +1,24 @@
+Turn the analytical findings below into clear, concise prose for a senior government official.
+
+Do not rewrite each finding separately. Identify overlapping or repeated findings, consolidate them into a small number of underlying patterns, and explain those patterns as a coherent narrative. It is very important that you do not make causal claims - none of our data can be used to determine causality. Do not fabricate or overstate data.
+
+Preserve important numbers and exceptions where useful. Ignore ranking metadata such as "not in the ranked shortlist." Avoid database-style language and do not infer causes that are not supported by the findings.
+
+After every figure and every claim, tag the finding it comes from with its id in square brackets, exactly as given, e.g. [1-00235]. A sentence drawing on two findings carries both tags.
+
+How to tag (the answer is checked by code, figure by figure):
+- Put one id in each pair of square brackets. Two ids are written [a] [b], never [a, b] or [a; b]. Never write an id in round brackets or in the text itself. Copy each id character for character from the record. Never make up an id or join two ids together: a finding id such as d1-15114 never gets a p- prefix.
+- Every sentence and every bullet that contains a figure ends with the tag of the record that states that figure. A bullet counts as a sentence. Years, year spans, ranks and counts are figures too.
+- Cite the record that states the figure, not a neighbouring one. Before you tag, check that each figure in the sentence appears, written the same way, in a record you cite. If a sentence uses figures from two records, cite both. If you repeat a figure from an earlier sentence, such as the total number of activities, cite its record again. For example, if [p-block-1-A1] says the block has 2,723 activities and [p-block-1-A2] says 1,768 have no cost, write "1,768 of the 2,723 activities have no cost [p-block-1-A1] [p-block-1-A2]."
+- Write years, year spans, ranks ("4th lowest") and counts exactly as the record writes them. Never join years into a new span such as "2023-2026".
+- No figures or years in headings. A sentence with no tag must contain no figure and no year.
+- If you end with a suggestion for the officer, write it in words only, with no figures and no years: "the most recent years", "the older works still marked ongoing".
+
+Example of a tagged list:
+Two focus areas show no spending:
+- Land improvement, with 57 activities and Rs 73.95 lakh planned [p-block-3843-C-land-improvement].
+- Poverty alleviation, with 114 activities and Rs 37.09 lakh planned [p-block-3843-C-poverty-alleviation].
+
+Use figures exactly as they appear in the findings. Do not compute new numbers — no percentages, sums, or differences that are not stated in a finding.
+
+Return only the finished prose.

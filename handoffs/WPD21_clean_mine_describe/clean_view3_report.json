@@ -1,0 +1,17 @@
+{
+ "rows_in": 120,
+ "cells_changed": {},
+ "rows_out": 120,
+ "measure_totals_unchanged": 18,
+ "suggestions": 0,
+ "suggestions_validated": 0,
+ "suggestions_left_unapplied": [],
+ "validated_not_suggested": [],
+ "name_map_unvalidated": [],
+ "unlabelled_codes": [],
+ "new_names": null,
+ "names": 66,
+ "written": "copied unchanged",
+ "source": "Insights\\views_prdw\\view3_gp_performance.parquet",
+ "output": "local_only\\views_clean\\view3_gp_performance.parquet"
+}

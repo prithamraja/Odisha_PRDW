@@ -1,0 +1,2875 @@
+{
+ "committed_5000": {
+  "file": "view1_candidates.json",
+  "t1": {
+   "findings": 5000,
+   "by_pattern_type": {
+    "ATTRIBUTION": 1011,
+    "EVENNESS": 1141,
+    "LAST_TWO": 222,
+    "OUTSTANDING_1": 1434,
+    "OUTSTANDING_LAST": 302,
+    "TOP_TWO": 890
+   },
+   "after_twin_merge": 4028,
+   "twins_merged": 972
+  },
+  "reference": {
+   "impact_lowest": 0.639806,
+   "impact_middle": 0.955098,
+   "score_lowest": 0.555679,
+   "score_middle": 0.686952,
+   "filters_in_base": {
+    "0": 1108,
+    "1": 3889,
+    "2": 3
+   },
+   "base_by_dimension": {
+    "activity_type_label": 1063,
+    "is_costless": 1009,
+    "work_type_label": 772,
+    "activity_for_label": 508,
+    "social_composition": 317,
+    "status_label": 204,
+    "asset_category_label": 9,
+    "remoteness": 7,
+    "has_panchayat_bhawan": 4,
+    "has_csc": 2
+   },
+   "extending_dimension": {
+    "fiscal_year": 988,
+    "social_composition": 926,
+    "gp_size": 705,
+    "theme": 596,
+    "district_name": 437,
+    "work_type_label": 399,
+    "gp_name": 283,
+    "block_name": 262,
+    "activity_for_label": 159,
+    "asset_category_label": 81,
+    "output_type_label": 81,
+    "status_label": 48,
+    "measure": 19,
+    "focus_area_name": 16
+   }
+  },
+  "t2": [
+   {
+    "band": "under 0.05",
+    "findings": 0,
+    "score_lowest": null,
+    "score_middle": null
+   },
+   {
+    "band": "0.05 to 0.20",
+    "findings": 0,
+    "score_lowest": null,
+    "score_middle": null
+   },
+   {
+    "band": "0.20 to 0.50",
+    "findings": 0,
+    "score_lowest": null,
+    "score_middle": null
+   },
+   {
+    "band": "0.50 to 0.64",
+    "findings": 2,
+    "score_lowest": 0.560471,
+    "score_middle": 0.560471
+   },
+   {
+    "band": "0.64 or more",
+    "findings": 4998,
+    "score_lowest": 0.555679,
+    "score_middle": 0.6871645
+   }
+  ],
+  "t3": {
+   "base_slice": {
+    "families": {
+     "Place": {
+      "total": 0,
+      "dims": {}
+     },
+     "Money source": {
+      "total": 0,
+      "dims": {}
+     },
+     "Kind of work": {
+      "total": 2352,
+      "dims": {
+       "activity_type_label": 1063,
+       "work_type_label": 772,
+       "activity_for_label": 508,
+       "asset_category_label": 9
+      }
+     },
+     "Stage of work": {
+      "total": 1213,
+      "dims": {
+       "is_costless": 1009,
+       "status_label": 204
+      }
+     },
+     "Year": {
+      "total": 0,
+      "dims": {}
+     },
+     "Kind of GP": {
+      "total": 330,
+      "dims": {
+       "social_composition": 317,
+       "remoteness": 7,
+       "has_panchayat_bhawan": 4,
+       "has_csc": 2
+      }
+     }
+    },
+    "other": {}
+   },
+   "compared_group": {
+    "families": {
+     "Place": {
+      "total": 982,
+      "dims": {
+       "district_name": 437,
+       "gp_name": 283,
+       "block_name": 262
+      }
+     },
+     "Money source": {
+      "total": 0,
+      "dims": {}
+     },
+     "Kind of work": {
+      "total": 1332,
+      "dims": {
+       "theme": 596,
+       "work_type_label": 399,
+       "activity_for_label": 159,
+       "asset_category_label": 81,
+       "output_type_label": 81,
+       "focus_area_name": 16
+      }
+     },
+     "Stage of work": {
+      "total": 48,
+      "dims": {
+       "status_label": 48
+      }
+     },
+     "Year": {
+      "total": 988,
+      "dims": {
+       "fiscal_year": 988
+      }
+     },
+     "Kind of GP": {
+      "total": 1631,
+      "dims": {
+       "social_composition": 926,
+       "gp_size": 705
+      }
+     }
+    },
+    "other": {
+     "measure": 19
+    }
+   }
+  },
+  "role_values_not_in_parquet": {
+   "named:block_name": 72,
+   "named:district_name": 69,
+   "named:fiscal_year": 114,
+   "named:gp_name": 72,
+   "named:asset_category_label": 99,
+   "named:focus_area_name": 98,
+   "named:fund_component_name": 80,
+   "named:output_type_label": 84,
+   "named:theme": 96,
+   "named:work_type_label": 63,
+   "named:gp_size": 59,
+   "named:status_label": 81,
+   "named:social_composition": 48,
+   "named:activity_for_label": 30,
+   "named:sanction_authority": 42,
+   "named:tied_untied": 22,
+   "named:sanctioned_scheme_name": 12
+  },
+  "parse": {},
+  "t4": {
+   "by_dimension": {
+    "gp_name": {
+     "names": 20,
+     "with_inside": 0,
+     "with_exception": 17,
+     "with_follows": 20,
+     "with_named": 1,
+     "inside_middle_all_names": 0.0,
+     "inside_middle_names_with_any": null,
+     "exception_middle_all_names": 5.5,
+     "exception_middle_names_with_any": 9
+    },
+    "block_name": {
+     "names": 16,
+     "with_inside": 0,
+     "with_exception": 14,
+     "with_follows": 16,
+     "with_named": 0,
+     "inside_middle_all_names": 0.0,
+     "inside_middle_names_with_any": null,
+     "exception_middle_all_names": 6.0,
+     "exception_middle_names_with_any": 10.0
+    },
+    "district_name": {
+     "names": 9,
+     "with_inside": 0,
+     "with_exception": 9,
+     "with_follows": 9,
+     "with_named": 4,
+     "inside_middle_all_names": 0,
+     "inside_middle_names_with_any": null,
+     "exception_middle_all_names": 25,
+     "exception_middle_names_with_any": 25
+    },
+    "sanctioned_scheme_name": {
+     "names": 5,
+     "with_inside": 0,
+     "with_exception": 0,
+     "with_follows": 0,
+     "with_named": 2,
+     "inside_middle_all_names": 0,
+     "inside_middle_names_with_any": null,
+     "exception_middle_all_names": 0,
+     "exception_middle_names_with_any": null
+    },
+    "fund_component_name": {
+     "names": 8,
+     "with_inside": 0,
+     "with_exception": 0,
+     "with_follows": 0,
+     "with_named": 1,
+     "inside_middle_all_names": 0.0,
+     "inside_middle_names_with_any": null,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": null
+    },
+    "tied_untied": {
+     "names": 3,
+     "with_inside": 0,
+     "with_exception": 0,
+     "with_follows": 0,
+     "with_named": 1,
+     "inside_middle_all_names": 0,
+     "inside_middle_names_with_any": null,
+     "exception_middle_all_names": 0,
+     "exception_middle_names_with_any": null
+    },
+    "sanction_authority": {
+     "names": 14,
+     "with_inside": 0,
+     "with_exception": 0,
+     "with_follows": 0,
+     "with_named": 1,
+     "inside_middle_all_names": 0.0,
+     "inside_middle_names_with_any": null,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": null
+    },
+    "focus_area_name": {
+     "names": 30,
+     "with_inside": 0,
+     "with_exception": 9,
+     "with_follows": 27,
+     "with_named": 6,
+     "inside_middle_all_names": 0.0,
+     "inside_middle_names_with_any": null,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": 7
+    },
+    "theme": {
+     "names": 7,
+     "with_inside": 0,
+     "with_exception": 6,
+     "with_follows": 7,
+     "with_named": 5,
+     "inside_middle_all_names": 0,
+     "inside_middle_names_with_any": null,
+     "exception_middle_all_names": 12,
+     "exception_middle_names_with_any": 14.0
+    },
+    "asset_category_label": {
+     "names": 28,
+     "with_inside": 1,
+     "with_exception": 9,
+     "with_follows": 27,
+     "with_named": 4,
+     "inside_middle_all_names": 0.0,
+     "inside_middle_names_with_any": 7,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": 11
+    },
+    "work_type_label": {
+     "names": 4,
+     "with_inside": 1,
+     "with_exception": 0,
+     "with_follows": 4,
+     "with_named": 4,
+     "inside_middle_all_names": 0.0,
+     "inside_middle_names_with_any": 544,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": null
+    },
+    "output_type_label": {
+     "names": 8,
+     "with_inside": 0,
+     "with_exception": 2,
+     "with_follows": 8,
+     "with_named": 7,
+     "inside_middle_all_names": 0.0,
+     "inside_middle_names_with_any": null,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": 34.5
+    },
+    "activity_type_label": {
+     "names": 2,
+     "with_inside": 1,
+     "with_exception": 0,
+     "with_follows": 0,
+     "with_named": 0,
+     "inside_middle_all_names": 439.0,
+     "inside_middle_names_with_any": 878,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": null
+    },
+    "activity_for_label": {
+     "names": 4,
+     "with_inside": 1,
+     "with_exception": 0,
+     "with_follows": 4,
+     "with_named": 4,
+     "inside_middle_all_names": 0.0,
+     "inside_middle_names_with_any": 400,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": null
+    },
+    "status_label": {
+     "names": 6,
+     "with_inside": 1,
+     "with_exception": 2,
+     "with_follows": 6,
+     "with_named": 3,
+     "inside_middle_all_names": 0.0,
+     "inside_middle_names_with_any": 173,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": 21.0
+    },
+    "is_costless": {
+     "names": 2,
+     "with_inside": 1,
+     "with_exception": 0,
+     "with_follows": 0,
+     "with_named": 0,
+     "inside_middle_all_names": 417.5,
+     "inside_middle_names_with_any": 835,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": null
+    },
+    "fiscal_year": {
+     "names": 6,
+     "with_inside": 0,
+     "with_exception": 6,
+     "with_follows": 6,
+     "with_named": 3,
+     "inside_middle_all_names": 0.0,
+     "inside_middle_names_with_any": null,
+     "exception_middle_all_names": 18.5,
+     "exception_middle_names_with_any": 18.5
+    },
+    "social_composition": {
+     "names": 3,
+     "with_inside": 1,
+     "with_exception": 0,
+     "with_follows": 3,
+     "with_named": 3,
+     "inside_middle_all_names": 0,
+     "inside_middle_names_with_any": 270,
+     "exception_middle_all_names": 0,
+     "exception_middle_names_with_any": null
+    },
+    "gp_size": {
+     "names": 4,
+     "with_inside": 0,
+     "with_exception": 0,
+     "with_follows": 4,
+     "with_named": 4,
+     "inside_middle_all_names": 0.0,
+     "inside_middle_names_with_any": null,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": null
+    },
+    "remoteness": {
+     "names": 2,
+     "with_inside": 1,
+     "with_exception": 0,
+     "with_follows": 0,
+     "with_named": 0,
+     "inside_middle_all_names": 3.5,
+     "inside_middle_names_with_any": 7,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": null
+    },
+    "digital_readiness": {
+     "names": 2,
+     "with_inside": 0,
+     "with_exception": 0,
+     "with_follows": 0,
+     "with_named": 0,
+     "inside_middle_all_names": 0.0,
+     "inside_middle_names_with_any": null,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": null
+    },
+    "has_panchayat_bhawan": {
+     "names": 2,
+     "with_inside": 1,
+     "with_exception": 0,
+     "with_follows": 0,
+     "with_named": 0,
+     "inside_middle_all_names": 2.0,
+     "inside_middle_names_with_any": 4,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": null
+    },
+    "has_csc": {
+     "names": 2,
+     "with_inside": 1,
+     "with_exception": 0,
+     "with_follows": 0,
+     "with_named": 0,
+     "inside_middle_all_names": 1.0,
+     "inside_middle_names_with_any": 2,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": null
+    }
+   },
+   "by_family": {
+    "Place": {
+     "names": 45,
+     "with_inside": 0,
+     "with_exception": 40,
+     "with_follows": 45,
+     "with_named": 5,
+     "inside_middle_all_names": 0,
+     "inside_middle_names_with_any": null,
+     "exception_middle_all_names": 9,
+     "exception_middle_names_with_any": 12.0
+    },
+    "Money source": {
+     "names": 30,
+     "with_inside": 0,
+     "with_exception": 0,
+     "with_follows": 0,
+     "with_named": 5,
+     "inside_middle_all_names": 0.0,
+     "inside_middle_names_with_any": null,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": null
+    },
+    "Kind of work": {
+     "names": 83,
+     "with_inside": 4,
+     "with_exception": 26,
+     "with_follows": 77,
+     "with_named": 30,
+     "inside_middle_all_names": 0,
+     "inside_middle_names_with_any": 472.0,
+     "exception_middle_all_names": 0,
+     "exception_middle_names_with_any": 11.0
+    },
+    "Stage of work": {
+     "names": 8,
+     "with_inside": 2,
+     "with_exception": 2,
+     "with_follows": 6,
+     "with_named": 3,
+     "inside_middle_all_names": 0.0,
+     "inside_middle_names_with_any": 504.0,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": 21.0
+    },
+    "Year": {
+     "names": 6,
+     "with_inside": 0,
+     "with_exception": 6,
+     "with_follows": 6,
+     "with_named": 3,
+     "inside_middle_all_names": 0.0,
+     "inside_middle_names_with_any": null,
+     "exception_middle_all_names": 18.5,
+     "exception_middle_names_with_any": 18.5
+    },
+    "Kind of GP": {
+     "names": 15,
+     "with_inside": 4,
+     "with_exception": 0,
+     "with_follows": 7,
+     "with_named": 7,
+     "inside_middle_all_names": 0,
+     "inside_middle_names_with_any": 5.5,
+     "exception_middle_all_names": 0,
+     "exception_middle_names_with_any": null
+    }
+   }
+  },
+  "t5": {
+   "count_by_family": {
+    "Place": 5,
+    "Money source": 25,
+    "Kind of work": 31,
+    "Stage of work": 2,
+    "Year": 0,
+    "Kind of GP": 5
+   },
+   "names": {
+    "Place": [
+     [
+      "gp_name",
+      "Bandhpali"
+     ],
+     [
+      "gp_name",
+      "Bhatigaon"
+     ],
+     [
+      "gp_name",
+      "Biswamathpur"
+     ],
+     [
+      "block_name",
+      "Barpali"
+     ],
+     [
+      "block_name",
+      "Rangeilunda"
+     ]
+    ],
+    "Money source": [
+     [
+      "sanctioned_scheme_name",
+      "Code 1518"
+     ],
+     [
+      "sanctioned_scheme_name",
+      "Code 1526"
+     ],
+     [
+      "sanctioned_scheme_name",
+      "Own Funds"
+     ],
+     [
+      "fund_component_name",
+      "Basic Grant (untied)"
+     ],
+     [
+      "fund_component_name",
+      "Code 3880"
+     ],
+     [
+      "fund_component_name",
+      "Code 3907"
+     ],
+     [
+      "fund_component_name",
+      "DEVOLUTION OF FUND"
+     ],
+     [
+      "fund_component_name",
+      "GRANT-IN-AID"
+     ],
+     [
+      "fund_component_name",
+      "NON CFC/SFC"
+     ],
+     [
+      "fund_component_name",
+      "Own Funds"
+     ],
+     [
+      "tied_untied",
+      "Tied"
+     ],
+     [
+      "tied_untied",
+      "Untied"
+     ],
+     [
+      "sanction_authority",
+      "12"
+     ],
+     [
+      "sanction_authority",
+      "14"
+     ],
+     [
+      "sanction_authority",
+      "15"
+     ],
+     [
+      "sanction_authority",
+      "BDO"
+     ],
+     [
+      "sanction_authority",
+      "Engineer"
+     ],
+     [
+      "sanction_authority",
+      "GRAMPANCHAYATKS"
+     ],
+     [
+      "sanction_authority",
+      "Gram Panchayat"
+     ],
+     [
+      "sanction_authority",
+      "KALYANSINGHPUR"
+     ],
+     [
+      "sanction_authority",
+      "S"
+     ],
+     [
+      "sanction_authority",
+      "SARAPNCH"
+     ],
+     [
+      "sanction_authority",
+      "SWARPANCH"
+     ],
+     [
+      "sanction_authority",
+      "sar"
+     ],
+     [
+      "sanction_authority",
+      "sarapacnh"
+     ]
+    ],
+    "Kind of work": [
+     [
+      "focus_area_name",
+      "Administrative & Technical Support"
+     ],
+     [
+      "focus_area_name",
+      "Agriculture"
+     ],
+     [
+      "focus_area_name",
+      "Animal husbandry"
+     ],
+     [
+      "focus_area_name",
+      "Education"
+     ],
+     [
+      "focus_area_name",
+      "Health"
+     ],
+     [
+      "focus_area_name",
+      "Land improvement"
+     ],
+     [
+      "focus_area_name",
+      "Libraries"
+     ],
+     [
+      "focus_area_name",
+      "Markets and fairs"
+     ],
+     [
+      "focus_area_name",
+      "Non-conventional energy sources"
+     ],
+     [
+      "focus_area_name",
+      "Poverty allevation programme"
+     ],
+     [
+      "focus_area_name",
+      "Rural electrification"
+     ],
+     [
+      "focus_area_name",
+      "Social welfare"
+     ],
+     [
+      "focus_area_name",
+      "Technical training and vocational education"
+     ],
+     [
+      "focus_area_name",
+      "Water Conservation"
+     ],
+     [
+      "focus_area_name",
+      "Welfare of the weaker sections"
+     ],
+     [
+      "asset_category_label",
+      "Drinking water supply equipment"
+     ],
+     [
+      "asset_category_label",
+      "Education Facilities"
+     ],
+     [
+      "asset_category_label",
+      "Electrification"
+     ],
+     [
+      "asset_category_label",
+      "Household Sanitation"
+     ],
+     [
+      "asset_category_label",
+      "Irrigation Sources"
+     ],
+     [
+      "asset_category_label",
+      "Land"
+     ],
+     [
+      "asset_category_label",
+      "Liquid Waste Management"
+     ],
+     [
+      "asset_category_label",
+      "Medical & Health Facilities"
+     ],
+     [
+      "asset_category_label",
+      "Movable Sanitation Asset"
+     ],
+     [
+      "asset_category_label",
+      "Office Equipment"
+     ],
+     [
+      "asset_category_label",
+      "Recreational Facilities"
+     ],
+     [
+      "asset_category_label",
+      "Roads, Bridges & Culverts"
+     ],
+     [
+      "asset_category_label",
+      "Sanitation & Sewerage Facilities"
+     ],
+     [
+      "asset_category_label",
+      "Solid Waste Management"
+     ],
+     [
+      "asset_category_label",
+      "Water Sources & Structures"
+     ],
+     [
+      "activity_type_label",
+      "Beneficiary Oriented Programmes"
+     ]
+    ],
+    "Stage of work": [
+     [
+      "status_label",
+      "UNDER APPROVAL"
+     ],
+     [
+      "is_costless",
+      "Costless"
+     ]
+    ],
+    "Year": [],
+    "Kind of GP": [
+     [
+      "remoteness",
+      "Far"
+     ],
+     [
+      "digital_readiness",
+      "Not ready"
+     ],
+     [
+      "digital_readiness",
+      "Ready"
+     ],
+     [
+      "has_panchayat_bhawan",
+      "No"
+     ],
+     [
+      "has_csc",
+      "No"
+     ]
+    ]
+   }
+  },
+  "t6": [
+   {
+    "N": 5,
+    "kept": 1104,
+    "no_filter": 911,
+    "by_family": {
+     "Place": 136,
+     "Money source": 0,
+     "Kind of work": 97,
+     "Stage of work": 18,
+     "Year": 30,
+     "Kind of GP": 16
+    },
+    "not_in_committed_5000": 0
+   },
+   {
+    "N": 10,
+    "kept": 1228,
+    "no_filter": 911,
+    "by_family": {
+     "Place": 225,
+     "Money source": 0,
+     "Kind of work": 161,
+     "Stage of work": 33,
+     "Year": 55,
+     "Kind of GP": 23
+    },
+    "not_in_committed_5000": 0
+   },
+   {
+    "N": 25,
+    "kept": 1454,
+    "no_filter": 911,
+    "by_family": {
+     "Place": 383,
+     "Money source": 0,
+     "Kind of work": 265,
+     "Stage of work": 78,
+     "Year": 102,
+     "Kind of GP": 38
+    },
+    "not_in_committed_5000": 0
+   },
+   {
+    "N": 50,
+    "kept": 1715,
+    "no_filter": 911,
+    "by_family": {
+     "Place": 504,
+     "Money source": 0,
+     "Kind of work": 385,
+     "Stage of work": 142,
+     "Year": 152,
+     "Kind of GP": 63
+    },
+    "not_in_committed_5000": 0
+   },
+   {
+    "N": 100,
+    "kept": 2105,
+    "no_filter": 911,
+    "by_family": {
+     "Place": 539,
+     "Money source": 0,
+     "Kind of work": 606,
+     "Stage of work": 242,
+     "Year": 161,
+     "Kind of GP": 113
+    },
+    "not_in_committed_5000": 0
+   }
+  ],
+  "statements": {
+   "inside_sector_focus_area": 0,
+   "inside_theme": 0,
+   "inside_scheme": 0,
+   "inside_fiscal_year": 0,
+   "inside_place": 0,
+   "findings_with_sector_exception": 15,
+   "findings_with_theme_exception": 199,
+   "findings_with_scheme_exception": 0,
+   "findings_with_fund_component_exception": 0,
+   "sector_exception_pairs": 72,
+   "scheme_exception_pairs": 0,
+   "names_with_some_role": {
+    "Place": [
+     [
+      "gp_name",
+      "Andhrua"
+     ],
+     [
+      "gp_name",
+      "Barimunda"
+     ],
+     [
+      "gp_name",
+      "Bheden"
+     ],
+     [
+      "gp_name",
+      "Boipariguda"
+     ],
+     [
+      "gp_name",
+      "Chikilli"
+     ],
+     [
+      "gp_name",
+      "Dadhapatna"
+     ],
+     [
+      "gp_name",
+      "Dutimendi"
+     ],
+     [
+      "gp_name",
+      "Govindapur"
+     ],
+     [
+      "gp_name",
+      "Haldikudar"
+     ],
+     [
+      "gp_name",
+      "Hirlipali"
+     ],
+     [
+      "gp_name",
+      "Itipur"
+     ],
+     [
+      "gp_name",
+      "Kalimela"
+     ],
+     [
+      "gp_name",
+      "Kalyansinghpur"
+     ],
+     [
+      "gp_name",
+      "Karuabahal"
+     ],
+     [
+      "gp_name",
+      "Laxmipur"
+     ],
+     [
+      "gp_name",
+      "Mendarajpur"
+     ],
+     [
+      "gp_name",
+      "Sharagada"
+     ],
+     [
+      "block_name",
+      "Attabira"
+     ],
+     [
+      "block_name",
+      "Balisankara"
+     ],
+     [
+      "block_name",
+      "Baranga"
+     ],
+     [
+      "block_name",
+      "Bheden"
+     ],
+     [
+      "block_name",
+      "Bhubaneswar"
+     ],
+     [
+      "block_name",
+      "Boipariguda"
+     ],
+     [
+      "block_name",
+      "Kalimela"
+     ],
+     [
+      "block_name",
+      "Kalyansingpur"
+     ],
+     [
+      "block_name",
+      "Khajuripada"
+     ],
+     [
+      "block_name",
+      "Khallikote"
+     ],
+     [
+      "block_name",
+      "Lahunipara"
+     ],
+     [
+      "block_name",
+      "Laxmipur"
+     ],
+     [
+      "block_name",
+      "Sheragada"
+     ],
+     [
+      "block_name",
+      "Tangi Choudwar"
+     ],
+     [
+      "district_name",
+      "Bargarh"
+     ],
+     [
+      "district_name",
+      "Cuttack"
+     ],
+     [
+      "district_name",
+      "Ganjam"
+     ],
+     [
+      "district_name",
+      "Kandhamal"
+     ],
+     [
+      "district_name",
+      "Khordha"
+     ],
+     [
+      "district_name",
+      "Koraput"
+     ],
+     [
+      "district_name",
+      "Malkangiri"
+     ],
+     [
+      "district_name",
+      "Rayagada"
+     ],
+     [
+      "district_name",
+      "Sundargarh"
+     ]
+    ],
+    "Money source": [
+     [
+      "sanctioned_scheme_name",
+      "5TH STATE FINANCE COMMISSION"
+     ],
+     [
+      "sanctioned_scheme_name",
+      "XV Finance Commission"
+     ],
+     [
+      "fund_component_name",
+      "Tied Grant"
+     ],
+     [
+      "tied_untied",
+      "Other"
+     ],
+     [
+      "sanction_authority",
+      "Sarpanch"
+     ]
+    ],
+    "Kind of work": [
+     [
+      "focus_area_name",
+      "Cultural activities"
+     ],
+     [
+      "focus_area_name",
+      "Drinking water"
+     ],
+     [
+      "focus_area_name",
+      "Family welfare"
+     ],
+     [
+      "focus_area_name",
+      "Fisheries"
+     ],
+     [
+      "focus_area_name",
+      "Fuel and fodder"
+     ],
+     [
+      "focus_area_name",
+      "GP Office Infrastructure"
+     ],
+     [
+      "focus_area_name",
+      "Khadi"
+     ],
+     [
+      "focus_area_name",
+      "Maintenance of community system"
+     ],
+     [
+      "focus_area_name",
+      "Public distribution system"
+     ],
+     [
+      "focus_area_name",
+      "Roads"
+     ],
+     [
+      "focus_area_name",
+      "Rural housing"
+     ],
+     [
+      "focus_area_name",
+      "Sanitation"
+     ],
+     [
+      "focus_area_name",
+      "Small-scale industries"
+     ],
+     [
+      "focus_area_name",
+      "Social forestry and farm forestry"
+     ],
+     [
+      "focus_area_name",
+      "Women and child development"
+     ],
+     [
+      "theme",
+      "Theme 1 - Poverty Free and Enhanced Livelihoods Village"
+     ],
+     [
+      "theme",
+      "Theme 3 - Child Friendly Village"
+     ],
+     [
+      "theme",
+      "Theme 4 - Water Sufficient Village"
+     ],
+     [
+      "theme",
+      "Theme 5 - Clean and Green Village "
+     ],
+     [
+      "theme",
+      "Theme 6 - Self-sufficient Infrastructure in Village"
+     ],
+     [
+      "theme",
+      "Theme 8 - Village with Good Governance"
+     ],
+     [
+      "theme",
+      "Unmapped theme"
+     ],
+     [
+      "asset_category_label",
+      "Banking Facilities"
+     ],
+     [
+      "asset_category_label",
+      "Buildings"
+     ],
+     [
+      "asset_category_label",
+      "Community Sanitation"
+     ],
+     [
+      "asset_category_label",
+      "Computers and peripherals"
+     ],
+     [
+      "asset_category_label",
+      "Drinking water supply structure"
+     ],
+     [
+      "asset_category_label",
+      "Electrical Installation and Equipment"
+     ],
+     [
+      "asset_category_label",
+      "Faecal Sludge Management"
+     ],
+     [
+      "asset_category_label",
+      "Grey water management"
+     ],
+     [
+      "asset_category_label",
+      "Medical Supplies"
+     ],
+     [
+      "asset_category_label",
+      "Other Public/Social"
+     ],
+     [
+      "asset_category_label",
+      "Plastic Waste Management"
+     ],
+     [
+      "asset_category_label",
+      "Pond & Reservoir"
+     ],
+     [
+      "asset_category_label",
+      "Uncategorised"
+     ],
+     [
+      "work_type_label",
+      "Maintenance"
+     ],
+     [
+      "work_type_label",
+      "New/Fresh"
+     ],
+     [
+      "work_type_label",
+      "Unknown"
+     ],
+     [
+      "work_type_label",
+      "Upgradation"
+     ],
+     [
+      "output_type_label",
+      "Code 101"
+     ],
+     [
+      "output_type_label",
+      "Code 102"
+     ],
+     [
+      "output_type_label",
+      "Code 103"
+     ],
+     [
+      "output_type_label",
+      "Code 104"
+     ],
+     [
+      "output_type_label",
+      "Code 105"
+     ],
+     [
+      "output_type_label",
+      "Code 106"
+     ],
+     [
+      "output_type_label",
+      "Code 109"
+     ],
+     [
+      "output_type_label",
+      "Code 110"
+     ],
+     [
+      "activity_type_label",
+      "Public Works"
+     ],
+     [
+      "activity_for_label",
+      "ALL/ General public"
+     ],
+     [
+      "activity_for_label",
+      "General"
+     ],
+     [
+      "activity_for_label",
+      "sc"
+     ],
+     [
+      "activity_for_label",
+      "st"
+     ]
+    ],
+    "Stage of work": [
+     [
+      "status_label",
+      "Activity Approved"
+     ],
+     [
+      "status_label",
+      "Buildings"
+     ],
+     [
+      "status_label",
+      "WORK ABANDONED"
+     ],
+     [
+      "status_label",
+      "WORK COMPLETED"
+     ],
+     [
+      "status_label",
+      "WORK ONGOING"
+     ],
+     [
+      "is_costless",
+      "Costed"
+     ]
+    ],
+    "Year": [
+     [
+      "fiscal_year",
+      "2020-2021"
+     ],
+     [
+      "fiscal_year",
+      "2021-2022"
+     ],
+     [
+      "fiscal_year",
+      "2022-2023"
+     ],
+     [
+      "fiscal_year",
+      "2023-2024"
+     ],
+     [
+      "fiscal_year",
+      "2024-2025"
+     ],
+     [
+      "fiscal_year",
+      "2025-2026"
+     ]
+    ],
+    "Kind of GP": [
+     [
+      "social_composition",
+      "Mixed"
+     ],
+     [
+      "social_composition",
+      "SC-majority"
+     ],
+     [
+      "social_composition",
+      "ST-majority"
+     ],
+     [
+      "gp_size",
+      "10,000 and above"
+     ],
+     [
+      "gp_size",
+      "2,500 to 5,000"
+     ],
+     [
+      "gp_size",
+      "5,000 to 10,000"
+     ],
+     [
+      "gp_size",
+      "Under 2,500"
+     ],
+     [
+      "remoteness",
+      "Near"
+     ],
+     [
+      "has_panchayat_bhawan",
+      "Yes"
+     ],
+     [
+      "has_csc",
+      "Yes"
+     ]
+    ]
+   }
+  },
+  "names_per_dimension": {
+   "gp_name": 20,
+   "block_name": 16,
+   "district_name": 9,
+   "sanctioned_scheme_name": 5,
+   "fund_component_name": 8,
+   "tied_untied": 3,
+   "sanction_authority": 14,
+   "focus_area_name": 30,
+   "theme": 7,
+   "asset_category_label": 28,
+   "work_type_label": 4,
+   "output_type_label": 8,
+   "activity_type_label": 2,
+   "activity_for_label": 4,
+   "status_label": 6,
+   "is_costless": 2,
+   "fiscal_year": 6,
+   "social_composition": 3,
+   "gp_size": 4,
+   "remoteness": 2,
+   "digital_readiness": 2,
+   "has_panchayat_bhawan": 2,
+   "has_csc": 2
+  },
+  "reference_check": "PASS"
+ },
+ "full_list": {
+  "file": "view1_full_candidates.json",
+  "t1": {
+   "findings": 116662,
+   "by_pattern_type": {
+    "ATTRIBUTION": 29730,
+    "EVENNESS": 14367,
+    "LAST_TWO": 5784,
+    "OUTSTANDING_1": 39151,
+    "OUTSTANDING_LAST": 7123,
+    "TOP_TWO": 20507
+   },
+   "after_twin_merge": 92246,
+   "twins_merged": 24416
+  },
+  "reference": {
+   "impact_lowest": 0.001181,
+   "impact_middle": 0.151072,
+   "score_lowest": 0.000341,
+   "score_middle": 0.07161,
+   "filters_in_base": {
+    "0": 2970,
+    "1": 85836,
+    "2": 27856
+   },
+   "base_by_dimension": {
+    "fiscal_year": 11142,
+    "focus_area_name": 10980,
+    "asset_category_label": 10155,
+    "theme": 9505,
+    "gp_name": 6490,
+    "block_name": 6422,
+    "activity_for_label": 6161,
+    "has_panchayat_bhawan": 6153,
+    "has_csc": 5967,
+    "district_name": 5648,
+    "work_type_label": 5623,
+    "gp_size": 5576,
+    "digital_readiness": 5573,
+    "remoteness": 5227,
+    "output_type_label": 5144,
+    "sanction_authority": 5023,
+    "activity_type_label": 4802,
+    "fund_component_name": 4541,
+    "is_costless": 4495,
+    "sanctioned_scheme_name": 4371,
+    "social_composition": 4369,
+    "status_label": 4305,
+    "tied_untied": 3876
+   },
+   "extending_dimension": {
+    "measure": 29520,
+    "social_composition": 14725,
+    "fiscal_year": 13838,
+    "tied_untied": 13659,
+    "theme": 9969,
+    "gp_size": 8871,
+    "district_name": 6110,
+    "work_type_label": 5745,
+    "block_name": 3614,
+    "gp_name": 3289,
+    "activity_for_label": 2154,
+    "output_type_label": 1640,
+    "asset_category_label": 1235,
+    "status_label": 879,
+    "focus_area_name": 610,
+    "sanctioned_scheme_name": 591,
+    "fund_component_name": 213
+   }
+  },
+  "t2": [
+   {
+    "band": "under 0.05",
+    "findings": 25765,
+    "score_lowest": 0.000341,
+    "score_middle": 0.008523
+   },
+   {
+    "band": "0.05 to 0.20",
+    "findings": 38422,
+    "score_lowest": 0.002244,
+    "score_middle": 0.0475
+   },
+   {
+    "band": "0.20 to 0.50",
+    "findings": 30306,
+    "score_lowest": 0.008836,
+    "score_middle": 0.158797
+   },
+   {
+    "band": "0.50 to 0.64",
+    "findings": 4657,
+    "score_lowest": 0.022899,
+    "score_middle": 0.312041
+   },
+   {
+    "band": "0.64 or more",
+    "findings": 17512,
+    "score_lowest": 0.026433,
+    "score_middle": 0.478983
+   }
+  ],
+  "t3": {
+   "base_slice": {
+    "families": {
+     "Place": {
+      "total": 18560,
+      "dims": {
+       "gp_name": 6490,
+       "block_name": 6422,
+       "district_name": 5648
+      }
+     },
+     "Money source": {
+      "total": 17811,
+      "dims": {
+       "sanction_authority": 5023,
+       "fund_component_name": 4541,
+       "sanctioned_scheme_name": 4371,
+       "tied_untied": 3876
+      }
+     },
+     "Kind of work": {
+      "total": 52370,
+      "dims": {
+       "focus_area_name": 10980,
+       "asset_category_label": 10155,
+       "theme": 9505,
+       "activity_for_label": 6161,
+       "work_type_label": 5623,
+       "output_type_label": 5144,
+       "activity_type_label": 4802
+      }
+     },
+     "Stage of work": {
+      "total": 8800,
+      "dims": {
+       "is_costless": 4495,
+       "status_label": 4305
+      }
+     },
+     "Year": {
+      "total": 11142,
+      "dims": {
+       "fiscal_year": 11142
+      }
+     },
+     "Kind of GP": {
+      "total": 32865,
+      "dims": {
+       "has_panchayat_bhawan": 6153,
+       "has_csc": 5967,
+       "gp_size": 5576,
+       "digital_readiness": 5573,
+       "remoteness": 5227,
+       "social_composition": 4369
+      }
+     }
+    },
+    "other": {}
+   },
+   "compared_group": {
+    "families": {
+     "Place": {
+      "total": 13013,
+      "dims": {
+       "district_name": 6110,
+       "block_name": 3614,
+       "gp_name": 3289
+      }
+     },
+     "Money source": {
+      "total": 14463,
+      "dims": {
+       "tied_untied": 13659,
+       "sanctioned_scheme_name": 591,
+       "fund_component_name": 213
+      }
+     },
+     "Kind of work": {
+      "total": 21353,
+      "dims": {
+       "theme": 9969,
+       "work_type_label": 5745,
+       "activity_for_label": 2154,
+       "output_type_label": 1640,
+       "asset_category_label": 1235,
+       "focus_area_name": 610
+      }
+     },
+     "Stage of work": {
+      "total": 879,
+      "dims": {
+       "status_label": 879
+      }
+     },
+     "Year": {
+      "total": 13838,
+      "dims": {
+       "fiscal_year": 13838
+      }
+     },
+     "Kind of GP": {
+      "total": 23596,
+      "dims": {
+       "social_composition": 14725,
+       "gp_size": 8871
+      }
+     }
+    },
+    "other": {
+     "measure": 29520
+    }
+   }
+  },
+  "role_values_not_in_parquet": {
+   "named:block_name": 915,
+   "named:district_name": 863,
+   "named:fiscal_year": 1613,
+   "named:gp_name": 948,
+   "named:asset_category_label": 1400,
+   "named:focus_area_name": 1192,
+   "named:fund_component_name": 844,
+   "named:output_type_label": 1123,
+   "named:theme": 1057,
+   "named:work_type_label": 847,
+   "named:gp_size": 592,
+   "named:status_label": 1094,
+   "named:social_composition": 482,
+   "named:activity_for_label": 339,
+   "named:sanction_authority": 756,
+   "named:tied_untied": 174,
+   "named:sanctioned_scheme_name": 128
+  },
+  "parse": {},
+  "t4": {
+   "by_dimension": {
+    "gp_name": {
+     "names": 20,
+     "with_inside": 20,
+     "with_exception": 20,
+     "with_follows": 20,
+     "with_named": 20,
+     "inside_middle_all_names": 251.0,
+     "inside_middle_names_with_any": 251.0,
+     "exception_middle_all_names": 716.5,
+     "exception_middle_names_with_any": 716.5
+    },
+    "block_name": {
+     "names": 16,
+     "with_inside": 16,
+     "with_exception": 16,
+     "with_follows": 16,
+     "with_named": 16,
+     "inside_middle_all_names": 306.0,
+     "inside_middle_names_with_any": 306.0,
+     "exception_middle_all_names": 815.5,
+     "exception_middle_names_with_any": 815.5
+    },
+    "district_name": {
+     "names": 9,
+     "with_inside": 9,
+     "with_exception": 9,
+     "with_follows": 9,
+     "with_named": 9,
+     "inside_middle_all_names": 421,
+     "inside_middle_names_with_any": 421,
+     "exception_middle_all_names": 1476,
+     "exception_middle_names_with_any": 1476
+    },
+    "sanctioned_scheme_name": {
+     "names": 5,
+     "with_inside": 2,
+     "with_exception": 4,
+     "with_follows": 4,
+     "with_named": 5,
+     "inside_middle_all_names": 0,
+     "inside_middle_names_with_any": 1757.0,
+     "exception_middle_all_names": 152,
+     "exception_middle_names_with_any": 213.0
+    },
+    "fund_component_name": {
+     "names": 8,
+     "with_inside": 3,
+     "with_exception": 6,
+     "with_follows": 7,
+     "with_named": 8,
+     "inside_middle_all_names": 0.0,
+     "inside_middle_names_with_any": 1213,
+     "exception_middle_all_names": 54.5,
+     "exception_middle_names_with_any": 70.0
+    },
+    "tied_untied": {
+     "names": 3,
+     "with_inside": 3,
+     "with_exception": 3,
+     "with_follows": 3,
+     "with_named": 3,
+     "inside_middle_all_names": 1005,
+     "inside_middle_names_with_any": 1005,
+     "exception_middle_all_names": 1631,
+     "exception_middle_names_with_any": 1631
+    },
+    "sanction_authority": {
+     "names": 14,
+     "with_inside": 4,
+     "with_exception": 0,
+     "with_follows": 0,
+     "with_named": 12,
+     "inside_middle_all_names": 0.0,
+     "inside_middle_names_with_any": 782.0,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": null
+    },
+    "focus_area_name": {
+     "names": 30,
+     "with_inside": 18,
+     "with_exception": 28,
+     "with_follows": 28,
+     "with_named": 24,
+     "inside_middle_all_names": 33.5,
+     "inside_middle_names_with_any": 283.5,
+     "exception_middle_all_names": 153.0,
+     "exception_middle_names_with_any": 165.0
+    },
+    "theme": {
+     "names": 7,
+     "with_inside": 7,
+     "with_exception": 7,
+     "with_follows": 7,
+     "with_named": 7,
+     "inside_middle_all_names": 783,
+     "inside_middle_names_with_any": 783,
+     "exception_middle_all_names": 1865,
+     "exception_middle_names_with_any": 1865
+    },
+    "asset_category_label": {
+     "names": 28,
+     "with_inside": 15,
+     "with_exception": 28,
+     "with_follows": 27,
+     "with_named": 24,
+     "inside_middle_all_names": 47.5,
+     "inside_middle_names_with_any": 365,
+     "exception_middle_all_names": 199.5,
+     "exception_middle_names_with_any": 199.5
+    },
+    "work_type_label": {
+     "names": 4,
+     "with_inside": 4,
+     "with_exception": 4,
+     "with_follows": 4,
+     "with_named": 4,
+     "inside_middle_all_names": 882.0,
+     "inside_middle_names_with_any": 882.0,
+     "exception_middle_all_names": 513.0,
+     "exception_middle_names_with_any": 513.0
+    },
+    "output_type_label": {
+     "names": 8,
+     "with_inside": 8,
+     "with_exception": 8,
+     "with_follows": 8,
+     "with_named": 8,
+     "inside_middle_all_names": 198.5,
+     "inside_middle_names_with_any": 198.5,
+     "exception_middle_all_names": 188.5,
+     "exception_middle_names_with_any": 188.5
+    },
+    "activity_type_label": {
+     "names": 2,
+     "with_inside": 2,
+     "with_exception": 0,
+     "with_follows": 0,
+     "with_named": 0,
+     "inside_middle_all_names": 1951.0,
+     "inside_middle_names_with_any": 1951.0,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": null
+    },
+    "activity_for_label": {
+     "names": 4,
+     "with_inside": 3,
+     "with_exception": 4,
+     "with_follows": 4,
+     "with_named": 4,
+     "inside_middle_all_names": 1207.5,
+     "inside_middle_names_with_any": 2231,
+     "exception_middle_all_names": 218.5,
+     "exception_middle_names_with_any": 218.5
+    },
+    "status_label": {
+     "names": 6,
+     "with_inside": 3,
+     "with_exception": 6,
+     "with_follows": 6,
+     "with_named": 6,
+     "inside_middle_all_names": 207.5,
+     "inside_middle_names_with_any": 457,
+     "exception_middle_all_names": 70.5,
+     "exception_middle_names_with_any": 70.5
+    },
+    "is_costless": {
+     "names": 2,
+     "with_inside": 2,
+     "with_exception": 0,
+     "with_follows": 0,
+     "with_named": 0,
+     "inside_middle_all_names": 1825.0,
+     "inside_middle_names_with_any": 1825.0,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": null
+    },
+    "fiscal_year": {
+     "names": 6,
+     "with_inside": 6,
+     "with_exception": 6,
+     "with_follows": 6,
+     "with_named": 6,
+     "inside_middle_all_names": 1463.5,
+     "inside_middle_names_with_any": 1463.5,
+     "exception_middle_all_names": 1739.0,
+     "exception_middle_names_with_any": 1739.0
+    },
+    "social_composition": {
+     "names": 3,
+     "with_inside": 3,
+     "with_exception": 3,
+     "with_follows": 3,
+     "with_named": 3,
+     "inside_middle_all_names": 746,
+     "inside_middle_names_with_any": 746,
+     "exception_middle_all_names": 2637,
+     "exception_middle_names_with_any": 2637
+    },
+    "gp_size": {
+     "names": 4,
+     "with_inside": 4,
+     "with_exception": 4,
+     "with_follows": 4,
+     "with_named": 4,
+     "inside_middle_all_names": 979.5,
+     "inside_middle_names_with_any": 979.5,
+     "exception_middle_all_names": 953.5,
+     "exception_middle_names_with_any": 953.5
+    },
+    "remoteness": {
+     "names": 2,
+     "with_inside": 2,
+     "with_exception": 0,
+     "with_follows": 0,
+     "with_named": 0,
+     "inside_middle_all_names": 2129.5,
+     "inside_middle_names_with_any": 2129.5,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": null
+    },
+    "digital_readiness": {
+     "names": 2,
+     "with_inside": 2,
+     "with_exception": 0,
+     "with_follows": 0,
+     "with_named": 0,
+     "inside_middle_all_names": 2188.0,
+     "inside_middle_names_with_any": 2188.0,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": null
+    },
+    "has_panchayat_bhawan": {
+     "names": 2,
+     "with_inside": 2,
+     "with_exception": 0,
+     "with_follows": 0,
+     "with_named": 0,
+     "inside_middle_all_names": 2486.5,
+     "inside_middle_names_with_any": 2486.5,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": null
+    },
+    "has_csc": {
+     "names": 2,
+     "with_inside": 2,
+     "with_exception": 0,
+     "with_follows": 0,
+     "with_named": 0,
+     "inside_middle_all_names": 2432.0,
+     "inside_middle_names_with_any": 2432.0,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": null
+    }
+   },
+   "by_family": {
+    "Place": {
+     "names": 45,
+     "with_inside": 45,
+     "with_exception": 45,
+     "with_follows": 45,
+     "with_named": 45,
+     "inside_middle_all_names": 292,
+     "inside_middle_names_with_any": 292,
+     "exception_middle_all_names": 817,
+     "exception_middle_names_with_any": 817
+    },
+    "Money source": {
+     "names": 30,
+     "with_inside": 12,
+     "with_exception": 13,
+     "with_follows": 14,
+     "with_named": 28,
+     "inside_middle_all_names": 0.0,
+     "inside_middle_names_with_any": 1109.0,
+     "exception_middle_all_names": 0.0,
+     "exception_middle_names_with_any": 177
+    },
+    "Kind of work": {
+     "names": 83,
+     "with_inside": 57,
+     "with_exception": 79,
+     "with_follows": 78,
+     "with_named": 71,
+     "inside_middle_all_names": 180,
+     "inside_middle_names_with_any": 412,
+     "exception_middle_all_names": 186,
+     "exception_middle_names_with_any": 234
+    },
+    "Stage of work": {
+     "names": 8,
+     "with_inside": 5,
+     "with_exception": 6,
+     "with_follows": 6,
+     "with_named": 6,
+     "inside_middle_all_names": 236.0,
+     "inside_middle_names_with_any": 457,
+     "exception_middle_all_names": 41.5,
+     "exception_middle_names_with_any": 70.5
+    },
+    "Year": {
+     "names": 6,
+     "with_inside": 6,
+     "with_exception": 6,
+     "with_follows": 6,
+     "with_named": 6,
+     "inside_middle_all_names": 1463.5,
+     "inside_middle_names_with_any": 1463.5,
+     "exception_middle_all_names": 1739.0,
+     "exception_middle_names_with_any": 1739.0
+    },
+    "Kind of GP": {
+     "names": 15,
+     "with_inside": 15,
+     "with_exception": 7,
+     "with_follows": 7,
+     "with_named": 7,
+     "inside_middle_all_names": 1911,
+     "inside_middle_names_with_any": 1911,
+     "exception_middle_all_names": 0,
+     "exception_middle_names_with_any": 1484
+    }
+   }
+  },
+  "t5": {
+   "count_by_family": {
+    "Place": 0,
+    "Money source": 2,
+    "Kind of work": 0,
+    "Stage of work": 0,
+    "Year": 0,
+    "Kind of GP": 0
+   },
+   "names": {
+    "Place": [],
+    "Money source": [
+     [
+      "sanction_authority",
+      "14"
+     ],
+     [
+      "sanction_authority",
+      "15"
+     ]
+    ],
+    "Kind of work": [],
+    "Stage of work": [],
+    "Year": [],
+    "Kind of GP": []
+   }
+  },
+  "t6": [
+   {
+    "N": 5,
+    "kept": 3543,
+    "no_filter": 2423,
+    "by_family": {
+     "Place": 400,
+     "Money source": 119,
+     "Kind of work": 582,
+     "Stage of work": 52,
+     "Year": 60,
+     "Kind of GP": 110
+    },
+    "not_in_committed_5000": 2439
+   },
+   {
+    "N": 10,
+    "kept": 4597,
+    "no_filter": 2423,
+    "by_family": {
+     "Place": 784,
+     "Money source": 234,
+     "Kind of work": 1101,
+     "Stage of work": 102,
+     "Year": 120,
+     "Kind of GP": 220
+    },
+    "not_in_committed_5000": 3370
+   },
+   {
+    "N": 25,
+    "kept": 7710,
+    "no_filter": 2423,
+    "by_family": {
+     "Place": 1877,
+     "Money source": 568,
+     "Kind of work": 2530,
+     "Stage of work": 240,
+     "Year": 300,
+     "Kind of GP": 550
+    },
+    "not_in_committed_5000": 6256
+   },
+   {
+    "N": 50,
+    "kept": 12566,
+    "no_filter": 2423,
+    "by_family": {
+     "Place": 3554,
+     "Money source": 1064,
+     "Kind of work": 4611,
+     "Stage of work": 453,
+     "Year": 588,
+     "Kind of GP": 1100
+    },
+    "not_in_committed_5000": 10851
+   },
+   {
+    "N": 100,
+    "kept": 21442,
+    "no_filter": 2423,
+    "by_family": {
+     "Place": 6512,
+     "Money source": 1948,
+     "Kind of work": 8074,
+     "Stage of work": 774,
+     "Year": 1107,
+     "Kind of GP": 2200
+    },
+    "not_in_committed_5000": 19337
+   }
+  ],
+  "statements": {
+   "inside_sector_focus_area": 8322,
+   "inside_theme": 7220,
+   "inside_scheme": 3514,
+   "inside_fiscal_year": 8603,
+   "inside_place": 14286,
+   "findings_with_sector_exception": 497,
+   "findings_with_theme_exception": 7069,
+   "findings_with_scheme_exception": 500,
+   "findings_with_fund_component_exception": 193,
+   "sector_exception_pairs": 5540,
+   "scheme_exception_pairs": 968,
+   "names_with_some_role": {
+    "Place": [
+     [
+      "gp_name",
+      "Andhrua"
+     ],
+     [
+      "gp_name",
+      "Bandhpali"
+     ],
+     [
+      "gp_name",
+      "Barimunda"
+     ],
+     [
+      "gp_name",
+      "Bhatigaon"
+     ],
+     [
+      "gp_name",
+      "Bheden"
+     ],
+     [
+      "gp_name",
+      "Biswamathpur"
+     ],
+     [
+      "gp_name",
+      "Boipariguda"
+     ],
+     [
+      "gp_name",
+      "Chikilli"
+     ],
+     [
+      "gp_name",
+      "Dadhapatna"
+     ],
+     [
+      "gp_name",
+      "Dutimendi"
+     ],
+     [
+      "gp_name",
+      "Govindapur"
+     ],
+     [
+      "gp_name",
+      "Haldikudar"
+     ],
+     [
+      "gp_name",
+      "Hirlipali"
+     ],
+     [
+      "gp_name",
+      "Itipur"
+     ],
+     [
+      "gp_name",
+      "Kalimela"
+     ],
+     [
+      "gp_name",
+      "Kalyansinghpur"
+     ],
+     [
+      "gp_name",
+      "Karuabahal"
+     ],
+     [
+      "gp_name",
+      "Laxmipur"
+     ],
+     [
+      "gp_name",
+      "Mendarajpur"
+     ],
+     [
+      "gp_name",
+      "Sharagada"
+     ],
+     [
+      "block_name",
+      "Attabira"
+     ],
+     [
+      "block_name",
+      "Balisankara"
+     ],
+     [
+      "block_name",
+      "Baranga"
+     ],
+     [
+      "block_name",
+      "Barpali"
+     ],
+     [
+      "block_name",
+      "Bheden"
+     ],
+     [
+      "block_name",
+      "Bhubaneswar"
+     ],
+     [
+      "block_name",
+      "Boipariguda"
+     ],
+     [
+      "block_name",
+      "Kalimela"
+     ],
+     [
+      "block_name",
+      "Kalyansingpur"
+     ],
+     [
+      "block_name",
+      "Khajuripada"
+     ],
+     [
+      "block_name",
+      "Khallikote"
+     ],
+     [
+      "block_name",
+      "Lahunipara"
+     ],
+     [
+      "block_name",
+      "Laxmipur"
+     ],
+     [
+      "block_name",
+      "Rangeilunda"
+     ],
+     [
+      "block_name",
+      "Sheragada"
+     ],
+     [
+      "block_name",
+      "Tangi Choudwar"
+     ],
+     [
+      "district_name",
+      "Bargarh"
+     ],
+     [
+      "district_name",
+      "Cuttack"
+     ],
+     [
+      "district_name",
+      "Ganjam"
+     ],
+     [
+      "district_name",
+      "Kandhamal"
+     ],
+     [
+      "district_name",
+      "Khordha"
+     ],
+     [
+      "district_name",
+      "Koraput"
+     ],
+     [
+      "district_name",
+      "Malkangiri"
+     ],
+     [
+      "district_name",
+      "Rayagada"
+     ],
+     [
+      "district_name",
+      "Sundargarh"
+     ]
+    ],
+    "Money source": [
+     [
+      "sanctioned_scheme_name",
+      "5TH STATE FINANCE COMMISSION"
+     ],
+     [
+      "sanctioned_scheme_name",
+      "Code 1518"
+     ],
+     [
+      "sanctioned_scheme_name",
+      "Code 1526"
+     ],
+     [
+      "sanctioned_scheme_name",
+      "Own Funds"
+     ],
+     [
+      "sanctioned_scheme_name",
+      "XV Finance Commission"
+     ],
+     [
+      "fund_component_name",
+      "Basic Grant (untied)"
+     ],
+     [
+      "fund_component_name",
+      "Code 3880"
+     ],
+     [
+      "fund_component_name",
+      "Code 3907"
+     ],
+     [
+      "fund_component_name",
+      "DEVOLUTION OF FUND"
+     ],
+     [
+      "fund_component_name",
+      "GRANT-IN-AID"
+     ],
+     [
+      "fund_component_name",
+      "NON CFC/SFC"
+     ],
+     [
+      "fund_component_name",
+      "Own Funds"
+     ],
+     [
+      "fund_component_name",
+      "Tied Grant"
+     ],
+     [
+      "tied_untied",
+      "Other"
+     ],
+     [
+      "tied_untied",
+      "Tied"
+     ],
+     [
+      "tied_untied",
+      "Untied"
+     ],
+     [
+      "sanction_authority",
+      "12"
+     ],
+     [
+      "sanction_authority",
+      "BDO"
+     ],
+     [
+      "sanction_authority",
+      "Engineer"
+     ],
+     [
+      "sanction_authority",
+      "GRAMPANCHAYATKS"
+     ],
+     [
+      "sanction_authority",
+      "Gram Panchayat"
+     ],
+     [
+      "sanction_authority",
+      "KALYANSINGHPUR"
+     ],
+     [
+      "sanction_authority",
+      "S"
+     ],
+     [
+      "sanction_authority",
+      "SARAPNCH"
+     ],
+     [
+      "sanction_authority",
+      "SWARPANCH"
+     ],
+     [
+      "sanction_authority",
+      "Sarpanch"
+     ],
+     [
+      "sanction_authority",
+      "sar"
+     ],
+     [
+      "sanction_authority",
+      "sarapacnh"
+     ]
+    ],
+    "Kind of work": [
+     [
+      "focus_area_name",
+      "Administrative & Technical Support"
+     ],
+     [
+      "focus_area_name",
+      "Agriculture"
+     ],
+     [
+      "focus_area_name",
+      "Animal husbandry"
+     ],
+     [
+      "focus_area_name",
+      "Cultural activities"
+     ],
+     [
+      "focus_area_name",
+      "Drinking water"
+     ],
+     [
+      "focus_area_name",
+      "Education"
+     ],
+     [
+      "focus_area_name",
+      "Family welfare"
+     ],
+     [
+      "focus_area_name",
+      "Fisheries"
+     ],
+     [
+      "focus_area_name",
+      "Fuel and fodder"
+     ],
+     [
+      "focus_area_name",
+      "GP Office Infrastructure"
+     ],
+     [
+      "focus_area_name",
+      "Health"
+     ],
+     [
+      "focus_area_name",
+      "Khadi"
+     ],
+     [
+      "focus_area_name",
+      "Land improvement"
+     ],
+     [
+      "focus_area_name",
+      "Libraries"
+     ],
+     [
+      "focus_area_name",
+      "Maintenance of community system"
+     ],
+     [
+      "focus_area_name",
+      "Markets and fairs"
+     ],
+     [
+      "focus_area_name",
+      "Non-conventional energy sources"
+     ],
+     [
+      "focus_area_name",
+      "Poverty allevation programme"
+     ],
+     [
+      "focus_area_name",
+      "Public distribution system"
+     ],
+     [
+      "focus_area_name",
+      "Roads"
+     ],
+     [
+      "focus_area_name",
+      "Rural electrification"
+     ],
+     [
+      "focus_area_name",
+      "Rural housing"
+     ],
+     [
+      "focus_area_name",
+      "Sanitation"
+     ],
+     [
+      "focus_area_name",
+      "Small-scale industries"
+     ],
+     [
+      "focus_area_name",
+      "Social forestry and farm forestry"
+     ],
+     [
+      "focus_area_name",
+      "Social welfare"
+     ],
+     [
+      "focus_area_name",
+      "Technical training and vocational education"
+     ],
+     [
+      "focus_area_name",
+      "Water Conservation"
+     ],
+     [
+      "focus_area_name",
+      "Welfare of the weaker sections"
+     ],
+     [
+      "focus_area_name",
+      "Women and child development"
+     ],
+     [
+      "theme",
+      "Theme 1 - Poverty Free and Enhanced Livelihoods Village"
+     ],
+     [
+      "theme",
+      "Theme 3 - Child Friendly Village"
+     ],
+     [
+      "theme",
+      "Theme 4 - Water Sufficient Village"
+     ],
+     [
+      "theme",
+      "Theme 5 - Clean and Green Village "
+     ],
+     [
+      "theme",
+      "Theme 6 - Self-sufficient Infrastructure in Village"
+     ],
+     [
+      "theme",
+      "Theme 8 - Village with Good Governance"
+     ],
+     [
+      "theme",
+      "Unmapped theme"
+     ],
+     [
+      "asset_category_label",
+      "Banking Facilities"
+     ],
+     [
+      "asset_category_label",
+      "Buildings"
+     ],
+     [
+      "asset_category_label",
+      "Community Sanitation"
+     ],
+     [
+      "asset_category_label",
+      "Computers and peripherals"
+     ],
+     [
+      "asset_category_label",
+      "Drinking water supply equipment"
+     ],
+     [
+      "asset_category_label",
+      "Drinking water supply structure"
+     ],
+     [
+      "asset_category_label",
+      "Education Facilities"
+     ],
+     [
+      "asset_category_label",
+      "Electrical Installation and Equipment"
+     ],
+     [
+      "asset_category_label",
+      "Electrification"
+     ],
+     [
+      "asset_category_label",
+      "Faecal Sludge Management"
+     ],
+     [
+      "asset_category_label",
+      "Grey water management"
+     ],
+     [
+      "asset_category_label",
+      "Household Sanitation"
+     ],
+     [
+      "asset_category_label",
+      "Irrigation Sources"
+     ],
+     [
+      "asset_category_label",
+      "Land"
+     ],
+     [
+      "asset_category_label",
+      "Liquid Waste Management"
+     ],
+     [
+      "asset_category_label",
+      "Medical & Health Facilities"
+     ],
+     [
+      "asset_category_label",
+      "Medical Supplies"
+     ],
+     [
+      "asset_category_label",
+      "Movable Sanitation Asset"
+     ],
+     [
+      "asset_category_label",
+      "Office Equipment"
+     ],
+     [
+      "asset_category_label",
+      "Other Public/Social"
+     ],
+     [
+      "asset_category_label",
+      "Plastic Waste Management"
+     ],
+     [
+      "asset_category_label",
+      "Pond & Reservoir"
+     ],
+     [
+      "asset_category_label",
+      "Recreational Facilities"
+     ],
+     [
+      "asset_category_label",
+      "Roads, Bridges & Culverts"
+     ],
+     [
+      "asset_category_label",
+      "Sanitation & Sewerage Facilities"
+     ],
+     [
+      "asset_category_label",
+      "Solid Waste Management"
+     ],
+     [
+      "asset_category_label",
+      "Uncategorised"
+     ],
+     [
+      "asset_category_label",
+      "Water Sources & Structures"
+     ],
+     [
+      "work_type_label",
+      "Maintenance"
+     ],
+     [
+      "work_type_label",
+      "New/Fresh"
+     ],
+     [
+      "work_type_label",
+      "Unknown"
+     ],
+     [
+      "work_type_label",
+      "Upgradation"
+     ],
+     [
+      "output_type_label",
+      "Code 101"
+     ],
+     [
+      "output_type_label",
+      "Code 102"
+     ],
+     [
+      "output_type_label",
+      "Code 103"
+     ],
+     [
+      "output_type_label",
+      "Code 104"
+     ],
+     [
+      "output_type_label",
+      "Code 105"
+     ],
+     [
+      "output_type_label",
+      "Code 106"
+     ],
+     [
+      "output_type_label",
+      "Code 109"
+     ],
+     [
+      "output_type_label",
+      "Code 110"
+     ],
+     [
+      "activity_type_label",
+      "Beneficiary Oriented Programmes"
+     ],
+     [
+      "activity_type_label",
+      "Public Works"
+     ],
+     [
+      "activity_for_label",
+      "ALL/ General public"
+     ],
+     [
+      "activity_for_label",
+      "General"
+     ],
+     [
+      "activity_for_label",
+      "sc"
+     ],
+     [
+      "activity_for_label",
+      "st"
+     ]
+    ],
+    "Stage of work": [
+     [
+      "status_label",
+      "Activity Approved"
+     ],
+     [
+      "status_label",
+      "Buildings"
+     ],
+     [
+      "status_label",
+      "UNDER APPROVAL"
+     ],
+     [
+      "status_label",
+      "WORK ABANDONED"
+     ],
+     [
+      "status_label",
+      "WORK COMPLETED"
+     ],
+     [
+      "status_label",
+      "WORK ONGOING"
+     ],
+     [
+      "is_costless",
+      "Costed"
+     ],
+     [
+      "is_costless",
+      "Costless"
+     ]
+    ],
+    "Year": [
+     [
+      "fiscal_year",
+      "2020-2021"
+     ],
+     [
+      "fiscal_year",
+      "2021-2022"
+     ],
+     [
+      "fiscal_year",
+      "2022-2023"
+     ],
+     [
+      "fiscal_year",
+      "2023-2024"
+     ],
+     [
+      "fiscal_year",
+      "2024-2025"
+     ],
+     [
+      "fiscal_year",
+      "2025-2026"
+     ]
+    ],
+    "Kind of GP": [
+     [
+      "social_composition",
+      "Mixed"
+     ],
+     [
+      "social_composition",
+      "SC-majority"
+     ],
+     [
+      "social_composition",
+      "ST-majority"
+     ],
+     [
+      "gp_size",
+      "10,000 and above"
+     ],
+     [
+      "gp_size",
+      "2,500 to 5,000"
+     ],
+     [
+      "gp_size",
+      "5,000 to 10,000"
+     ],
+     [
+      "gp_size",
+      "Under 2,500"
+     ],
+     [
+      "remoteness",
+      "Far"
+     ],
+     [
+      "remoteness",
+      "Near"
+     ],
+     [
+      "digital_readiness",
+      "Not ready"
+     ],
+     [
+      "digital_readiness",
+      "Ready"
+     ],
+     [
+      "has_panchayat_bhawan",
+      "No"
+     ],
+     [
+      "has_panchayat_bhawan",
+      "Yes"
+     ],
+     [
+      "has_csc",
+      "No"
+     ],
+     [
+      "has_csc",
+      "Yes"
+     ]
+    ]
+   }
+  },
+  "names_per_dimension": {
+   "gp_name": 20,
+   "block_name": 16,
+   "district_name": 9,
+   "sanctioned_scheme_name": 5,
+   "fund_component_name": 8,
+   "tied_untied": 3,
+   "sanction_authority": 14,
+   "focus_area_name": 30,
+   "theme": 7,
+   "asset_category_label": 28,
+   "work_type_label": 4,
+   "output_type_label": 8,
+   "activity_type_label": 2,
+   "activity_for_label": 4,
+   "status_label": 6,
+   "is_costless": 2,
+   "fiscal_year": 6,
+   "social_composition": 3,
+   "gp_size": 4,
+   "remoteness": 2,
+   "digital_readiness": 2,
+   "has_panchayat_bhawan": 2,
+   "has_csc": 2
+  }
+ }
+}

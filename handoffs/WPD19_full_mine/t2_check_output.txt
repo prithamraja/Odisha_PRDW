@@ -1,0 +1,18 @@
+full list: 116,662 findings; store kept 5,000, dropped 111,662, duplicates 0
+Saved 5,000 candidates -> local_only/view1_top5000_from_full.json
+
+(1) TopKStore(k=5000) + save_candidates vs committed, bytes after CRLF->LF:
+    DIFFERENT. findings 5,000 vs 5,000
+    only in top-5000-of-full: 0; only in committed: 0
+    positions holding a different finding: 3,543
+    same findings at every saved score value (order differs only inside ties): True
+
+(2) Same set of findings, each record identical once its filters are sorted, order ignored:
+    IDENTICAL
+
+(3) First 5,000 records of the full file as written, re-serialised the way save_candidates writes, vs committed bytes:
+    as written: DIFFERENT (4,455,733 vs 4,455,737 bytes)
+    records differing by position: 2; of them differing only in filter order: 0
+    filters sorted on both sides: DIFFERENT (4,455,733 vs 4,455,737 bytes)
+
+RESULT: (1) differs; (2) same; (3) differs

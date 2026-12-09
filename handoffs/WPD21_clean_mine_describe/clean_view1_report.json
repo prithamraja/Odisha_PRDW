@@ -1,0 +1,144 @@
+{
+ "rows_in": 12704,
+ "cells_changed": {
+  "name map: sanction_authority: 'SWARPANCH' -> 'Sarpanch'": 1,
+  "name map: sanction_authority: 'sarapacnh' -> 'Sarpanch'": 1,
+  "name map: sanction_authority: 'SARAPNCH' -> 'Sarpanch'": 1,
+  "name map: sanction_authority: 'GRAMPANCHAYATKS' -> 'Gram Panchayat'": 1,
+  "name map: sanction_authority: '12' -> blank": 5,
+  "name map: sanction_authority: '14' -> blank": 1,
+  "name map: sanction_authority: '15' -> blank": 1,
+  "name map: sanction_authority: 'S' -> blank": 1,
+  "name map: sanction_authority: 'sar' -> blank": 1,
+  "name map: sanction_authority: 'KALYANSINGHPUR' -> blank": 2,
+  "name map: status_label: 'Buildings' -> blank": 13,
+  "asset_category_label: 'Uncategorised' counted as blank": 8439,
+  "theme: 'Unmapped theme' counted as blank": 986,
+  "work_type_label: 'Unknown' counted as blank": 346,
+  "family 'sanction record': tied_untied -> 'No sanction record'": 10603,
+  "family 'sanction record': sanction_authority -> 'No sanction record'": 10603,
+  "family 'sanction record': sanctioned_scheme_name -> 'No sanction record'": 10603,
+  "family 'sanction record': fund_component_name -> 'No sanction record'": 10603,
+  "family 'sanction record': is_admin_approved set to blank (no record)": 10603,
+  "family 'sanction record': has_technical_approval set to blank (no record)": 10603,
+  "sanction_authority: blank -> 'Authority not recorded' (kind 3)": 11,
+  "status_label: blank -> 'Status not recorded' (kind 3)": 13,
+  "asset_category_label: blank -> 'Asset type not recorded' (kind 3)": 8439,
+  "theme: blank -> 'Theme not mapped' (kind 3)": 986,
+  "work_type_label: blank -> 'Work type not recorded' (kind 3)": 346,
+  "total_cost: blank -> 0 (kind 1)": 7074,
+  "fund_tied_total: blank -> 0 (kind 1)": 7074,
+  "fund_untied_total: blank -> 0 (kind 1)": 7074,
+  "fund_abandoned_total: blank -> 0 (kind 1)": 12265
+ },
+ "families": [
+  {
+   "name": "sanction record",
+   "label": "No sanction record",
+   "rows": 10603
+  }
+ ],
+ "kind2_left_blank": {
+  "work_proposed_cost": 10603,
+  "fund_sanctioned_total": 10603,
+  "overspend_vs_sanction": 10603,
+  "trainees_total": 11670,
+  "beneficiaries_expected": 11941
+ },
+ "places": {
+  "levels": [
+   {
+    "level": "district",
+    "codes": 9,
+    "names": 9
+   },
+   {
+    "level": "block",
+    "codes": 16,
+    "names": 16
+   },
+   {
+    "level": "gp",
+    "codes": 20,
+    "names": 20
+   }
+  ],
+  "multi_parent": [],
+  "multi_name": [],
+  "shared_name": []
+ },
+ "rows_out": 12704,
+ "measure_totals_unchanged": 24,
+ "suggestions": 11,
+ "suggestions_validated": 11,
+ "suggestions_left_unapplied": [],
+ "validated_not_suggested": [],
+ "name_map_unvalidated": [],
+ "unlabelled_codes": [
+  {
+   "column": "output_type_label",
+   "name": "Code 101",
+   "rows": 3618
+  },
+  {
+   "column": "output_type_label",
+   "name": "Code 102",
+   "rows": 1034
+  },
+  {
+   "column": "output_type_label",
+   "name": "Code 103",
+   "rows": 763
+  },
+  {
+   "column": "output_type_label",
+   "name": "Code 104",
+   "rows": 346
+  },
+  {
+   "column": "output_type_label",
+   "name": "Code 105",
+   "rows": 1207
+  },
+  {
+   "column": "output_type_label",
+   "name": "Code 106",
+   "rows": 104
+  },
+  {
+   "column": "output_type_label",
+   "name": "Code 109",
+   "rows": 1899
+  },
+  {
+   "column": "output_type_label",
+   "name": "Code 110",
+   "rows": 3733
+  },
+  {
+   "column": "sanctioned_scheme_name",
+   "name": "Code 1518",
+   "rows": 22
+  },
+  {
+   "column": "sanctioned_scheme_name",
+   "name": "Code 1526",
+   "rows": 1
+  },
+  {
+   "column": "fund_component_name",
+   "name": "Code 3880",
+   "rows": 22
+  },
+  {
+   "column": "fund_component_name",
+   "name": "Code 3907",
+   "rows": 1
+  }
+ ],
+ "new_names": null,
+ "names": 182,
+ "written": "cleaned",
+ "source": "Insights\\views_prdw\\view1_activity_lifecycle.parquet",
+ "output": "local_only\\views_clean\\view1_activity_lifecycle.parquet"
+}

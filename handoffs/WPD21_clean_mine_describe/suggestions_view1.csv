@@ -1,0 +1,12 @@
+column,value,rows,rule,like,alike,in_name_map
+status_label,Buildings,13,b_wrong_column,asset_category_label,,True
+sanction_authority,12,5,c_junk,,,True
+sanction_authority,KALYANSINGHPUR,2,b_wrong_column,gp_name,,True
+sanction_authority,14,1,c_junk,,,True
+sanction_authority,15,1,c_junk,,,True
+sanction_authority,GRAMPANCHAYATKS,1,a_typo,Gram Panchayat,0.897,True
+sanction_authority,S,1,c_junk,,,True
+sanction_authority,SARAPNCH,1,a_typo,Sarpanch,0.875,True
+sanction_authority,SWARPANCH,1,a_typo,Sarpanch,0.941,True
+sanction_authority,sar,1,c_junk,,,True
+sanction_authority,sarapacnh,1,a_typo,Sarpanch,0.824,True
