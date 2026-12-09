@@ -1,0 +1,26 @@
+# Name map for the Odisha PR&DW views (WP-D21 Step 1.1, design Part 0.1).
+#
+# Code suggests, a person validates. Only an entry with `validated_by` and
+# `validated_on` is applied; any other entry is listed in the run report and
+# the value stays as it is in the data. Once validated, an entry applies on
+# every later run.
+#
+# `clean: null` sends the value to blank; it then follows its column's blank
+# rule in cleaning.yaml (here "Authority not recorded" / "Status not recorded").
+#
+# `raw` is matched exactly, case included.
+
+view1:
+  sanction_authority:
+    - {raw: SWARPANCH,       clean: Sarpanch,       why: typo,                 validated_by: operator, validated_on: 2026-12-09}
+    - {raw: sarapacnh,       clean: Sarpanch,       why: typo,                 validated_by: operator, validated_on: 2026-12-09}
+    - {raw: SARAPNCH,        clean: Sarpanch,       why: typo,                 validated_by: operator, validated_on: 2026-12-09}
+    - {raw: GRAMPANCHAYATKS, clean: Gram Panchayat, why: typo,                 validated_by: operator, validated_on: 2026-12-09}
+    - {raw: "12",            clean: null,           why: junk,                 validated_by: operator, validated_on: 2026-12-09}
+    - {raw: "14",            clean: null,           why: junk,                 validated_by: operator, validated_on: 2026-12-09}
+    - {raw: "15",            clean: null,           why: junk,                 validated_by: operator, validated_on: 2026-12-09}
+    - {raw: S,               clean: null,           why: junk,                 validated_by: operator, validated_on: 2026-12-09}
+    - {raw: sar,             clean: null,           why: junk,                 validated_by: operator, validated_on: 2026-12-09}
+    - {raw: KALYANSINGHPUR,  clean: null,           why: wrong column (a GP),  validated_by: operator, validated_on: 2026-12-09}
+  status_label:
+    - {raw: Buildings,       clean: null,           why: wrong column (an asset category), validated_by: operator, validated_on: 2026-12-09}

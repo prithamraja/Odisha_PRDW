@@ -1,0 +1,111 @@
+# Before-mining rules for the Odisha PR&DW views (WP-D21 Step 1).
+#
+# Read by Insights/src/clean_view.py. The code holds no column name; every
+# column, label and threshold the step uses is here or in name_map.yaml.
+# Design: handoffs/DISCOVER_CHANGES_FOR_ALL_DEPLOYMENTS.md Part 0.
+#
+# Blank kinds (Part 0.3):
+#   1  the blank means a value: fill it (`fill`)
+#   2  the field does not apply to the row: leave the cell blank, never zero
+#   3  the gap is information: a named group (`label`), mined like any other
+#
+# A label listed under `blank_as` stands for "nothing recorded" and is treated
+# as a blank first, then follows the column's kind.
+
+# --- How the name-map suggestions are found (Part 0.1) ---------------------
+# A value is RARE in its column when it has at most `rare_max_rows` rows or at
+# most `rare_max_share` of the column's non-blank rows, whichever is larger.
+# Every other value is COMMON. A rare value is suggested when it is
+#   (a) at least `alike_min` alike a common value of the same column (typo),
+#   (b) exactly a common value of another column, case ignored (wrong column),
+#   (c) only digits, or at most `junk_max_length` characters, and at most
+#       `junk_max_rows` rows (junk).
+# Values that match `code_pattern` are codes, not typos: they are never
+# suggested and are flagged "unlabelled" in the names list.
+suggest:
+  rare_max_rows: 5
+  rare_max_share: 0.002
+  alike_min: 0.75
+  junk_max_rows: 5
+  junk_max_length: 3
+
+code_pattern: '^Code \d+(\.0)?$'
+
+# Labels that look like "nothing recorded". A used column holding one of these
+# with no rule naming it under `blank_as` stops the run (check 1.6.1).
+nothing_recorded_patterns:
+  - '^unknown$'
+  - '^uncategori[sz]ed$'
+  - '^unmapped\b'
+  - '^not (reported|recorded|known|available|mapped)$'
+  - '^n/?a$'
+  - '^none$'
+  - '^nil$'
+  - '^-+$'
+  - '^\s*$'
+
+views:
+  view1:
+    file: view1_activity_lifecycle.parquet
+    # The engine view whose dimensions and measures are the "used" columns.
+    engine_config: VIEW1_CONFIG
+    # The plain-facts settings, whose columns are also "used".
+    describe: describe.yaml
+
+    # Places are known by code (Part 0.2). Top level first.
+    places:
+      - {level: district, code: district_code, name: district_name}
+      - {level: block,    code: block_code,    name: block_name}
+      - {level: gp,       code: gp_lgd_code,   name: gp_name}
+
+    # Columns that go blank together. The family label is written into every
+    # family column on a row where all of them are blank. A family column that
+    # is blank on a row where the family is present uses its own rule below.
+    #
+    # `measures_only_with_record` exist only where the family has a record.
+    # On a row with no record they are set to blank (their totals do not
+    # change: they are blank or zero there). A blank-aware sum then leaves the
+    # family's blank group out of every split of them, so no finding can say
+    # "No sanction record has the lowest sanctioned amount".
+    families:
+      - name: sanction record
+        columns: [tied_untied, sanction_authority, sanctioned_scheme_name, fund_component_name]
+        label: No sanction record
+        measures_only_with_record:
+          - work_proposed_cost
+          - fund_sanctioned_total
+          - overspend_vs_sanction
+          - is_admin_approved
+          - has_technical_approval
+
+    columns:
+      # --- groupings, kind 3 ---
+      sanction_authority:     {kind: 3, label: Authority not recorded}   # PM default 5; junk sent to blank by the name map
+      status_label:           {kind: 3, label: Status not recorded}      # PM default 5; "Buildings" sent to blank
+      asset_category_label:   {kind: 3, blank_as: [Uncategorised],  label: Asset type not recorded}   # operator confirmed
+      theme:                  {kind: 3, blank_as: [Unmapped theme], label: Theme not mapped}          # PM default 12
+      work_type_label:        {kind: 3, blank_as: [Unknown],        label: Work type not recorded}
+      # --- measures, kind 1: a blank is zero ---
+      total_cost:             {kind: 1, fill: 0}     # blank exactly on costless works
+      fund_tied_total:        {kind: 1, fill: 0}
+      fund_untied_total:      {kind: 1, fill: 0}
+      fund_abandoned_total:   {kind: 1, fill: 0}
+      # --- measures, kind 2: does not apply ---
+      work_proposed_cost:     {kind: 2}   # PM default 6: only where there is a sanction record
+      fund_sanctioned_total:  {kind: 2}
+      overspend_vs_sanction:  {kind: 2}
+      trainees_total:         {kind: 2}   # trainings only
+      beneficiaries_expected: {kind: 2}   # community service only
+
+  # Views 2, 3 and 4 have no blank cell and no "nothing recorded" label in any
+  # used column (checked 2026-12-09). They have no rules, and the step copies
+  # them as they are; it refuses any of them that gains a blank.
+  view2:
+    file: view2_geo_month_cube.parquet
+    engine_config: VIEW2_CONFIG
+  view3:
+    file: view3_gp_performance.parquet
+    engine_config: VIEW3_CONFIG
+  view4:
+    file: view4_gp_profile.parquet
+    engine_config: VIEW4_CONFIG

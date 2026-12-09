@@ -83,6 +83,8 @@ from phase2_engine import (
     temporal_support, temporal_support_ok,
     # WP-D2c A3: the signed money measures the EVENNESS reframing keys on
     SIGNED_MONEY_MEASURES,
+    # WP-D21: the switchable views folder (DISCOVER_VIEWS_DIR)
+    VIEWS_DIR,
 )
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -132,7 +134,7 @@ _VIEW2_GEO_DIMS = ["district_name", "block_name"] if _STATEWIDE else [
 
 VIEW2_CONFIG = ViewConfig(
     name="Geo-Month Cash Cube",
-    parquet_path=os.path.join(BASE_DIR, "views_prdw", "view2_geo_month_cube.parquet"),
+    parquet_path=os.path.join(VIEWS_DIR, "view2_geo_month_cube.parquet"),
 
     dimensions=_VIEW2_GEO_DIMS + [
         "fiscal_year",   # 6 values — categorical here, temporal below
@@ -205,7 +207,7 @@ _VIEW3_GEO_DIMS = ["district_name", "block_name"] if _STATEWIDE else [
 
 VIEW3_CONFIG = ViewConfig(
     name="GP Performance",
-    parquet_path=os.path.join(BASE_DIR, "views_prdw", "view3_gp_performance.parquet"),
+    parquet_path=os.path.join(VIEWS_DIR, "view3_gp_performance.parquet"),
 
     dimensions=_VIEW3_GEO_DIMS + _PROFILE_DIMS,  # WP-D11: +6 sample / +7 statewide
 

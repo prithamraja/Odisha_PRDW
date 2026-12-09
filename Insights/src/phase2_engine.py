@@ -34,6 +34,12 @@ import pandas as pd
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+# WP-D21 Step 1.4: the folder the view parquets are read from. Unset, it is
+# Insights/views_prdw as before. Set DISCOVER_VIEWS_DIR to the folder the
+# before-mining step (clean_view.py) writes, and every view config reads the
+# cleaned copies with no settings edit.
+VIEWS_DIR = os.getenv("DISCOVER_VIEWS_DIR") or os.path.join(BASE_DIR, "views_prdw")
+
 
 # =============================================================================
 # MODULE A: VIEW CONFIGURATION & DATA SCOPE ENUMERATION
@@ -257,7 +263,7 @@ _PROFILE_DIMS = [
 
 VIEW1_CONFIG = ViewConfig(
     name="Activity Lifecycle",
-    parquet_path=os.path.join(BASE_DIR, "views_prdw", "view1_activity_lifecycle.parquet"),
+    parquet_path=os.path.join(VIEWS_DIR, "view1_activity_lifecycle.parquet"),
 
     dimensions=_VIEW1_GEO_DIMS + [
         "theme",                   # 7 values  — 6 LSDG themes + 'Unmapped theme'
@@ -487,7 +493,7 @@ VIEW1_CONFIG = ViewConfig(
 # layers can still state a per-household figure from the two columns.
 VIEW4_CONFIG = ViewConfig(
     name="GP Profile",
-    parquet_path=os.path.join(BASE_DIR, "views_prdw", "view4_gp_profile.parquet"),
+    parquet_path=os.path.join(VIEWS_DIR, "view4_gp_profile.parquet"),
 
     # Geography as on view3: names only, never the LGD codes -- a code is the
     # same dimension as its name, and mining both finds every geographic

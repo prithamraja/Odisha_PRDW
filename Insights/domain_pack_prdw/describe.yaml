@@ -1,0 +1,61 @@
+# Column roles for the plain facts (WP-D21 Step 3, design Part E2 and E6).
+#
+# Read by Insights/src/describe_view.py into a DescribeConfig. The code holds
+# no column name; a new deployment writes its own block here.
+#
+# THE OPERATOR HAS NOT CHECKED THE STAGE ORDER (brief 3.1). It is the PM's
+# draft.
+
+views:
+  view1:
+    file: view1_activity_lifecycle.parquet
+    # What one row is. Its total is "how many".
+    count_measure: n_activities
+    row_noun: activities
+    # Measures every name's opening uses: size, standing, make-up, members,
+    # over time, stages, blanks.
+    main_measures: [n_activities, total_cost, total_expenditure]
+    # Parent -> child. A name on a ladder has its parent one step up and its
+    # siblings beside it; a name on no ladder has the whole table as parent.
+    ladders:
+      - [district_name, block_name, gp_name]
+      - [theme, focus_area_name]
+    time: fiscal_year
+    stages:
+      status_label: [UNDER APPROVAL, Activity Approved, WORK ONGOING, WORK COMPLETED, WORK ABANDONED]
+    # Earliest link first. Gaps are last link minus each earlier link.
+    money_chain: [total_cost, fund_sanctioned_total, total_expenditure]
+    # The groupings the make-up facts split by. Omit to use the engine view's
+    # dimensions.
+    groupings_from_engine: VIEW1_CONFIG
+    # Measure kinds: count, money, people, gap, yes_no, average.
+    # An average never gets a share. A gap is read by sign, never as a share.
+    kinds:
+      n_activities:           count
+      total_cost:             money
+      fund_tied_total:        money
+      fund_untied_total:      money
+      fund_abandoned_total:   money
+      work_proposed_cost:     money
+      fund_sanctioned_total:  money
+      total_expenditure:      money
+      gen_amount:             money
+      sc_amount:              money
+      st_amount:              money
+      overspend_vs_plan:      gap
+      overspend_vs_sanction:  gap
+      is_started:             yes_no
+      is_completed:           yes_no
+      is_ongoing:             yes_no
+      is_abandoned:           yes_no
+      is_under_approval:      yes_no
+      is_admin_approved:      yes_no
+      has_technical_approval: yes_no
+      has_progress_evidence:  yes_no
+      evidence_uploads:       count
+      trainees_total:         people
+      beneficiaries_expected: people
+    # Facts 3, 4 and 9 need at least this many rows in the name's slice.
+    min_rows: 30
+    # How far "top one" / "bottom one" must stand clear (the engine's default).
+    extremum_ratio: 0.67
