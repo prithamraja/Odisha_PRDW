@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discover and DiscoverChat: what to build in each deployment</title>
+<style>
+  :root { --ink:#1b1f24; --soft:#57606a; --line:#d0d7de; --band:#f6f8fa; --acc:#0b5cad; --warn:#9a6700; --warnbg:#fff8c5; --ok:#1a7f37; --okbg:#dafbe1; --open:#8250df; --openbg:#fbefff; }
+  * { box-sizing: border-box; }
+  html { font-size: 15px; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--ink); line-height: 1.5; margin: 0; background: #fff; }
+  main { max-width: 900px; margin: 0 auto; padding: 36px 28px 80px; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 6px; }
+  .sub { font-size: 1.1rem; color: var(--soft); margin: 0 0 4px; }
+  .meta { font-size: .88rem; color: var(--soft); margin: 0 0 26px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  h2 { font-size: 1.4rem; margin: 40px 0 10px; padding-top: 14px; border-top: 2px solid var(--ink); }
+  h3 { font-size: 1.08rem; margin: 26px 0 6px; }
+  h4 { font-size: .95rem; margin: 16px 0 4px; }
+  p { margin: 6px 0 10px; }
+  ul, ol { margin: 6px 0 12px; padding-left: 22px; }
+  li { margin: 3px 0; }
+  code { font-family: Consolas, "Cascadia Mono", Menlo, monospace; font-size: .86em; background: var(--band); padding: 1px 4px; border-radius: 3px; }
+  pre { font-family: Consolas, "Cascadia Mono", Menlo, monospace; font-size: .8rem; line-height: 1.4; background: var(--band); border: 1px solid var(--line); border-radius: 5px; padding: 10px 12px; overflow-x: auto; margin: 8px 0 14px; white-space: pre-wrap; word-break: break-word; }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: .9rem; }
+  th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--band); font-weight: 600; }
+  .note { border-left: 4px solid var(--acc); background: #eef6ff; padding: 8px 12px; margin: 10px 0 14px; border-radius: 0 4px 4px 0; }
+  .warn { border-left: 4px solid var(--warn); background: var(--warnbg); padding: 8px 12px; margin: 10px 0 14px; border-radius: 0 4px 4px 0; }
+  .tag { display: inline-block; font-size: .72rem; font-weight: 600; padding: 1px 7px; border-radius: 10px; vertical-align: 1px; white-space: nowrap; }
+  .t-ok { background: var(--okbg); color: var(--ok); }
+  .t-test { background: #ddf4ff; color: var(--acc); }
+  .t-spec { background: #eaeef2; color: #424a53; }
+  .t-def { background: var(--warnbg); color: var(--warn); }
+  .t-open { background: var(--openbg); color: var(--open); }
+  .toc { background: var(--band); border: 1px solid var(--line); border-radius: 6px; padding: 10px 16px; margin: 0 0 20px; }
+  .toc ol { margin: 4px 0; }
+  .toc a { color: var(--acc); text-decoration: none; }
+  .small { font-size: .86rem; color: var(--soft); }
+  @media print {
+    html { font-size: 11.5px; }
+    main { max-width: none; padding: 0; }
+    h2 { break-before: page; border-top: none; padding-top: 0; margin-top: 0; }
+    h2.first { break-before: auto; }
+    h3, h4 { break-after: avoid; }
+    pre, table, .note, .warn { break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+  @page { size: A4; margin: 16mm 15mm 16mm; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Discover and DiscoverChat: what to build in each deployment</h1>
+<p class="sub">Implementation guide, steps 1 to 5: clean, mine, plain facts, fact lines and name index, question time</p>
+<p class="meta">Version of 10 December 2026 &middot; Worked out on the Odisha PR&amp;DW deployment &middot; For the engineer applying these changes to another deployment of the same engine</p>
+
+<div class="toc">
+<strong>Contents</strong>
+<ol>
+  <li><a href="#start">Start here</a>: what this is, what exists, order of work, ground rules</li>
+  <li><a href="#step0">Step 0</a>: read-only checks on the deployment</li>
+  <li><a href="#p1">Part 1</a>: clean names and blanks</li>
+  <li><a href="#p2">Part 2</a>: mining fixes and the re-mine</li>
+  <li><a href="#p3">Part 3</a>: plain facts</li>
+  <li><a href="#p4">Part 4</a>: fact lines and the name index</li>
+  <li><a href="#p5">Part 5</a>: question time (deployments with a chat service)</li>
+  <li><a href="#appa">Appendices</a>: settings checklist, what is not decided, where the engine lives, reference files</li>
+</ol>
+</div>
+
+<h2 id="start" class="first">Start here</h2>
+
+<h3>What this is</h3>
+<p>The Discover engine mines patterns ("findings") from a deployment's tables. In Odisha a chat service, DiscoverChat, then picks findings and writes a report. Work on Odisha in December 2026 found faults in the mining and a better way to choose what goes into a report. This guide says what to build so that every deployment gets the same changes. It is self-contained; the Odisha files it names are for reference.</p>
+
+<h3>Why</h3>
+<ol>
+  <li><strong>The mining keeps only its best 5,000 findings.</strong> Odisha found 116,662 and kept 5,000. The score is multiplied by slice size, so everything kept sat in slices holding 64% or more of the table. Nothing inside a sector, a scheme, a year or a single place survived.</li>
+  <li><strong>Three faults produce findings that are not real.</strong> Tests that divide misread negative totals; members with no rows in a slice are counted as exceptions; blank cells are summed as zero.</li>
+  <li><strong>Blanks are dropped without a word.</strong> 83.5% of Odisha's activities have no sanction record. They hold most of the gap between plan and spending, and no finding can say so.</li>
+  <li><strong>Plain description is never produced.</strong> Totals, shares, who is largest, counts by stage. A checked report made 17 claims; 15 were of this kind, and none had been mined.</li>
+  <li><strong>Search by wording picks the wrong findings.</strong> "Compare Kalimela and Bheden" got 1 record about either place out of 18.</li>
+</ol>
+
+<h3>The pipeline</h3>
+<table>
+<tr><th style="width:4%">#</th><th style="width:24%">Step</th><th>Reads</th><th>Writes</th><th style="width:14%">When</th></tr>
+<tr><td>1</td><td>Clean names and blanks</td><td>a view table; the deployment's rules</td><td>a cleaned copy (same rows, same totals); a names list; a run report</td><td rowspan="6">offline, every data refresh</td></tr>
+<tr><td>2</td><td>Mine, faults fixed, no cut</td><td>the cleaned view</td><td>the full list of findings</td></tr>
+<tr><td>3</td><td>Tidy and check</td><td>the full list; the cleaned view</td><td>the list with repeats merged and aliases kept; the run fails on any known fault</td></tr>
+<tr><td>4</td><td>Plain facts</td><td>the cleaned view; column roles</td><td>one sheet of facts per name</td></tr>
+<tr><td>5</td><td>Fact lines</td><td>the tidied list</td><td>each name's findings grouped into lines</td></tr>
+<tr><td>6</td><td>Name index</td><td>names, lines</td><td>a DuckDB look-up from a name to its lines</td></tr>
+<tr><td>7</td><td>Question time</td><td>index, lines, plain facts</td><td>a report with every number checked</td><td>per question</td></tr>
+</table>
+
+<h3>What exists today</h3>
+<p>Nothing below is live anywhere. "Odisha working copy" is a local copy of the Odisha repo that is not yet merged; ask for it.</p>
+<table>
+<tr><th style="width:24%">Piece</th><th style="width:14%">State</th><th>What there is</th></tr>
+<tr><td>Clean (Part 1)</td><td><span class="tag t-ok">Working code</span></td><td><code>Insights/src/clean_view.py</code> with <code>cleaning.yaml</code> and <code>name_map.yaml</code> in the Odisha working copy. No column name in the code. Proven on Odisha's activities table and on a made-up table with other column names.</td></tr>
+<tr><td>Mining fixes (Part 2)</td><td><span class="tag t-spec">Spec only</span></td><td>Specified here. The sign-safe test rewrites were tried on made-up numbers. Nothing is changed in any engine copy.</td></tr>
+<tr><td>Full list, no cut</td><td><span class="tag t-test">Run once</span></td><td>Odisha, with the unfixed engine: 116,662 findings, 2 h 18 min, 6 workers, about 4 GB.</td></tr>
+<tr><td>Tidy and check</td><td><span class="tag t-test">Test script</span></td><td>Done as a clean-up after the fact: <code>handoffs/WPD20_new_search_test/scripts/t1_clean.py</code>.</td></tr>
+<tr><td>Plain facts (Part 3)</td><td><span class="tag t-ok">Working code</span></td><td><code>Insights/src/describe_view.py</code> with <code>describe.yaml</code> in the Odisha working copy. No column name in the code. 22,520 facts for Odisha's activities table.</td></tr>
+<tr><td>Fact lines (Part 4)</td><td><span class="tag t-test">Test script</span></td><td><code>t3b_facts.py</code> in the same scripts folder.</td></tr>
+<tr><td>Name index (Part 4)</td><td><span class="tag t-test">Test script</span></td><td><code>t3_index.py</code>. It was built over an earlier grouping ("cards"); the table layout carries over.</td></tr>
+<tr><td>Choosing lines (Part 5)</td><td><span class="tag t-test">Test script</span></td><td><code>r4_select.py</code>: clean the lines, score, choose 60.</td></tr>
+<tr><td>Picker, figures, writer, calculator (Part 5)</td><td><span class="tag t-test">Test scripts</span></td><td><code>arm_b_r4.py</code>, <code>plainfacts.py</code>, <code>calc.py</code>, <code>sol.py</code>, run around Odisha's chat service. The service itself was not changed.</td></tr>
+</table>
+
+<h3>Order of work for one deployment</h3>
+<ol>
+  <li><strong>Step 0:</strong> run the read-only checks. They tell you which faults the deployment's data triggers.</li>
+  <li><strong>Write the settings:</strong> blank rules, name map, place codes and ladders, column roles (Appendix A).</li>
+  <li><strong>Part 1:</strong> run the cleaning step. A person validates the name-map suggestions.</li>
+  <li><strong>Part 2:</strong> apply the engine changes one at a time, each with its proof. Then re-mine with no cut, tidy, and run the check.</li>
+  <li><strong>Part 3:</strong> build the plain facts.</li>
+  <li><strong>Part 4:</strong> build the fact lines and the name index.</li>
+  <li><strong>Part 5:</strong> only where the deployment has a chat service. Today that is Odisha.</li>
+</ol>
+<p>Parts 1 and 2 are worth doing on every deployment even if nothing else is built. Part 3 depends only on Part 1.</p>
+
+<h3>Ground rules</h3>
+<ul>
+  <li><strong>Settings, not code.</strong> No column name, label or threshold in step code. Each step must run on a small made-up table with other column names and no code edit.</li>
+  <li><strong>One engine change at a time.</strong> After each, re-mine the small views and a subset of the large one, and compare with the run before as <em>sets</em> (the finding's canonical key and its score). Never compare files byte for byte: scores are rounded on save and filter order is not fixed.</li>
+  <li><strong>Every difference must be one the change is meant to cause.</strong> Anything else is a stop, not a guess.</li>
+  <li><strong>Outputs that hold data stay out of git.</strong> The full list of findings, the cleaned tables, the plain-fact file, the lines and any test answers live in a local folder that git ignores. This is the operator's standing rule.</li>
+  <li><strong>Do not mine a cleaned table with an unfixed engine.</strong> See the warning in Part 1.</li>
+  <li><strong>Do not settle open choices yourself.</strong> Items marked <span class="tag t-def">Default</span> are the designer's choice and the operator has not confirmed them. Build them behind a setting and report their effect. Items marked <span class="tag t-open">Open</span> are in Appendix B.</li>
+  <li><strong>Code works out every number.</strong> No model does arithmetic, at build time or at question time.</li>
+</ul>
+
+<h3>Words</h3>
+<table>
+<tr><th style="width:22%">Word here</th><th>Meaning</th><th style="width:30%">In the code</th></tr>
+<tr><td>finding</td><td>one mined pattern</td><td><code>MetaInsightCandidate</code></td></tr>
+<tr><td>name</td><td>one value of one grouping column (GP = Kalimela)</td><td>a (dimension, value) pair</td></tr>
+<tr><td>slice</td><td>the rows left after one or two filters</td><td><code>base_subspace</code></td></tr>
+<tr><td>split</td><td>the column a measure is divided by</td><td><code>breakdown</code></td></tr>
+<tr><td>compared group</td><td>the siblings a rule is tested across</td><td><code>extending_dimension</code>; the HDP</td></tr>
+<tr><td>rule</td><td>what most members do</td><td><code>commonness_sets</code></td></tr>
+<tr><td>odd one out</td><td>a member that does not follow the rule</td><td><code>exceptions</code></td></tr>
+<tr><td>twins</td><td>names whose slices hold exactly the same rows</td><td>&ndash;</td></tr>
+<tr><td>plain fact</td><td>one descriptive figure about a name</td><td>a record in the plain-fact file</td></tr>
+<tr><td>fact line</td><td>all the findings that say the same thing about one name</td><td>&ndash;</td></tr>
+</table>
+
+<h2 id="step0">Step 0. Read-only checks on the deployment</h2>
+<p>Counts only. They change nothing, and they tell you what Parts 1 and 2 will do to this deployment.</p>
+<ol>
+  <li><strong>The cut.</strong> How many findings does the mining find, and how many are kept? What is the smallest slice among those kept? In the older engine layout the cut is at ranking, so the mined file on disk may already be the full list.</li>
+  <li><strong>Negative totals.</strong> Does any measure go below zero (differences, balances, net changes)? How many EVENNESS findings sit on such measures, in the mined file and in any live store?</li>
+  <li><strong>Members with no rows.</strong> How many findings name, as an exception, a member with no rows in the finding's slice?</li>
+  <li><strong>Members with nothing recorded.</strong> How many exceptions are a place or a measure whose values in the slice are all blank or all zero?</li>
+  <li><strong>Blanks and messy names.</strong> For each used column: how many blanks; which labels mean "nothing recorded" ("Unknown", "N/A"); which columns go blank together; which values the suggestion rule in Part 1 flags; which columns hold only codes.</li>
+  <li><strong>The 1% floor.</strong> For each slice kind, how many names fall under it?</li>
+  <li><strong>Repeats.</strong> Which single-filter slices are twins? What share of two-filter slices has one filter that implies the other?</li>
+  <li><strong>Two-group splits.</strong> Which splits have exactly two groups?</li>
+  <li><strong>Column roles.</strong> Which ladders (parent to child), stage columns, averages and money chains does each view have? Is any gap stored as a column?</li>
+  <li><strong>The chat, if there is one.</strong> What does it send its writer, and what limits does it set on records and tokens?</li>
+</ol>
+
+<h2 id="p1">Part 1. Clean names and blanks</h2>
+<p><span class="tag t-ok">Working code</span> Reuse <code>clean_view.py</code>. What a new deployment writes is two settings files.</p>
+
+<h3>1.1 What the step does, in order</h3>
+<ol>
+  <li><strong>Name map:</strong> each validated raw value becomes its clean value, or blank.</li>
+  <li><strong>"Nothing recorded" labels:</strong> labels a column lists under <code>blank_as</code> become blank.</li>
+  <li><strong>Families:</strong> on a row where every column of a family is blank, the family label goes into every family column, and the family's record-only measures are set to blank.</li>
+  <li><strong>Column rules</strong> for what is still blank: fill, leave, or label.</li>
+  <li><strong>Place names</strong> that two codes share get their parent's name in brackets.</li>
+</ol>
+<p>It writes the cleaned view (same rows, same columns), a names list, the suggestion list and a run report. The engine reads the cleaned copies through one switch, <code>DISCOVER_VIEWS_DIR</code>; unset, it reads the original views as before.</p>
+<pre><code>python Insights/src/clean_view.py --views view1,view2,view3,view4 \
+    --out-dir local_only/views_clean --report-dir &lt;report folder&gt;</code></pre>
+
+<h3>1.2 What a blank means: one rule per column</h3>
+<table>
+<tr><th style="width:22%">Kind</th><th>Meaning</th><th>What code does</th><th>Odisha example</th></tr>
+<tr><td>1. Means a value</td><td>the blank stands for something definite</td><td>fill it</td><td>blank abandoned amount = 0</td></tr>
+<tr><td>2. Does not apply</td><td>the field does not apply to this row</td><td>leave the cell blank for that column only; never zero</td><td>trainees, on works that are not trainings</td></tr>
+<tr><td>3. Missing, worth mining</td><td>the gap is information</td><td>a named group with its own plain label, mined like any other group</td><td>"No sanction record"</td></tr>
+</table>
+<ul>
+  <li><strong>Every used column with blanks must have a rule.</strong> "Used" means it appears in the view's mining settings or its plain-facts settings. A column with blanks and no rule stops the run.</li>
+  <li><strong>Columns that go blank together are one family with one label.</strong></li>
+  <li><strong>A family lists the measures that exist only where it has a record.</strong> On rows with no record these are set to blank, never zero. With blank-aware sums (Part 2.4) the family's blank group then drops out of every split of those measures. Without this the mining reports "No sanction record has the lowest sanctioned amount", which is true by construction.</li>
+  <li><strong>Each kind-3 group gets its own plain label,</strong> never a bare "Not recorded", so a reader can tell which gap is meant.</li>
+  <li><strong>What a blank means is decided by a person who knows the data.</strong> Code can show which columns go blank together; it cannot say whether a blank is zero or missing.</li>
+</ul>
+<p>Odisha's rules, as an example of the file:</p>
+<pre><code>views:
+  view1:
+    file: view1_activity_lifecycle.parquet
+    engine_config: VIEW1_CONFIG        # its dimensions and measures are the "used" columns
+    describe: describe.yaml            # so are the plain-facts columns
+    places:                            # top level first
+      - {level: district, code: district_code, name: district_name}
+      - {level: block,    code: block_code,    name: block_name}
+      - {level: gp,       code: gp_lgd_code,   name: gp_name}
+    families:
+      - name: sanction record
+        columns: [tied_untied, sanction_authority, sanctioned_scheme_name, fund_component_name]
+        label: No sanction record
+        measures_only_with_record: [work_proposed_cost, fund_sanctioned_total,
+                                    overspend_vs_sanction, is_admin_approved, has_technical_approval]
+    columns:
+      sanction_authority:     {kind: 3, label: Authority not recorded}
+      asset_category_label:   {kind: 3, blank_as: [Uncategorised], label: Asset type not recorded}
+      theme:                  {kind: 3, blank_as: [Unmapped theme], label: Theme not mapped}
+      total_cost:             {kind: 1, fill: 0}        # blank exactly on costless works
+      fund_sanctioned_total:  {kind: 2}                 # only where there is a sanction record
+      trainees_total:         {kind: 2}                 # trainings only</code></pre>
+
+<h3>1.3 The name map: code suggests, a person validates</h3>
+<ul>
+  <li><strong>What it fixes:</strong> a typo becomes the right name; junk and a value in the wrong column become blank, and then follow the column's blank rule.</li>
+  <li><strong>The suggestion rule.</strong> A value is <em>rare</em> when it has at most <code>rare_max_rows</code> rows or at most <code>rare_max_share</code> of its column. A rare value is suggested when it is:
+    <ul>
+      <li>at least <code>alike_min</code> alike a common value of the same column (a typo);</li>
+      <li>exactly a common value of another column, case ignored (wrong column);</li>
+      <li>only digits, or at most <code>junk_max_length</code> characters, and at most <code>junk_max_rows</code> rows (junk).</li>
+    </ul>
+    Values matching <code>code_pattern</code> are codes: never suggested, and flagged "unlabelled" in the names list.</li>
+  <li><strong>Only entries with <code>validated_by</code> and <code>validated_on</code> are applied.</strong> An unvalidated value stays as it is in the data and is listed in the run report. Once validated, an entry applies on every later run.</li>
+  <li><strong>Never auto-apply.</strong> SC-majority and ST-majority, Solid and Liquid Waste Management, Code 105 and Code 106 look alike and are different things.</li>
+</ul>
+<pre><code>suggest: {rare_max_rows: 5, rare_max_share: 0.002, alike_min: 0.75, junk_max_rows: 5, junk_max_length: 3}
+code_pattern: '^Code \d+(\.0)?$'
+
+# name_map.yaml
+view1:
+  sanction_authority:
+    - {raw: SARAPNCH,       clean: Sarpanch, why: typo,                validated_by: operator, validated_on: 2026-12-09}
+    - {raw: "12",           clean: null,     why: junk,                validated_by: operator, validated_on: 2026-12-09}
+    - {raw: KALYANSINGHPUR, clean: null,     why: wrong column (a GP), validated_by: operator, validated_on: 2026-12-09}</code></pre>
+<div class="note"><strong>Tune <code>rare_max_share</code> on each deployment.</strong> In Odisha, at 0.5% a real value with 62 rows ("Plastic Waste Management") was flagged as a typo of "Solid Waste Management". At 0.2% the rule found exactly the 11 real problems and nothing else. Check it again when the data grows.</div>
+
+<h3>1.4 Places are known by code</h3>
+<ul>
+  <li>Where the source has official codes for places, the code is the place's identity. The name is for display and search.</li>
+  <li>The run checks that each code has one name and sits under exactly one parent. A code under two parents stops the run.</li>
+  <li>Two codes that share a name get the parent in brackets ("Springfield (North)").</li>
+</ul>
+
+<h3>1.5 The names list</h3>
+<p>One row per name after cleaning: column, value, plain label, rows, parent, official code for places, and flags for "not recorded" groups and unlabelled codes. Keep it under version control (it is small and holds no row data). Each run compares against the last one and lists new values.</p>
+
+<h3>1.6 What stops the run, and what is only listed</h3>
+<table>
+<tr><th style="width:50%">Stops before anything is written</th><th>Listed in the report, no stop</th></tr>
+<tr><td>
+  <ol>
+    <li>A used column has blanks, or a label matching <code>nothing_recorded_patterns</code>, and no rule.</li>
+    <li>A place code sits under two parents.</li>
+    <li>The cleaned view's row count, or the total of any measure, differs from the source.</li>
+  </ol>
+</td><td>
+  <ul>
+    <li>unvalidated suggestions;</li>
+    <li>unlabelled codes;</li>
+    <li>values not in the last names list.</li>
+  </ul>
+</td></tr>
+</table>
+<p><span class="tag t-def">Default</span> Only these three things stop the run.</p>
+
+<h3>1.7 Done when</h3>
+<ul>
+  <li>Row count and every measure total are unchanged.</li>
+  <li>The suggestion list has been validated by a person, and the name map holds only validated entries.</li>
+  <li>Every used column with blanks has a rule.</li>
+  <li>The step's tests pass, including the made-up table (one typo, one junk value, one wrong-column value, one column of each blank kind, a two-level ladder with a name clash).</li>
+</ul>
+<div class="warn"><strong>Do not mine the cleaned view until change 2.4 is in the engine.</strong> Today's engine adds blank cells up as zero. On a cleaned view it would report "No sanction record has the lowest sanctioned amount" and "the fewest approvals", which is exactly what the cleaning is meant to prevent.</div>
+<p class="small">Also seen in Odisha: codes read in as decimals ("Code 1769.0"); one theme name ending in a space (nothing trims non-place names yet); codes with no label in the source. Labels should come from the source's lookup tables, never be invented.</p>
+
+<h2 id="p2">Part 2. Mining fixes and the re-mine</h2>
+<p><span class="tag t-spec">Spec only</span> Function names are from Odisha's copy (<code>Insights/src/phase2_engine.py</code>, <code>phase4a_engine.py</code>). The same functions exist in every copy; Appendix C lists where.</p>
+
+<h3>2.0 How to prove each change</h3>
+<ol>
+  <li>Before any change, mine the small views and a subset of the large one with the unchanged code. Keep the outputs.</li>
+  <li>Make one change. Re-mine the same inputs with a new suffix.</li>
+  <li>Compare with the run before as sets. Put every difference in one of the kinds named under that change.</li>
+  <li>A difference of any other kind is a stop.</li>
+</ol>
+
+<h3>2.1 Keep every finding</h3>
+<ul>
+  <li>Run the miner with <code>--top-k</code> set far above any possible count. Leave the constant <code>RANKING_PREFILTER_CAP</code> alone; it still bounds the ranking for the Discover page.</li>
+  <li>Newer layout: the cut is inside the miner (<code>TopKStore</code>). Older layout: it is at ranking (<code>prefilter_candidates</code> in <code>phase5_ranking.py</code>).</li>
+  <li>The run log's "dropped" count adds up each worker's drops, so it counts some findings more than once.</li>
+</ul>
+
+<h3>2.2 Negative numbers: six tests</h3>
+<p>Each of these tests has a check that divides one value by another and is skipped, or passes, when values are zero or below. Decide by the numbers in the split, not by a list of measures.</p>
+<table>
+<tr><th style="width:17%">Test</th><th>Today</th><th>Replace with</th></tr>
+<tr><td><code>EVENNESS</code></td><td><code>dist.std() / mean &gt;= 0.15</code> fails the test. A negative mean always passes.</td><td>Any mix of positive and negative values: not even. Otherwise run both checks on <code>dist.abs()</code>.</td></tr>
+<tr><td><code>ATTRIBUTION</code></td><td>Fires on mixed signs, with shares over 100%.</td><td>Not tested when any value is negative.</td></tr>
+<tr><td><code>OUTSTANDING_1</code></td><td><code>second_max &gt; 0 and max_val / second_max &lt; 1/ratio</code></td><td><code>max_val - second_max &lt; (1/ratio - 1) * abs(second_max)</code></td></tr>
+<tr><td><code>OUTSTANDING_LAST</code></td><td><code>second_min &gt; 0 and min_val / second_min &gt; ratio</code></td><td><code>second_min - min_val &lt; (1 - ratio) * abs(second_min)</code></td></tr>
+<tr><td><code>TOP_TWO</code></td><td><code>third_val &gt; 0 and top2_val / third_val &lt; 1.3</code></td><td><code>top2_val - third_val &lt; 0.3 * abs(third_val)</code></td></tr>
+<tr><td><code>LAST_TWO</code></td><td><code>third_val &gt; 0 and bot2_val / third_val &gt; 0.77</code></td><td><code>third_val - bot2_val &lt; 0.23 * abs(third_val)</code></td></tr>
+</table>
+<p>In each row the condition shown is the one that makes the test return no pattern. <code>ratio</code> is the view's <code>extremum_ratio</code> (0.67 by default). The z-score checks in these tests are already sign-safe and stay as they are.</p>
+<ul>
+  <li><strong>The guards <code>dist.sum() == 0</code></strong> mean "nothing recorded". With mixed signs a sum can cancel to zero, so test <code>(dist == 0).all()</code>.</li>
+  <li><strong>No change where nothing is negative.</strong> Each rewrite is the same inequality rearranged. Prove it: keep the six old functions as reference copies in the test file and, on at least 10,000 random splits with no negative value (2 to 40 groups, with zeros and ties), assert old and new agree exactly.</li>
+  <li><strong>Made-up cases to test:</strong> (-99, -100, -100, -100, -100) has no "top one"; (-500, -3, -40) is not even; (-100, -101, -99) is even; (60, -10, 5) has no attribution.</li>
+  <li><strong>At load, print the name of every measure that has negative values.</strong></li>
+  <li><strong>Differences to expect:</strong> only findings on a measure that has negative values, and findings that compare across measures. A view with no negative value must come out identical.</li>
+</ul>
+<p><span class="tag t-def">Default</span> ATTRIBUTION is skipped when any value is negative, and EVENNESS on all-negative values is judged on sizes. The shared engine's per-pack list of signed measures only re-words the sentence today; it does not fix the test.</p>
+
+<h3>2.3 Compare only what is in the slice</h3>
+<p><code>extend_subspace</code> lists the members of a compared group from the whole table. A member with no rows in the slice comes back as <code>NO_PATTERN</code>, is listed as an exception, and still counts in the group size.</p>
+<pre><code># today, in both strategies
+for val in df[filter_dim].dropna().unique()
+
+# change: take members from the rows that match the scope's other filters
+rows = apply_subspace(df, Subspace(base_filters))       # strategy 1: vary an existing filter
+for val in rows[filter_dim].dropna().unique()
+
+rows = apply_subspace(df, data_scope.subspace)          # strategy 2: add a filter
+for val in rows[extend_dim].dropna().unique()</code></pre>
+<ul>
+  <li>Cache the member list per (slice, column). Report the change in scopes per second.</li>
+  <li><strong>Odisha example:</strong> tied grants, top two sectors, across GPs, inside "Near GPs". The finding says 14 of 20 with 6 exceptions. Only 14 GPs are Near. After the change: 14 of 14. Inside "Far GPs" there is no finding today (6 of 20 is under half); after the change, 6 of 6.</li>
+  <li><strong>Differences to expect:</strong> only findings where a compared member had no rows in the slice. Scores of those findings move, because conciseness depends on the exceptions.</li>
+</ul>
+
+<h3>2.4 Blank cells stay blank; a member with nothing recorded is set aside</h3>
+<ol>
+  <li><strong>Sums.</strong> <code>query_data_scope</code> and <code>QueryCache.prefetch_subspace_hdp</code> sum with pandas defaults, so a group whose cells are all blank becomes 0. Use <code>.sum(min_count=1)</code> so it stays blank. The tests already drop blank groups. Change both places together.</li>
+  <li><strong>A member with nothing recorded.</strong> A member of a compared group is one slice or one measure. If its split, after blank groups are dropped, is empty or all zero, it has nothing recorded. Such a member:
+    <ul>
+      <li>is not counted in the group size, the "more than half" rule (<code>tau</code>) or <code>min_hdp_size</code>;</li>
+      <li>is not an exception;</li>
+      <li>is listed on the finding in a new field, <code>no_data_members</code>.</li>
+    </ul></li>
+  <li><strong>The early exit in <code>evaluate_hdp</code></strong> divides by the full group size <code>n</code>. It must use the count of members with data, or it will throw away groups that pass under the new counting. Add a test for a group that passes only once such members are set aside.</li>
+  <li><strong>Carry the new field</strong> through <code>to_dict</code>, <code>load_candidates</code> and <code>canonical_key</code>. A file without the field must still load.</li>
+</ol>
+<p><strong>Odisha examples:</strong> one GP has 640 activities and no sanction record, and appeared as "the exception" on sanction measures in finding after finding. Measures that are rarely filled in (trainees, expected beneficiaries) appeared as exceptions about 105,000 times, on 95% of the findings that compare across measures.</p>
+<p><span class="tag t-def">Default</span> Set aside and listed. The alternative is to keep the member in the comparison, labelled "has none recorded".</p>
+
+<h3>2.5 Size floor by count, for single slices of chosen kinds</h3>
+<ul>
+  <li>Today <code>build_priority_queue</code> keeps a slice only when its impact is at least <code>min_impact</code> (1%). A share does not grow with more data: at state scale every single place would be cut.</li>
+  <li>New optional view setting: for single-filter slices of listed columns, keep the slice when it has at least N rows, whatever its share. Two-filter slices keep the 1% rule. A view without the setting behaves as today.</li>
+  <li><span class="tag t-def">Default</span> for Odisha: GP, block, scheme, sector, fund component; N = 30.</li>
+</ul>
+
+<h3>2.6 ATTRIBUTION on a split into two groups</h3>
+<ul>
+  <li>New optional view setting for the minimum number of groups in <code>evaluate_attribution</code>. Default 3 (today's behaviour); a deployment may set 2.</li>
+  <li>The two thresholds stay: more than half the total, and at least twice the next group. With two groups that means two-thirds or more.</li>
+  <li>No other test changes its minimum. "Top one", "top two" and "spread evenly" mean nothing with two groups.</li>
+  <li>Check <code>excluded_pairs</code> first. A split that is true by construction (in Odisha, Costed against Costless on money) must stay switched off, or it will dominate.</li>
+</ul>
+
+<h3>2.7 The re-mine</h3>
+<ul>
+  <li>Mine every view from the cleaned copies, with no cut. Keep the depth, the list of columns and the 1% floor for two-filter slices as they are.</li>
+  <li>Before the run, repeat the audit for measure-and-split pairs that are true by construction. The new "not recorded" groups can create new ones.</li>
+  <li>Stop and report, changing nothing, if memory runs out or the run hits its time budget. Do not lower the depth, drop a column or put a cut back to make it fit.</li>
+  <li>Expected, and not a fault: a kind-3 group such as "No sanction record" is the largest group by count in almost every slice.</li>
+</ul>
+
+<h3>2.8 Tidy the list (a new step after the mine, code only)</h3>
+<ol>
+  <li><strong>Disguised repeats.</strong> Build an "implies" table once: for each pair of columns, for each name of the first, do all its rows carry one value of the second? A two-filter finding where one filter implies the other is the one-filter finding again. Drop the copy if the one-filter finding exists; otherwise keep it rewritten with one filter.</li>
+  <li><strong>Twins.</strong> Findings that are the same in pattern, split, measure, compared group, rule, followers and exceptions, and whose slices hold exactly the same rows, become one. Compare row sets on every refresh; do not keep a fixed list. The lead name has the fewest filters, and is a plain word in preference to a code or a "not recorded" label. Every other name goes into a new <code>aliases</code> field.</li>
+  <li><strong>Same rows but a different result:</strong> keep both and count them.</li>
+</ol>
+<p><strong>Do not stop the miner from visiting these slices.</strong> A two-filter slice is also a member of compared groups, and skipping it can lose findings.</p>
+
+<h3>2.9 A check after every mining run that fails the run</h3>
+<p>A separate script that recomputes from the view and does not call the engine's own tests. It fails when any finding has:</p>
+<ol>
+  <li>a follower or an exception with no rows in the finding's slice;</li>
+  <li>an exception with nothing recorded for the finding's measure, or, across measures, a measure with nothing recorded in the slice;</li>
+  <li>EVENNESS on a split with mixed signs, or one that fails on sizes;</li>
+  <li>ATTRIBUTION on a split with a negative value;</li>
+  <li>counts that do not add up: followers plus exceptions is not the group size, or the rule holds for half or fewer.</li>
+</ol>
+<p>Run it twice: on the new list, where every line must be zero, and on an old list as a control, where it must find the faults.</p>
+
+<h3>2.10 Not designed yet: state scale</h3>
+<div class="warn">Do not extend cross-place comparison to a full state without a decision. Today every slice is compared across every place. With thousands of places, "holds in 7,412 of 8,000, except these 588" is useless and very costly to mine. The proposal on the table, not decided, is to compare a place with the others under the same parent, and to mine each place's rows on their own.</div>
+
+<h2 id="p3">Part 3. Plain facts</h2>
+<p><span class="tag t-ok">Working code</span> Reuse <code>describe_view.py</code>. A new deployment writes one settings block per view.</p>
+
+<h3>3.1 What it is</h3>
+<p>A "describe" step that works out a fixed set of descriptive facts for every name of every grouping column, plus the whole table. It is description, not mining: no "stands out" test decides whether a fact exists, and a split into two groups is fine. It reads the cleaned view.</p>
+<pre><code>python Insights/src/describe_view.py --view view1 \
+    --views-dir local_only/views_clean --out local_only/view1_plain_facts.json</code></pre>
+
+<h3>3.2 Column roles (the settings a deployment writes)</h3>
+<pre><code>views:
+  view1:
+    file: view1_activity_lifecycle.parquet
+    count_measure: n_activities          # what one row is
+    row_noun: activities
+    main_measures: [n_activities, total_cost, total_expenditure]
+    ladders:                             # parent -&gt; child
+      - [district_name, block_name, gp_name]
+      - [theme, focus_area_name]
+    time: fiscal_year
+    stages:                              # in order; a person must set the order
+      status_label: [UNDER APPROVAL, Activity Approved, WORK ONGOING, WORK COMPLETED, WORK ABANDONED]
+    money_chain: [total_cost, fund_sanctioned_total, total_expenditure]   # earliest link first
+    stored_gaps:                         # optional; only read to check against the chain
+      total_cost: overspend_vs_plan
+    groupings_from_engine: VIEW1_CONFIG  # the columns make-up splits by
+    kinds:                               # count, money, people, gap, yes_no, average
+      n_activities: count
+      total_cost: money
+      overspend_vs_plan: gap
+      is_completed: yes_no
+    min_rows: 30</code></pre>
+<ul>
+  <li><strong>Ladders give every name a parent and siblings.</strong> A name on no ladder has the whole table as its parent and the other values of its column as siblings.</li>
+  <li><strong>Code can suggest</strong> the measure kinds (a 0/1 column is yes/no; a column with negatives is a gap) and the ladders (each child under exactly one parent).</li>
+  <li><strong>A person must set</strong> the stage order, the order of the money chain, and the count measure. In a monthly table a row is a place-month, so "count" is months, not works.</li>
+</ul>
+
+<h3>3.3 The nine kinds of fact</h3>
+<table>
+<tr><th style="width:3%">#</th><th style="width:19%">Kind (stored <code>type</code>)</th><th>What it works out</th><th style="width:15%">Needs</th></tr>
+<tr><td>1</td><td>Size (<code>size</code>)</td><td>rows; the totals of the main measures and the money chain; how many members of each ladder level are present</td><td>&ndash;</td></tr>
+<tr><td>2</td><td>Share and standing (<code>share</code>)</td><td>share of the parent on every measure that adds up; rank among siblings</td><td>a parent</td></tr>
+<tr><td>3</td><td>Make-up (<code>make_up</code>)</td><td>for each other grouping, on each main measure: the top 3 groups, the smallest, the "not recorded" groups, the rest</td><td><code>min_rows</code></td></tr>
+<tr><td>4</td><td>Members (<code>members</code>)</td><td>one level down the name's own ladder: top and bottom on each main measure</td><td>a ladder below; <code>min_rows</code></td></tr>
+<tr><td>5</td><td>Over time (<code>over_time</code>)</td><td>each period's value, the largest, first against last</td><td>a time column</td></tr>
+<tr><td>6</td><td>Stages (<code>stages</code>)</td><td>counts and main totals by stage, in the declared order; a "not recorded" stage last</td><td>a stage column</td></tr>
+<tr><td>7</td><td>Gaps (<code>gap</code>, <code>gap_members</code>)</td><td>last link of the money chain minus each earlier link, on rows where the earlier link is recorded: the total by sign; and, for every grouping, the members that add most below and above</td><td>a money chain</td></tr>
+<tr><td>8</td><td>Blanks (<code>blanks</code>)</td><td>for each "not recorded" group: rows, share of the name, and its share of each main measure and each gap</td><td>kind-3 groups</td></tr>
+<tr><td>9</td><td>Mismatch (<code>mismatch</code>)</td><td>the measures where the name's share of the parent is furthest from its share of the count</td><td>a parent; <code>min_rows</code></td></tr>
+</table>
+
+<h3>3.4 Rules</h3>
+<ul>
+  <li><strong>Every share says what it is out of.</strong> Each fact carries a <code>base</code>: rows used, rows with a figure, and the parent's rows with a figure. In Odisha one sector has 69.5% of a theme's expected beneficiaries, and only 36 of the theme's 1,575 activities have that figure.</li>
+  <li><strong>Gaps carry their direction as a field</strong> (<code>below</code>, <code>above</code>) with the size as a positive number.</li>
+  <li><strong>Gaps are worked out from the money chain,</strong> not read from a stored column. A deployment with no gap column still gets them. Where a stored column exists, check the two agree.</li>
+  <li><strong>Nothing recorded is "no figure", never zero.</strong> Real zeros are stated.</li>
+  <li><strong>A measure marked <code>average</code> never gets a share.</strong> Gaps do not either.</li>
+  <li><strong>A kind with no matching role is skipped.</strong></li>
+  <li><strong>Make-up skips the name's own parents</strong> (a sector split by its theme is one group).</li>
+  <li><strong>Two builds on the same input give the same bytes.</strong> Fact ids are stable hashes.</li>
+</ul>
+
+<h3>3.5 Stored shape</h3>
+<pre><code>{"id": "9ff887e00d49e7ff", "name": "Drinking water", "slice": {"focus_area_name": "Drinking water"},
+ "type": "share", "split": null, "measure": "n_activities",
+ "figures": {"value": 1381, "parent_value": 1575, "share": 0.876825,
+             "parent": "theme = Theme 4 - Water Sufficient Village",
+             "rank_high": 1, "rank_low": 2, "siblings": 2, "tied_with": 0},
+ "base": {"rows": 1381, "rows_with_figure": 1381, "parent_rows": 1575, "parent_rows_with_figure": 1575}}</code></pre>
+<ul>
+  <li>The file holds one sheet per name: <code>{name, parent, rows, facts[]}</code>. Odisha: 183 sheets, about 137 facts each, 12.6 MB, built in under a minute.</li>
+  <li><strong>Tags.</strong> A fact whose split also passes one of the engine's existing tests carries a <code>tags</code> list: that test's name and the values it names. No new test is written. Until change 2.2 is in the engine, tags on gaps are wrong and must not be used.</li>
+  <li><strong>Facts are figures, not sentences.</strong> Whatever turns them into sentences must keep what each number is out of. A test renderer wrote "It covers 2 of 4 GPs" and dropped the <code>of_where</code> field (the 4 were the district's sampled GPs). Two reports then said something false, and the number check could not see it, because the figures were in the cited line.</li>
+</ul>
+
+<h3>3.6 Done when</h3>
+<ul>
+  <li>A handful of figures checked by hand against the table come out right.</li>
+  <li>Every make-up fact adds up to its name's total (top 3 + smallest + "not recorded" + the rest).</li>
+  <li>Where the deployment has an older overview sheet, the figures both hold are equal; every mismatch is explained, not adjusted.</li>
+  <li>The step runs on a made-up table with two stage columns, an average measure, no stored gap and a two-level ladder, with no code edit.</li>
+</ul>
+
+<h3>3.7 Known limits, likely to change</h3>
+<ul>
+  <li><strong>Make-up splits only the main measures.</strong> A point such as "this block holds 94% of the theme's expected beneficiaries with 7% of its activities" needs make-up on more measures.</li>
+  <li><strong>A name's sheet holds only its own facts,</strong> not what other names' sheets say about it.</li>
+  <li><strong>One view so far.</strong> Single names only; no facts for pairs of names.</li>
+  <li><span class="tag t-def">Default</span> Fact 9 is built; the operator has not confirmed it.</li>
+</ul>
+
+<h2 id="p4">Part 4. Fact lines and the name index</h2>
+<p><span class="tag t-test">Test scripts</span> Built once per refresh, after the tidy. Reference: <code>t3b_facts.py</code>, <code>t3_index.py</code>.</p>
+
+<h3>4.1 Fact lines</h3>
+<p>For every name (every value of every grouping column, every measure, and the whole table), group its findings by what they say about that name. A name plays one of three roles in a finding:</p>
+<table>
+<tr><th style="width:13%">Kind</th><th style="width:34%">The name is</th><th>Findings join one line when they share</th></tr>
+<tr><td><code>inside</code></td><td>in the slice (its own name, or an alias)</td><td>split, compared group, direction, the rule's leader(s)</td></tr>
+<tr><td><code>leads</code></td><td>a leader of the rule, or what another member does instead</td><td>split, compared group, direction</td></tr>
+<tr><td><code>differs</code></td><td>a real exception</td><td>split, compared group, direction, the rule's leader(s), and what the name does instead (or its exception category)</td></tr>
+</table>
+<ul>
+  <li><strong>Direction</strong> is top (<code>OUTSTANDING_1</code>, <code>ATTRIBUTION</code>, <code>TOP_TWO</code>), bottom (<code>OUTSTANDING_LAST</code>, <code>LAST_TWO</code>) or even.</li>
+  <li><strong>Ignored in the key, kept on the line:</strong> which measure, which slice, which pattern type.</li>
+  <li><strong>Each line keeps:</strong> the ids of its findings; its measures and their families; every slice it was found in, with that slice's rows and its "n of m"; its broadest slice; and one plain sentence.</li>
+  <li><strong>Do not miss the second case of <code>leads</code>:</strong> "in most blocks GP X has the most; in this block, Kalimela instead" is a fact about Kalimela. In Odisha 208 of one place's findings mention it only this way.</li>
+  <li><strong>Never filed:</strong> "one of the many that follow the rule". For one Odisha place that is 7,183 findings that say nothing about it.</li>
+  <li><strong>A fact about two names sits in both lists,</strong> worded from each side.</li>
+  <li><strong>Order within a name:</strong> <code>differs</code> lines that say what the name does instead; other <code>differs</code>; <code>leads</code>; <code>inside</code>. Within each, broadest first.</li>
+</ul>
+<p>Example line:</p>
+<pre><code>Output type: in most places the top two are Code 101 and Code 105; in Kalimela, Code 101 and Code 104.
+Holds on 14 measures, in 22 slices, including all work.</code></pre>
+<p><strong>Check, by code:</strong> every finding in which a name is the slice, a leader, an exception, or what another member does instead, sits in exactly one of that name's lines for that role. Odisha: 392,066 cases, 0 failures.</p>
+<p><strong>Sizes (Odisha, 20 GPs):</strong> 210 names, 24,473 lines, built in 3 seconds. One place's 2,579 findings become 249 lines: about 10,000 tokens, against about 511,000 as stored records.</p>
+<div class="note"><strong>Why not one group per story across all places?</strong> That was tried ("cards"). A place then has to be dug out of hundreds of cards, one card can run to thousands of lines, and sending whole cards for 24 questions came to 32.6 million tokens. Group around the name.</div>
+
+<h3>4.2 The name index</h3>
+<p>Four tables in DuckDB:</p>
+<table>
+<tr><th style="width:14%">Table</th><th style="width:22%">One row per</th><th>Columns</th></tr>
+<tr><td><code>names</code></td><td>name</td><td><code>name_id</code>, column, value, plain label, parent ids, rows, twin group, official code, flags</td></tr>
+<tr><td><code>aliases</code></td><td>word a person might type</td><td><code>alias</code> (lower case), <code>name_id</code>: the value itself, plain words, codes, validated typos, phrases, merged twins</td></tr>
+<tr><td><code>lines</code></td><td>fact line</td><td><code>line_id</code>, <code>name_id</code>, kind, split, compared group, direction, leaders, instead, score, broadest slice rows, sentence, finding ids</td></tr>
+<tr><td><code>mentions</code></td><td>name in a line</td><td><code>name_id</code>, <code>line_id</code>, role (slice, leader, odd one out, measure), detail, slice rows</td></tr>
+</table>
+<ul>
+  <li><strong>A name's kind is the column it comes from.</strong> A value in two columns is two names. Nobody decides it; it follows the data.</li>
+  <li><strong>Store <code>mentions</code> sorted by <code>name_id</code>,</strong> so a question reads only the rows of the names it asks about.</li>
+  <li><strong>Per deployment, a short setup file</strong> for the aliases: which columns are names, and the plain word for each kind; words for kinds ("panchayat" means GP); phrases for values nobody types ("GPs with a CSC" for has-a-CSC = Yes). Not written yet for any deployment.</li>
+  <li><strong>Sizes:</strong> on Odisha's full list the index built in under 10 seconds, 20 to 46 MB, and one two-name look-up took 16 ms. At 8,000 places (an estimate): about 20 million mentions, 1 to 2 GB. No search engine or vector store is needed.</li>
+</ul>
+
+<h3>4.3 If the deployment has a breakdown store</h3>
+<p>Odisha has a store of code-computed splits of every total (<code>phase5f_decompose.py</code>). It overlaps with plain facts: the gap facts cover its gap splits, while it splits more measures and lists every member. Leave it as it is. Whether plain facts are widened to replace it, or it is fetched by name beside them, is not decided.</p>
+
+<h2 id="p5">Part 5. Question time</h2>
+<p><span class="tag t-test">Test scripts</span> For deployments with a chat service. Reference: <code>r4_select.py</code>, <code>arm_b_r4.py</code>, <code>plainfacts.py</code>, <code>calc.py</code>.</p>
+
+<h3>5.1 The flow</h3>
+<table>
+<tr><th style="width:4%">#</th><th style="width:30%">Step</th><th style="width:10%">Who</th><th>Notes</th></tr>
+<tr><td>1</td><td>Pull the words out of the question</td><td>model</td><td>Words only. The model never returns a name.</td></tr>
+<tr><td>2</td><td>Match the words to names through <code>aliases</code></td><td>code</td><td>An exact match wins. A real clash becomes a follow-up question to the user.</td></tr>
+<tr><td>3</td><td>Fetch every line of each named name, with its twins</td><td>code</td><td>One look-up.</td></tr>
+<tr><td>4</td><td>Clean the lines</td><td>code</td><td>Merge copies; drop weak lines (5.3).</td></tr>
+<tr><td>5</td><td>Score each line</td><td>code</td><td>The engine's own score (5.4).</td></tr>
+<tr><td>6</td><td>Choose 60</td><td>code</td><td>5.5.</td></tr>
+<tr><td>7</td><td>Add each named name's plain facts</td><td>code</td><td>The whole sheet, as sentences (5.6).</td></tr>
+<tr><td>8</td><td>Pick 25 lines</td><td>model</td><td>Returns line ids only (5.7).</td></tr>
+<tr><td>9</td><td>Add each picked line's findings and figures</td><td>code</td><td>5.8.</td></tr>
+<tr><td>10</td><td>Write the report</td><td>model</td><td>With a calculator tool for comparisons (5.9).</td></tr>
+<tr><td>11</td><td>Check every number</td><td>code</td><td>5.10.</td></tr>
+</table>
+<p>What goes away: the embedding search over findings, the shared candidate pool, the score thresholds and boosts, and the judge call (the picker replaces it).</p>
+
+<h3>5.2 Reading the names</h3>
+<ul>
+  <li><strong>An exact match wins.</strong> "Drinking water" is exactly a sector, so asset types that contain the words are not offered. Only when nothing matches exactly do partial matches become choices.</li>
+  <li><strong>A clash is real only when the two names cover different rows.</strong> Twins are already merged and wrong-column values already cleaned. For a real clash, ask the user ("the GP or the block?"). When two places of one kind share a name, offer their parents.</li>
+  <li><strong>A measure or a kind is a name too.</strong> "Where is spending lowest?" is looked up like any other.</li>
+  <li><strong>Nothing named at all:</strong> answer with the Discover page's top findings, rebuilt from cleaned findings.</li>
+  <li><strong>Too little found:</strong> widen in steps (the place with any sector; the sector in the place's parent; the sector overall). Use the wider findings without a "nothing was found" line, but every sentence must still name the slice it is about.</li>
+</ul>
+<p class="small">Not tested yet: the test used a fixed table of names for its questions. The model step, the widening and the nothing-named case are designed only.</p>
+
+<h3>5.3 Clean the question's lines</h3>
+<ul>
+  <li><strong>Merge copies.</strong> The same fact arriving from twins, or from different compared groups, becomes one line. Same fact means the same kind, split, direction, leaders, and what the name does instead. Keep every source line id.</li>
+  <li><strong>Drop</strong> <code>differs</code> lines whose only content is "no clear leader".</li>
+  <li><strong>Drop</strong> lines where the named name has fewer than 30 rows in the line's broadest slice. <span class="tag t-def">Default</span></li>
+</ul>
+<p>On 24 Odisha test questions this took 4,363 lines to 2,204.</p>
+
+<h3>5.4 Score each line with the engine's own score</h3>
+<ul>
+  <li>For each of the line's findings: <code>conciseness &times; impact</code>, as <code>score_candidate</code> computes it. The line's score is the highest of its findings'.</li>
+  <li><strong>Recompute conciseness on the tidied finding</strong> (<code>compute_conciseness</code>, with the "n of m" and the exceptions that are left). Stored values still count the fake exceptions.</li>
+  <li><strong>Do not invent a score.</strong> A home-made "how unusual" score agreed with the engine's on the top lines and added nothing.</li>
+</ul>
+
+<h3>5.5 Choose 60</h3>
+<ol>
+  <li><strong>Two names in the question:</strong> first the lines that rest on a finding mentioning both names, in score order. When a line of each name rests on the same findings, keep the side where the name differs or leads.</li>
+  <li><strong>A measure named:</strong> lines in that measure's family first.</li>
+  <li><strong>Then the rest, greedily,</strong> as <code>rank_metainsights</code> does: at each step take the line with the highest score minus its overlap with the lines already taken (<code>compute_pairwise_overlap</code> on each line's best finding).</li>
+  <li>Stop at 60, or when the lines run out.</li>
+</ol>
+<div class="warn"><strong>The overlap step is not settled.</strong> By score alone, 201 of the 210 broadest "does X instead" lines made the 60. With the overlap step, 161 did, and one place's second headline was cut because it overlaps its first. Build step 3 with a switch for "score alone".</div>
+<p><strong>No embedding step.</strong> It was tested: embedding relevance followed theme wording whatever the question asked, and put one place's top line 95th of 118.</p>
+
+<h3>5.6 Add the plain facts</h3>
+<ul>
+  <li>The whole sheet of each named name, turned into sentences by code. For a place with twins, use the sheet of its highest twin, so shares and ranks compare it with something.</li>
+  <li>They carry the overview, the make-up and the gap splits. Names that have no other sheet (a scheme, a sector) have nothing else to open on.</li>
+  <li>Give them ids the number check can bind to, in a different form from line ids.</li>
+  <li><strong>Size:</strong> 120 to 140 facts a name, about 9,000 to 12,000 tokens. Sent to both the picker and the writer, this roughly doubles the cost per answer. Whether to send them to the writer only, or only some kinds, is not decided; build it so either is a setting.</li>
+</ul>
+
+<h3>5.7 The model picks 25</h3>
+<ul>
+  <li><strong>Input:</strong> the question, the 60 lines with their ids, and the plain facts as background.</li>
+  <li><strong>Ask:</strong> the 25 lines most worth reporting for this question, most important first; ids only. No ranking rules in the prompt for now.</li>
+  <li><strong>Code checks every id</strong> is one of this question's lines. Drop any that is not, count it, and do not top up.</li>
+  <li><strong>Say in the prompt which ids to return.</strong> One smaller model dropped the id prefix on every pick, and on two questions returned background ids.</li>
+  <li>A question with 25 lines or fewer skips the call.</li>
+</ul>
+
+<h3>5.8 Code adds detail and figures to the picked lines</h3>
+<ul>
+  <li><strong>Its findings:</strong> the 5 broadest, as plain sentences (slice, measure, rule, "n of m", the exceptions that matter to the named name).</li>
+  <li><strong>Its figures,</strong> worked out by code from the table for the line's broadest slice and its lead measure. The lead measure is the first the line holds on, in an order the deployment sets (Odisha: planned, spent, sanctioned, other money, then the count).
+    <ul>
+      <li><code>differs</code> and <code>inside</code> lines: the named name's split on that measure (top 3, each with value and share), beside the same split for the whole compared group.</li>
+      <li><code>leads</code> lines: the name's value and share among its compared group, and the next-largest member's.</li>
+    </ul></li>
+  <li><strong>Every figures block opens with a plain label:</strong> "Planned cost by output type, all work, Kalimela GP". Without it a writer puts a group's total on one place.</li>
+  <li><strong>Negative figures carry their direction in words:</strong> "Rs 10.69 crore below plan", not "Rs -10.69 crore".</li>
+  <li><strong>The picker does not get the detail or the figures.</strong> Only the writer does.</li>
+</ul>
+
+<h3>5.9 The writer and the calculator</h3>
+<ul>
+  <li>The writer gets the 25 lines with their detail and figures, and the plain facts. It opens with an overview of the name, then what stands out.</li>
+  <li><strong>For comparisons the writer has a calculator tool.</strong> The model chooses what to compare; code does the arithmetic.</li>
+</ul>
+<pre><code>calculator(operation, operands)
+  operation   difference | ratio | percentage_of | percentage_change | sum
+  operands    2 to 12 of {record_id, figure}
+              figure is copied exactly as a record writes it ("Rs 7.65 crore", "23.0%", "852")
+              all operands of one call are the same kind: money, counts or percentages
+  code checks the record was handed to the writer on this turn, and the figure is in it;
+              any other number is refused
+  returns     the result, formatted as the service writes money and shares, with a new id (calc-1);
+              the sentence that uses it must cite that id</code></pre>
+<p class="small">One model in the test refuses tools on the chat-completions endpoint while reasoning is on; calculator turns went through the provider's other endpoint. Check this for whichever model the deployment uses.</p>
+
+<h3>5.10 Checks</h3>
+<ul>
+  <li><strong>The number check</strong> passes a figure only if it is in the record cited beside it. It must accept a cited line's findings and figure blocks, the plain facts, and calculator results cited in the same sentence.</li>
+  <li><strong>The writer, the number check and any second-model verifier must see the same figures</strong> with the same labels.</li>
+  <li><strong>What the number check cannot catch:</strong> a figure put on the wrong group; a wrong word ("holds the largest share (25.1%), against &hellip; (71.4%)"); a number that lost what it is out of. Labels and the verifier are the guard.</li>
+  <li><strong>A slice check is needed and not designed.</strong> A report once quoted "18 of 20", which was true only for one narrow slice; across all rows it was 20 of 20. The first version (every sentence must name its line's slice) failed nearly every sentence. Do not ship it as a blocking check.</li>
+</ul>
+
+<h3>5.11 Service limits to revisit</h3>
+<p>In Odisha's service: at most 8 records to the writer when an overview sheet goes along (the new flow hands 25); 16,000 tokens to the model (the new writer prompt can pass that before plain facts are added; the test used 32,000); a writer budget of 9,000 tokens (enough for the live model, too small for one that thinks at length).</p>
+
+<h3>5.12 What the test showed</h3>
+<p>24 held questions, the live model as picker and writer, one run per question, read side by side by one reader. The mining fixes were not built, so the faults were removed from the old list after the fact.</p>
+<table>
+<tr><th>New search against today's</th><th style="width:16%">New better</th><th style="width:16%">Today's better</th><th style="width:16%">About equal</th></tr>
+<tr><td>Lines only, no plain facts</td><td>6</td><td>10</td><td>8</td></tr>
+<tr><td>Lines plus plain facts</td><td>10</td><td>2</td><td>12</td></tr>
+</table>
+<ul>
+  <li><strong>The lines alone are not enough.</strong> They say how a place differs. Questions about spending need where the gap sits, which the plain facts supply. Build Part 3 before judging Part 5.</li>
+  <li><strong>The count of exception points in an answer is not its quality.</strong> The lines-only search carried twice as many and still lost.</li>
+  <li><strong>Both of today's wins in the second row</strong> came from the test renderer's fault described in 3.5.</li>
+  <li><strong>Cost per answer:</strong> about the same as today without plain facts (about USD 0.05), about twice with them sent to both model steps.</li>
+  <li><strong>The writer prompt is tuned to its model.</strong> Two other models, given the live prompt or a quickly tuned one, lost a third to nearly all of their answers on the number check, mostly through figures with no record tag in bullet lists. Changing the model means tuning the prompt on one set of questions and checking it on another.</li>
+</ul>
+
+<h2 id="appa">Appendix A. What each deployment must set</h2>
+<ol>
+  <li><strong>Blank rules</strong> for every used column: kind 1 with its value, kind 2, or kind 3 with its plain label; the column families; the measures that exist only where a family has a record; the "nothing recorded" label patterns (1.2).</li>
+  <li><strong>The name map</strong> (validated entries only) and the suggestion thresholds (1.3).</li>
+  <li><strong>Place codes</strong> and their levels (1.4).</li>
+  <li><strong>Mining settings:</strong> columns and measures; which single-slice kinds get the count floor, and N (2.5); the minimum groups for ATTRIBUTION (2.6); the measure-and-split pairs that are true by construction.</li>
+  <li><strong>Column roles for plain facts:</strong> count measure, main measures, ladders, time, stages in order, money chain, measure kinds, <code>min_rows</code> (3.2).</li>
+  <li><strong>Families of measures</strong> (money; counts and stages; approvals and evidence; people) and the order of lead measures for figures (5.3, 5.8).</li>
+  <li><strong>The alias setup:</strong> which columns are names, the plain word for each kind, words for kinds, phrases for values nobody types (4.2).</li>
+  <li><strong>Units, money basis and the wording of figure labels</strong> (5.8).</li>
+  <li><strong>List sizes and floors:</strong> 60 and 25; the 30-row floor for a line (5.3 to 5.7).</li>
+  <li><strong>The model, and a writer prompt tuned to it</strong> (5.12).</li>
+  <li><strong>The local folder</strong> for outputs that hold data, ignored by git.</li>
+</ol>
+
+<h2 id="appb">Appendix B. Not decided: build these so they can change</h2>
+<table>
+<tr><th style="width:4%">#</th><th>Choice</th><th style="width:38%">Built as, for now</th></tr>
+<tr><td>1</td><td>A member with nothing recorded: set aside, or kept and labelled "has none recorded"</td><td>set aside and listed (2.4)</td></tr>
+<tr><td>2</td><td>The count floor, and which slice kinds get it</td><td>30 rows; set per view (2.5)</td></tr>
+<tr><td>3</td><td>ATTRIBUTION on all-negative values: skipped, or judged on sizes</td><td>skipped (2.2)</td></tr>
+<tr><td>4</td><td>Whether two-group ATTRIBUTION is still needed once plain facts give the shares</td><td>a view setting, off by default (2.6)</td></tr>
+<tr><td>5</td><td>Which engine copies get the fixes, and in what order</td><td>&ndash;</td></tr>
+<tr><td>6</td><td>State scale: what a place is compared with</td><td>not designed (2.10)</td></tr>
+<tr><td>7</td><td>Fact 9 (mismatch): keep or drop</td><td>built (3.3)</td></tr>
+<tr><td>8</td><td>"0" or "no figure" where nothing is recorded, when plain facts replace older overview sheets</td><td>"no figure" (3.4)</td></tr>
+<tr><td>9</td><td>Make-up on more measures; a name's mentions in other names' sheets; facts for pairs of names and for other views</td><td>main measures, single names, one view (3.7)</td></tr>
+<tr><td>10</td><td>The overlap step when choosing the 60</td><td>on, with a switch (5.5)</td></tr>
+<tr><td>11</td><td>Which plain facts go to the model, and to which step</td><td>the whole sheet, to both (5.6)</td></tr>
+<tr><td>12</td><td>How the picker prioritises</td><td>no rules in the prompt (5.7)</td></tr>
+<tr><td>13</td><td>The breakdown store: fold into plain facts, or fetch by name</td><td>left as it is (4.3)</td></tr>
+<tr><td>14</td><td>The slice check</td><td>not built (5.10)</td></tr>
+<tr><td>15</td><td>The calculator: keep or drop</td><td>built, comparisons only (5.9)</td></tr>
+</table>
+
+<h2 id="appc">Appendix C. Where the engine lives</h2>
+<table>
+<tr><th style="width:30%">Folder</th><th style="width:26%">Engine path</th><th>Notes</th></tr>
+<tr><td><code>Odisha_PRDW</code></td><td><code>Insights/src</code></td><td>Live. The only data with negative totals today. Has the chat service (<code>DiscoverChat</code>).</td></tr>
+<tr><td><code>Decision_Aid_Master</code></td><td><code>Engine/discover/src</code></td><td>The shared engine, with one pack per deployment under <code>Packs/</code> and a template pack.</td></tr>
+<tr><td><code>AB_UP_insights</code>, <code>Decision_Aids_Template</code>, <code>MoRD_Decision_Aids</code></td><td><code>Metainsights_anomalies/src</code></td><td>Older standalone copies.</td></tr>
+<tr><td><code>Hypothsaes/AP_RTGS_Agri</code></td><td><code>Metainsights_anomalies/src</code></td><td>Older standalone copy.</td></tr>
+</table>
+<p>All carry the same tests and the same faults. Whether each deployment's data triggers them is what Step 0 finds out. Lines as checked on 9 December 2026; they will drift:</p>
+<table>
+<tr><th style="width:30%">Folder</th><th>The cut at 5,000</th><th><code>evaluate_evenness</code></th><th>3-group minimum in <code>evaluate_attribution</code></th></tr>
+<tr><td><code>Odisha_PRDW</code></td><td><code>phase2_engine.py:1769</code>, in the miner</td><td><code>phase4a_engine.py:410</code></td><td><code>phase4a_engine.py:453</code></td></tr>
+<tr><td><code>Decision_Aid_Master</code></td><td><code>phase2_engine.py:1494</code>, in the miner</td><td><code>phase4a_engine.py:223</code></td><td><code>phase4a_engine.py:266</code></td></tr>
+<tr><td>the three older copies</td><td><code>phase5_ranking.py:145</code>, at ranking</td><td><code>phase4a_engine.py:310</code></td><td><code>phase4a_engine.py:353</code></td></tr>
+<tr><td><code>Hypothsaes/AP_RTGS_Agri</code></td><td><code>phase5_ranking.py:202</code>, at ranking</td><td><code>phase4a_engine.py:539</code></td><td><code>phase4a_engine.py:582</code></td></tr>
+</table>
+<p>Other functions named in Part 2, in Odisha's <code>phase2_engine.py</code>: <code>build_priority_queue</code>, <code>query_data_scope</code>, <code>QueryCache.prefetch_subspace_hdp</code>, <code>evaluate_outstanding_1</code>, <code>extend_subspace</code>, <code>evaluate_hdp</code>, <code>compute_conciseness</code>, <code>compute_impact</code>, <code>score_candidate</code>. In <code>phase4a_engine.py</code>: the other five tests. In <code>phase5_ranking.py</code>: <code>compute_pairwise_overlap</code>, <code>rank_metainsights</code>.</p>
+
+<h2 id="appd">Appendix D. Reference files (Odisha)</h2>
+<table>
+<tr><th style="width:42%">File</th><th>What it is</th></tr>
+<tr><td><code>Insights/src/clean_view.py</code>, <code>describe_view.py</code>; <code>Insights/domain_pack_prdw/cleaning.yaml</code>, <code>name_map.yaml</code>, <code>describe.yaml</code>; <code>Insights/tests/</code></td><td>The cleaning and plain-facts steps, their settings and tests. In the Odisha working copy, not yet merged.</td></tr>
+<tr><td><code>handoffs/WPD21_clean_mine_describe.md</code></td><td>The build brief for Parts 1 to 3 on Odisha, with Odisha's expected results line by line.</td></tr>
+<tr><td><code>handoffs/WPD21_REPORT.md</code>, <code>handoffs/WPD21_clean_mine_describe/</code></td><td>What the cleaning and plain-facts build found; the names list and suggestion list.</td></tr>
+<tr><td><code>handoffs/WPD20_new_search_test/scripts/</code></td><td>Test scripts for Parts 4 and 5: <code>t1_clean.py</code> (clean-up after the fact), <code>t3b_facts.py</code> (fact lines), <code>t3_index.py</code> (index), <code>r4_select.py</code> (clean, score, choose 60), <code>arm_b_r4.py</code> (picker and detail), <code>plainfacts.py</code> (facts to sentences), <code>calc.py</code> (calculator).</td></tr>
+<tr><td><code>handoffs/WPD20_REPORT.md</code></td><td>The search test's results in full.</td></tr>
+<tr><td><code>handoffs/DISCOVER_CHANGES_FOR_ALL_DEPLOYMENTS.md</code></td><td>The design document this guide is drawn from, with the reasons and the Odisha evidence.</td></tr>
+<tr><td><code>handoffs/InsightPilot.pdf</code>, <code>handoffs/MetaInsight.pdf</code></td><td>The two papers the engine and the ranking follow.</td></tr>
+</table>
+
+</main>
+</body>
+</html>
