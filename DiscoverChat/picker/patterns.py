@@ -285,7 +285,8 @@ class Patterns:
                                      + ", ".join(f"{self.st.say(f['b'], v)} {facts.fmt(f['m'], a)} "
                                                  f"({w.pct(a / tot)})"
                                                  for v, a in sp[:self.c["list_parts"]]) + ".",
-                                shows=[]))
+                                shows=[], split=dict(measure=f["m"], by=f["b"], where=[
+                                    list(z) for z in ([nm] if nm else []) + base])))
         return out
 
     def lines(self, stages: list, topic_measures: set, topic_columns: set, all_on: bool,
@@ -305,14 +306,39 @@ class Patterns:
                     if text in said:
                         continue
                     said.add(text)
+                    same = self._repeats(x, fact_lines)
+                    if same:                  # one line for one piece of news
+                        same.details.append(dict(text=text, shows=self._shows(x)))
+                        continue
                     out.append(self._line(x, text, g.label, facts))
         return out
+
+    def _repeats(self, x, fact_lines):
+        """The fact line that says the same already, or None: about the same
+        names and no fewer rows, the same measure and split, and the one leading
+        group is the part the fact line names (its first, where it names more)."""
+        f = self.f[x["fid"]]
+        leader = x["instead"] if x["kind"].startswith("differs") else f["lead"]
+        if x["dir"] != "top" or len(leader) != 1:
+            return None
+        about = {tuple(s) for s in f["s"]} - {tuple(n) for n in x["names"]}
+        if x["asked"][0] in self.t.codes:
+            about.add(tuple(x["asked"]))
+        for ln in fact_lines:
+            part = next((g for g in ln.figures if g["what"] == "part"
+                         and {tuple(s) for s in g["where"]} == about), None)
+            if part and part["measure"] == f["m"] and list(part["part"]) == [f["b"], leader[0]]:
+                return ln
+        return None
+
+    def _shows(self, x) -> list:
+        return [dict(pattern=x["b"], name=list(n), kind=x["kind"], lead=list(self.f[x["fid"]]["lead"]),
+                     instead=list(x["instead"])) for n in x["names"]]
 
     def _line(self, x, text, group, facts) -> Line:
         f = self.f[x["fid"]]
         return Line(
             text=text, subject="", main=False, heading="Insights", group=group, measures=[f["m"]],
-            shows=[dict(pattern=x["b"], name=list(n), kind=x["kind"], lead=list(f["lead"]),
-                        instead=list(x["instead"])) for n in x["names"]],
+            shows=self._shows(x),
             details=self.details(x, facts), parts=[(x["b"], v) for v in (x["instead"] or f["lead"])],
             score=x["score"], order=0 if x["on"] else 1, id=x["ids"][0])

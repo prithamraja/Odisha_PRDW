@@ -661,7 +661,8 @@ class Facts:
 
     # ------------------------------------------------------------- whole table
     def splits(self, sc: Scope, s: Subject, m=None) -> list:
-        """The lines under one fact of the whole table, the most telling first:
+        """The lines under one fact of a name or of the whole table, the most
+        telling first:
         one per grouping, or one per stage or "not recorded" group."""
         if s.kind == "stages":
             out = self._whole_stage_lines(sc, s)
@@ -724,8 +725,7 @@ class Facts:
     def _whole_stage_lines(self, sc, s):
         out, col = [], s.column
         for d in self._stages(sc, col):
-            inside = Scope((col, d["stage"]), sc.narrow,
-                           sc.mask & self.t.member(col, d["stage"]), sc.frame)
+            inside = self.scope((col, d["stage"]), [*sc.narrow, *([sc.name] if sc.name else [])])
             sh, _ = self._weigh(sc.mask, inside.mask)
             g = self.main_gap()
             txt = (f"{w.cap(self.st.say(col, d['stage']))}: {w.number(d['rows'])} of "
@@ -734,7 +734,8 @@ class Facts:
                 txt += f", {w.pct(sh)} of {g.noun or g.name.lower()}"
             ln = Line(text=txt + ".", subject=s.key, main=False, measures=[self.t.count],
                       shows=[self._addr(sc, s.key, stage=d["stage"])],
-                      figures=[dict(what="rows", where=[[col, d["stage"]]], value=d["rows"])],
+                      figures=[dict(what="rows", where=self._where(sc, (col, d["stage"])),
+                                    value=d["rows"])],
                       parts=[(col, d["stage"])], order=-(sh or 0))
             cs = Subject(key=s.key, name=s.name, kind="count")
             p = self.standout(inside, cs, self.t.count, [])
@@ -744,7 +745,7 @@ class Facts:
                 a = self._addr(sc, s.key, None, p["col"], p["member"], d["stage"])
                 ln.shows.append(a)
                 ln.figures.append(dict(what="part", measure=self.t.count,
-                                       where=[[col, d["stage"]]], count=True,
+                                       where=self._where(inside), count=True,
                                        part=[p["col"], p["member"]], value=p["share"],
                                        row_share=p["row_share"], against=p["against"]))
             out.append(ln)

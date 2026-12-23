@@ -109,6 +109,18 @@ def test_a_wider_place_adds_nothing_to_a_place_inside_it(p):
     assert heads(r)[0] != "W1, East division" and len(heads(r)) == 2
 
 
+def test_with_no_place_the_topics_facts_take_turns(p):
+    for names in ([], [CARDIO]):
+        r = ask(p, names)
+        fs = [(ln.subject, ln.main) for ln in r.lines if ln.heading == "Facts"]
+        assert fs[:3] == [("unpaid", True), ("approved", True), ("paid", True)]
+        assert fs[3:6] == [("unpaid", False), ("approved", False), ("paid", False)]
+        assert len(fs) <= p.st.counts["max_facts"]
+    # each fact's splits come with the most uneven one first
+    ls = [ln for ln in ask(p, []).lines if ln.subject == "unpaid" and not ln.main]
+    assert [ln.order for ln in ls] == sorted(ln.order for ln in ls)
+
+
 # ---- insights ---------------------------------------------------------------
 def store(p, findings, lines, scores):
     p.patterns = Patterns(build_store(findings, lines, scores, {}), p.st, p.t)
@@ -169,6 +181,28 @@ def test_an_insight_that_only_touches_both_names_is_not_about_both():
 def test_under_a_general_question_every_insight_is_on_topic(q):
     assert "stay" in said(ask(q, [EAST], "overall"))[0][1]        # the best score of all
     assert "stay" in said(ask(q, [EAST], "money"))[-1][1]
+
+
+def test_an_insight_that_repeats_a_fact_becomes_a_note_on_it():
+    df = made_up.frame()
+    df.loc[(df.division == "East") & (df.year == "2022"), "amount_approved"] *= 9
+    p = made_up.picker(df, made_up.with_topics())
+    fact = next(ln for ln in p.facts.about([EAST]) if ln.subject == "approved")
+    assert " 2022: " in fact.text                                 # the part the fact names
+    said_by = {
+        "the same news": (finding(1, "year", "amount_approved", "specialty", ["2022"], base=[EAST]), True),
+        "about less than East": (finding(1, "year", "amount_approved", "district", ["2022"],
+                                         base=[EAST, CARDIO]), False),
+        "another part": (finding(1, "year", "amount_approved", "specialty", ["2021"], base=[EAST]), False),
+        "two parts": (finding(1, "year", "amount_approved", "specialty", ["2021", "2022"],
+                              base=[EAST]), False),
+        "another measure": (finding(1, "year", "amount_paid", "specialty", ["2022"], base=[EAST]), False)}
+    for why, (f, merged) in said_by.items():
+        store(p, [f], {EAST: [line("inside", "year", f["ext"], f["lead"], [1])]}, {1: .9})
+        r = ask(p, [EAST], "overall")
+        notes = [d["text"] for ln in r.lines if ln.heading == "Facts" for d in ln.details]
+        note = "Approved money by year, in East division: in most specialties 2022 is largest."
+        assert (len(said(r)) == 0) == merged and (note in notes) == merged, why
 
 
 def test_two_names_share_the_room_and_what_rests_on_both_comes_first():

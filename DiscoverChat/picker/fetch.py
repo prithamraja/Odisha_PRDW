@@ -71,8 +71,8 @@ class Fetch:
         for i, g in enumerate(groups):
             if g.thin:
                 parts[i, True], parts[i, False] = [self.facts.count_line(g.names, g.narrow)], []
-            elif not g.names:
-                parts[i, True], parts[i, False] = self.whole_table(units)
+            elif len(groups) == 1 and self._no_place(g.names):
+                parts[i, True], parts[i, False] = self.by_turns(g.names, units)
             else:
                 parts[i, True], parts[i, False] = self.on_and_off(
                     self.facts.about(g.names, g.narrow), units)
@@ -91,14 +91,19 @@ class Fetch:
                     out.append(ln)
         return out
 
-    def whole_table(self, units: list) -> tuple[list, list]:
-        """No name in the question: the main lines, and the splits of each fact
-        of the topic."""
-        sc = self.facts.scope()
-        on, off = self.on_and_off(self.facts.about([]), units)
-        for k, m in units:
-            on += self.facts.splits(sc, self.st.subject(k), m)
-        return on, off
+    def _no_place(self, names: list) -> bool:
+        return not names or len(names) == 1 and names[0][0] not in self.st.place_columns
+
+    def by_turns(self, names: list, units: list) -> tuple[list, list]:
+        """No place to look inside, so the places, years and so on are the news.
+        The topic's facts take turns: each one's main line, then each one's most
+        uneven split, then the next, so that no fact crowds out another."""
+        sc = self.facts.scope(names[0] if names else None)
+        mains, off = self.on_and_off(self.facts.lines(sc), units)
+        have = {(ln.subject, ln.measure): ln for ln in mains}
+        rows = [[*([have[u]] if u in have else []),
+                 *self.facts.splits(sc, self.st.subject(u[0]), u[1])] for u in units]
+        return [row[i] for i in range(max(map(len, rows), default=0)) for row in rows if i < len(row)], off
 
     # -- insights -------------------------------------------------------------------
     def insight_lines(self, groups: list, topics: list, facts: list) -> list:

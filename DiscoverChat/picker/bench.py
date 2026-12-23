@@ -6,6 +6,7 @@ need the key in the environment and stop at the USD limit.
     python -m DiscoverChat.picker.bench prompts --ids K01,K03
     python -m DiscoverChat.picker.bench model --arm B --runs 3 --ids K01,…
     python -m DiscoverChat.picker.bench read --setup G1 --runs 3   the reading step
+    python -m DiscoverChat.picker.bench lists --reference …        the list, before any judge
     python -m DiscoverChat.picker.bench balance
 """
 from __future__ import annotations
@@ -218,9 +219,70 @@ def reading_table(rows):
         print(f"   {i} {q} -> {what} (runs {','.join(map(str, ns))})")
 
 
+# ---- the list, before any judge ----------------------------------------------
+def lists(p, a, k, qs) -> list:
+    """The brief's checks on the list: the must-haves are on it, a question
+    about two or more names opens with them together, and no list is too long.
+    On the key's own reading, or on a saved model reading (--reading)."""
+    pos = {key: i for i, (key, _) in enumerate(p.topics.items, 1)}
+    read = {}
+    if a.reading:
+        for x in json.load(open(a.reading, encoding="utf-8")):
+            if x["run"] == a.run:
+                read[x["question"]] = dict(names=x["names"], topics=[pos[t] for t in x["topics"]] or [0])
+    ref = {x["id"]: {m["say"]: m["gaps"] for m in x["score"]["rows"] if m["kind"] != "gap"}
+           for x in json.load(open(a.reference, encoding="utf-8"))} if a.reference else {}
+    c, sc, rows, tot = p.st.counts, Scorer(p), [], Counter()
+    asked = [dict(q, names=q["names"][0]) for q in k.get("reading") or [] if not q.get("decline")]
+    for q in [*qs, *asked]:
+        g = read.get(q["question"]) or given(p, dict(q, topics=q["topics"] if "must" in q else q["topics"][:1]))
+        r = p.run(q["question"], None, g)
+        n = Counter(ln.heading for ln in r.lines)
+        row = dict(id=q["id"], question=q["question"], names=g["names"],
+                   topics=[t.key for t in p.topics.chosen(g["topics"])],
+                   facts=n["Facts"], insights=n["Insights"],
+                   too_long=n["Facts"] > c["max_facts"] or n["Insights"] > c["max_insights"])
+        if q["id"] in ref:
+            row["must"] = sc.must_haves(r, q, ref[q["id"]])
+            for m in row["must"]:
+                tot[m["where"]] += 1
+        if r.narrow:
+            row["opens"] = opening(p, r)
+        rows.append(row)
+        kept = [m for m in row.get("must", []) if m["where"] != NOWHERE]
+        print(f"{q['id']} {n['Facts']:>3} facts {n['Insights']:>3} insights"
+              + (f"  must-haves {len(kept)} of {len(row['must'])}" if "must" in row else "")
+              + (f"  opens with {row['opens']}" if "opens" in row else "")
+              + ("  TOO LONG" if row["too_long"] else "") + f"  {q['question']}")
+        for m in row.get("must", []):
+            if m["lost"]:
+                print(f"       lost: {m['say']}  {m['lost']}")
+    if tot:
+        print(f"must-haves on the list: {sum(tot.values()) - tot[NOWHERE]} of {sum(tot.values())}", dict(tot))
+    print("lists that are too long:", sum(x["too_long"] for x in rows), "of", len(rows))
+    return rows
+
+
+def opening(p, r) -> str:
+    """What the list of a question with several kinds of name opens with."""
+    units = p.topics.facts(r.topics)
+    label = p.st.say_group(r.names, r.narrow)
+    head = [ln for ln in r.lines if ln.heading == "Facts" and ln.group == label]
+    if len(head) == 1 and r.lines[0] is head[0]:
+        then = [ln for ln in r.lines if ln.heading == "Facts"][1:]
+        want = [u for u in units if u in {(ln.subject, ln.measure) for ln in then}]
+        ok = [(ln.subject, ln.measure) for ln in then][:len(want)] == want
+        return f"a count line, then {then[0].group}" + ("" if ok else " NOT ON TOPIC")
+    have = {(ln.subject, ln.measure) for ln in head}
+    want = [u for u in units if u in have]
+    ok = r.lines[:len(want)] == head[:len(want)] \
+        and [(ln.subject, ln.measure) for ln in head[:len(want)]] == want
+    return f"{len(want)} facts of the topic about {label}" if ok and want else "SOMETHING ELSE"
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["coverage", "code", "prompts", "model", "read", "balance"])
+    ap.add_argument("what", choices=["coverage", "code", "prompts", "model", "read", "lists", "balance"])
     ap.add_argument("--pack", required=True)
     ap.add_argument("--view", required=True)
     ap.add_argument("--views-dir", required=True)
@@ -228,6 +290,9 @@ def main(argv=None) -> int:
     ap.add_argument("--keys")
     ap.add_argument("--templates")
     ap.add_argument("--ids")
+    ap.add_argument("--reading", help="lists: a saved run of the reading step, instead of a perfect one")
+    ap.add_argument("--run", type=int, default=1, help="lists: which run of it")
+    ap.add_argument("--reference", help="lists: a saved `code` run with no limit on the list")
     ap.add_argument("--tune", action="store_true")
     ap.add_argument("--setup", choices=list(SETUPS), help="read: which of the three set-ups")
     ap.add_argument("--arm", default="B")
@@ -267,6 +332,8 @@ def main(argv=None) -> int:
         table(rows)
     elif a.what == "read":
         rows = read_run(p, a, k)
+    elif a.what == "lists":
+        rows = lists(p, a, k, qs)
     elif a.what == "balance":
         from .client import Client
         print(Client(p.st.model, a.log, a.stop).balance())

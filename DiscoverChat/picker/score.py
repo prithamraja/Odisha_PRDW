@@ -17,6 +17,8 @@ class Scorer:
         """Does one address shown on a line answer one address of the key?"""
         if show.get("subject") != addr["subject"] or not self._same_name(name, show.get("name")):
             return False
+        if show.get("part") and not addr.get("part"):       # about less than the whole name
+            return False
         for k in ("measure", "grouping", "member", "stage", "what", "inside_of"):
             if k in addr and show.get(k) != addr[k]:
                 return False
@@ -38,6 +40,24 @@ class Scorer:
         if "at" in addr:
             return [tuple(addr["at"])]
         return [tuple(n) for n in names] or [None]
+
+    def must_haves(self, r, key, known_gaps: dict) -> list:
+        """For the list alone, before any pick. ``known_gaps``: must-have ->
+        the addresses that were nowhere even before the list had a limit; they
+        are left out, and every other address must be on the list or in the
+        detail attached to a line of it. Returns {say, where, lost} for each."""
+        out = []
+        for must in key["must"]:
+            it, gone = self.item(r, must, key["names"]), known_gaps.get(must["say"])
+            if it["opened"] or gone is None:
+                continue
+            left = [x for k in ("facts", "patterns") for x in it[k] if x["addr"] not in gone]
+            if it["facts"] and any(x["addr"] not in gone for x in it["facts"]):
+                left = [x for x in it["facts"] if x["addr"] not in gone]
+            st = [self.status(x["at"]) for x in left]
+            out.append(dict(say=must["say"], lost=[x["addr"] for x, s in zip(left, st) if s == NOWHERE],
+                            where=NOWHERE if NOWHERE in st else DETAIL if DETAIL in st else LIST))
+        return out
 
     def where(self, r, addr, names, test) -> dict:
         """Line numbers that hold this address: {visible: set, detail: set}.

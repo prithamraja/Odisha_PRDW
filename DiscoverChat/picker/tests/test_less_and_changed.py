@@ -41,9 +41,14 @@ def everything(p, names):
     """All shapes of question; returns the lines of each."""
     g, out = p.topics.general, []
     money = next(i for i, t in enumerate(p.st.topics, 1) if t.facts[0][0] in gaps(p.st))
-    for ns, ts in [([], [money]), ([names[0]], [g]), (names[:2], [g])]:
+    other = next(c for c in p.st.match_order if c not in p.st.place_columns)
+    size = p.t.df[other].value_counts()
+    what = (other, next(v for v in size.index if v not in p.st.not_recorded(other)))
+    for ns, ts in [([], [money]), ([names[0]], [g]), (names[:2], [g]), ([what, names[0]], [money]),
+                   ([what], [money]), ([*names[:2], what], [g])]:
         r = p.run("How is it going?", None, dict(names=ns, topics=ts))
         assert r.lines and r.first
+        assert sum(ln.heading == "Facts" for ln in r.lines) <= p.st.counts["max_facts"]
         p.read_prompt(r)
         prompts.call2(p.st, r.question, r.lines, r.names)
         out.append(r)
@@ -68,12 +73,12 @@ def test_the_data_changes(base):
     money = [c for c, k in st.roles.kinds.items() if k == "money" and c in d]
     d.loc[d[low] == big, money] *= 3                                    # one place's money x3
     p = make(st, d)
-    whole, one, _ = everything(p, [(low, big), (low, other)])
+    whole, one, *_ = everything(p, [(low, big), (low, other)])
     t = next(ln for ln in one.lines if ln.measures[:1] == [m] and ln.figures[0]["what"] == "total")
     assert t.figures[0]["value"] == pytest.approx(d.loc[d[low] == big, m].sum())
     ranks = [f for ln in one.lines for f in ln.figures if f["what"] == "rank"]
     assert ranks and max(f["of"] for f in ranks) == d[low].nunique()
-    text = " ".join(ln.text for ln in whole.lines)
+    text = " ".join(t for ln in whole.lines for t in [ln.text, *(d["text"] for d in ln.details)])
     assert not any(f"{st.say(low, g)}" in text for g in gone) and st.say(grp, was) not in text
     assert "Renamed group" in text
     names = p.names.match(["Brand new group", str(gone[0])], "Brand new group and more")
