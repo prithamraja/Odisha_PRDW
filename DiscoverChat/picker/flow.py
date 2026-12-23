@@ -122,9 +122,13 @@ class Picker:
                 if not r.points:
                     r.log.append("judge: every line was dropped: fell back to list order")
         r.points = list(r.points or range(1, len(r.lines) + 1))[:most]
+        self.keep_main_lines(r)
+
+    def keep_main_lines(self, r: Result):
+        """A chosen topic's main line is never lost: it takes the last place."""
         own = self.main_lines(r)
-        for i in [i for i in own if i not in r.points]:      # never lost: it takes the last place
-            if len(r.points) >= most:
+        for i in [i for i in own if i not in r.points]:
+            if len(r.points) >= self.st.judge["max_lines"]:
                 r.points.remove(next(j for j in reversed(r.points) if j not in own))
             r.points.append(i)
             r.added.append(i)

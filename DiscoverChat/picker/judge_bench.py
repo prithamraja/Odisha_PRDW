@@ -128,8 +128,9 @@ def re_choose(p, sc, qs, lists, rows, conf) -> list:
             continue
         x = lists[r["id"]]
         c = judge.choose(x.lines, r["scores"], dict(p.st.judge, **conf))
-        x.points = c.points
-        out.append(dict(r, points=c.points, choice=c, places=sc.places(x, qs[r["id"]], c.points),
+        x.points = c.points[:]
+        p.keep_main_lines(x)
+        out.append(dict(r, points=x.points, places=sc.places(x, qs[r["id"]], x.points),
                         given=dict(must=[], unusual=[])))
     return out
 
