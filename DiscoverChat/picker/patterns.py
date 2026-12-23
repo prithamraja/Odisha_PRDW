@@ -192,8 +192,8 @@ class Patterns:
         return out
 
     # -- saying -------------------------------------------------------------
-    def _rule(self, d, vals, col):
-        v = [self.st.say(col, x) for x in vals]
+    def _rule(self, d, vals, col, said=None):
+        v = said or [self.st.say(col, x) for x in vals]
         if d == "even":
             return "it is spread evenly"
         if d == "top":
@@ -214,11 +214,57 @@ class Patterns:
         here = [v for v in ms if any(e[0] == v and set(e[1]) == set(x["instead"]) for e in f["e"])]
         return w.join(self.st.measure_name(v) for v in here or ms)
 
-    def sentence(self, x) -> str:
+    def _split(self, f, own: list, name=None) -> tuple:
+        """The finding's measure split by its grouping, on the cleaned table: for
+        ``name``, or for all the rows of its slice. (the slice, {group: amount},
+        their total); no groups where the measure or the grouping is no single
+        column, or the slice is not one the table can cut."""
+        base = [tuple(s) for s in f["s"] if s[0] in self.t.codes and tuple(s) not in own]
+        if f["m"] not in self.st.roles.kinds or f["m"] == "(varies)" or f["b"] not in self.t.codes:
+            return base, {}, 0
+        mask = self.t.where(base + ([name] if name else []))
+        sp = {v: a for v, (a, _, _) in self.t.split(mask, f["b"], f["m"]).items() if a is not None}
+        return base, sp, sum(sp.values())
+
+    def _about(self, x, f):
+        """The asked name, where the split can be cut down to it; else None."""
+        asked = tuple(x["asked"])
+        return asked if asked[0] in self.t.codes and asked[0] != f["b"] else None
+
+    def with_figures(self, x, facts) -> tuple:
+        """(what the sentence says beside each group, the same as numbers). The
+        groups named for the asked name carry their amount and share there; with
+        no such name the leading groups do, over all rows of the slice."""
+        f, own = self.f[x["fid"]], [tuple(n) for n in x["names"]]
+        name = self._about(x, f) if x["kind"] != "leads" else None    # it leads among the others
+        vals = x["instead"] if x["kind"].startswith("differs") else f["lead"]
+        figs = [dict(what="holds", n=f["n"], of=f["of"], ext=f["x"], fid=x["fid"])]
+        if x["dir"] == "even" or any(s[0] not in self.t.codes for s in f["s"]) \
+                or x["kind"].startswith("differs") and not name:
+            return {}, figs
+        base, sp, tot = self._split(f, own, name)
+        share = tot and not self.t.is_average(f["m"])
+        beside = {}
+        for v in sorted((v for v in vals if v in sp), key=lambda v: (-sp[v], v)):
+            bits = [facts.fmt(f["m"], sp[v]), *([w.pct(sp[v] / tot)] if share else [])]
+            beside[v] = f" ({', '.join(bits)}{'' if x['kind'].startswith('differs') else ' in all'})"
+            figs.append(dict(what="group", measure=f["m"], by=f["b"], member=v, value=sp[v],
+                             share=sp[v] / tot if share else None,
+                             where=[list(z) for z in ([name] if name else []) + base]))
+        return beside, figs
+
+    def _named(self, vals, col, beside) -> list:
+        """The groups in words, each with its figure; the largest first."""
+        order = [*(v for v in beside if v in vals), *(v for v in vals if v not in beside)]
+        return [self.st.say(col, v) + beside.get(v, "") for v in order]
+
+    def sentence(self, x, beside=None) -> str:
         """Where: measure by grouping. What: the rule, and what the name does.
 
         "Fees by ward type, within day cases: in most towns surgery is
-        largest; in Easton, water instead." """
+        largest; in Easton, water instead."
+        With ``beside`` (from with_figures): "in 5 of 9 towns surgery is
+        largest; in Easton, water ($4,000, 40%) instead." """
         f = self.f[x["fid"]]
         own = [tuple(n) for n in x["names"]]
         who = self.st.say(*x["asked"]) if x["asked"][0] in self.t.codes else ""
@@ -229,10 +275,14 @@ class Patterns:
             head += f", in {who}"
         if sl:
             head += f", within {sl}"
-        grp = "on most measures" if f["x"] == "measure" else f"in most {self._group(f['x'])}"
-        rule = self._rule(x["dir"], f["lead"], f["b"])
-        if x["kind"].startswith("differs"):
-            does = (f"{w.join(self.st.say(f['b'], v) for v in x['instead'])} instead"
+        many = "most" if beside is None else f"{f['n']} of {f['of']}"
+        grp = f"{'on' if f['x'] == 'measure' else 'in'} {many} {self._group(f['x'])}"
+        beside = beside or {}
+        differs = x["kind"].startswith("differs")
+        rule = self._rule(x["dir"], f["lead"], f["b"],
+                          None if differs else self._named(f["lead"], f["b"], beside))
+        if differs:
+            does = (f"{w.join(self._named(x['instead'], f['b'], beside))} instead"
                     if x["instead"] else "not spread evenly")
             at = f"in {who}" if who else f"for {self._measures_off(x, f, own)}"
             body = f"{grp} {rule}; {at}, {does}"
@@ -268,25 +318,21 @@ class Patterns:
             if len(out) >= self.c["detail_findings"]:
                 break
         f = self.f[x["fid"]]
-        if f["m"] in self.st.roles.kinds and f["m"] != "(varies)" and f["b"] in self.t.codes:
-            base = [tuple(s) for s in f["s"] if s[0] in self.t.codes and tuple(s) not in own]
-            asked = tuple(x["asked"]) if x["asked"][0] in self.t.codes else None
-            for nm in ([asked] if asked and asked[0] != f["b"] else []) + [None]:
-                mask = self.t.where(base + ([nm] if nm else []))
-                sp = [(v, a) for v, (a, _, _) in self.t.split(mask, f["b"], f["m"]).items() if a]
-                tot = sum(a for _, a in sp)
-                if not sp or not tot or self.t.is_average(f["m"]):
-                    continue
-                sp.sort(key=lambda z: -z[1])
-                lab = " and ".join([self.st.say(*nm) if nm else self.st.whole]
-                                   + [self.st.say(*b) for b in base])
-                out.append(dict(text=f"{w.cap(self.st.measure_name(f['m']))} by "
-                                     f"{self.st.kind_one(f['b'])}, {lab}: "
-                                     + ", ".join(f"{self.st.say(f['b'], v)} {facts.fmt(f['m'], a)} "
-                                                 f"({w.pct(a / tot)})"
-                                                 for v, a in sp[:self.c["list_parts"]]) + ".",
-                                shows=[], split=dict(measure=f["m"], by=f["b"], where=[
-                                    list(z) for z in ([nm] if nm else []) + base])))
+        name = self._about(x, f)
+        for nm in ([name] if name else []) + [None]:
+            base, sp, tot = self._split(f, own, nm)
+            sp = sorted(((v, a) for v, a in sp.items() if a), key=lambda z: -z[1])
+            if not tot or self.t.is_average(f["m"]):
+                continue
+            lab = " and ".join([self.st.say(*nm) if nm else self.st.whole]
+                               + [self.st.say(*b) for b in base])
+            out.append(dict(text=f"{w.cap(self.st.measure_name(f['m']))} by "
+                                 f"{self.st.kind_one(f['b'])}, {lab}: "
+                                 + ", ".join(f"{self.st.say(f['b'], v)} {facts.fmt(f['m'], a)} "
+                                             f"({w.pct(a / tot)})"
+                                             for v, a in sp[:self.c["list_parts"]]) + ".",
+                            shows=[], split=dict(measure=f["m"], by=f["b"], where=[
+                                list(z) for z in ([nm] if nm else []) + base])))
         return out
 
     def lines(self, stages: list, topic_measures: set, topic_columns: set, all_on: bool,
@@ -296,21 +342,25 @@ class Patterns:
         filled stage by stage."""
         out, said = [], set()
         for g, pools, which in stages:
-            pools = [[y for x in pool if (y := self._ready(x, topic_measures, topic_columns, all_on))]
-                     for pool in self._side_by_side(pools)]
+            pools = [[dict(y, about=g.about(g.names[i:i + 1])) for x in pool
+                      if (y := self._ready(x, topic_measures, topic_columns, all_on))]
+                     for i, pool in enumerate(self._side_by_side(pools))]
             for on in (True, False) if which is None else (which,):
                 for x in self._ranked(pools, on):
                     if len(out) == self.c["max_insights"]:
                         return out
-                    text = self.sentence(x)
-                    if text in said:
+                    text, figs = self.sentence(x), []
+                    if text in said:          # figures left out: they never make two lines of one
                         continue
                     said.add(text)
+                    if self.st.insight_figures:
+                        beside, figs = self.with_figures(x, facts)
+                        text = self.sentence(x, beside)
                     same = self._repeats(x, fact_lines)
                     if same:                  # one line for one piece of news
                         same.details.append(dict(text=text, shows=self._shows(x)))
                         continue
-                    out.append(self._line(x, text, g.label, facts))
+                    out.append(self._line(x, text, g.label, facts, figs))
         return out
 
     def _repeats(self, x, fact_lines):
@@ -332,13 +382,14 @@ class Patterns:
         return None
 
     def _shows(self, x) -> list:
-        return [dict(pattern=x["b"], name=list(n), kind=x["kind"], lead=list(self.f[x["fid"]]["lead"]),
+        f = self.f[x["fid"]]
+        return [dict(pattern=x["b"], measure=f["m"], name=list(n), kind=x["kind"], lead=list(f["lead"]),
                      instead=list(x["instead"])) for n in x["names"]]
 
-    def _line(self, x, text, group, facts) -> Line:
+    def _line(self, x, text, group, facts, figures=()) -> Line:
         f = self.f[x["fid"]]
         return Line(
             text=text, subject="", main=False, heading="Insights", group=group, measures=[f["m"]],
-            shows=self._shows(x),
+            shows=self._shows(x), figures=list(figures), about=x["about"],
             details=self.details(x, facts), parts=[(x["b"], v) for v in (x["instead"] or f["lead"])],
             score=x["score"], order=0 if x["on"] else 1, id=x["ids"][0])

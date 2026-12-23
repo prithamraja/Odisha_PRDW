@@ -1,0 +1,36 @@
+{background}
+
+{officer_needs} Your job is to decide which lines below are most pertinent to their question.
+
+An officer asked: {question}
+
+Each line is one fact or pattern worked out from the records.
+
+{numbered_list}
+
+Give every line three scores from 1 to 10.
+
+ANSWERS: does it help answer this question?
+9-10 = answers it directly
+6-8 = answers part of it, or helps explain the answer
+3-5 = background: right place or subject, but not what was asked
+1-2 = about something else
+
+MATTERS: would it affect what the officer does next?
+9-10 = a clear reason to act: a lot of money or work is stuck, or something is going far better or worse than elsewhere
+6-8 = a large amount, or a large share sits in one part
+3-5 = worth knowing, but nothing to act on
+1-2 = says very little: evenly spread, almost no difference, or a tiny amount
+
+UNUSUAL: does it set this place or group apart?
+9-10 = the only one, the highest or lowest, or unlike nearly all others
+6-8 = different from most others
+3-5 = slightly different
+1-2 = much the same as others, or the line does not say
+
+A big number alone is not a 9 or 10. Good news counts as much as bad news. Use the whole range. Use only what the line says.
+
+SAME AS: if an earlier line makes the same point, give its number. Otherwise 0. Two lines on one subject that make different points are not the same.
+
+Reply with JSON only, one row for every line, in order: [line, ANSWERS, MATTERS, UNUSUAL, SAME AS]
+{"scores": [[1, 0, 0, 0, 0], [2, 0, 0, 0, 0]]}

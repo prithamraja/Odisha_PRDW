@@ -122,6 +122,28 @@ views:
     # What the records count, for the same prompt (WP-D24).
     counting_note: 'We count works, not things that exist. "How many wells are there?" is 0. "How many works on wells are planned?" is not 0.'
 
+    # What the officer decides, for the judge's prompt (WP-D26).
+    officer_needs: "Officers decide which places to follow up, where money is stuck and what to fix first. They are busy people with limited attention."
+
+    # Say the count, the amounts and the shares on the insight lines (WP-D26).
+    insight_figures: true
+
+    # How lines are chosen for the writer (WP-D26). The model scores every line
+    # from 1 to 10 on ANSWERS, MATTERS and UNUSUAL and says which lines repeat an
+    # earlier one; code does the rest with these numbers. What is left out here
+    # takes the value in settings.py.
+    judge:
+      step: score                      # or pick: the model picks 8 lines and 17 more (WP-D22)
+      calls: 1                         # deal the lines out over this many calls at the same time
+      min_answers: 3                   # below this: dropped
+      min_matters: 3                   # below this: dropped, unless …
+      stays_at: 9                      # … one of the other two scores is at least this
+      weight_answers: 2
+      weight_matters: 1
+      weight_unusual: 1
+      max_lines: 25                    # points for the writer, best first
+      handover_tokens: 13000           # detail is added from the top down until here
+
     # Words people type that are not a value of the table.
     aliases:
       - {column: tied_untied, value: Untied, words: [untied, untied funds, untied fund, untied grant, untied money]}

@@ -8,7 +8,7 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
-from . import prompts, replies
+from . import judge, prompts, replies
 from .facts import Facts
 from .fetch import Fetch
 from .listing import Topics
@@ -26,6 +26,9 @@ class Result:
     topics: list = field(default_factory=list)
     stopped: bool = False
     lines: list = field(default_factory=list)
+    points: list = field(default_factory=list)     # the judge's choice: line numbers, best first
+    scores: dict = field(default_factory=dict)     # line -> (answers, matters, unusual, same as)
+    choice: object = None                          # judge.Choice: what was dropped, and why
     first: list = field(default_factory=list)      # line numbers, from 1
     support: list = field(default_factory=list)
     added: list = field(default_factory=list)      # main lines code added to support
@@ -104,7 +107,37 @@ class Picker:
             r.names, r.narrow, r.topics)
         return r.lines
 
-    # -- Call 2 ----------------------------------------------------------------
+    # -- the judge ---------------------------------------------------------------
+    def judge(self, r: Result, ask):
+        """The points for the writer, best first: by the model's scores, or in
+        list order where there is no model or its reply cannot be used."""
+        most = self.st.judge["max_lines"]
+        if ask is None:
+            r.prompts["judge"] = prompts.score(self.st, r.question, r.lines, self.templates)
+        elif r.lines:
+            r.scores = judge.ask_scores(self, r, ask) or {}
+            if r.scores:
+                r.choice = judge.choose(r.lines, r.scores, self.st.judge)
+                r.points = r.choice.points
+                if not r.points:
+                    r.log.append("judge: every line was dropped: fell back to list order")
+        r.points = list(r.points or range(1, len(r.lines) + 1))[:most]
+        own = self.main_lines(r)
+        for i in [i for i in own if i not in r.points]:      # never lost: it takes the last place
+            if len(r.points) >= most:
+                r.points.remove(next(j for j in reversed(r.points) if j not in own))
+            r.points.append(i)
+            r.added.append(i)
+            r.log.append(f"judge: main line of topic '{r.lines[i - 1].subject}' put last: {i}")
+
+    def main_lines(self, r: Result) -> list:
+        """The main line of each chosen topic: that of its first fact."""
+        own = [t.facts[0][0] for t in self.topics.chosen(r.topics) if not t.general]
+        at = (next((i for i, ln in enumerate(r.lines, 1) if ln.subject == key and ln.main), None)
+              for key in dict.fromkeys(own))
+        return [i for i in at if i]
+
+    # -- Call 2: the older way, picking ------------------------------------------
     def pick(self, r: Result, ask):
         n = len(r.lines)
         nf, ns = prompts.sizes(self.st, n)
@@ -128,20 +161,19 @@ class Picker:
                 r.support = [i for i in in_order if i not in r.first]
         # a topic's own main line (its first fact) is never lost
         have = set(r.first) | set(r.support)
-        own = [t.facts[0][0] for t in self.topics.chosen(r.topics) if not t.general]
-        for key in dict.fromkeys(own):
-            i = next((i for i, ln in enumerate(r.lines, 1) if ln.subject == key and ln.main), None)
-            if i and i not in have:
+        for i in self.main_lines(r):
+            if i not in have:
                 r.support.append(i)
                 r.added.append(i)
-                r.log.append(f"pick: main line of topic '{key}' added to support: {i}")
+                r.log.append(f"pick: main line of topic '{r.lines[i - 1].subject}' added to support: {i}")
+        r.points = r.first + r.support
 
     # -- Call 3 ----------------------------------------------------------------
     def make_menu(self, r: Result) -> list:
         """The parts named on the first lines that hold enough rows."""
         names = r.names or [None]
         seen, menu = set(), []
-        for i in r.first:
+        for i in r.first or r.points[:self.st.counts["n_first"]]:
             for p in r.lines[i - 1].parts:
                 p = tuple(p)
                 if p in seen or p[0] not in self.t.codes or p in r.names or p in r.narrow:
@@ -169,7 +201,7 @@ class Picker:
 
     def open_parts(self, r: Result, ask):
         c = self.st.counts
-        r.menu = self.make_menu(r)
+        r.menu = self.make_menu(r) if c["max_parts"] else []
         if not r.menu:
             return
         if ask is None:
@@ -198,6 +230,6 @@ class Picker:
         if r.stopped:
             return r
         self.build_list(r)
-        self.pick(r, ask)
+        (self.judge if self.st.judge["step"] == "score" else self.pick)(r, ask)
         self.open_parts(r, ask)
         return r

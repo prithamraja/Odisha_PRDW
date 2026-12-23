@@ -34,6 +34,7 @@ class Line:
     order: float = 0.0
     score: float = 0.0
     id: str = ""
+    about: frozenset = frozenset()    # every name the line is about; empty: the whole table
 
 
 @dataclass

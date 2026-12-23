@@ -44,6 +44,22 @@ COUNTS = dict(
     writer_token_limit=16000,
 )
 
+# How the judge works, with the brief's values. A deployment may change any of
+# them in the ``judge`` part of picker.yaml.
+JUDGE = dict(
+    step="score",                     # score: the model scores every line; pick: it picks 8 and 17
+    calls=1,                          # deal the lines out over this many calls at the same time
+    max_output_tokens=2400,           # room for a row for each of 80 lines
+    may_miss=0.10,                    # more lines without a row than this: ask again
+    no_row=[3, 3, 1],                 # the scores of a line that still has no row
+    min_answers=3, min_matters=3,     # a line below either is dropped …
+    stays_at=9,                       # … but not for MATTERS, with this on one of the other two
+    weight_answers=2, weight_matters=1, weight_unusual=1,
+    max_lines=25,                     # points for the writer
+    handover_tokens=13000,            # the writer's text: detail is added until here
+    shuffle=None,                     # tests only: a seed, to show the lines in a random order
+)
+
 
 @dataclass
 class Kind:
@@ -126,6 +142,9 @@ class Settings:
     background: str = ""              # who asks and what the records hold, for any prompt
     counting_note: str = ""           # what the records count, for the reading prompt
     code_pattern: str = ""            # values that are only a code
+    insight_figures: bool = True      # say counts, amounts and shares on the insight lines
+    officer_needs: str = ""           # what the reader decides, for the judge's prompt
+    judge: dict = field(default_factory=lambda: dict(JUDGE))
 
     def subject(self, key) -> Subject:
         return next(s for s in self.subjects if s.key == key)
@@ -293,6 +312,9 @@ def build(conf: dict, roles, file: str, view: str, relabel=None, pack="",
     if unknown:
         raise ValueError(f"unknown counts in the settings: {sorted(unknown)}")
     counts.update(conf.get("counts") or {})
+    judge = {**JUDGE, **(conf.get("judge") or {})}
+    if set(judge) - set(JUDGE) or judge["step"] not in ("score", "pick"):
+        raise ValueError(f"the judge part of the settings is wrong: {conf['judge']}")
     r = conf["rows"]
     return Settings(
         view=view, file=file, roles=roles, kinds=kinds, subjects=subs,
@@ -313,7 +335,9 @@ def build(conf: dict, roles, file: str, view: str, relabel=None, pack="",
         records_about=conf.get("records_about") or conf["rows"]["many"],
         background=(conf.get("background") or "").strip(),
         counting_note=(conf.get("counting_note") or "").strip(),
-        code_pattern=code_pattern)
+        code_pattern=code_pattern,
+        insight_figures=bool(conf.get("insight_figures", True)),
+        officer_needs=(conf.get("officer_needs") or "").strip(), judge=judge)
 
 
 def load(pack: str, view: str) -> Settings:

@@ -24,6 +24,11 @@ class Group:
     label: str = ""
     thin: bool = False                # too few rows: only their count is said
 
+    def about(self, names) -> frozenset:
+        """Every name a line of this group is about, when it is about ``names``."""
+        return frozenset([*names, *((c, x) for c, v in self.narrow
+                                    for x in (v if isinstance(v, tuple) else (v,)))])
+
 
 class Fetch:
     def __init__(self, st: Settings, facts: Facts, names: Names, topics: Topics,
@@ -87,7 +92,7 @@ class Fetch:
         for g in groups:                      # shown group by group
             for on in (True, False):
                 for ln in keep.get((g.role, on), []):
-                    ln.group = g.label
+                    ln.group, ln.about = g.label, g.about(g.names)
                     out.append(ln)
         return out
 

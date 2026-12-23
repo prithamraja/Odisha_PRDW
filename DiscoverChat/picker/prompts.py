@@ -54,6 +54,13 @@ def call2(st: Settings, question: str, lines: list, names: list, folder=None) ->
     return text
 
 
+def score(st: Settings, question: str, lines: list, folder=None) -> str:
+    """The judge's prompt: every line gets its scores. The numbers run from 1."""
+    text = fill("judge_score", folder, question=question, numbered_list=number(lines),
+                background=st.background or "\0", officer_needs=st.officer_needs or "\0")
+    return text.replace("\0\n", "").replace("\0 ", "").strip()
+
+
 def sizes(st: Settings, n: int) -> tuple[int, int]:
     """(first, support) to ask for, given how long the list is."""
     f, s = st.counts["n_first"], st.counts["n_support"]

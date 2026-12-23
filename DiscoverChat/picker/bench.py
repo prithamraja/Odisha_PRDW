@@ -329,6 +329,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out")
     a = ap.parse_args(argv)
     p = load(a)
+    p.st.judge["step"] = "pick"               # the older way; judge_bench.py tests the scores
     k, qs = keys(a)
     rows = None
     if a.what == "coverage":

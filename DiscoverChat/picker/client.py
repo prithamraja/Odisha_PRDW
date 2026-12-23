@@ -13,8 +13,9 @@ import httpx
 
 
 class Client:
-    def __init__(self, spec: dict, log_path, stop_at_usd: float, key: str | None = None):
-        self.spec, self.log = spec, Path(log_path)
+    def __init__(self, spec: dict, log_path, stop_at_usd: float, key: str | None = None, limits=None):
+        """``limits``: {call: its own reply limit}, where a call needs more room."""
+        self.spec, self.log, self.limits = spec, Path(log_path), limits or {}
         self.stop_at = stop_at_usd
         self.key = key or os.environ.get(spec["key_env"])
         if not self.key:
@@ -40,12 +41,15 @@ class Client:
         return dict(total=d["total_credits"], used=d["total_usage"],
                     left=d["total_credits"] - d["total_usage"])
 
-    def ask(self, call: str, prompt: str, schema: dict) -> str:
+    def ask(self, call: str, prompt: str, schema: dict, tag=None, keep=None) -> str:
+        """``tag``: what to write beside the call in the log. ``keep``: a list that
+        gets the call's figures (seconds, tokens, cost)."""
         if self.spent >= self.stop_at:
             raise SystemExit(f"STOP: USD {self.spent:.3f} spent, the limit is {self.stop_at}")
         s = self.spec
         body = dict(model=s["id"], messages=[dict(role="user", content=prompt)],
-                    temperature=s.get("temperature", 0), max_tokens=s["max_output_tokens"],
+                    temperature=s.get("temperature", 0),
+                    max_tokens=max(s["max_output_tokens"], self.limits.get(call.partition("_")[0], 0)),
                     response_format=dict(type="json_schema", json_schema=dict(
                         name=call, strict=True, schema=schema)),
                     usage=dict(include=True))
@@ -70,7 +74,7 @@ class Client:
             except httpx.TransportError as e:
                 err = repr(e)
                 time.sleep(2 ** attempt * 2)
-        rec = dict(self.tag, ts=time.strftime("%Y-%m-%dT%H:%M:%S"), call=call, model=s["id"],
+        rec = dict(self.tag, **(tag or {}), ts=time.strftime("%Y-%m-%dT%H:%M:%S"), call=call, model=s["id"],
                    seconds=round(time.time() - t0, 2), prompt=prompt, error=err if d is None else None)
         out = ""
         if d is not None:
@@ -81,6 +85,9 @@ class Client:
                        tokens_thinking=(u.get("completion_tokens_details") or {}).get("reasoning_tokens"),
                        usd=u.get("cost"))
             self.spent += u.get("cost") or 0
+        if keep is not None:
+            keep.append({k: rec.get(k) for k in ("call", "seconds", "tokens_in", "tokens_out",
+                                                 "tokens_thinking", "usd", "finish", "error")})
         with open(self.log, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
         return out

@@ -25,14 +25,15 @@ ORDINARY = {
     "missing records",
     # what the general topic means, said in the reading prompt's own words
     "how a place or thing is doing overall, or what was found about it",
+    "extremum_ratio",                               # a setting of the mining, the same for any data
 }
 
 
 def said(b: dict) -> set:
-    """What the settings' texts for the reading prompt hold (WP-D24): each
+    """What the settings' texts for the prompts hold (WP-D24, WP-D26): each
     sentence, each quoted example, and each proper name inside a sentence."""
     out = {t["meaning"] for t in b.get("topics") or [] if t.get("meaning")}
-    for text in (b.get("background") or "", b.get("counting_note") or ""):
+    for text in (b.get("background") or "", b.get("counting_note") or "", b.get("officer_needs") or ""):
         out |= {s.strip(" -").rstrip(".?") for s in re.split(r"\n|(?<=[.?]) ", text)}
         out |= {s.rstrip(".?") for s in re.findall(r'"([^"]+)"', text)}
         out |= set(re.findall(r"(?<=[a-z,(] )[A-Z][A-Za-z]+(?: (?:and )?[A-Z][a-z]+)*", text))

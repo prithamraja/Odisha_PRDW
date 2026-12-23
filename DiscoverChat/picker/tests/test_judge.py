@@ -1,0 +1,307 @@
+"""The scoring judge on the made-up table: figures on the insight lines, what
+code does with the scores, and what the writer gets. No model is called."""
+import json
+import re
+
+import pytest
+import yaml
+
+from DiscoverChat.picker import handover, judge, prompts, replies, settings
+from DiscoverChat.picker.facts import Line
+from DiscoverChat.picker.fetch import Group
+from DiscoverChat.picker.patterns import WHOLE, Patterns, build_store
+from . import made_up
+from .test_calls import model
+from .test_patterns import finding, line
+
+EAST, WEST, CARDIO = ("division", "East"), ("division", "West"), ("specialty", "Cardio")
+
+
+# ---- figures on the insight lines ------------------------------------------------
+def said(names, fs, ls, figures=True):
+    """The insight lines of some names, from a store of these findings."""
+    p = made_up.picker(figures=figures)
+    P = Patterns(build_store(fs, ls, {f["fid"]: 1 - f["fid"] / 100 for f in fs}, {}), p.st, p.t)
+    return P.lines([(Group([n for n in names if n != WHOLE]), [P.merged(names)], None)],
+                   set(), set(), False, p.facts)
+
+
+def amount(where, by, member, m="amount_paid"):
+    df = made_up.frame()
+    for c, v in where:
+        df = df[df[c] == v]
+    s = df.groupby(by)[m].sum()
+    return s[member], f"{s[member] / s.sum() * 100:.0f}%"
+
+
+def test_a_count_and_the_amounts_where_the_name_differs():
+    f = finding(1, "specialty", "amount_paid", "division", ["Cardio"], [("West", ["Ortho"])])
+    ls = {WEST: [line("differs-instead", "specialty", "division", ["Cardio"], [1], ["Ortho"])]}
+    x, p = amount([WEST], "specialty", "Ortho")
+    [ln] = said([WEST], [f], ls)
+    assert ln.text == (f"Paid money by specialty: in 2 of 3 divisions Cardio is largest; in West division, "
+                       f"Ortho (${x / 1000:,.1f} thousand, {p}) instead.")
+    # the attached detail says the same amount
+    assert any(f"Ortho ${x / 1000:,.1f} thousand ({p})" in d["text"] for d in ln.details)
+    [ln] = said([WEST], [f], ls, figures=False)
+    assert ln.text == ("Paid money by specialty: in most divisions Cardio is largest; in West division, "
+                       "Ortho instead.")
+
+
+def test_the_groups_are_listed_largest_first():
+    big, small = "Cardio", "Ortho"
+    assert amount([WEST], "specialty", big)[0] > amount([WEST], "specialty", small)[0]
+    for order in ([big, small], [small, big]):
+        f = finding(1, "specialty", "amount_paid", "division", ["Specialty not recorded", big],
+                    [("West", order)], pattern="TOP_TWO")
+        [ln] = said([WEST], [f], {WEST: [line("differs-instead", "specialty", "division",
+                                              ["Specialty not recorded", big], [1], order)]})
+        assert re.search(r"in West division, Cardio \(\$.*\) and Ortho \(\$.*\) instead\.$", ln.text)
+
+
+def test_the_leading_group_carries_the_figure_for_all_rows_of_its_slice():
+    f = finding(1, "year", "amount_paid", "specialty", ["2021"], base=[WEST])
+    x, p = amount([WEST], "year", "2021")
+    [ln] = said([WEST], [f], {WEST: [line("inside", "year", "specialty", ["2021"], [1])]})
+    assert ln.text == (f"Paid money by year, in West division: in 2 of 3 specialties 2021 "
+                       f"(${x / 1000:,.1f} thousand, {p} in all) is largest.")
+    f = finding(1, "year", "amount_paid", "specialty", ["2021"])        # no name: the whole table
+    x, p = amount([], "year", "2021")
+    [ln] = said([WHOLE], [f], {WHOLE: [line("inside", "year", "specialty", ["2021"], [1])]})
+    assert f"2021 (${x / 1000:,.1f} thousand, {p} in all) is largest." in ln.text
+
+
+def test_no_single_measure_gives_the_count_only():
+    f = finding(1, "specialty", "(varies)", "measure", ["Cardio"], [("stay_days", ["Ortho"])])
+    ls = {("measure", "stay_days"): [line("differs-instead", "specialty", "measure", ["Cardio"], [1], ["Ortho"])],
+          WEST: [line("inside", "specialty", "measure", ["Cardio"], [1])]}
+    [ln] = said([WHOLE, ("measure", "stay_days")], [f], ls)
+    assert ln.text == ("Specialty: on 2 of 3 measures Cardio is largest; "
+                       "for average stay in days, Ortho instead.")
+    [ln] = said([WEST], [f], ls)
+    assert ln.text == "Specialty, in West division: on 2 of 3 measures Cardio is largest."
+
+
+def test_an_average_has_no_share_and_even_has_no_amount():
+    f = finding(1, "specialty", "stay_days", "division", ["Cardio"], [("West", ["Ortho"])])
+    [ln] = said([WEST], [f], {WEST: [line("differs-instead", "specialty", "division", ["Cardio"], [1], ["Ortho"])]})
+    df = made_up.frame()
+    mean = df[(df.division == "West") & (df.specialty == "Ortho")].stay_days.mean()
+    assert ln.text.endswith(f"in West division, Ortho ({mean:.1f}) instead.") and "%" not in ln.text
+    f = finding(1, "year", "amount_paid", "specialty", ["EVEN"], base=[WEST], pattern="EVENNESS")
+    [ln] = said([WEST], [f], {WEST: [line("inside", "year", "specialty", ["EVEN"], [1], d="even")]})
+    assert ln.text == "Paid money by year, in West division: in 2 of 3 specialties it is spread evenly."
+
+
+def test_two_lines_that_differ_only_in_figures_are_still_one():
+    fs = [finding(i, "specialty", "amount_paid", "division", ["Cardio"], [("West", ["Ortho"])],
+                  pattern=p) for i, p in ((1, "OUTSTANDING_FIRST"), (2, "ATTRIBUTION"))]
+    fs[1]["n"] = 1
+    ls = {WEST: [line("differs-instead", "specialty", "division", ["Cardio"], [1], ["Ortho"]),
+                 line("differs-other", "specialty", "division", ["Cardio"], [2], ["Ortho"])]}
+    assert len(said([WEST], fs, ls)) == len(said([WEST], fs, ls, figures=False)) == 1
+
+
+# ---- from the scores to the points -------------------------------------------------
+C = dict(settings.JUDGE)
+
+
+def fact(names=(EAST,)):
+    return Line(text="a fact", subject="x", about=frozenset(names))
+
+
+def insight(names=(EAST,)):
+    return Line(text="an insight", subject="", main=False, heading="Insights", about=frozenset(names))
+
+
+def choose(rows, lines=None, **conf):
+    rows = {i: (*r, 0)[:4] for i, r in enumerate(rows, 1)}
+    return judge.choose(lines or [insight() for _ in rows], rows, dict(C, **conf))
+
+
+def test_answers_count_twice():
+    rows = [(5, 8, 8), (8, 5, 6), (9, 9, 1)]
+    assert choose(rows).points == [3, 2, 1]                       # 26, 27, 28
+    assert choose(rows, weight_answers=1).points == [1, 3, 2]     # 21, 19, 19
+
+
+def test_a_line_that_does_not_answer_is_dropped_whatever_else_it_scores():
+    c = choose([(2, 10, 10), (3, 3, 1)])
+    assert c.points == [2] and c.dropped == {1: "answers"}
+
+
+def test_a_line_that_does_not_matter_stays_only_with_a_nine_elsewhere():
+    c = choose([(8, 2, 8), (9, 2, 1), (3, 2, 9), (3, 3, 1), (10, 1, 10)])
+    assert c.dropped == {1: "matters"} and c.spared == [2, 3, 5]
+    assert set(c.points) == {2, 3, 4, 5}
+
+
+def test_ties_go_to_answers_then_matters_then_unusual_then_the_list():
+    # all four add up to 20
+    assert choose([(5, 5, 5), (6, 4, 4), (5, 6, 4), (6, 5, 3), (5, 5, 5)]).points == [4, 2, 3, 1, 5]
+
+
+def test_of_lines_that_repeat_each_other_the_best_stays():
+    c = choose([(5, 5, 5), (7, 5, 5, 1), (6, 5, 5, 2), (4, 4, 4)])
+    assert c.points == [2, 4] and c.repeats == {1: 2, 3: 2}
+    assert c.links == [(2, 1, ""), (3, 2, "")]
+    # a dropped line still ties two others together, but is not the one that stays
+    c = choose([(2, 9, 9), (5, 5, 5, 1), (6, 5, 5, 1)])
+    assert c.points == [3] and c.repeats == {2: 3}
+
+
+def test_two_facts_never_repeat_each_other():
+    c = choose([(5, 5, 5), (7, 5, 5, 1)], [fact(), fact()])
+    assert c.points == [2, 1] and c.links == [(2, 1, "both are facts")]
+    # a fact and an insight may; and two facts that one insight repeats both stay
+    assert choose([(5, 5, 5), (7, 5, 5, 1)], [fact(), insight()]).points == [2]
+    c = choose([(5, 5, 5), (7, 5, 5, 1), (6, 5, 5, 1)], [insight(), fact(), fact()])
+    assert c.points == [2, 3] and c.repeats == {1: 2}
+
+
+def test_lines_about_different_names_never_repeat_each_other():
+    c = choose([(5, 5, 5), (7, 5, 5, 1)], [insight([EAST]), insight([WEST])])
+    assert c.points == [2, 1] and c.links == [(2, 1, "about different names")]
+    assert choose([(5, 5, 5), (7, 5, 5, 1)], [insight([EAST]), insight([EAST, CARDIO])]).points == [2, 1]
+
+
+def test_no_more_than_the_limit_and_no_filling_up():
+    assert len(choose([(5, 5, 5)] * 40).points) == 25
+    assert len(choose([(5, 5, 5)] * 10 + [(1, 5, 5)] * 30).points) == 10
+
+
+# ---- the reply ---------------------------------------------------------------------
+def test_rows_that_cannot_be_used():
+    rows = [[1, 5, 5, 5, 0], [2, 11, 5, 5, 0], [3, 5, 0, 5, 0], [99, 5, 5, 5, 0], [4, 5, 5], "x",
+            [1, 9, 9, 9, 0], [5, 6, 6, 6, 9], [6, 7, 7, 7, 1], ["7", 8, 8, 8, 7]]
+    got, notes = replies.repair_scores(dict(scores=rows), 7, .5)
+    assert got == {1: (5, 5, 5, 0), 5: (6, 6, 6, 0), 6: (7, 7, 7, 1), 7: (8, 8, 8, 0)}
+    assert len(notes) == 8
+    assert replies.repair_scores(dict(scores=rows), 7, .1) is None       # too many lines have none
+    assert replies.repair_scores(dict(scores=5), 7, .1) is None and replies.repair_scores(None, 7, .1) is None
+
+
+def scorer(figures=False, topics=False, **conf):
+    base = made_up.with_topics() if topics else yaml.safe_load(made_up.PICKER)
+    return made_up.picker(conf=dict(base, judge=conf), figures=figures)
+
+
+def reply(n, **rows):
+    """Every line scores 5, 5, 5, but for l3=(9, 9, 9) and so on."""
+    return dict(scores=[[i, *(*rows.get(f"l{i}", (5, 5, 5)), 0)[:4]] for i in range(1, n + 1)])
+
+
+GIVEN = dict(names=[EAST], topics=[1])
+
+
+def test_a_good_run():
+    p = scorer()
+    n = len(p.run("x", None, GIVEN).lines)
+    ask = model(judge=[reply(n, l3=(9, 9, 9), l2=(1, 1, 1))])
+    r = p.run("How is East?", ask, GIVEN)
+    assert r.points[0] == 3 and 2 not in r.points and r.choice.dropped == {2: "answers"}
+    assert r.scores[3] == (9, 9, 9, 0) and ask.seen[0] == "judge" and not r.first
+    assert r.prompts["judge"].count("\n1. ") == 1
+
+
+def test_a_bad_reply_is_asked_once_more_then_the_list_order_is_used():
+    p = scorer()
+    n = len(p.run("x", None, GIVEN).lines)
+    ask = model(judge=["sorry", reply(n, l3=(9, 9, 9))])
+    assert p.run("x", ask, GIVEN).points[0] == 3 and ask.seen.count("judge") == 2
+    ask = model(judge=["sorry", reply(n - 2)])                       # two rows short of n: over 1 in 10
+    r = p.run("x", ask, GIVEN)
+    assert r.points == list(range(1, n + 1)) and ask.seen.count("judge") == 2 and not r.scores
+    assert any("fell back" in x for x in r.log)
+
+
+def test_a_line_without_a_row_gets_the_low_scores():
+    p = scorer(may_miss=.3)
+    n = len(p.run("x", None, GIVEN).lines)
+    r = p.run("x", model(judge=[reply(n - 1)]), GIVEN)
+    assert r.scores[n] == (3, 3, 1, 0) and r.points[-1] == n
+
+
+def test_nothing_left_falls_back_to_the_list_order():
+    p = scorer()
+    n = len(p.run("x", None, GIVEN).lines)
+    r = p.run("x", model(judge=[reply(n, **{f"l{i}": (1, 1, 1) for i in range(1, n + 1)})]), GIVEN)
+    assert r.points == list(range(1, n + 1)) and any("every line was dropped" in x for x in r.log)
+
+
+def test_a_topics_main_line_takes_the_last_place():
+    p = scorer(max_lines=3)
+    topic = next(i for i, (k, _) in enumerate(p.topics.items, 1) if k == "stay")
+    given = dict(names=[EAST], topics=[topic])
+    r = p.run("x", None, given)
+    i = next(i for i, ln in enumerate(r.lines, 1) if ln.subject == "stay" and ln.main)
+    r = p.run("x", model(judge=[reply(len(r.lines), **{f"l{i}": (1, 1, 1)})]), given)
+    assert len(r.points) == 3 and r.points[-1] == i and r.added == [i]
+    assert any("put last" in x for x in r.log)
+    r = p.run("x", model(judge=[reply(len(r.lines), **{f"l{i}": (9, 9, 9)})]), given)
+    assert r.points[0] == i and not r.added
+
+
+def test_lines_dealt_out_or_shuffled_get_their_own_scores_back():
+    def by_text(call, prompt, schema):
+        """Scores a line by its length and ties the second line to the first."""
+        got = re.findall(r"^(\d+)\. (.*)$", prompt, re.M)
+        return json.dumps(dict(scores=[[int(i), 5, len(t) % 8 + 3, 5, 1 if i == "2" else 0] for i, t in got]))
+    whole = scorer().run("x", by_text, GIVEN)
+    want = {i: len(ln.text) % 8 + 3 for i, ln in enumerate(whole.lines, 1)}
+    assert {i: s[1] for i, s in whole.scores.items()} == want and whole.scores[2][3] == 1
+    deal = scorer(calls=3).run("x", by_text, GIVEN)
+    assert {i: s[1] for i, s in deal.scores.items()} == want
+    assert deal.scores[4][3] == 1 and deal.scores[5][3] == 2                 # each hand's second line
+    assert sorted(k for k in deal.prompts if k.startswith("judge")) == ["judge_1", "judge_2", "judge_3"]
+    mixed = scorer(shuffle=7).run("x", by_text, GIVEN)
+    assert {i: s[1] for i, s in mixed.scores.items()} == want
+    assert mixed.prompts["judge"] != whole.prompts["judge"]
+    # every one of the hands must be read
+    bad = scorer(calls=3).run("x", lambda c, pr, s: "no" if c == "judge_2" else by_text(c, pr, s), GIVEN)
+    assert bad.points == list(range(1, len(bad.lines) + 1))
+
+
+def test_the_prompt_says_who_asks_and_does_without_it():
+    base = dict(yaml.safe_load(made_up.PICKER))
+    texts = dict(background="You help a claims officer.\n\nA row is one claim.",
+                 officer_needs="Officers decide which claims to check.")
+    def shown(conf):
+        p = made_up.picker(conf=dict(conf, judge=dict(step="score")))
+        return p.run("How is East?", None, GIVEN).prompts["judge"]
+    full, bare = shown(dict(base, **texts)), shown(base)
+    assert full.startswith(texts["background"] + "\n\n" + texts["officer_needs"] + " Your job is to decide")
+    assert bare.startswith("Your job is to decide which lines") and "\0" not in bare
+    assert full.endswith(bare)
+    assert "\n1. " in bare and '{"scores": [[1, 0, 0, 0, 0], [2, 0, 0, 0, 0]]}' in bare
+
+
+def test_the_settings_of_the_judge_are_checked():
+    for bad in (dict(step="guess"), dict(weight=2)):
+        with pytest.raises(ValueError):
+            made_up.picker(conf=dict(yaml.safe_load(made_up.PICKER), judge=bad))
+
+
+# ---- the hand-over --------------------------------------------------------------------
+def test_the_handover_gives_every_line_and_detail_from_the_top_until_it_is_full():
+    r = scorer().run("How is East?", None, GIVEN)
+    whole, all_ = handover.points(r)
+    assert "Main points, most important first. Do not make the same point twice.\n1. " in whole
+    assert all_ == [i for i in r.points if r.lines[i - 1].details] and len(all_) > 4
+    bare = handover.count_tokens(handover.points(r, 1)[0])
+    limit = (bare + handover.count_tokens(whole)) // 2
+    text, got = handover.points(r, limit)
+    assert handover.count_tokens(text) <= limit
+    assert 0 < len(got) < len(all_) and got == all_[:len(got)]             # from the top, none skipped
+    assert all(r.lines[i - 1].text in text for i in r.points)
+    assert text.count("\n   - ") == sum(len(r.lines[i - 1].details) for i in got)     # whole, or none
+    assert handover.points(r, 1)[1] == []                                    # no room: lines only
+    assert handover.text(r, limit) == text
+
+
+def test_a_point_says_whom_it_is_about_only_where_the_list_has_several():
+    p = scorer(topics=True)
+    one = p.run("x", None, dict(names=[EAST], topics=[1]))
+    assert "[" not in handover.points(one, 1)[0]
+    both = p.run("x", None, dict(names=[EAST, CARDIO], topics=[1]))
+    assert "\n1. [Cardio in East division] " in handover.points(both, 1)[0]
