@@ -156,6 +156,9 @@ views:
     records_about: "works and other activities that GPs planned: how many, their money, their stage and their records"
     # What the records count, for the same prompt (WP-D24).
     counting_note: 'We count works, not things that exist. "How many wells are there?" is 0. "How many works on wells are planned?" is not 0.'
+    # How the same prompt asks what the question is about, before it asks for names
+    # (WP-D27). Without this setting, or without `hints`, it does not ask.
+    subject_ask: 'What kind of work is the question about? Copy the words from the question: the thing being built, repaired, provided or run. Leave out places, years, money and progress. If it is about all works, or names no kind of work, give "". In "How much was spent on libraries?" it is "libraries". In "How much was spent this year?" it is "".'
 
     # Words people type that are not a value of the table.
     aliases:

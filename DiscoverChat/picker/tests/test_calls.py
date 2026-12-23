@@ -299,6 +299,121 @@ def test_code_never_matches_a_question_to_a_hint():
     assert got["names"] == []
 
 
+ASK = 'What kind of claim is it? If it is about all claims, give "".'
+MENTIONED = ("The subject always counts as mentioned, even if it is not a name in the lists: "
+             "give the specialty it is filed under. ")
+
+
+def asking(hints=HINTS, ask=ASK):
+    """The made-up deployment, asked what a question is about before its names."""
+    p = hinted(hints)
+    p.st.subject_ask = ask
+    return p
+
+
+def reading(p, question="How is East?", **kw) -> str:
+    return prompts.read(p.st, p.topics, p.names, question, **kw)
+
+
+def test_the_subject_is_asked_for_first():
+    text = reading(asking())
+    assert f'\n\n1. "subject": {ASK}\n\n2. List every division, zone, specialty, year, ' in text
+    assert f"that the question mentions. {MENTIONED}For each one give:\n" in text
+    assert "describes a topic in step 3.\n\n3. Choose up to 3 topics" in text
+    assert text.endswith('{"subject": "...", "names": [{"words": "...", "kind": "...", "name": "..."}], "topics": [1]}')
+    # nothing else has changed
+    for a, b in ((f'1. "subject": {ASK}\n\n2. List', "1. List"), (MENTIONED, ""), ("in step 3.", "in step 2."),
+                 ("\n3. Choose", "\n2. Choose"), ('"subject": "...", ', "")):
+        assert text.count(a) == 1
+        text = text.replace(a, b)
+    assert text == reading(hinted())
+
+
+def test_without_the_setting_or_the_hints_the_subject_is_not_asked_for():
+    as_before = reading(hinted())
+    assert "\n\n1. List every division, " in as_before and "that the question mentions. For each one give:\n" in as_before
+    assert "describes a topic in step 2.\n\n2. Choose up to 3 topics" in as_before
+    assert as_before.endswith('Reply with JSON only: {"names": [{"words": "...", "kind": "...", "name": "..."}], "topics": [1]}')
+    for p, want in ((asking(ask=""), as_before), (asking(hints=None), shown()), (asking(hints={"Gone": "x"}), shown())):
+        assert reading(p) == want and "subject" not in want and "<<" not in want and ">>" not in want
+        ask, shapes = keeping_shapes(said("East", [3]))
+        r = p.run("How is East?", ask)
+        assert shapes[0] == replies.schema_read([p.st.kinds[c].one for c in p.st.match_order], 3, 3)
+        assert list(shapes[0]["properties"]) == ["names", "topics"]
+        assert r.subject == "" and r.placed is None and not any("subject" in x for x in r.log)
+    p = asking()                                                 # and a test may leave it out
+    bench.leave_out(p.st, "subject_ask")
+    assert reading(p) == as_before
+
+
+def keeping_shapes(reply):
+    """A stand-in that keeps the shapes it was asked for."""
+    shapes = []
+
+    def ask(call, prompt, schema):
+        shapes.append(schema)
+        return json.dumps(reply if call == "read" else {})
+    return ask, shapes
+
+
+def test_the_two_call_prompts_do_not_ask_for_the_subject():
+    p = asking()
+    for t in ("read_topics", "read_names"):
+        assert reading(p, template=t) == shown(template=t)
+    p.st.model = dict(read_calls=2)
+    r = p.run("How is West?", model(read_names=[dict(names=said("West", [1])["names"])], read_topics=[dict(topics=[3])]))
+    assert r.names == [("division", "West")] and r.placed is None and not any("subject" in x for x in r.log)
+
+
+def test_the_marks_of_the_template_are_not_looked_for_in_the_question():
+    for p in (asking(), hinted()):
+        assert reading(p, "Is <<East>> {ok}?").startswith("Question: Is <<East>> {ok}?\n")
+
+
+def about(subject, *items, question="How are stents doing in East?"):
+    """The result of a question whose reply has this subject and these names."""
+    names = [dict(words=words, kind=kind, name=name) for words, kind, name in items]
+    ask, shapes = keeping_shapes(dict(subject=subject, names=names, topics=[3]))
+    r = asking().run(question, ask)
+    assert list(shapes[0]["properties"]) == shapes[0]["required"] == ["subject", "names", "topics"]
+    return r
+
+
+EAST = ("East", "division", "East")
+
+
+def test_a_subject_that_was_matched_is_placed():
+    r = about("stents", EAST, ("stents", "specialty", "Cardio"))
+    assert r.subject == "stents" and r.placed and not any("subject" in x for x in r.log)
+    # one word in common is enough, whatever the capitals and the commas
+    r = about("Stents, new", EAST, ("stents doing", "specialty", "Cardio"))
+    assert r.placed and r.narrow == [("specialty", "Cardio")]
+
+
+def test_a_subject_that_was_not_matched_is_logged_and_the_answer_goes_on():
+    left_out = about("stents", EAST)
+    unknown = about("stents", EAST, ("stents", "specialty", "Dental"))
+    not_said = about("stents", EAST, ("stent work", "specialty", "Cardio"))     # words the question does not hold
+    for r in (left_out, unknown, not_said):
+        assert r.subject == "stents" and r.placed is False and "subject not placed: 'stents'" in r.log
+        assert r.names == [("division", "East")] and not r.narrow and r.lines and not r.stopped
+
+
+def test_no_subject_is_not_logged():
+    for s in ("", "  "):
+        r = about(s, EAST, question="How is East?")
+        assert r.subject == "" and r.placed is None and not any("subject" in x for x in r.log)
+
+
+@pytest.mark.parametrize("reply", [said("East", [3]), dict(said("East", [3]), subject=None),
+                                   dict(said("East", [3]), subject=["x"])])
+def test_a_reply_without_a_subject_is_still_used(reply):
+    ask = model(read=[reply])
+    r = asking().run("How is East?", ask)
+    assert ask.seen.count("read") == 1 and r.names == [("division", "East")] and r.topics == [3]
+    assert r.subject == "" and r.placed is None and "read: no subject in the reply" in r.log
+
+
 def test_what_the_model_is_shown():
     conf = yaml.safe_load(made_up.PICKER)
     conf["kinds"]["district"]["listed"] = False

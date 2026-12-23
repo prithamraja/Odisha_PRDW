@@ -126,6 +126,7 @@ class Settings:
     records_about: str = ""           # one plain sentence part for the reading prompt
     background: str = ""              # who asks and what the records hold, for any prompt
     counting_note: str = ""           # what the records count, for the reading prompt
+    subject_ask: str = ""             # how that prompt asks what the question is about
     small_line: list = field(default_factory=list)   # facts said of a few rows, after their count
     code_pattern: str = ""            # values that are only a code
 
@@ -321,6 +322,7 @@ def build(conf: dict, roles, file: str, view: str, relabel=None, pack="",
         records_about=conf.get("records_about") or conf["rows"]["many"],
         background=(conf.get("background") or "").strip(),
         counting_note=(conf.get("counting_note") or "").strip(),
+        subject_ask=(conf.get("subject_ask") or "").strip(),
         small_line=fact_list(conf.get("small_line") or [], subs, "small_line"),
         code_pattern=code_pattern)
 

@@ -14,7 +14,7 @@ from .fetch import Fetch
 from .listing import Topics
 from .names import Names
 from .patterns import Patterns
-from .settings import Settings
+from .settings import Settings, norm
 from .table import Table
 
 
@@ -25,6 +25,8 @@ class Result:
     narrow: list = field(default_factory=list)     # names of other kinds that narrow it
     stages: list = field(default_factory=list)     # stages with few rows, counted on their own
     topics: list = field(default_factory=list)
+    subject: str = ""                              # what it is about, in the question's words
+    placed: bool | None = None                     # the subject is one of the names; None: no subject
     stopped: bool = False
     lines: list = field(default_factory=list)
     first: list = field(default_factory=list)      # line numbers, from 1
@@ -82,10 +84,18 @@ class Picker:
             a, b = a.result(), b.result()
             items, r.topics = a[0] if a else [], b[0] if b else [self.topics.general]
         else:
-            got = call("read", "read_question", ("names", "topics"),
-                       lambda d: replies.repair_read(d, n, most))
+            ask_subject = prompts.asks_subject(self.st, self.names)
+
+            def repair(d):
+                got = replies.repair_read(d, n, most)
+                if got and ask_subject:
+                    r.subject, notes = replies.repair_subject(d)
+                    got = (*got[:2], got[2] + notes)
+                return got
+            got = call("read", "read_question", ("subject",) * ask_subject + ("names", "topics"), repair)
             items, r.topics = (got[0], got[1]) if got else ([], [self.topics.general])
         self.set_names(r, items)
+        self.place_subject(r)
         r.stopped = r.topics == [0]
 
     def set_names(self, r: Result, items: list):
@@ -97,6 +107,14 @@ class Picker:
         for x in m["clashes"]:
             r.log.append(f"names: {x['words']!r} could be {x['could_be']}; "
                          f"the live service would ask the user")
+
+    def place_subject(self, r: Result):
+        """Whether the subject reached a name of ours: a word of it was read as one."""
+        if r.subject:
+            said = set(norm(r.subject).split())
+            r.placed = any(h["read"] and said & set(norm(h["words"]).split()) for h in r.how)
+            if not r.placed:
+                r.log.append(f"subject not placed: {r.subject!r}")
 
     # -- the list ----------------------------------------------------------------
     def build_list(self, r: Result):

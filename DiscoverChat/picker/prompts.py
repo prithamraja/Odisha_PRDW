@@ -1,5 +1,6 @@
 """Fill the prompt templates. A template holds slots only: a sentence whose
-slot has nothing to say (no name in the question) is left out."""
+slot has nothing to say (no name in the question) is left out. What stands
+between << and >> is about the question's subject, and goes when it is not asked."""
 from __future__ import annotations
 
 import re
@@ -13,8 +14,9 @@ from .settings import Settings
 HERE = Path(__file__).parent / "prompts"
 
 
-def fill(name: str, folder=None, **slots) -> str:
+def fill(name: str, folder=None, subject=False, **slots) -> str:
     text = (Path(folder or HERE) / f"{name}.txt").read_text(encoding="utf-8")
+    text = re.sub("<<(.*?)>>", r"\1" if subject else "", text, flags=re.S)
     known = set(re.findall(r"\{([a-z_0-9]+)\}", text))
     missing = known - set(slots)
     if missing:
@@ -23,15 +25,23 @@ def fill(name: str, folder=None, **slots) -> str:
     return re.sub(r"\{([a-z_0-9]+)\}", lambda m: str(slots[m.group(1)]), text).strip()
 
 
+def asks_subject(st: Settings, names: Names) -> bool:
+    """Whether the one call asks first what the question is about: the settings
+    say how to ask, and there are hints to say what a subject is filed under."""
+    return bool(st.subject_ask and names.explained_kinds())
+
+
 def read(st: Settings, topics: Topics, names: Names, question: str, folder=None,
          template="read_question") -> str:
     """The reading step: one template asks for names and topics together, two
     others ask for one each. All three draw on the same slots. A slot the
     settings leave empty takes its line, or its place in the line, with it;
     with no hints, the whole sentence about them goes."""
+    ask = asks_subject(st, names)
     kinds = [st.kinds[c] for c in st.match_order]
     hidden = [k.many for k in kinds if not k.listed]
-    text = fill(template, folder, question=question, short_lists=names.short_lists(),
+    text = fill(template, folder, ask, question=question, subject_ask=st.subject_ask,
+                step_names=1 + ask, step_topics=2 + ask, short_lists=names.short_lists(),
                 explained_lists=names.short_lists(explained=True),
                 explained_kind=w.either(names.explained_kinds()) or "\1",
                 unlisted_sentence=f"The names of {w.join(hidden)} are not listed." if hidden else "\0",

@@ -35,9 +35,9 @@ def said(b: dict) -> set:
     for k in (b.get("kinds") or {}).values():             # each hint, and each thing it names (WP-D25)
         for h in (k.get("hints") or {}).values():
             out |= {h, *(x.strip() for x in h.split(","))}
-    for text in (b.get("background") or "", b.get("counting_note") or ""):
+    for text in (b.get("background") or "", b.get("counting_note") or "", b.get("subject_ask") or ""):
         out |= {s.strip(" -").rstrip(".?") for s in re.split(r"\n|(?<=[.?]) ", text)}
-        out |= {s.rstrip(".?") for s in re.findall(r'"([^"]+)"', text)}
+        out |= {s.rstrip(".?") for s in re.findall(r'"([^"]*)"', text) if s}
         out |= set(re.findall(r"(?<=[a-z,(] )[A-Z][A-Za-z]+(?: (?:and )?[A-Z][a-z]+)*", text))
     return out
 
@@ -109,8 +109,9 @@ def test_the_scan_covers_the_texts_of_the_reading_prompt():
     b = dict(topics=[dict(name="x", meaning="how far it got")], counting_note='We count A. "How many?" is 0.',
              background="You help the Board of Trade in Atlantis, Oz.\n\nA row says:\n- Who and when")
     b["kinds"] = dict(x=dict(hints=dict(Bones="broken arms, casts")))
+    b["subject_ask"] = 'What is it about? If nothing, give "". In "How are casts?" it is "plaster".'
     assert {"how far it got", "We count A", "How many", "Atlantis", "Oz", "Who and when", "Board",
-            "broken arms", "casts"} <= said(b)
+            "broken arms", "casts", "What is it about", "How are casts", "plaster"} <= said(b)
 
 
 @pytest.mark.parametrize("f", FILES, ids=lambda f: str(f.relative_to(HERE)))

@@ -57,7 +57,7 @@ def leave_out(st, parts):
         elif x == "hints":
             for kind in st.kinds.values():
                 kind.hints = {}
-        elif x in ("background", "counting_note"):
+        elif x in ("background", "counting_note", "subject_ask"):
             setattr(st, x, "")
         else:
             raise SystemExit(f"nothing called '{x}' to leave out")
@@ -174,7 +174,7 @@ def reading_questions(k, tune=False) -> list:
 def judge_reading(p, q, r) -> dict:
     names = {tuple(n) for n in r.read}
     keys = [t.key for t in p.topics.chosen(r.topics)]
-    row = dict(names=sorted(map(list, names)), topics=keys, stopped=r.stopped,
+    row = dict(subject=r.subject, placed=r.placed, names=sorted(map(list, names)), topics=keys, stopped=r.stopped,
                missed=r.missed, how=r.how, log=r.log)
     if q.get("decline"):
         return dict(row, ok=r.stopped)
@@ -325,7 +325,7 @@ def main(argv=None) -> int:
     ap.add_argument("--tune", action="store_true")
     ap.add_argument("--setup", choices=list(SETUPS), help="read: which of the three set-ups")
     ap.add_argument("--sets", help="read: only these sets of questions (new,check,in_hints,beyond,refuse,cannot,extra,held,key)")
-    ap.add_argument("--leave-out", help="blank these texts of the reading prompt: background,meanings,counting_note,hints")
+    ap.add_argument("--leave-out", help="blank these texts of the reading prompt: background,meanings,counting_note,hints,subject_ask")
     ap.add_argument("--arm", default="B")
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--model")

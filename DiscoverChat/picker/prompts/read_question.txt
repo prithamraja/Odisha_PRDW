@@ -7,16 +7,18 @@ Names in our records:
 The words after a {explained_kind} are examples of what is filed under it. Use them to place everyday words, and words in other languages, even if the exact word is not there. Give only the {explained_kind}'s name.
 {unlisted_sentence}
 
-1. List every {name_kinds} that the question mentions. For each one give:
+<<1. "subject": {subject_ask}
+
+>>{step_names}. List every {name_kinds} that the question mentions. <<The subject always counts as mentioned, even if it is not a name in the lists: give the {explained_kind} it is filed under. >>For each one give:
    "words": the words exactly as they are written in the question
    "kind": which kind it is, or "not said" if you cannot tell
    "name": the matching name from the lists above. Correct the spelling. If the question uses an everyday word, give the closest name. If two names fit, use the one from the earlier list. For a kind that is not listed, give the name with its spelling corrected. If nothing fits, give "".
-   Do not list a word that only describes a topic in step 2.
+   Do not list a word that only describes a topic in step {step_topics}.
 
-2. Choose up to {max_topics} topics that the question is about, by number:
+{step_topics}. Choose up to {max_topics} topics that the question is about, by number:
 {explained_topics}
 0. None of these
 
 Our records are about {records_about}. They hold only what the topics name. If the question asks for some other fact, the answer is 0, even when it names a place or thing in our records. {counting_note} "{general_name}" is only for a question about how a place or thing is doing overall, or what was found about it.
 
-Reply with JSON only: {"names": [{"words": "...", "kind": "...", "name": "..."}], "topics": [1]}
+Reply with JSON only: {<<"subject": "...", >>"names": [{"words": "...", "kind": "...", "name": "..."}], "topics": [1]}
