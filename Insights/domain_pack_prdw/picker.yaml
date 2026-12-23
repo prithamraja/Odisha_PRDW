@@ -144,9 +144,9 @@ views:
       max_lines: 25                    # points for the writer, best first
       handover_tokens: 13000           # detail is added from the top down until here
 
-      # The reply's shape pins each line's number. Without it Gemma left the numbers
-      # out of one reply in twelve. Turn off for a model whose host adds the shape to
-      # the prompt (DeepSeek on Parasail: 4,500 more tokens for 39 lines).
+      # The reply's shape pins each line's number. Without it both models tested
+      # left the numbers out now and then, which cost a second call. Some hosts add
+      # the shape to the prompt (DeepSeek on Parasail: 4,500 more tokens for 39 lines).
       fixed_rows: true
 
     # Words people type that are not a value of the table.
