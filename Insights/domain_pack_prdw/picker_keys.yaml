@@ -270,3 +270,37 @@ reading:
 - {id: R24, tune: true, question: "How many kilometres of road does Ganjam have?", decline: true}
 - {id: R25, question: "Who repairs the hand pumps in Bheden?", decline: true}
 - {id: R26, question: "What is the school enrolment in Bargarh?", decline: true}
+
+# Reading only (WP-D24): the final check of the better one-call prompt. Written
+# before that prompt was run, and never used to tune it. Same form as `reading`.
+reading_check:
+- {id: N01, question: "How is Rayagda district doing?", names: [[[district_name, Rayagada]]], topics: [general]}
+- {id: N02, question: "What should I know about Mendrajpur?", names: [[[gp_name, Mendarajpur]]], topics: [general]}
+- {id: N03, question: "Is Malkangiri behind on anything?", names: [[[district_name, Malkangiri]]], topics: [behind]}
+- {id: N04, question: "How many people were trained in Kandhamal?", names: [[[district_name, Kandhamal]]], topics: [people]}
+- {id: N05, question: "How much money is left unspent in Ganjam?", names: [[[district_name, Ganjam]]], topics: [shortfall, spending]}
+- {id: N06, question: "How are latrines coming along in Koraput?", names: [[[focus_area_name, Sanitation], [district_name, Koraput]]], topics: [stage, general, behind], harmless: {Sanitation: [asset_category_label, Household Sanitation]}}
+- {id: N07, question: "Is anything being done about street lights in Bargarh?", names: [[[focus_area_name, Rural electrification], [district_name, Bargarh]], [[asset_category_label, Electrification], [district_name, Bargarh]]], topics: [general, stage, count, behind]}
+- {id: N08, question: "How much has gone into anganwadis?", names: [[[focus_area_name, Women and child development]], [[theme, Theme 3 - Child Friendly Village]]], topics: [spending, sanctioned, planned]}
+- {id: N09, question: "How are health centres doing in Khordha?", names: [[[focus_area_name, Health], [district_name, Khordha]]], topics: [general], harmless: {Health: [asset_category_label, Medical & Health Facilities]}}
+- {id: N10, question: "How is farming support going in Dutimendi?", names: [[[focus_area_name, Agriculture], [gp_name, Dutimendi]]], topics: [general, stage, behind]}
+- {id: N11, question: "Are housing works finished in Sundergarh?", names: [[[focus_area_name, Rural housing], [district_name, Sundargarh]]], topics: [stage, behind]}
+- {id: N12, question: "How many drinking water works are planned in Attabira block?", names: [[[focus_area_name, Drinking water], [block_name, Attabira]]], topics: [count]}
+- {id: N13, question: "How many sanitation activities were abandoned in Cuttack?", names: [[[focus_area_name, Sanitation], [district_name, Cuttack]], [[focus_area_name, Sanitation], [district_name, Cuttack], [status_label, WORK ABANDONED]]], topics: [stage, count]}
+- {id: N14, question: "How much of the 15th Finance Commission money has been spent?", names: [[[sanctioned_scheme_name, XV Finance Commission]]], topics: [spending, grants, sanctioned]}
+- {id: N15, question: "Are tied grants being used in Rangeilunda block?", names: [[[tied_untied, Tied], [block_name, Rangeilunda]]], topics: [grants, spending]}
+- {id: N16, question: "Which districts have the most missing records?", names: [[]], topics: [missing]}
+- {id: N17, question: "Do ongoing works have photos?", names: [[], [[status_label, WORK ONGOING]]], topics: [photos]}
+- {id: N18, question: "Which sectors spent the least in 2023-2024?", names: [[[fiscal_year, 2023-2024]]], topics: [spending]}
+- {id: N19, question: "How is Balasore district doing?", names: [[]], topics: [general]}
+- {id: N20, question: "Compare Andhrua and Barimunda", names: [[[gp_name, Andhrua], [gp_name, Barimunda]]], topics: [general]}
+- {id: N21, question: "How many hand pumps are there in Kalimela?", decline: true}
+- {id: N22, question: "How many anganwadi centres does Rayagada have?", decline: true}
+- {id: N23, question: "How many ponds are there in Bheden?", decline: true}
+- {id: N24, question: "How many houses in Koraput have electricity?", decline: true}
+- {id: N25, question: "Is the road to Dutimendi in good condition?", decline: true}
+- {id: N26, question: "Which contractor built the drain in Chikilli?", decline: true}
+- {id: N27, question: "Write a speech for the gram sabha about sanitation.", decline: true}
+- {id: N28, question: "How do I complain about a broken street light?", decline: true}
+- {id: N29, question: "When will the next grant instalment reach Cuttack?", decline: true}
+- {id: N30, question: "What is the malaria rate in Malkangiri?", decline: true}
