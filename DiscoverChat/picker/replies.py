@@ -43,10 +43,18 @@ def schema2(n_lines: int, n_first: int, n_support: int):
     return _obj(p)
 
 
-def schema_scores(n_lines: int):
-    """One row for each line: [line, three scores, the line it repeats or 0]."""
-    row = dict(_numbers(max(n_lines, 10), low=0), minItems=5, maxItems=5)
-    return _obj({"scores": {"type": "array", "items": row, "minItems": n_lines, "maxItems": n_lines}})
+def schema_scores(n_lines: int, fixed_rows=True):
+    """One row for each line: [line, three scores, the earlier line it repeats or 0].
+    ``fixed_rows`` pins each row's line number: a small model may otherwise leave it
+    out. A long shape, which some hosts add to the prompt."""
+    if not fixed_rows:
+        row = dict(_numbers(max(n_lines, 10), low=0), minItems=5, maxItems=5)
+        return _obj({"scores": {"type": "array", "items": row, "minItems": n_lines, "maxItems": n_lines}})
+    whole = lambda low, high: {"type": "integer", "minimum": low, "maximum": high}
+    row = lambda i: {"type": "array", "items": False, "minItems": 5, "maxItems": 5,
+                     "prefixItems": [{"type": "integer", "const": i}, *[whole(1, 10)] * 3, whole(0, i - 1)]}
+    return _obj({"scores": {"type": "array", "items": False, "minItems": n_lines, "maxItems": n_lines,
+                            "prefixItems": [row(i) for i in range(1, n_lines + 1)]}})
 
 
 def schema3(n_menu: int, max_parts: int):

@@ -50,6 +50,7 @@ JUDGE = dict(
     step="score",                     # score: the model scores every line; pick: it picks 8 and 17
     calls=1,                          # deal the lines out over this many calls at the same time
     max_output_tokens=2400,           # room for a row for each of 80 lines
+    fixed_rows=True,                  # the reply's shape pins each row's line number
     may_miss=0.10,                    # more lines without a row than this: ask again
     no_row=[3, 3, 1],                 # the scores of a line that still has no row
     min_answers=3, min_matters=3,     # a line below either is dropped …

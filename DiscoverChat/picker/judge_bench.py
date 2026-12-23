@@ -30,11 +30,11 @@ SETUPS = {                                    # model settings, judge settings, 
     "P2": (THINKS, dict(step="pick"), True),
     "S1": ({}, dict(step="score", calls=1), True),
     "S2": ({}, dict(step="score", calls=3), True),
-    "S3": (THINKS, dict(step="score", calls=1), True),
+    "S3": (THINKS, dict(step="score", calls=1, fixed_rows=False), True),
     "S1x": ({}, dict(step="score", calls=1, shuffle=7), True),
-    "S3x": (THINKS, dict(step="score", calls=1, shuffle=7), True),
+    "S3x": (THINKS, dict(step="score", calls=1, shuffle=7, fixed_rows=False), True),
     "S1n": ({}, dict(step="score", calls=1), False),
-    "S3n": (THINKS, dict(step="score", calls=1), False),
+    "S3n": (THINKS, dict(step="score", calls=1, fixed_rows=False), False),
 }
 SUMS = {"as decided": {}, "plain sum": dict(weight_answers=1, weight_unusual=0), "answers once": dict(weight_answers=1)}
 

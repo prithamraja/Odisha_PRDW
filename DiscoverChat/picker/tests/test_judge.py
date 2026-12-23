@@ -194,6 +194,13 @@ def reply(n, **rows):
 GIVEN = dict(names=[EAST], topics=[1])
 
 
+def test_the_shape_of_the_reply_pins_the_line_numbers():
+    rows = replies.schema_scores(3)["properties"]["scores"]["prefixItems"]
+    assert [r["prefixItems"][0]["const"] for r in rows] == [1, 2, 3]
+    assert [r["prefixItems"][4]["maximum"] for r in rows] == [0, 1, 2]            # only an earlier line
+    assert "prefixItems" not in replies.schema_scores(3, False)["properties"]["scores"]
+
+
 def test_a_good_run():
     p = scorer()
     n = len(p.run("x", None, GIVEN).lines)

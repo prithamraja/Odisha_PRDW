@@ -37,7 +37,7 @@ def ask_scores(picker, r, ask) -> dict | None:
         got = picker._call(r, ask, "judge" if len(hands) == 1 else f"judge_{k}",
                            prompts.score(picker.st, r.question, [r.lines[i - 1] for i in hand],
                                          picker.templates),
-                           replies.schema_scores(len(hand)),
+                           replies.schema_scores(len(hand), c["fixed_rows"]),
                            lambda d: replies.repair_scores(d, len(hand), c["may_miss"]))
         return got and {hand[i - 1]: (*s, hand[same - 1] if same else 0)
                         for i, (*s, same) in got[0].items()}
