@@ -47,7 +47,6 @@ class Picker:
         self.patterns = patterns
         self.topics = Topics(st)
         self.templates = templates
-        self.short_lists = self.names.short_lists()
 
     # -- one call with its repair ---------------------------------------------
     def _call(self, r: Result, ask, call, prompt, schema, repair):
@@ -64,7 +63,7 @@ class Picker:
 
     # -- reading the question --------------------------------------------------
     def read_prompt(self, r: Result, template="read_question") -> str:
-        return prompts.read(self.st, self.topics, self.short_lists, r.question,
+        return prompts.read(self.st, self.topics, self.names, r.question,
                             self.templates, template)
 
     def read_question(self, r: Result, ask):

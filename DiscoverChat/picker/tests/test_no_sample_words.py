@@ -32,6 +32,9 @@ def said(b: dict) -> set:
     """What the settings' texts for the reading prompt hold (WP-D24): each
     sentence, each quoted example, and each proper name inside a sentence."""
     out = {t["meaning"] for t in b.get("topics") or [] if t.get("meaning")}
+    for k in (b.get("kinds") or {}).values():             # each hint, and each thing it names (WP-D25)
+        for h in (k.get("hints") or {}).values():
+            out |= {h, *(x.strip() for x in h.split(","))}
     for text in (b.get("background") or "", b.get("counting_note") or ""):
         out |= {s.strip(" -").rstrip(".?") for s in re.split(r"\n|(?<=[.?]) ", text)}
         out |= {s.rstrip(".?") for s in re.findall(r'"([^"]+)"', text)}
@@ -105,7 +108,9 @@ def test_the_scan_has_teeth(ws):
 def test_the_scan_covers_the_texts_of_the_reading_prompt():
     b = dict(topics=[dict(name="x", meaning="how far it got")], counting_note='We count A. "How many?" is 0.',
              background="You help the Board of Trade in Atlantis, Oz.\n\nA row says:\n- Who and when")
-    assert {"how far it got", "We count A", "How many", "Atlantis", "Oz", "Who and when", "Board"} <= said(b)
+    b["kinds"] = dict(x=dict(hints=dict(Bones="broken arms, casts")))
+    assert {"how far it got", "We count A", "How many", "Atlantis", "Oz", "Who and when", "Board",
+            "broken arms", "casts"} <= said(b)
 
 
 @pytest.mark.parametrize("f", FILES, ids=lambda f: str(f.relative_to(HERE)))

@@ -32,6 +32,9 @@ class Names:
             if a["value"] in table.pos.get(a["column"], {}):
                 for word in a["words"]:
                     self._add(word, (a["column"], a["value"]))
+        # what a name looks like when it comes back with its hint
+        self.hinted = sorted(((k.words.get(v, v), h) for k in st.kinds.values()
+                              for v, h in k.hints.items()), key=lambda x: -len(x[0]))
 
     def _add(self, word, name):
         lst = self.index.setdefault(norm(word), [])
@@ -51,19 +54,37 @@ class Names:
         return out
 
     # -- what the model is shown ----------------------------------------------
-    def short_lists(self) -> str:
+    def short_lists(self, explained=False) -> str:
         """The names of every kind short enough to show, in the order that
-        decides between two kinds. No "not recorded" label, no bare code."""
+        decides between two kinds. No "not recorded" label, no bare code.
+        ``explained``: a kind with hints has one name a line, each with its own."""
         out = []
         for col in self.st.match_order:
             k = self.st.kinds[col]
             if not k.listed or col not in self.t.values:
                 continue
-            vs = [k.words.get(v, v.strip()) for v in self.t.values[col]
+            vs = [(k.words.get(v, v.strip()), k.hints.get(v)) for v in self.t.values[col]
                   if v not in self.st.not_recorded(col) and not self.st.is_code(col, v)]
-            if vs:
-                out.append(f"{k.one}: {'; '.join(vs)}")
+            if explained and any(h for _, h in vs):
+                out.append("\n".join([f"{k.one}:"] + [f"- {v}" + (f": {h}" if h else "") for v, h in vs]))
+            elif vs:
+                out.append(f"{k.one}: {'; '.join(v for v, _ in vs)}")
         return "\n".join(out)
+
+    def explained_kinds(self) -> list:
+        """The kinds that ``short_lists`` explains, in words."""
+        return [k.one for k in (self.st.kinds[c] for c in self.st.match_order)
+                if k.listed and any(v in k.hints for v in self.t.values.get(k.column, []))]
+
+    def _bare(self, name: str) -> str:
+        """The name alone, when the model gives it with words of its hint."""
+        n = norm(name)
+        if n in self.index:
+            return name
+        for v, hint in self.hinted:
+            if n.startswith(norm(v) + " ") and set(n[len(norm(v)):].split()) <= set(norm(hint).split()):
+                return v
+        return name
 
     # -- finding a name ---------------------------------------------------------
     def _exact(self, words: str) -> tuple[list, str | None]:
@@ -134,7 +155,7 @@ class Names:
             if not n or f" {n} " not in q:
                 how.append(dict(note, how="words not in the question"))
                 continue
-            cands, kw, way = self._find(words, kind, name)
+            cands, kw, way = self._find(words, kind, self._bare(name))
             if not cands:
                 if n not in self.kind_words:           # "towns" is a kind, not a lost name
                     missed.append(words)

@@ -36,7 +36,42 @@ views:
       block_name:    {one: block, many: blocks, say: "{v} block", listed: false}
       district_name: {one: district, many: districts, say: "{v} district"}
       theme:         {one: theme, many: themes, say: "{v}"}
-      focus_area_name: {one: sector, many: sectors, also: [focus area]}
+      # `hints`: a few examples of what is filed under a name, for the prompt that
+      # reads the question (WP-D25). Drafted from the names of the works. They are
+      # shown to the model only; code never matches a question's words to them.
+      focus_area_name:
+        one: sector
+        many: sectors
+        also: [focus area]
+        hints:
+          Administrative & Technical Support: "staff wages, office bills, internet, audit fees"
+          Agriculture: "help for farmers, farm produce, soil, farm bunds"
+          Animal husbandry: "poultry farms, animal health centres"
+          Drinking water: "piped water, tube wells, rainwater harvesting"
+          Education: "school furniture, uniforms, mid-day meals"
+          Fisheries: "fish farming"
+          Fuel and fodder: "cooking gas connections, firewood"
+          GP Office Infrastructure: "panchayat bhawan, store rooms, office Wi-Fi"
+          Health: "health sub-centres, health cards, kitchen gardens, cleanliness drives, care in pregnancy"
+          Khadi: "handloom, weaving centres"
+          Land improvement: "land levelling, check dams, paver blocks"
+          Libraries: "books, journals"
+          Maintenance of community system: "community halls, boundary walls, crematoriums"
+          Markets and fairs: "markets, bathing ghats"
+          Non-conventional energy sources: "biogas units"
+          Poverty allevation programme: "self-help groups, cattle and goats, job scheme works"
+          Public distribution system: "food ration benefits"
+          Roads: "village roads, concrete roads"
+          Rural electrification: "street lights, household electricity connections"
+          Rural housing: "houses under government schemes"
+          Sanitation: "toilets, drains, soak pits, compost, waste"
+          Small-scale industries: "processing units"
+          Social forestry and farm forestry: "tree planting"
+          Social welfare: "pensions, help for people with disabilities"
+          Technical training and vocational education: "skill training, career counselling"
+          Water Conservation: "water bodies, drip irrigation, water treatment"
+          Welfare of the weaker sections: "help for migrant workers and sanitation workers"
+          Women and child development: "child nutrition, anganwadis"
       sanctioned_scheme_name:
         one: scheme
         many: schemes

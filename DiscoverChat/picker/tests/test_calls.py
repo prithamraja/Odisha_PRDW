@@ -194,7 +194,7 @@ def shown(*texts, meanings=False, template="read_question") -> str:
     if meanings:
         conf["topics"][1]["meaning"] = "how far each claim has got"
     p = made_up.picker(conf=conf)
-    return prompts.read(p.st, p.topics, p.short_lists, "How is East?", template=template)
+    return prompts.read(p.st, p.topics, p.names, "How is East?", template=template)
 
 
 def test_the_settings_texts_stand_where_they_belong():
@@ -231,11 +231,72 @@ def test_the_name_of_a_topic_stays_as_it_is():
 def test_leaving_a_text_out_for_a_test_is_the_same_as_not_having_it():
     conf = dict(made_up.with_topics(), **TEXTS)
     conf["topics"][1]["meaning"] = "how far each claim has got"
+    conf["kinds"]["specialty"]["hints"] = HINTS
     p = made_up.picker(conf=conf)
-    bench.leave_out(p.st, "background,meanings,counting_note")
-    assert prompts.read(p.st, p.topics, p.short_lists, "How is East?") == shown()
+    bench.leave_out(p.st, "background,meanings,counting_note,hints")
+    assert prompts.read(p.st, p.topics, p.names, "How is East?") == shown()
     with pytest.raises(SystemExit):
         bench.leave_out(p.st, "lists")
+
+
+HINTS = {"Cardio": "heart, stents, by-pass", "Gone": "not in the table"}
+SENTENCE = ("The words after a specialty are examples of what is filed under it. Use them to place everyday words, "
+            "and words in other languages, even if the exact word is not there. Give only the specialty's name.\n")
+
+
+def hinted(hints=HINTS, **changes):
+    """The made-up deployment, with hints for its specialties."""
+    conf = made_up.with_topics()
+    conf["kinds"]["specialty"].update(hints=hints)
+    for col, v in changes.items():
+        conf["kinds"][col].update(v)
+    return made_up.picker(conf=conf)
+
+
+def test_hints_stand_after_their_names_and_are_explained_once():
+    p = hinted()
+    text = prompts.read(p.st, p.topics, p.names, "How is East?")
+    # same place and order; a name with no hint shows its name only
+    assert "\nspecialty:\n- Cardio: heart, stents, by-pass\n- Ortho\nyear: 2021; 2022; 2023\n" in text
+    assert "claim step: Submitted; Paid\n" + SENTENCE in text.replace("Paid; Submitted", "Submitted; Paid")
+    assert "Gone" not in text and "not in the table" not in text
+    # nothing else has changed
+    assert text.replace(SENTENCE, "").replace("specialty:\n- Cardio: heart, stents, by-pass\n- Ortho\n",
+                                              "specialty: Cardio; Ortho\n") == shown()
+    # with a list that is not shown after it, the sentence still follows the names
+    p = hinted(district=dict(listed=False))
+    assert SENTENCE + "The names of zones are not listed.\n" in prompts.read(p.st, p.topics, p.names, "x")
+
+
+def test_a_deployment_without_hints_gets_a_prompt_without_them():
+    for hints in (None, {}, {"Gone": "not in the table"}, {"Cardio": ""}):
+        p = hinted(hints)
+        assert prompts.read(p.st, p.topics, p.names, "How is East?") == shown()
+    p = hinted(specialty=dict(listed=False))                   # names that are not shown have no hints
+    assert "filed under" not in prompts.read(p.st, p.topics, p.names, "x")
+
+
+def test_the_two_call_prompts_stay_without_hints():
+    p = hinted()
+    for t in ("read_topics", "read_names"):
+        assert prompts.read(p.st, p.topics, p.names, "How is East?", template=t) == shown(template=t)
+
+
+@pytest.mark.parametrize("name", ["Cardio", "Cardio: heart, stents, by-pass", "Cardio: heart", "Cardio (stents)",
+                                  "- Cardio: heart, stents"])
+def test_a_name_that_comes_back_with_its_hint_is_the_name(name):
+    got = hinted().names.read([dict(words="stent work", kind="specialty", name=name)], "How is stent work?")
+    assert got["names"] == [("specialty", "Cardio")] and got["how"][0]["how"] == "the model's name"
+
+
+def test_code_never_matches_a_question_to_a_hint():
+    p = hinted()
+    for name, kind in (("", "specialty"), ("heart", "specialty"), ("stents", "")):
+        got = p.names.read([dict(words="heart", kind=kind, name=name)], "How is heart?")
+        assert got["names"] == [] and got["missed"] == ["heart"]
+    # words that are no hint of that name are not taken off
+    got = p.names.read([dict(words="x", kind="specialty", name="Cardio nurses in training")], "x")
+    assert got["names"] == []
 
 
 def test_what_the_model_is_shown():

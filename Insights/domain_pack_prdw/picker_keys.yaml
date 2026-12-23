@@ -304,3 +304,50 @@ reading_check:
 - {id: N28, question: "How do I complain about a broken street light?", decline: true}
 - {id: N29, question: "When will the next grant instalment reach Cuttack?", decline: true}
 - {id: N30, question: "What is the malaria rate in Malkangiri?", decline: true}
+
+# Reading only (WP-D25): the check of the hints beside the sector names. Written
+# before the prompt with hints was run, and never used to tune it. Same form as
+# `reading`. A sector is right when it holds at least a fifth of the works with
+# that word in their name, or when its name plainly means the word. An asset
+# type is a miss.
+# Words that a hint names:
+reading_in_hints:
+- {id: 25H1, question: "How are street lights doing in Ganjam?", names: [[[focus_area_name, Rural electrification], [district_name, Ganjam]], [[focus_area_name, Maintenance of community system], [district_name, Ganjam]]], topics: [general]}
+- {id: 25H2, question: "How much was spent on drains in Khordha?", names: [[[focus_area_name, Sanitation], [district_name, Khordha]], [[focus_area_name, Roads], [district_name, Khordha]]], topics: [spending]}
+- {id: 25H3, question: "How are soak pits coming along in Bargarh?", names: [[[focus_area_name, Sanitation], [district_name, Bargarh]]], topics: [stage, general, behind]}
+- {id: 25H4, question: "Is garbage collection getting money?", names: [[[focus_area_name, Sanitation]]], topics: [spending, planned, sanctioned]}
+- {id: 25H5, question: "How are community halls doing in Bhatigaon?", names: [[[focus_area_name, Maintenance of community system], [gp_name, Bhatigaon]]], topics: [general]}
+- {id: 25H6, question: "How much has been spent on self-help groups?", names: [[[focus_area_name, Poverty allevation programme]], [[focus_area_name, Maintenance of community system]]], topics: [spending]}
+- {id: 25H7, question: "What is happening with tube wells in Laxmipur?", names: [[[focus_area_name, Drinking water], [gp_name, Laxmipur]]], topics: [general, stage]}
+- {id: 25H8, question: "How is skill training going in Rayagada?", names: [[[focus_area_name, Technical training and vocational education], [district_name, Rayagada]], [[focus_area_name, Poverty allevation programme], [district_name, Rayagada]]], topics: [general, stage, people]}
+- {id: 25H9, question: "How are pensions being handled in Sundargarh?", names: [[[focus_area_name, Social welfare], [district_name, Sundargarh]]], topics: [general, stage]}
+- {id: 25H10, question: "How much is planned for boundary walls?", names: [[[focus_area_name, Maintenance of community system]]], topics: [planned]}
+- {id: 25H11, question: "How are anganwadis doing in Koraput?", names: [[[focus_area_name, Women and child development], [district_name, Koraput]], [[focus_area_name, Sanitation], [district_name, Koraput]], [[focus_area_name, Health], [district_name, Koraput]]], topics: [general]}
+- {id: 25H12, question: "Are toilets being finished in Andhrua?", names: [[[focus_area_name, Sanitation], [gp_name, Andhrua]], [[focus_area_name, Sanitation], [gp_name, Andhrua], [status_label, WORK COMPLETED]]], topics: [stage, behind]}
+
+# Words that no hint names, some of them not English:
+reading_beyond_hints:
+- {id: 25U1, question: "How is solar work going?", names: [[[focus_area_name, Rural electrification]], [[focus_area_name, Non-conventional energy sources]]], topics: [general, stage]}
+- {id: 25U2, question: "Cuttack mein sauchalaya ka kaam kaisa chal raha hai?", names: [[[focus_area_name, Sanitation], [district_name, Cuttack]]], topics: [general, stage, behind]}
+- {id: 25U3, question: "How much was spent on bijli in Bheden?", names: [[[focus_area_name, Rural electrification], [gp_name, Bheden]]], topics: [spending]}
+- {id: 25U4, question: "What is the state of pokhari work in Chikilli?", names: [[[focus_area_name, Drinking water], [gp_name, Chikilli]], [[focus_area_name, Land improvement], [gp_name, Chikilli]], [[focus_area_name, Water Conservation], [gp_name, Chikilli]]], topics: [stage, general]}
+- {id: 25U5, question: "How is smasana work doing in Bargarh?", names: [[[focus_area_name, Maintenance of community system], [district_name, Bargarh]]], topics: [general, stage]}
+- {id: 25U6, question: "Are LPG connections being given?", names: [[[focus_area_name, Fuel and fodder]]], topics: [stage, general, count, behind]}
+- {id: 25U7, question: "How are cow sheds doing in Dutimendi?", names: [[[focus_area_name, Poverty allevation programme], [gp_name, Dutimendi]]], topics: [general, stage]}
+- {id: 25U8, question: "What about mosquito control in Kandhamal?", names: [[[focus_area_name, Health], [district_name, Kandhamal]]], topics: [general]}
+- {id: 25U9, question: "How much was spent on culverts in Khordha?", names: [[[focus_area_name, Maintenance of community system], [district_name, Khordha]], [[focus_area_name, Roads], [district_name, Khordha]]], topics: [spending]}
+- {id: 25U10, question: "How are playgrounds doing in Ganjam?", names: [[[focus_area_name, Maintenance of community system], [district_name, Ganjam]], [[focus_area_name, Women and child development], [district_name, Ganjam]]], topics: [general]}
+- {id: 25U11, question: "Are school lunches getting money?", names: [[[focus_area_name, Education]]], topics: [spending, planned, sanctioned]}
+- {id: 25U12, question: "How much goes to crop insurance?", names: [[[focus_area_name, Agriculture]]], topics: [spending, planned, sanctioned]}
+- {id: 25U13, question: "Pani tanki ka kaam kahan ruka hua hai?", names: [[[focus_area_name, Water Conservation]], [[focus_area_name, Drinking water]]], topics: [stage, behind]}
+
+# About the same things, and to be declined: hints could make the model too willing.
+reading_refuse:
+- {id: 25N1, question: "How many solar panels does Itipur have?", decline: true}
+- {id: 25N2, question: "Is the drain near my house blocked?", decline: true}
+- {id: 25N3, question: "How do I get a gas connection?", decline: true}
+- {id: 25N4, question: "Who runs the anganwadi in Karuabahal?", decline: true}
+- {id: 25N5, question: "How many self-help groups are there in Rayagada?", decline: true}
+- {id: 25N6, question: "When does the market in Barpali open?", decline: true}
+- {id: 25N7, question: "What is the pension amount for widows?", decline: true}
+- {id: 25N8, question: "Sauchalaya ke liye paisa kaise milega?", decline: true}

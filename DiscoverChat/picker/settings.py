@@ -56,6 +56,7 @@ class Kind:
     listed: bool = True               # short enough to show the model in full?
     words: dict = field(default_factory=dict)   # value -> plain words
     also: list = field(default_factory=list)    # other words for the kind
+    hints: dict = field(default_factory=dict)   # value -> examples of what is filed under it
 
 
 @dataclass
@@ -283,7 +284,8 @@ def build(conf: dict, roles, file: str, view: str, relabel=None, pack="",
                           say=k.get("say", "{v}"), name=k.get("name", True),
                           listed=k.get("listed", True),
                           words=dict(k.get("words") or {}),
-                          also=list(k.get("also") or []))
+                          also=list(k.get("also") or []),
+                          hints={str(v): h.strip() for v, h in (k.get("hints") or {}).items() if h})
     subs = [Subject(**s) for s in conf["subjects"]]
     keys = [s.key for s in subs]
     if len(set(keys)) != len(keys):

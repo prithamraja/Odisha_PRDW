@@ -7,6 +7,7 @@ from pathlib import Path
 
 from . import words as w
 from .listing import Topics, number
+from .names import Names
 from .settings import Settings
 
 HERE = Path(__file__).parent / "prompts"
@@ -22,14 +23,17 @@ def fill(name: str, folder=None, **slots) -> str:
     return re.sub(r"\{([a-z_0-9]+)\}", lambda m: str(slots[m.group(1)]), text).strip()
 
 
-def read(st: Settings, topics: Topics, short_lists: str, question: str, folder=None,
+def read(st: Settings, topics: Topics, names: Names, question: str, folder=None,
          template="read_question") -> str:
     """The reading step: one template asks for names and topics together, two
     others ask for one each. All three draw on the same slots. A slot the
-    settings leave empty takes its line, or its place in the line, with it."""
+    settings leave empty takes its line, or its place in the line, with it;
+    with no hints, the whole sentence about them goes."""
     kinds = [st.kinds[c] for c in st.match_order]
     hidden = [k.many for k in kinds if not k.listed]
-    text = fill(template, folder, question=question, short_lists=short_lists,
+    text = fill(template, folder, question=question, short_lists=names.short_lists(),
+                explained_lists=names.short_lists(explained=True),
+                explained_kind=w.either(names.explained_kinds()) or "\1",
                 unlisted_sentence=f"The names of {w.join(hidden)} are not listed." if hidden else "\0",
                 name_kinds=w.either([k.one for k in kinds]),
                 max_topics=st.counts["max_topics"], numbered_topics=topics.numbered(),
@@ -38,6 +42,7 @@ def read(st: Settings, topics: Topics, short_lists: str, question: str, folder=N
                 records_about=st.records_about,
                 topic_names=w.join([n for _, n in topics.items]),
                 general_name=topics.items[topics.general - 1][1])
+    text = re.sub("[^\n]*\1[^\n]*\n", "", text)
     return text.replace("\0\n", "").replace("\0 ", "").strip()
 
 

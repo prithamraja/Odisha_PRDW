@@ -54,6 +54,9 @@ def leave_out(st, parts):
         if x == "meanings":
             for t in st.topics:
                 t.meaning = ""
+        elif x == "hints":
+            for kind in st.kinds.values():
+                kind.hints = {}
         elif x in ("background", "counting_note"):
             setattr(st, x, "")
         else:
@@ -147,7 +150,8 @@ SETUPS = {                                    # calls, reasoning
 }
 
 
-ASKED = {"new": "reading", "check": "reading_check"}     # set -> part of the key file
+ASKED = {"new": "reading", "check": "reading_check",      # set -> part of the key file
+         "in_hints": "reading_in_hints", "beyond": "reading_beyond_hints", "refuse": "reading_refuse"}
 
 
 def reading_questions(k, tune=False) -> list:
@@ -320,8 +324,8 @@ def main(argv=None) -> int:
     ap.add_argument("--reference", help="lists: a saved `code` run with no limit on the list")
     ap.add_argument("--tune", action="store_true")
     ap.add_argument("--setup", choices=list(SETUPS), help="read: which of the three set-ups")
-    ap.add_argument("--sets", help="read: only these sets of questions (new,check,cannot,extra,held,key)")
-    ap.add_argument("--leave-out", help="blank these texts of the reading prompt: background,meanings,counting_note")
+    ap.add_argument("--sets", help="read: only these sets of questions (new,check,in_hints,beyond,refuse,cannot,extra,held,key)")
+    ap.add_argument("--leave-out", help="blank these texts of the reading prompt: background,meanings,counting_note,hints")
     ap.add_argument("--arm", default="B")
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--model")

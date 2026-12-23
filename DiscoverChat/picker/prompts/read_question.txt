@@ -3,7 +3,8 @@
 Question: {question}
 
 Names in our records:
-{short_lists}
+{explained_lists}
+The words after a {explained_kind} are examples of what is filed under it. Use them to place everyday words, and words in other languages, even if the exact word is not there. Give only the {explained_kind}'s name.
 {unlisted_sentence}
 
 1. List every {name_kinds} that the question mentions. For each one give:
