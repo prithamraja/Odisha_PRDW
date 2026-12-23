@@ -51,5 +51,12 @@ def join(items) -> str:
     return ", ".join(items[:-1]) + " and " + items[-1]
 
 
+def either(items) -> str:
+    items = list(items)
+    if len(items) < 2:
+        return "".join(items)
+    return ", ".join(items[:-1]) + " or " + items[-1]
+
+
 def cap(s: str) -> str:
     return s[:1].upper() + s[1:]

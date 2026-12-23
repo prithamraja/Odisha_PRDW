@@ -37,17 +37,23 @@ def small():
     return made_up.picker(conf=conf)
 
 
+def said(words, topics, kind="", name=""):
+    """A reply of the reading step with one name, or none."""
+    return dict(names=[dict(words=words, kind=kind or "not said", name=name)] if words else [],
+                topics=topics)
+
+
 def test_a_good_run(small):
-    ask = model(call1=[dict(names=["East"], topics=[3])],
+    ask = model(read=[said("East", [3])],
                 call2=[dict(first=[5, 1], support=[2, 4])], call3=[dict(open=[1])])
     r = small.run("Is East division paying on time?", ask)
     assert r.names == [("division", "East")] and not r.stopped
     assert r.first == [5, 1] and set(r.support) >= {2, 4}
-    assert ask.seen[:2] == ["call1", "call2"] and len(r.opened) <= 2
+    assert ask.seen[:2] == ["read", "call2"] and len(r.opened) <= 2
 
 
 def test_call_2_falls_back_to_list_order(small):
-    ask = model(call1=[dict(names=["East"], topics=[3])], call2=["no"], call3=["no"])
+    ask = model(read=[said("East", [3])], call2=["no"], call3=["no"])
     r = small.run("Is East division paying on time?", ask)
     assert r.first == [1, 2] and ask.seen.count("call2") == 2 and not r.opened
 
@@ -63,27 +69,44 @@ def test_a_topics_main_line_goes_to_support(small):
 
 
 def test_none_of_these_stops_before_the_list(p):
-    ask = model(call1=[dict(names=[], topics=[0])])
+    ask = model(read=[said("", [0])])
     r = p.run("What is the price of tea?", ask)
-    assert r.stopped and not r.lines and ask.seen == ["call1"]
+    assert r.stopped and not r.lines and ask.seen == ["read"]
 
 
 def test_unreadable_reply_is_asked_once_more_then_code_takes_over(p):
-    ask = model(call1=["sorry", "sorry"])
+    ask = model(read=["sorry", "sorry"])
     r = p.run("How is East doing?", ask)
-    assert ask.seen.count("call1") == 2
+    assert ask.seen.count("read") == 2
     assert not r.stopped and r.topics == [p.topics.general]
     assert r.first == list(range(1, len(r.first) + 1))
 
 
 def test_second_try_is_used(p):
-    ask = model(call1=["oops", dict(names=["West"], topics=[1])])
+    ask = model(read=["oops", said("West", [1])])
     assert p.run("How is West doing?", ask).names == [("division", "West")]
 
 
-def test_repair_of_call_1():
-    n, t, notes = replies.repair1(dict(names=["East", "Mars"], topics=[0, 2, 2, 99, "3", 4, 5]), 9, 3, "How is East?")
-    assert n == ["East"] and t == [2, 3, 4] and len(notes) == 4
+def test_repair_of_the_reading_step():
+    d = dict(names=[dict(words="East", kind="not said", name=""), "Mars", dict(words="")],
+             topics=[0, 2, 2, 99, "3", 4, 5])
+    names, topics, notes = replies.repair_read(d, 9, 3)
+    assert names == [dict(words="East", kind="", name="")]
+    assert topics == [2, 3, 4] and len(notes) == 4
+    assert replies.repair_read(dict(names=[]), 9, 3) is None
+
+
+def test_two_calls_ask_for_names_and_topics_side_by_side():
+    p = made_up.picker()
+    p.st.model = dict(read_calls=2)
+    ask = model(read_names=[dict(names=said("Wset", [1], "division", "West")["names"])],
+                read_topics=[dict(topics=[3])])
+    r = p.run("Is Wset paid on time?", ask)
+    assert r.names == [("division", "West")] and r.topics == [3]
+    assert sorted(ask.seen[:2]) == ["read_names", "read_topics"]
+    # one of the two fails: the other still counts
+    r = p.run("Is West paid on time?", model(read_names=["no"], read_topics=[dict(topics=[3])]))
+    assert r.names == [] and r.topics == [3]
 
 
 def test_repair_of_call_2_is_always_full_and_never_repeats():
@@ -111,3 +134,61 @@ def test_repair_of_call_3():
 ])
 def test_code_decides_what_a_name_means(p, copied, question, want):
     assert p.names.match(copied, question)["names"] == want
+
+
+@pytest.mark.parametrize("words,kind,name,question,want,how", [
+    # a name typed exactly is never changed, whatever the model says
+    ("Cardio", "specialty", "Ortho", "How is Cardio going?", ("specialty", "Cardio"), "typed"),
+    ("heart care", "specialty", "Ortho", "How is heart care?", ("specialty", "Cardio"), "typed"),
+    # an everyday word, or a misspelling, takes the model's name
+    ("bones", "specialty", "Ortho", "How are bones doing?", ("specialty", "Ortho"), "the model's name"),
+    ("Cardoi", "specialty", "Cardio", "How is Cardoi?", ("specialty", "Cardio"), "the model's name"),
+    # no kind said: close matching on the model's name
+    ("Cardoi", "", "Cardio", "How is Cardoi?", ("specialty", "Cardio"), "close to the model's name"),
+    # a name that is not in the records is never accepted
+    ("teeth", "specialty", "Dental", "How are teeth?", None, "not in our records"),
+    # words the question does not hold
+    ("West", "division", "West", "How is East?", None, "words not in the question"),
+])
+def test_the_model_may_correct_but_code_decides(p, words, kind, name, question, want, how):
+    got = p.names.read([dict(words=words, kind=kind, name=name)], question)
+    assert got["names"] == ([want] if want else [])
+    assert [h["how"] for h in got["how"]] == [how]
+
+
+def test_in_a_close_match_the_question_says_the_kind_not_the_model():
+    df = made_up.frame()
+    df["district"] = df["district"].replace({"W1": "Eastern", "W2": "Westend"})
+    df["division"] = df["division"].replace({"East": "Eastern"})
+    p = made_up.picker(df)
+    ask = lambda words, q: p.names.read([dict(words=words, kind="zone", name="Easterm")], q)["names"]
+    assert ask("Easterm", "How is Easterm doing?") == [("division", "Eastern")]
+    assert ask("Easterm", "How is Easterm zone doing?") == [("district", "Eastern")]
+    assert ask("Easterm zone", "How is Easterm zone doing?") == [("district", "Eastern")]
+
+
+def test_the_same_words_read_twice_take_the_preferred_kind():
+    conf = dict(yaml.safe_load(made_up.PICKER), match_order=["specialty", "division"])
+    p = made_up.picker(conf=conf)
+    assert p.st.match_order[:3] == ["specialty", "division", "district"]
+    got = p.names.read([dict(words="hearts", kind="division", name="East"),
+                        dict(words="hearts", kind="specialty", name="Cardio")], "How are hearts?")
+    assert got["names"] == [("specialty", "Cardio")] and len(got["how"]) == 2
+
+
+def test_a_name_we_do_not_have_is_logged_and_the_answer_goes_on(p):
+    r = p.run("How is Mars doing?", model(read=[said("Mars", [p.topics.general], "division")]))
+    assert not r.stopped and r.names == [] and r.missed == ["Mars"] and r.lines
+
+
+def test_what_the_model_is_shown():
+    conf = yaml.safe_load(made_up.PICKER)
+    conf["kinds"]["district"]["listed"] = False
+    p = made_up.picker(conf=conf)
+    text = p.read_prompt(p.run("x", None, dict(names=[], topics=[1])))
+    assert "specialty: Cardio; Ortho\n" in text                  # no "not recorded" label
+    assert "The names of zones are not listed." in text and "E1" not in text
+    p.st.code_pattern = "^C"
+    assert "Cardio" not in p.names.short_lists()                 # a bare code, not explained
+    p.st.kinds["specialty"].words["Cardio"] = "heart care"
+    assert "specialty: heart care; Ortho" in p.names.short_lists()

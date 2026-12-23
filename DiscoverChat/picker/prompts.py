@@ -22,10 +22,20 @@ def fill(name: str, folder=None, **slots) -> str:
     return re.sub(r"\{([a-z_0-9]+)\}", lambda m: str(slots[m.group(1)]), text).strip()
 
 
-def call1(st: Settings, topics: Topics, question: str, folder=None) -> str:
-    kinds = w.join([k.many for k in st.kinds.values() if k.name]).replace(" and ", " or ")
-    return fill("call1_topics", folder, question=question, name_kinds=kinds,
-                max_topics=st.counts["max_topics"], numbered_topics=topics.numbered())
+def read(st: Settings, topics: Topics, short_lists: str, question: str, folder=None,
+         template="read_question") -> str:
+    """The reading step: one template asks for names and topics together, two
+    others ask for one each. All three draw on the same slots."""
+    kinds = [st.kinds[c] for c in st.match_order]
+    hidden = [k.many for k in kinds if not k.listed]
+    text = fill(template, folder, question=question, short_lists=short_lists,
+                unlisted_sentence=f"The names of {w.join(hidden)} are not listed." if hidden else "\0",
+                name_kinds=w.either([k.one for k in kinds]),
+                max_topics=st.counts["max_topics"], numbered_topics=topics.numbered(),
+                records_about=st.records_about,
+                topic_names=w.join([n for _, n in topics.items]),
+                general_name=topics.items[topics.general - 1][1])
+    return text.replace("\0\n", "")
 
 
 def call2(st: Settings, question: str, lines: list, names: list, folder=None) -> str:

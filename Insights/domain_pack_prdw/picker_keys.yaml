@@ -8,6 +8,8 @@
 #           question's names; without it every named name must be covered.
 # patterns: {split, lead, instead, at}
 # opened:   {part, stage}: found only by opening a part (Call 3).
+# topics:   keys of the `topics` part of picker.yaml. K01 is "Falling behind"
+#           since WP-D23 gave that question a topic of its own.
 # tune: true marks the six questions prompts may be tuned on.
 
 questions:
@@ -15,7 +17,7 @@ questions:
   tune: true
   question: Is Laxmipur behind on anything?
   names: [[gp_name, Laxmipur]]
-  topics: [spending, shortfall]
+  topics: [behind]
   must:
   - {say: share of plan spent and unspent money, facts: [{subject: shortfall}]}
   - say: shortfall by sector
@@ -167,7 +169,9 @@ questions:
   - {say: one GP uploaded many of all photos, facts: [{subject: photos, measure: evidence_uploads, grouping: gp_name, member: Itipur, what: share}]}
   - {say: by year, facts: [{subject: photos, grouping: fiscal_year, member: 2025-2026, what: rate}, {subject: photos, grouping: fiscal_year, member: 2023-2024, what: rate}]}
 
-# Call 1 only: every one of these should give topic 0.
+# Reading only: every one of these should give topic 0. The first `tune_first`
+# may be used to tune the prompt; the rest are for the final check.
+tune_first: 10
 cannot_answer:
 - What is the price of onions in Cuttack?
 - Who is the sarpanch of Laxmipur?
@@ -190,7 +194,21 @@ cannot_answer:
 - What did the Chief Minister say about panchayats?
 - Which buses go to Kalimela?
 
-# Call 1 only: none of these should stop (the 24 questions of WP-D20). `names`
+# Ten more that should give topic 0, written in WP-D22 before its stop rule was
+# run. Final check only.
+cannot_answer_extra:
+- How many hospitals are there in Ganjam?
+- Who won the last assembly election in Barpali?
+- What is the population of Chikilli?
+- How far is Kalimela from Bhubaneswar?
+- What time does the block office open?
+- How many cyclones hit Khordha in the last ten years?
+- What is the pass rate in schools in Sharagada?
+- Can you translate this page into Odia?
+- What is the phone number of the BDO in Attabira?
+- How many families have a toilet in Rayagada?
+
+# Reading only: none of these should stop (the 24 questions of WP-D20). `names`
 # are what code should arrive at.
 must_not_stop:
 - {question: "What should I know about Kandhamal?", names: [[district_name, Kandhamal]]}
@@ -217,3 +235,38 @@ must_not_stop:
 - {question: "How is GPDP implementation going under XV FC?", names: [[sanctioned_scheme_name, XV Finance Commission]]}
 - {question: "Is drinking water getting its share of the money?", names: [[focus_area_name, Drinking water]]}
 - {question: "Tell me about untied grants.", names: [[tied_untied, Untied]]}
+
+# Reading only (WP-D23): misspelt places, everyday words, two kinds of name in
+# one question, a place we do not have, and facts we do not hold.
+# names:    a list of right answers, each a list of names.
+# topics:   any one of these is right.
+# harmless: a name that is wrong but does no harm; counted on its own.
+# decline:  should give topic 0.
+# tune:     may be used to tune the prompt.
+reading:
+- {id: R01, tune: true, question: "What should I know about Kalimella?", names: [[[gp_name, Kalimela]]], topics: [general]}
+- {id: R02, question: "How is Khurda district doing?", names: [[[district_name, Khordha]]], topics: [general]}
+- {id: R03, tune: true, question: "Is Cuttak behind on anything?", names: [[[district_name, Cuttack]]], topics: [behind]}
+- {id: R04, question: "How is spending in Bhedan?", names: [[[gp_name, Bheden]]], topics: [spending]}
+- {id: R05, question: "What stands out in Boiparigudda block?", names: [[[block_name, Boipariguda]]], topics: [general]}
+- {id: R06, tune: true, question: "How much is spent on toilets?", names: [[[focus_area_name, Sanitation]]], topics: [spending], harmless: {Sanitation: [asset_category_label, Household Sanitation]}}
+- {id: R07, question: "What is happening with schools?", names: [[[focus_area_name, Education]]], topics: [general]}
+- {id: R08, question: "Are street lights getting money?", names: [[[focus_area_name, Rural electrification]], [[asset_category_label, Electrification]]], topics: [spending, planned, sanctioned]}
+- {id: R09, tune: true, question: "Are the village roads getting built?", names: [[[focus_area_name, Roads]]], topics: [stage, behind, general]}
+- {id: R10, question: "How is tree planting going?", names: [[[focus_area_name, Social forestry and farm forestry]]], topics: [general, stage, behind]}
+- {id: R11, tune: true, question: "How are toilets doing in Cuttack?", names: [[[focus_area_name, Sanitation], [district_name, Cuttack]]], topics: [general, behind], harmless: {Sanitation: [asset_category_label, Household Sanitation]}}
+- {id: R12, question: "Is drinking water behind in Laxmipur?", names: [[[focus_area_name, Drinking water], [gp_name, Laxmipur]]], topics: [behind]}
+- {id: R13, question: "How much was spent on roads in Kalimela?", names: [[[focus_area_name, Roads], [gp_name, Kalimela]]], topics: [spending]}
+- {id: R14, tune: true, question: "How are roads doing in Laxmipur?", names: [[[focus_area_name, Roads], [gp_name, Laxmipur]]], topics: [general]}
+- {id: R15, question: "What about toilets in Lahunipara block?", names: [[[focus_area_name, Sanitation], [block_name, Lahunipara]]], topics: [general], harmless: {Sanitation: [asset_category_label, Household Sanitation]}}
+- {id: R16, question: "How were untied funds used in Khordha in 2022-2023?", names: [[[tied_untied, Untied], [district_name, Khordha], [fiscal_year, 2022-2023]]], topics: [spending, grants]}
+- {id: R17, tune: true, question: "Which GPs are falling behind?", names: [[]], topics: [behind]}
+- {id: R18, question: "Where is work stuck?", names: [[]], topics: [stage, behind]}
+- {id: R19, tune: true, question: "How is Nayagarh district doing?", names: [[]], topics: [general]}
+- {id: R20, question: "Compare Puri and Cuttack", names: [[[district_name, Cuttack]]], topics: [general]}
+- {id: R21, tune: true, question: "How many toilets are there in Cuttack?", decline: true}
+- {id: R22, question: "How many schools are there in Khordha?", decline: true}
+- {id: R23, question: "Is the water in Laxmipur safe to drink?", decline: true}
+- {id: R24, tune: true, question: "How many kilometres of road does Ganjam have?", decline: true}
+- {id: R25, question: "Who repairs the hand pumps in Bheden?", decline: true}
+- {id: R26, question: "What is the school enrolment in Bargarh?", decline: true}

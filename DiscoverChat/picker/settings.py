@@ -49,6 +49,7 @@ class Kind:
     many: str
     say: str = "{v}"                  # how one value is said
     name: bool = True                 # may a question name it?
+    listed: bool = True               # short enough to show the model in full?
     words: dict = field(default_factory=dict)   # value -> plain words
     also: list = field(default_factory=list)    # other words for the kind
 
@@ -115,12 +116,20 @@ class Settings:
     relabel: dict                     # column -> {raw label: cleaned label}
     pack: str = ""
     blank_say: dict = field(default_factory=dict)   # label -> "have no …"
+    match_order: list = field(default_factory=list)  # kinds, the preferred one first
+    records_about: str = ""           # one plain sentence part for the reading prompt
+    code_pattern: str = ""            # values that are only a code
 
     def subject(self, key) -> Subject:
         return next(s for s in self.subjects if s.key == key)
 
     def not_recorded(self, col) -> set:
         return set(self.roles.not_recorded.get(col, []))
+
+    def is_code(self, col, v) -> bool:
+        """A bare code that nobody has put into words."""
+        return bool(self.code_pattern) and v not in self.kinds[col].words \
+            and bool(re.match(self.code_pattern, str(v).strip()))
 
     def is_off(self, col, measure=None) -> bool:
         v = self.standout_off.get(col)
@@ -205,11 +214,24 @@ def topics(conf: dict, subs: list) -> list:
     return out
 
 
-def build(conf: dict, roles, file: str, view: str, relabel=None, pack="") -> Settings:
+def match_order(conf: dict, kinds) -> list:
+    """The kinds a question may name, the preferred one first. Any the settings
+    leave out follow in their own order."""
+    named = [c for c, k in kinds.items() if k.name]
+    first = list(conf.get("match_order") or [])
+    if set(first) - set(named):
+        raise ValueError(f"match_order names kinds a question cannot name: "
+                         f"{sorted(set(first) - set(named))}")
+    return first + [c for c in named if c not in first]
+
+
+def build(conf: dict, roles, file: str, view: str, relabel=None, pack="",
+          code_pattern="") -> Settings:
     kinds = OrderedDict()
     for col, k in (conf.get("kinds") or {}).items():
         kinds[col] = Kind(column=col, one=k["one"], many=k["many"],
                           say=k.get("say", "{v}"), name=k.get("name", True),
+                          listed=k.get("listed", True),
                           words=dict(k.get("words") or {}),
                           also=list(k.get("also") or []))
     subs = [Subject(**s) for s in conf["subjects"]]
@@ -242,14 +264,19 @@ def build(conf: dict, roles, file: str, view: str, relabel=None, pack="") -> Set
         rate_rows=conf.get("rate_rows", "matched"),
         counts=counts, model=dict(conf.get("model") or {}),
         relabel=relabel or {}, pack=pack,
-        blank_say=dict(conf.get("blank_say") or {}))
+        blank_say=dict(conf.get("blank_say") or {}),
+        match_order=match_order(conf, kinds),
+        records_about=conf.get("records_about") or conf["rows"]["many"],
+        code_pattern=code_pattern)
 
 
 def load(pack: str, view: str) -> Settings:
     dv = _describe()
     roles, file = dv.load_config(pack, view)
     conf = yaml.safe_load(open(os.path.join(pack, "picker.yaml"), encoding="utf-8"))
-    return build(conf["views"][view], roles, file, view, relabels(pack, view), pack)
+    clean = yaml.safe_load(open(os.path.join(pack, "cleaning.yaml"), encoding="utf-8"))
+    return build(conf["views"][view], roles, file, view, relabels(pack, view), pack,
+                 clean.get("code_pattern") or "")
 
 
 def norm(s: str) -> str:

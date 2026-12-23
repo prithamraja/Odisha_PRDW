@@ -29,9 +29,11 @@ views:
 
     # Plain words for each kind of name. `name: false` = a question is not
     # expected to name it. `say` is how one value is said; `words` replaces it.
+    # `listed: false` = too many of them to show the model when it reads a
+    # question (production has thousands of GPs and hundreds of blocks).
     kinds:
-      gp_name:       {one: GP, many: GPs, say: "{v} GP", also: [gram panchayat, panchayat]}
-      block_name:    {one: block, many: blocks, say: "{v} block"}
+      gp_name:       {one: GP, many: GPs, say: "{v} GP", also: [gram panchayat, panchayat], listed: false}
+      block_name:    {one: block, many: blocks, say: "{v} block", listed: false}
       district_name: {one: district, many: districts, say: "{v} district"}
       theme:         {one: theme, many: themes, say: "{v}"}
       focus_area_name: {one: sector, many: sectors, also: [focus area]}
@@ -95,6 +97,14 @@ views:
         many: common service centre groups
         name: false
         words: {"Yes": GPs with a common service centre, "No": GPs with no common service centre}
+
+    # When a word fits two kinds, the kind that comes first here wins (WP-D23).
+    # Sector before theme. Asset type last: most activities have none recorded,
+    # so reading "toilets" as an asset type would hide most of the work.
+    match_order: [gp_name, block_name, district_name, focus_area_name, theme, sanctioned_scheme_name, tied_untied, fund_component_name, fiscal_year, status_label, work_type_label, asset_category_label]
+
+    # What the records hold, for the prompt that reads the question.
+    records_about: "works and other activities that GPs planned: how many, their money, their stage and their records"
 
     # Words people type that are not a value of the table.
     aliases:
@@ -220,6 +230,8 @@ views:
       base_url: https://openrouter.ai/api/v1
       key_env: OPENROUTER_API_KEY
       temperature: 0
+      # Reading the question: one call for names and topics, or 2 at the same time.
+      read_calls: 1
       reasoning: {effort: none}
       # 8-bit hosts of the November 2026 trial, pinned one at a time.
       provider: {order: [parasail/fp8], allow_fallbacks: false}

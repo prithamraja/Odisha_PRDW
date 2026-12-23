@@ -1,0 +1,19 @@
+Question: {question}
+
+Names in our records:
+{short_lists}
+{unlisted_sentence}
+
+1. List every {name_kinds} that the question mentions. For each one give:
+   "words": the words exactly as they are written in the question
+   "kind": which kind it is, or "not said" if you cannot tell
+   "name": the matching name from the lists above. Correct the spelling. If the question uses an everyday word, give the closest name. If two names fit, use the one from the earlier list. Use a name from the last list ({last_kind}) only when no other list has a name that covers the word. For a kind that is not listed, give the name with its spelling corrected. If nothing fits, give "".
+   Do not list a word that only describes a topic in step 2.
+
+2. Choose up to {max_topics} topics that the question is about, by number:
+{numbered_topics}
+0. None of these
+
+Our records are about {records_about}. They hold only what the topics name. If the question asks for some other fact, the answer is 0, even when it names a place or thing in our records. "{general_name}" is only for a question about how a place or thing is doing overall, or what was found about it.
+
+Reply with JSON only: {"names": [{"words": "...", "kind": "...", "name": "..."}], "topics": [1]}

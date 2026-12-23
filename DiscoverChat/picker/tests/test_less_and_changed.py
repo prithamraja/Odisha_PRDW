@@ -40,7 +40,7 @@ def everything(p, names):
     for ns, ts in [([], all_topics), ([names[0]], [g]), (names[:2], [g])]:
         r = p.run("How is it going?", None, dict(names=ns, topics=ts))
         assert r.lines and r.first
-        prompts.call1(p.st, p.topics, r.question)
+        p.read_prompt(r)
         prompts.call2(p.st, r.question, r.lines, r.names)
         out.append(r)
     return out

@@ -1,10 +1,11 @@
-"""One question from start to hand-over: three small calls with code between.
+"""One question from start to hand-over: small calls with code between.
 
 ``ask(call, prompt, schema)`` returns the model's reply as text. Pass None to
 run code only (arm A): the first lines of the list in list order.
 """
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
 from . import prompts, replies
@@ -29,6 +30,8 @@ class Result:
     added: list = field(default_factory=list)      # main lines code added to support
     menu: list = field(default_factory=list)
     opened: list = field(default_factory=list)     # {label, name, part, lines}
+    how: list = field(default_factory=list)        # how each word was read; never shown to the user
+    missed: list = field(default_factory=list)     # words that are no name of ours
     log: list = field(default_factory=list)
     prompts: dict = field(default_factory=dict)
 
@@ -41,6 +44,7 @@ class Picker:
         self.patterns = patterns
         self.topics = Topics(st)
         self.templates = templates
+        self.short_lists = self.names.short_lists()
 
     # -- one call with its repair ---------------------------------------------
     def _call(self, r: Result, ask, call, prompt, schema, repair):
@@ -55,24 +59,39 @@ class Picker:
         r.log.append(f"{call}: fell back to code")
         return None
 
-    # -- Call 1 ----------------------------------------------------------------
-    def read_question(self, r: Result, ask):
-        g, c = self.topics.general, self.st.counts
-        got = self._call(
-            r, ask, "call1", prompts.call1(self.st, self.topics, r.question, self.templates),
-            replies.schema1(g, c["max_topics"]),
-            lambda d: replies.repair1(d, g, c["max_topics"], r.question))
-        copied, r.topics = (got[0], got[1]) if got else ([], [g])
-        if r.topics == [0]:
-            r.stopped = True
-            return
-        self.set_names(r, copied)
+    # -- reading the question --------------------------------------------------
+    def read_prompt(self, r: Result, template="read_question") -> str:
+        return prompts.read(self.st, self.topics, self.short_lists, r.question,
+                            self.templates, template)
 
-    def set_names(self, r: Result, copied: list):
-        m = self.names.match(copied, r.question)
+    def read_question(self, r: Result, ask):
+        """Names and topics, in one call or in two at the same time."""
+        n, most = len(self.topics.items), self.st.counts["max_topics"]
+        kinds = [self.st.kinds[c].one for c in self.st.match_order]
+
+        def call(name, template, want, repair):
+            return self._call(r, ask, name, self.read_prompt(r, template),
+                              replies.schema_read(kinds, n, most, want), repair)
+        if self.st.model.get("read_calls", 1) == 2:
+            with ThreadPoolExecutor(2) as ex:
+                a = ex.submit(call, "read_names", "read_names", ("names",), replies.repair_names)
+                b = ex.submit(call, "read_topics", "read_topics", ("topics",),
+                              lambda d: replies.repair_topics(d, n, most))
+            a, b = a.result(), b.result()
+            items, r.topics = a[0] if a else [], b[0] if b else [self.topics.general]
+        else:
+            got = call("read", "read_question", ("names", "topics"),
+                       lambda d: replies.repair_read(d, n, most))
+            items, r.topics = (got[0], got[1]) if got else ([], [self.topics.general])
+        self.set_names(r, items)
+        r.stopped = r.topics == [0]
+
+    def set_names(self, r: Result, items: list):
+        m = self.names.read(items, r.question)
         r.names, r.parts_named = self.names.split_roles(m["names"])
+        r.how, r.missed = m["how"], m["missed"]
         for x in m["missed"]:
-            r.log.append(f"names: no match for {x!r}")
+            r.log.append(f"names: not in our records: {x!r}")
         for x in m["clashes"]:
             r.log.append(f"names: {x['words']!r} could be {x['could_be']}; "
                          f"the live service would ask the user")
@@ -181,7 +200,7 @@ class Picker:
 
     # -- all of it -----------------------------------------------------------------
     def run(self, question: str, ask=None, given=None) -> Result:
-        """``given``: {names: [(column, value)], topics: [numbers]} skips Call 1."""
+        """``given``: {names: [(column, value)], topics: [numbers]} skips the reading."""
         r = Result(question)
         if given is not None:
             r.names, r.parts_named = self.names.split_roles([tuple(n) for n in given["names"]])

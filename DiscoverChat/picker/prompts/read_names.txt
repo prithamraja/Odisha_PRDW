@@ -1,0 +1,13 @@
+Question: {question}
+
+Names in our records:
+{short_lists}
+{unlisted_sentence}
+
+List every {name_kinds} that the question mentions. For each one give:
+"words": the words exactly as they are written in the question
+"kind": which kind it is, or "not said" if you cannot tell
+"name": the matching name from the lists above. Correct the spelling. If the question uses an everyday word, give the closest name. If two names fit, use the one from the earlier list. For a kind that is not listed, give the name with its spelling corrected. If nothing fits, give "".
+Do not list a word that only describes one of these topics: {topic_names}.
+
+Reply with JSON only: {"names": [{"words": "...", "kind": "...", "name": "..."}]}

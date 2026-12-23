@@ -32,11 +32,11 @@ def test_facts_list_and_three_prompts_build(p, name):
     assert r.lines and r.first
     texts = [ln.text for ln in r.lines] + [d["text"] for ln in r.lines for d in ln.details]
     assert not [t for t in texts if re.search(r"\bnan\b|None|\{|\}", t)]
-    call1 = prompts.call1(p.st, p.topics, r.question)
+    reads = [p.read_prompt(r, t) for t in ("read_question", "read_names", "read_topics")]
     call2 = prompts.call2(p.st, r.question, r.lines, r.names)
     call3 = prompts.call3(p.st, r.question, r.menu or [dict(label="East division")])
-    assert "Unpaid money" in call1 and "zones" in call1
-    for text in (call1, call2, call3):
+    assert "Unpaid money" in reads[0] and "zone: E1; E2; W1; W2" in reads[0]
+    for text in (*reads, call2, call3):
         assert not re.search(r"\{[a-z_0-9]+\}|\0", text)
 
 

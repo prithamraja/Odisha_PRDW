@@ -38,6 +38,7 @@ def words() -> set:
                         *map(str, (k.get("words") or {}).values()), *map(str, k.get("words") or {})}
             for s in b["subjects"]:
                 out |= {s["name"], s.get("noun", ""), *s.get("measures", [])}
+            out |= {t["name"] for t in b.get("topics") or []} | {b.get("records_about", "")}
             out |= {*b["measure_words"], *b["measure_words"].values(), b["rows"]["one"], b["rows"]["many"]}
             out |= {s["word"] for s in b["money"]["steps"]}
             out |= {w for a in b["aliases"] for w in a["words"]}

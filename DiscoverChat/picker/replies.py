@@ -1,4 +1,4 @@
-"""Reply shapes for the three calls, and the repair. A reply never fails the
+"""Reply shapes for the calls, and the repair. A reply never fails the
 question: what cannot be read is retried once, then code's own order is used.
 """
 from __future__ import annotations
@@ -21,10 +21,19 @@ def _obj(props):
             "additionalProperties": False}
 
 
-def schema1(general: int, max_topics: int):
-    t = _numbers(general, at_most=max_topics, low=0)
-    t["minItems"] = 1
-    return _obj({"names": {"type": "array", "items": {"type": "string"}}, "topics": t})
+NOT_SAID = "not said"
+
+
+def schema_read(kinds: list, n_topics: int, max_topics: int, want=("names", "topics")):
+    """One call asks for both; two calls ask for one each."""
+    p = {}
+    if "names" in want:
+        text = {"type": "string"}
+        p["names"] = {"type": "array", "items": _obj(
+            {"words": text, "kind": {"type": "string", "enum": [*kinds, NOT_SAID]}, "name": text})}
+    if "topics" in want:
+        p["topics"] = dict(_numbers(n_topics, at_most=max_topics, low=0), minItems=1)
+    return _obj(p)
 
 
 def schema2(n_lines: int, n_first: int, n_support: int):
@@ -62,22 +71,26 @@ def _ints(xs):
     return out
 
 
-def repair1(d, general: int, max_topics: int, question: str):
-    """(names, topics, notes) or None when the reply cannot be used."""
+def repair_names(d):
+    """([{words, kind, name}], notes) or None when the reply cannot be used.
+    Whether the words are in the question, and what they mean, is for names.py."""
+    if d is None or not isinstance(d.get("names"), list):
+        return None
+    ok = [x for x in d["names"] if isinstance(x, dict) and x.get("words")]
+    for x in ok:
+        if x.get("kind") == NOT_SAID:
+            x["kind"] = ""
+    n = len(d["names"]) - len(ok)
+    return ok, [f"{n} name entries without words dropped"] if n else []
+
+
+def repair_topics(d, n_topics: int, max_topics: int):
+    """(topics, notes) or None when the reply cannot be used."""
     if d is None or not isinstance(d.get("topics"), list):
         return None
-    notes = []
-    q = question.casefold()
-    names = []
-    for n in d.get("names") or []:
-        if isinstance(n, str) and n.strip() and n.strip().casefold() in q:
-            if n.strip() not in names:
-                names.append(n.strip())
-        else:
-            notes.append(f"name not in the question dropped: {n!r}")
-    topics = []
+    notes, topics = [], []
     for t in _ints(d["topics"]):
-        if t is None or not 0 <= t <= general:
+        if t is None or not 0 <= t <= n_topics:
             notes.append(f"topic number not on the list dropped: {t}")
         elif t not in topics:
             topics.append(t)
@@ -87,9 +100,13 @@ def repair1(d, general: int, max_topics: int, question: str):
     if len(topics) > max_topics:
         notes.append("too many topics: cut")
         topics = topics[:max_topics]
-    if not topics:
-        return None
-    return names, topics, notes
+    return (topics, notes) if topics else None
+
+
+def repair_read(d, n_topics: int, max_topics: int):
+    """Both parts of the one-call reply: (names, topics, notes)."""
+    a, b = repair_names(d), repair_topics(d, n_topics, max_topics)
+    return None if a is None or b is None else (a[0], b[0], a[1] + b[1])
 
 
 def repair2(d, n_lines: int, n_first: int, n_support: int):

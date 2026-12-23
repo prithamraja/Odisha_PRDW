@@ -1,5 +1,6 @@
-"""Matching the words the model copied to real names. The model never decides
-what a name means: code does, from the values of the table and the aliases.
+"""From the words of a question to real names. The model may correct a spelling
+or turn an everyday word into a name, but code has the last word: a name that is
+not in the table is never accepted, and a name typed exactly is never changed.
 """
 from __future__ import annotations
 
@@ -49,8 +50,24 @@ class Names:
                     out.append(other)
         return out
 
-    def _candidates(self, words: str) -> tuple[list, str | None]:
-        """(names, the kind word said with them)."""
+    # -- what the model is shown ----------------------------------------------
+    def short_lists(self) -> str:
+        """The names of every kind short enough to show, in the order that
+        decides between two kinds. No "not recorded" label, no bare code."""
+        out = []
+        for col in self.st.match_order:
+            k = self.st.kinds[col]
+            if not k.listed or col not in self.t.values:
+                continue
+            vs = [k.words.get(v, v.strip()) for v in self.t.values[col]
+                  if v not in self.st.not_recorded(col) and not self.st.is_code(col, v)]
+            if vs:
+                out.append(f"{k.one}: {'; '.join(vs)}")
+        return "\n".join(out)
+
+    # -- finding a name ---------------------------------------------------------
+    def _exact(self, words: str) -> tuple[list, str | None]:
+        """(names written exactly so, the kind word said with them)."""
         n = norm(words)
         if n in self.index:
             return self.index[n], None
@@ -63,14 +80,21 @@ class Names:
                     got = self.index.get(" ".join(rest))
                     if got:
                         return got, kw
-        close = difflib.get_close_matches(n, list(self.index), n=1, cutoff=0.85)
+        return [], None
+
+    def _close(self, words: str) -> tuple[list, str | None]:
+        got, kw = self._exact(words)
+        if got:
+            return got, kw
+        close = difflib.get_close_matches(norm(words), list(self.index), n=1, cutoff=0.85)
         return (self.index[close[0]] if close else []), None
 
     def _kind_near(self, words: str, question: str):
-        """A kind word said right beside the name in the question."""
+        """A kind word said with the name, or right beside it in the question."""
         q, n = f" {norm(question)} ", norm(words)
-        for kw, col in sorted(self.kind_words.items(), key=lambda x: -len(x[0])):
-            if f" {n} {kw} " in q or f" {kw} {n} " in q:
+        for kw in sorted(self.kind_words, key=len, reverse=True):
+            if f" {n} {kw} " in q or f" {kw} {n} " in q \
+                    or n.endswith(f" {kw}") or n.startswith(f"{kw} "):
                 return kw
         # "A and B towns": a plural kind word covers every name in the list
         for col, k in self.st.kinds.items():
@@ -78,29 +102,63 @@ class Names:
                 return norm(k.many)
         return None
 
-    def match(self, copied: list, question: str) -> dict:
-        """Returns names (one per copied word), words not matched, and clashes
-        that the live service would turn into a question to the user."""
-        out, missed, clashes = [], [], []
-        order = {c: i for i, c in enumerate(self.st.kinds)}
-        for words in copied:
-            cands, kw = self._candidates(words)
+    def _find(self, words, kind, name):
+        """(names, the kind word said, how they were found). First the words
+        as typed; then the model's name in the model's kind; then a close
+        spelling of the model's name, and of the words."""
+        got, kw = self._exact(words)
+        if got:
+            return got, kw, "typed"
+        col = self.kind_words.get(norm(kind)) if kind else None
+        if name:
+            got = [c for c in self._exact(name)[0] if c[0] == col]
+            if got:
+                return got, None, "the model's name"
+        for what, how in ((name, "close to the model's name"), (words, "close to the words")):
+            got, kw = self._close(what) if what else ([], None)
+            if got:
+                return got, kw, how           # the kind is the question's to say
+        return [], None, "not in our records"
+
+    def read(self, items: list, question: str) -> dict:
+        """items: {words, kind, name} as the model gave them. Returns the names,
+        the words not matched, the clashes that the live service would turn into
+        a question to the user, and how each one was read (for the log)."""
+        rank = {c: i for i, c in enumerate(self.st.match_order)}
+        by_words, missed, clashes, how = {}, [], [], []
+        q = f" {norm(question)} "
+        for it in items:
+            words, kind, name = (str(it.get(k) or "").strip() for k in ("words", "kind", "name"))
+            n = norm(words)
+            note = dict(words=words, kind=kind, name=name, read=None)
+            if not n or f" {n} " not in q:
+                how.append(dict(note, how="words not in the question"))
+                continue
+            cands, kw, way = self._find(words, kind, name)
             if not cands:
-                if norm(words) not in self.kind_words:
+                if n not in self.kind_words:           # "towns" is a kind, not a lost name
                     missed.append(words)
+                    how.append(dict(note, how=way))
                 continue
             kw = kw or self._kind_near(words, question)
             if kw:
-                said = [c for c in cands if c[0] == self.kind_words[kw]]
-                cands = said or cands
-            cands = sorted(cands, key=lambda c: order.get(c[0], 99))
+                cands = [c for c in cands if c[0] == self.kind_words[kw]] or cands
+            cands = sorted(cands, key=lambda c: rank.get(c[0], 99))
             if len(cands) > 1:
                 first = self.t.where([cands[0]])
                 if any(not np.array_equal(first, self.t.where([c])) for c in cands[1:]):
                     clashes.append(dict(words=words, could_be=[list(c) for c in cands]))
-            if cands[0] not in out:
-                out.append(cands[0])
-        return dict(names=out, missed=missed, clashes=clashes)
+            how.append(dict(note, read=list(cands[0]), how=way))
+            # the same words given twice: the kind earlier in the order wins
+            old = by_words.get(n)
+            if old is None or rank.get(cands[0][0], 99) < rank.get(old[0], 99):
+                by_words[n] = cands[0]
+        return dict(names=list(dict.fromkeys(by_words.values())), missed=missed,
+                    clashes=clashes, how=how)
+
+    def match(self, copied: list, question: str) -> dict:
+        """The same, for bare words copied from the question."""
+        return self.read([dict(words=x) for x in copied], question)
 
     def split_roles(self, names: list) -> tuple[list, list]:
         """(the names the answer is about, parts named inside them). Names on

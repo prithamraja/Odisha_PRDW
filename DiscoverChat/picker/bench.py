@@ -5,7 +5,7 @@ need the key in the environment and stop at the USD limit.
     python -m DiscoverChat.picker.bench code       arm A: list order, no model
     python -m DiscoverChat.picker.bench prompts --ids K01,K03
     python -m DiscoverChat.picker.bench model --arm B --runs 3 --ids K01,…
-    python -m DiscoverChat.picker.bench topics     Call 1 on the question lists
+    python -m DiscoverChat.picker.bench read --setup G1 --runs 3   the reading step
     python -m DiscoverChat.picker.bench balance
 """
 from __future__ import annotations
@@ -34,6 +34,8 @@ def load(a):
     st = settings.load(a.pack, a.view)
     if a.model:
         st.model = dict(st.model, id=a.model)
+    if getattr(a, "setup", None):
+        st.model = dict(st.model, **SETUPS[a.setup])
     if getattr(a, "reasoning", None):         # thinking counts as output: a longer limit
         st.model = dict(st.model, reasoning=dict(effort=a.reasoning), timeout=600,
                         max_output_tokens=16000)
@@ -52,7 +54,7 @@ def keys(a):
 
 
 def given(p: Picker, q):
-    """The key's own names and topics: a perfect Call 1."""
+    """The key's own names and topics: a perfect reading."""
     pos = {k: i for i, (k, _) in enumerate(p.topics.items, 1)}
     return dict(names=q["names"], topics=[pos.get(t, p.topics.general) for t in q["topics"]])
 
@@ -122,36 +124,103 @@ def model_run(p, a, qs, full_call1=True):
     return rows
 
 
-def topics_run(p, a, k):
+# ---- the reading step -------------------------------------------------------
+SETUPS = {                                    # calls, reasoning
+    "G1": dict(read_calls=1, reasoning=dict(effort="none")),
+    "G2": dict(read_calls=2, reasoning=dict(effort="none")),
+    "G3": dict(read_calls=1, reasoning=dict(effort="high"), timeout=600, max_output_tokens=16000),
+}
+
+
+def reading_questions(k, tune=False) -> list:
+    """Every question whose reading is checked, with what is right: {set, id,
+    question, names: [right answers] or None, topics or None, decline}."""
+    out = [dict(q, set="new") for q in k.get("reading") or []]
+    cut = k.get("tune_first", 0)
+    out += [dict(set="cannot", id=f"C{i:02}", question=q, decline=True, tune=i <= cut)
+            for i, q in enumerate(k["cannot_answer"], 1)]
+    out += [dict(set="extra", id=f"X{i:02}", question=q, decline=True)
+            for i, q in enumerate(k.get("cannot_answer_extra") or [], 1)]
+    out += [dict(set="held", id=f"H{i:02}", question=x["question"], names=[x["names"]])
+            for i, x in enumerate(k["must_not_stop"], 1)]
+    have = {x["question"] for x in out}       # the scored questions not asked above
+    out += [dict(set="key", id=q["id"], question=q["question"], names=[q["names"]],
+                 topics=q["topics"]) for q in k["questions"] if q["question"] not in have]
+    return [q for q in out if q.get("tune")] if tune else out
+
+
+def judge_reading(p, q, r) -> dict:
+    names = {tuple(n) for n in r.names + r.parts_named}
+    keys = [t.key for t in p.topics.chosen(r.topics)]
+    row = dict(names=sorted(map(list, names)), topics=keys, stopped=r.stopped,
+               missed=r.missed, how=r.how, log=r.log)
+    if q.get("decline"):
+        return dict(row, ok=r.stopped)
+    right = [{tuple(n) for n in x} for x in q["names"]]
+    row["names_ok"] = names in right
+    swap = {tuple(v): k for k, v in (q.get("harmless") or {}).items()}
+    row["harmless"] = not row["names_ok"] and any(
+        {n if n not in swap else next(m for m in x if m[1] == swap[n]) for n in names} == x
+        for x in right)
+    row["topic_ok"] = bool(set(keys) & set(q["topics"])) if q.get("topics") else None
+    row["ok"] = row["names_ok"] and row["topic_ok"] is not False and not r.stopped
+    return row
+
+
+def read_run(p, a, k) -> list:
     from .client import Client
+    qs = reading_questions(k, a.tune)
+    if a.ids:
+        qs = [q for q in qs if q["id"] in a.ids.split(",")]
     cl = Client(p.st.model, a.log, a.stop)
 
     def one(job):
-        kind, q, want = job
-        r = Result(q)
+        q, run = job
+        r, t0 = Result(q["question"]), time.time()
         p.read_question(r, lambda c, pr, s: cl.ask(c, pr, s))
-        ok = r.stopped if kind == "cannot" else (
-            not r.stopped and [list(n) for n in r.names] == want)
-        return dict(kind=kind, question=q, topics=r.topics, stopped=r.stopped,
-                    names=[list(n) for n in r.names], want=want, ok=ok, log=r.log)
-    jobs = [("cannot", q, None) for q in k["cannot_answer"]]
-    jobs += [("must_not_stop", x["question"], x["names"]) for x in k["must_not_stop"]]
+        return dict(id=q["id"], set=q["set"], question=q["question"], run=run, setup=a.setup,
+                    seconds=round(time.time() - t0, 2), **judge_reading(p, q, r))
+    jobs = [(q, n) for n in range(1, a.runs + 1) for q in qs]
+    before = cl.spent
     with ThreadPoolExecutor(a.workers) as ex:
         rows = list(ex.map(one, jobs))
+    print(f"{a.setup}: {len(rows)} readings, USD {cl.spent - before:.4f}, {cl.spent:.4f} so far in all")
+    reading_table(rows)
+    return rows
+
+
+def reading_table(rows):
+    """Per run: each measure of the brief's table; then every miss."""
+    def count(xs, f):
+        xs = [x for x in xs if f(x) is not None]
+        return f"{sum(bool(f(x)) for x in xs)} of {len(xs)}" if xs else "-"
+    runs = sorted({r["run"] for r in rows})
+    asked = lambda r: "names_ok" in r
+    lines = [("names right, held 24", lambda r: r["names_ok"] if r["set"] == "held" else None),
+             ("names right, new", lambda r: r["names_ok"] if r["set"] == "new" and asked(r) else None),
+             ("  wrong but harmless", lambda r: r["harmless"] if r["set"] == "new" and asked(r) else None),
+             ("topic right, new", lambda r: r["topic_ok"] if r["set"] == "new" and asked(r) else None),
+             ("declined, 20 and 10", lambda r: r["stopped"] if r["set"] in ("cannot", "extra") else None),
+             ("declined, new", lambda r: r["stopped"] if r["set"] == "new" and not asked(r) else None),
+             ("wrongly declined", lambda r: r["stopped"] if asked(r) else None)]
+    print(f"{'':<24}" + "".join(f"{'run ' + str(n):>12}" for n in runs))
+    for name, f in lines:
+        print(f"{name:<24}" + "".join(f"{count([r for r in rows if r['run'] == n], f):>12}" for n in runs))
+    ts = sorted(r["seconds"] for r in rows)
+    print(f"seconds for each question: middle {statistics.median(ts):.1f}, "
+          f"19 in 20 under {ts[int(len(ts) * .95) - 1]:.1f}, slowest {ts[-1]:.1f}")
+    bad = {}
     for r in rows:
         if not r["ok"]:
-            print("  ", r["kind"], "|", r["question"], "| topics", r["topics"], "|", r["names"])
-    print("stopped", sum(r["stopped"] for r in rows if r["kind"] == "cannot"), "of",
-          len(k["cannot_answer"]), "| wrong stops",
-          sum(r["stopped"] for r in rows if r["kind"] != "cannot"), "| names right",
-          sum(r["ok"] for r in rows if r["kind"] != "cannot"), "of", len(k["must_not_stop"]),
-          f"| USD {cl.spent:.4f}")
-    return rows
+            what = f"names {[n[1] for n in r['names']]} topics {r['topics']}" + (" STOPPED" if r["stopped"] else "")
+            bad.setdefault((r["id"], r["question"], what), []).append(r["run"])
+    for (i, q, what), ns in sorted(bad.items()):
+        print(f"   {i} {q} -> {what} (runs {','.join(map(str, ns))})")
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["coverage", "code", "prompts", "model", "topics", "balance"])
+    ap.add_argument("what", choices=["coverage", "code", "prompts", "model", "read", "balance"])
     ap.add_argument("--pack", required=True)
     ap.add_argument("--view", required=True)
     ap.add_argument("--views-dir", required=True)
@@ -160,12 +229,13 @@ def main(argv=None) -> int:
     ap.add_argument("--templates")
     ap.add_argument("--ids")
     ap.add_argument("--tune", action="store_true")
+    ap.add_argument("--setup", choices=list(SETUPS), help="read: which of the three set-ups")
     ap.add_argument("--arm", default="B")
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--model")
     ap.add_argument("--reasoning", choices=["low", "medium", "high"])
-    ap.add_argument("--log", default="local_only/picker_calls_d22.jsonl")
-    ap.add_argument("--stop", type=float, default=2.0, help="USD, over the whole log")
+    ap.add_argument("--log", default="local_only/picker_calls_d23.jsonl")
+    ap.add_argument("--stop", type=float, default=0.19, help="USD, over the whole log")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--given", action="store_true", help="model: use the key's names and topics")
     ap.add_argument("--call1-from", help="code: use the names and topics of a saved model run")
@@ -188,16 +258,15 @@ def main(argv=None) -> int:
     elif a.what == "prompts":
         for q in qs:
             r = p.run(q["question"], None, given(p, q))
-            from . import prompts
-            r.prompts["call1"] = prompts.call1(p.st, p.topics, r.question, a.templates)
-            for c in ("call1", "call2", "call3"):
+            r.prompts["read"] = p.read_prompt(r)
+            for c in ("read", "call2", "call3"):
                 print(f"\n===== {q['id']} {c} ({handover.count_tokens(r.prompts.get(c, ''))} tokens)"
                       f"\n{r.prompts.get(c, '(no call)')}")
     elif a.what == "model":
         rows = model_run(p, a, qs, not a.given)
         table(rows)
-    elif a.what == "topics":
-        rows = topics_run(p, a, k)
+    elif a.what == "read":
+        rows = read_run(p, a, k)
     elif a.what == "balance":
         from .client import Client
         print(Client(p.st.model, a.log, a.stop).balance())
