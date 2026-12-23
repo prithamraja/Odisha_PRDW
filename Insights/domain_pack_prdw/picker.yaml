@@ -127,8 +127,8 @@ views:
       is_abandoned: works abandoned
       is_under_approval: works under approval
 
-    # One subject = one topic in Call 1 and one line per name (one per measure
-    # where a subject has several).
+    # One subject = one line per name (one per measure where a subject has
+    # several). What a question can be about is under `topics`.
     subjects:
       - {key: count, name: Number of activities, kind: count}
       - {key: planned, name: Planned cost, kind: amount, measures: [total_cost]}
@@ -150,7 +150,7 @@ views:
         out_of: total_cost
         rate_say: "{p} of it is spent"
         rate_name: share of sanctioned money spent
-      - {key: stage, name: Stage of work, kind: stages, column: status_label}
+      - {key: stage, name: Stage of work, kind: stages, column: status_label, measures: [is_started, is_ongoing, is_completed, is_abandoned, is_under_approval]}
       - {key: missing, name: Missing records, kind: blanks}
       - key: grants
         name: Grants and schemes
@@ -175,9 +175,24 @@ views:
         kind: amount
         measures: [trainees_total, beneficiaries_expected]
 
-    # Topics that live only in another table: they bring patterns, no facts yet.
-    topics_elsewhere:
-      - {key: payments, name: Payments by month}
+    # What a question can be about (WP-D23), and the facts that matter for it, in
+    # order. A fact is a subject, or one measure of a subject. An insight is on
+    # topic when its measure, or the column it splits by, belongs to one of the
+    # facts; under the general topic every insight is.
+    topics:
+      - {key: count, name: Number of activities, facts: [count, stage, planned]}
+      - {key: planned, name: Planned cost, facts: [planned, {grants: fund_tied_total}, {grants: fund_untied_total}, count]}
+      - {key: spending, name: Spending, facts: [spending, shortfall, sanctioned, planned]}
+      - {key: shortfall, name: Shortfall, facts: [shortfall, sanctioned, stage, missing]}
+      - {key: sanctioned, name: Sanctioned money, facts: [sanctioned, spending, missing, approvals]}
+      - {key: stage, name: Stage of work, facts: [stage, count, shortfall, missing]}
+      - {key: missing, name: Missing records, facts: [missing, sanctioned, shortfall]}
+      - {key: grants, name: Grants and schemes, facts: [{grants: fund_tied_total}, {grants: fund_untied_total}, planned, spending]}
+      - {key: approvals, name: Approvals, facts: [approvals, missing, sanctioned]}
+      - {key: photos, name: Photo evidence, facts: [{photos: has_progress_evidence}, {photos: evidence_uploads}, stage]}
+      - {key: people, name: Training and beneficiaries, facts: [{people: trainees_total}, {people: beneficiaries_expected}, count]}
+      - {key: behind, name: Falling behind, facts: [shortfall, stage, missing, {photos: has_progress_evidence}]}
+      - {key: general, name: General, general: true, facts: [planned, spending, shortfall, stage, missing, count]}
 
     blank_say:
       No sanction record: have no sanction record

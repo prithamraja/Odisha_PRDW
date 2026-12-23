@@ -4,7 +4,6 @@ Question: {question}
 
 2. Choose up to {max_topics} topics that the question is about, by number:
 {numbered_topics}
-{general_number}. General: the question asks about a place or thing overall
 0. None of these
 
 Use 0 only when none of the topics could help to answer the question.

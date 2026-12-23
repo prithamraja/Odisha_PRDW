@@ -4,7 +4,7 @@ Read from the deployment's settings folder:
   describe.yaml  column roles (WP-D21): count measure, ladders, time, stages,
                  money chain, kinds
   cleaning.yaml  which labels mean "not recorded"
-  picker.yaml    subjects, plain words, counts and floors (WP-D22)
+  picker.yaml    subjects, topics, plain words, counts and floors (WP-D22, WP-D23)
 """
 from __future__ import annotations
 
@@ -70,11 +70,27 @@ class Subject:
     rate_name: str = ""               # "share of plan spent"
     noun: str = ""                    # how another line says it: "the gap"
 
+    def own_measures(self) -> list:
+        """The measures that have a line each. A gap or a link is one line, and
+        a stage or a "not recorded" line is about rows, not about a measure."""
+        return list(self.measures) if self.kind in ("amount", "yes_no") else []
+
     def topic_measures(self) -> list:
         out = list(self.measures)
         if self.to and self.to not in out:
             out.append(self.to)
         return out
+
+
+@dataclass
+class Topic:
+    """What a question can be about: a name, and the facts that matter for it,
+    most important first. A fact is (subject key, measure), or (subject key,
+    None) for all of a subject."""
+    key: str
+    name: str
+    facts: list = field(default_factory=list)
+    general: bool = False             # "how is it doing overall"
 
 
 @dataclass
@@ -84,7 +100,7 @@ class Settings:
     roles: object                     # describe_view.DescribeConfig
     kinds: "OrderedDict[str, Kind]"
     subjects: list
-    topics_elsewhere: list
+    topics: list
     measure_words: dict
     rows: Kind
     whole: str
@@ -167,6 +183,28 @@ def mended(pack: str, view: str) -> list:
     return [(c, str(r["raw"])) for c, rows in m.items() for r in rows]
 
 
+def topics(conf: dict, subs: list) -> list:
+    """The ``topics`` part of the settings: {key, name, facts, general}. A fact
+    is a subject's key, or {subject key: measure}. With no such part there is
+    one topic for each subject, and a general one over all of them."""
+    if not conf.get("topics"):
+        return [Topic(s.key, s.name, [(s.key, None)]) for s in subs] + \
+               [Topic("general", "General", [(s.key, None) for s in subs], True)]
+    have, out = {s.key: s for s in subs}, []
+    for t in conf["topics"]:
+        facts = [next(iter(f.items())) if isinstance(f, dict) else (f, None) for f in t["facts"]]
+        for k, m in facts:
+            if k not in have or (m is not None and m not in have[k].own_measures()):
+                raise ValueError(f"topic '{t['name']}' names a fact the subjects do not have: "
+                                 f"{k if m is None else (k, m)}")
+        out.append(Topic(t["key"], t["name"], facts, bool(t.get("general"))))
+    if len({t.key for t in out}) != len(out):
+        raise ValueError("two topics share a key")
+    if sum(t.general for t in out) != 1:
+        raise ValueError("exactly one topic must be marked general")
+    return out
+
+
 def build(conf: dict, roles, file: str, view: str, relabel=None, pack="") -> Settings:
     kinds = OrderedDict()
     for col, k in (conf.get("kinds") or {}).items():
@@ -192,7 +230,7 @@ def build(conf: dict, roles, file: str, view: str, relabel=None, pack="") -> Set
     r = conf["rows"]
     return Settings(
         view=view, file=file, roles=roles, kinds=kinds, subjects=subs,
-        topics_elsewhere=list(conf.get("topics_elsewhere") or []),
+        topics=topics(conf, subs),
         measure_words=dict(conf.get("measure_words") or {}),
         rows=Kind(column="", one=r["one"], many=r["many"]),
         whole=conf.get("whole", "the whole table"),

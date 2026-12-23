@@ -121,9 +121,11 @@ class Patterns:
                     g["names"].append(tuple(x["name"]))
         return list(groups.values())
 
-    def choose(self, groups: list, topic_measures: set, topic_groupings: set) -> list:
+    def choose(self, groups: list, topic_measures: set, topic_groupings: set,
+               all_on=False) -> list:
         """groups: for each asked name, the list of its twins. Returns the
-        chosen lines, best score first, each with ``fid`` = its best finding."""
+        chosen lines, best score first, each with ``fid`` = its best finding.
+        ``all_on``: a general question, so every insight is on topic."""
         kept = []
         for gi, names in enumerate(groups):
             for x in self._merged(names):
@@ -133,7 +135,7 @@ class Patterns:
                     if m.sum() < self.c["pattern_min_rows"]:
                         continue
                 on = [i for i in x["fids"] if self.f[i]["m"] in topic_measures]
-                x["on"] = bool(on) or x["b"] in topic_groupings
+                x["on"] = all_on or bool(on) or x["b"] in topic_groupings
                 x["best"] = max(x["fids"], key=lambda i: (self.f[i]["score"], -i))
                 # said by its broadest finding, as WP-D20 did; on the asked
                 # name's own column where twins were merged
@@ -278,14 +280,9 @@ class Patterns:
                                 shows=[]))
         return out
 
-    def lines(self, groups, subjects_on: list, facts) -> list:
-        ms = {m for s in subjects_on for m in s.topic_measures()}
-        if any(s.kind == "count" for s in subjects_on):
-            ms.add(self.t.count)
-        gs = {g for s in subjects_on for g in s.groupings}
-        gs |= {s.column for s in subjects_on if s.column}
+    def lines(self, groups, measures: set, columns: set, facts, all_on=False) -> list:
         out, said = [], set()
-        for x in self.choose(groups, ms, gs):
+        for x in self.choose(groups, measures, columns, all_on):
             txt = self.sentence(x)
             if txt in said:
                 continue

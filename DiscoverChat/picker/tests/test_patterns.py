@@ -32,7 +32,7 @@ def got():
     p = made_up.picker()
     store = build_store(fs, ls, {1: .9, 2: .8, 3: .7, 4: .6}, {}, dirty=[("specialty", "Kardio")])
     p.patterns = Patterns(store, p.st, p.t)
-    say = lambda g: [ln.text for ln in p.patterns.lines(g, [], p.facts)]
+    say = lambda g: [ln.text for ln in p.patterns.lines(g, set(), set(), p.facts)]
     return say([[("division", "West")]]), say([[WHOLE, ("measure", "stay_days")]])
 
 

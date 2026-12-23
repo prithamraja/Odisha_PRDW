@@ -83,13 +83,13 @@ class Picker:
         facts = self.facts.build(r.names, on)
         pats = []
         if self.patterns:
-            subs = [self.st.subject(k) for k in on]
+            ms, cs = self.topics.measures(r.topics), self.topics.columns(r.topics)
             if r.names:
                 groups = [self.names.twins(n) for n in r.names]
             else:                             # the whole table, and the topic's measures
-                ms = list(dict.fromkeys(m for s in subs for m in s.topic_measures()))
-                groups = [[WHOLE] + [("measure", m) for m in ms]]
-            pats = self.patterns.lines(groups, subs, self.facts)
+                groups = [[WHOLE] + [("measure", m) for m in sorted(ms)]]
+            pats = self.patterns.lines(groups, ms, cs, self.facts,
+                                       self.topics.is_general(r.topics))
         r.lines = order(facts, pats, on)
         return r.lines
 
@@ -115,9 +115,10 @@ class Picker:
                 r.first, r.support = in_order[:nf], in_order[nf:nf + ns]
             if not ns:
                 r.support = [i for i in in_order if i not in r.first]
-        # a topic's own main line is never lost
+        # a topic's own main line (its first fact) is never lost
         have = set(r.first) | set(r.support)
-        for key in self.topics.subjects(r.topics):
+        own = [t.facts[0][0] for t in self.topics.chosen(r.topics) if not t.general]
+        for key in dict.fromkeys(own):
             i = next((i for i, ln in enumerate(r.lines, 1) if ln.subject == key and ln.main), None)
             if i and i not in have:
                 r.support.append(i)

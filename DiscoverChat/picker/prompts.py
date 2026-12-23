@@ -25,8 +25,7 @@ def fill(name: str, folder=None, **slots) -> str:
 def call1(st: Settings, topics: Topics, question: str, folder=None) -> str:
     kinds = w.join([k.many for k in st.kinds.values() if k.name]).replace(" and ", " or ")
     return fill("call1_topics", folder, question=question, name_kinds=kinds,
-                max_topics=st.counts["max_topics"], numbered_topics=topics.numbered(),
-                general_number=topics.general, last_topic=topics.general - 1)
+                max_topics=st.counts["max_topics"], numbered_topics=topics.numbered())
 
 
 def call2(st: Settings, question: str, lines: list, names: list, folder=None) -> str:

@@ -91,6 +91,10 @@ def test_a_deployment_with_less(base):
     n = len(conf["subjects"])
     conf["subjects"] = [s for s in conf["subjects"] if s["kind"] not in ("stages", "link")
                          and not stage & set(s.get("rate_where") or {})]
+    left = {s["key"] for s in conf["subjects"]}             # and its topics name only those
+    for t in conf.get("topics") or []:
+        t["facts"] = [f for f in t["facts"] if (f if isinstance(f, str) else next(iter(f))) in left]
+    conf["topics"] = [t for t in conf.get("topics") or [] if t["facts"]]
     roles = copy.deepcopy(st.roles)
     roles.stages = type(roles.stages)()
     roles.groupings = [c for c in roles.groupings if c not in stage]

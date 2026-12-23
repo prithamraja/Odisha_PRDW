@@ -78,6 +78,37 @@ def test_an_opened_part_uses_the_frame_of_that_part(p):
     assert f"{n} claims" in lines["count"].text
 
 
+def test_without_a_topics_part_each_subject_is_a_topic(p):
+    assert [k for k, _ in p.topics.items] == [s.key for s in p.st.subjects] + ["general"]
+    n = [k for k, _ in p.topics.items].index("unpaid") + 1
+    assert p.topics.facts([n]) == [("unpaid", None)] and not p.topics.is_general([n])
+    assert len(p.topics.subjects([p.topics.general])) == len(p.st.subjects)
+
+
+def test_topics_and_their_facts_come_from_the_settings():
+    t = made_up.picker(conf=made_up.with_topics()).topics
+    assert t.numbered().splitlines()[1] == "2. Where claims are" and t.general == 3
+    assert t.facts([1]) == [("unpaid", None), ("approved", None), ("paid", "is_paid")]
+    assert t.measures([1]) == {"amount_claimed", "amount_paid", "amount_approved", "is_paid"}
+    # the count's measure, and the column the stages are kept in
+    assert t.measures([2]) == {"n_claims"} and t.columns([2]) == {"claim_status"}
+    # two topics take turns, and a fact they share comes once
+    assert t.facts([2, 3]) == [("step", None), ("count", None), ("claimed", "amount_claimed"),
+                               ("unpaid", None)]
+
+
+@pytest.mark.parametrize("change,message", [
+    (lambda c: c["topics"][0]["facts"].append("nothing"), "nothing"),
+    (lambda c: c["topics"][0]["facts"].append({"paid": "amount_paid"}), "amount_paid"),
+    (lambda c: c["topics"][2].pop("general"), "general"),
+])
+def test_a_wrong_topic_in_the_settings_is_refused(change, message):
+    conf = made_up.with_topics()
+    change(conf)
+    with pytest.raises(ValueError, match=message):
+        made_up.picker(conf=conf)
+
+
 def test_a_wrong_column_in_the_settings_is_refused():
     import yaml
     b = yaml.safe_load(made_up.PICKER)

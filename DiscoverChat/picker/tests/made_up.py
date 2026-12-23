@@ -77,6 +77,18 @@ def frame(n=400) -> pd.DataFrame:
         "is_paid": (paid > 0).astype(float)})
 
 
+TOPICS = """
+- {key: money, name: Unpaid and paid, facts: [unpaid, approved, {paid: is_paid}]}
+- {key: steps, name: Where claims are, facts: [step, count]}
+- {key: overall, name: Overall, general: true, facts: [count, claimed, unpaid]}
+"""
+
+
+def with_topics() -> dict:
+    """The same settings with a ``topics`` part of their own."""
+    return dict(yaml.safe_load(PICKER), topics=yaml.safe_load(TOPICS))
+
+
 def picker(df=None, conf=None) -> Picker:
     roles = dv.config_from_settings(
         yaml.safe_load(ROLES), ["division", "district", "specialty", "year"], CLEANING)
