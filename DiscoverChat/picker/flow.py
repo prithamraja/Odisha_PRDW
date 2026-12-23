@@ -23,6 +23,7 @@ class Result:
     question: str
     names: list = field(default_factory=list)      # who the answer is about, side by side
     narrow: list = field(default_factory=list)     # names of other kinds that narrow it
+    stages: list = field(default_factory=list)     # stages with few rows, counted on their own
     topics: list = field(default_factory=list)
     stopped: bool = False
     lines: list = field(default_factory=list)
@@ -100,8 +101,11 @@ class Picker:
 
     # -- the list ----------------------------------------------------------------
     def build_list(self, r: Result):
-        r.lines = Fetch(self.st, self.facts, self.names, self.topics, self.patterns).build(
-            r.names, r.narrow, r.topics)
+        f = Fetch(self.st, self.facts, self.names, self.topics, self.patterns)
+        r.names, r.narrow, r.stages = f.without_small_stage(r.names, r.narrow)
+        for s in r.stages:
+            r.log.append(f"names: few {self.st.rows.many} are {self.st.say(*s)!r}: counted on a line of its own")
+        r.lines = f.build(r.names, r.narrow, r.topics, r.stages)
         return r.lines
 
     # -- Call 2 ----------------------------------------------------------------

@@ -221,6 +221,12 @@ views:
       - {key: behind, name: Falling behind, meaning: "work or spending that is late or incomplete", facts: [shortfall, stage, missing, {photos: has_progress_evidence}]}
       - {key: general, name: General, meaning: "how a place or thing is doing overall, or what was found about it", general: true, facts: [planned, spending, shortfall, stage, missing, count]}
 
+    # What is said of several names together when fewer than narrow_min_rows
+    # activities are about all of them (WP-D25): their count, then these facts, in
+    # plain counts and amounts. Written like a topic's facts. When the question's
+    # topic is about something else, code adds that topic's first fact.
+    small_line: [count, stage, planned, spending]
+
     blank_say:
       No sanction record: have no sanction record
       Authority not recorded: have a sanction record that does not say who sanctioned it

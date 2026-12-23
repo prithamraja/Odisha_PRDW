@@ -253,7 +253,8 @@ def lists(p, a, k, qs) -> list:
     ref = {x["id"]: {m["say"]: m["gaps"] for m in x["score"]["rows"] if m["kind"] != "gap"}
            for x in json.load(open(a.reference, encoding="utf-8"))} if a.reference else {}
     c, sc, rows, tot = p.st.counts, Scorer(p), [], Counter()
-    asked = [dict(q, names=q["names"][0]) for q in k.get("reading") or [] if not q.get("decline")]
+    asked = [dict(q, names=q["names"][0]) for part in ASKED.values() for q in k.get(part) or []
+             if not q.get("decline")]
     for q in [*qs, *asked]:
         g = read.get(q["question"]) or given(p, dict(q, topics=q["topics"] if "must" in q else q["topics"][:1]))
         r = p.run(q["question"], None, g)
@@ -288,16 +289,20 @@ def opening(p, r) -> str:
     units = p.topics.facts(r.topics)
     label = p.st.say_group(r.names, r.narrow)
     head = [ln for ln in r.lines if ln.heading == "Facts" and ln.group == label]
-    if len(head) == 1 and r.lines[0] is head[0]:
-        then = [ln for ln in r.lines if ln.heading == "Facts"][1:]
+    n = sum(ln.opens for ln in head)          # a plain line for few rows, or for a stage
+    if n and r.lines[:n] != [ln for ln in head if ln.opens]:
+        return "SOMETHING ELSE"
+    first, head = f"{n} plain line{'s' * (n > 1)}, then " if n else "", head[n:]
+    if n and not head:
+        then = [ln for ln in r.lines if ln.heading == "Facts"][n:]
         want = [u for u in units if u in {(ln.subject, ln.measure) for ln in then}]
         ok = [(ln.subject, ln.measure) for ln in then][:len(want)] == want
-        return f"a count line, then {then[0].group}" + ("" if ok else " NOT ON TOPIC")
+        return first + then[0].group + ("" if ok else " NOT ON TOPIC")
     have = {(ln.subject, ln.measure) for ln in head}
     want = [u for u in units if u in have]
-    ok = r.lines[:len(want)] == head[:len(want)] \
+    ok = r.lines[n:n + len(want)] == head[:len(want)] \
         and [(ln.subject, ln.measure) for ln in head[:len(want)]] == want
-    return f"{len(want)} facts of the topic about {label}" if ok and want else "SOMETHING ELSE"
+    return f"{first}{len(want)} facts of the topic about {label}" if ok and want else "SOMETHING ELSE"
 
 
 def main(argv=None) -> int:

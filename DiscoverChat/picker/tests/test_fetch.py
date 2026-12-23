@@ -68,12 +68,12 @@ def test_a_share_says_what_it_is_a_share_of(p):
     assert "of the total for all divisions together" in place.text and rate
 
 
-def test_too_few_rows_together_give_one_count_line_then_the_place():
+def test_too_few_rows_together_give_one_plain_line_then_the_place():
     conf = dict(made_up.with_topics(), counts=dict(narrow_min_rows=300))
     p = made_up.picker(conf=conf)
     r = ask(p, [EAST, CARDIO])
     n = int(p.t.where([EAST, CARDIO]).sum())
-    assert r.lines[0].text == f"Number of claims: {n} claims. Too few to say more about."
+    assert r.lines[0].text.startswith(f"{n} claims: ") and r.lines[0].opens
     assert [ln.group for ln in r.lines[:3]] == ["Cardio in East division", "East division", "East division"]
     # the room left goes to the place's other facts, under the place's heading
     assert heads(r) == ["Cardio in East division", "East division", "Cardio, all divisions"]

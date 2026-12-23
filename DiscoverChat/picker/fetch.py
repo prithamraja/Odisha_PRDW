@@ -22,7 +22,8 @@ class Group:
     narrow: list = field(default_factory=list)
     role: str = "lead"                # both | lead | rest
     label: str = ""
-    thin: bool = False                # too few rows: only their count is said
+    thin: bool = False                # few rows: one plain line, in counts and amounts
+    stages: list = field(default_factory=list)     # stages with few rows, counted before the rest
 
 
 class Fetch:
@@ -33,25 +34,46 @@ class Fetch:
         self.kinds = {c: i for i, c in enumerate(st.kinds)}
 
     # -- who the question is about ----------------------------------------------
-    def groups(self, names: list, narrow: list) -> list:
+    @staticmethod
+    def _every(names: list, narrow: list) -> list:
+        return [(c, x) for c, v in [*names, *narrow] for x in (v if isinstance(v, tuple) else (v,))]
+
+    def _apart(self, every: list) -> bool:
+        """Two steps of one ladder, one not inside the other: nothing in common."""
+        cols = {c for c, _ in every}
+        return any(len(cols & set(lad)) > 1 for lad in self.st.roles.ladders)
+
+    def _few(self, names: list, narrow: list) -> bool:
+        return any(self.facts.rows(n, narrow) < self.st.counts["narrow_min_rows"] for n in names)
+
+    def without_small_stage(self, names: list, narrow: list) -> tuple[list, list, list]:
+        """(names, narrow, stages left out). A stage that leaves few rows is
+        counted on a line of its own, and the question goes on without it:
+        "finished" is answered by how many are, not by an empty group."""
+        every = self._every(names, narrow)
+        stages = [n for n in every if n[0] in self.st.roles.stages]
+        rest = [n for n in every if n not in stages]
+        if not stages or not rest or self._apart(rest) or not self._few(names, narrow):
+            return names, narrow, []
+        return *self.names.split_roles(rest), stages
+
+    def groups(self, names: list, narrow: list, stages: list = ()) -> list:
         """All the names together; the leading kind on its own; the rest on
         their own. One group when the question has one kind of name, or none."""
         def group(ns, nw, role):
             return Group(ns, nw, role, self.st.say_group(ns, nw))
         if not narrow:
-            return [group(names, [], "lead")]
-        every = [(c, x) for c, v in [*names, *narrow] for x in (v if isinstance(v, tuple) else (v,))]
+            return [Group(names, [], "lead", self.st.say_group(names), stages=list(stages))]
+        every = self._every(names, narrow)
         first = min((c for c, _ in every), key=self.kinds.get)
         lead = [n for n in every if n[0] == first]
         rest = self.names.split_roles([n for n in every if n[0] != first])
         out = [group(lead, [], "lead"), group(*rest, "rest")]
-        # two steps of one ladder, one not inside the other, have nothing in common
-        cols = {c for c, _ in every}
-        if not any(len(cols & set(lad)) > 1 for lad in self.st.roles.ladders):
+        if not self._apart(every):
             both = group(names, narrow, "both")
-            both.thin = any(self.facts.rows(n, narrow) < self.st.counts["narrow_min_rows"]
-                            for n in names)
+            both.thin = self._few(names, narrow)
             out.insert(0, both)
+        out[0].stages = list(stages)
         return out
 
     # -- facts --------------------------------------------------------------------
@@ -70,12 +92,15 @@ class Fetch:
         parts = {}                            # (group, on topic?) -> lines
         for i, g in enumerate(groups):
             if g.thin:
-                parts[i, True], parts[i, False] = [self.facts.count_line(g.names, g.narrow)], []
+                parts[i, True], parts[i, False] = self.facts.small_lines(
+                    g.names, g.narrow, self.topics.chosen(topics)), []
             elif len(groups) == 1 and self._no_place(g.names):
                 parts[i, True], parts[i, False] = self.by_turns(g.names, units)
             else:
                 parts[i, True], parts[i, False] = self.on_and_off(
                     self.facts.about(g.names, g.narrow), units)
+            if g.stages:
+                parts[i, True] = self.facts.stage_counts(g.names, g.narrow, g.stages) + parts[i, True]
         role = {g.role: i for i, g in enumerate(groups)}
         order = [(r, on) for r, on in (("both", True), ("both", False), ("lead", True),
                                        ("rest", True), ("lead", False)) if r in role]
@@ -139,7 +164,7 @@ class Fetch:
         return [self.names.twins((c, x)) for x in (v if isinstance(v, tuple) else (v,))]
 
     # -- the list ---------------------------------------------------------------------
-    def build(self, names: list, narrow: list, topics: list) -> list:
-        groups = self.groups(names, narrow)
+    def build(self, names: list, narrow: list, topics: list, stages: list = ()) -> list:
+        groups = self.groups(names, narrow, stages)
         facts = self.fact_lines(groups, topics)
         return facts + self.insight_lines(groups, topics, facts)

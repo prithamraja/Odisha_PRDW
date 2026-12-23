@@ -29,7 +29,7 @@ COUNTS = dict(
     max_topics=3,                     # Call 1
     max_parts=2, part_min_rows=30,    # Call 3
     max_facts=20, max_insights=60,    # the list for the judge
-    narrow_min_rows=30,               # fewer rows about several names together: only a count
+    narrow_min_rows=30,               # fewer rows about several names together: one plain line
     insight_min_rows=30,
     part_min_share=0.10,              # a stand-out part holds at least this much
     part_min_lead=0.05,               # and is this far above its share of rows
@@ -125,6 +125,7 @@ class Settings:
     records_about: str = ""           # one plain sentence part for the reading prompt
     background: str = ""              # who asks and what the records hold, for any prompt
     counting_note: str = ""           # what the records count, for the reading prompt
+    small_line: list = field(default_factory=list)   # facts said of a few rows, after their count
     code_pattern: str = ""            # values that are only a code
 
     def subject(self, key) -> Subject:
@@ -235,22 +236,27 @@ def mended(pack: str, view: str) -> list:
     return [(c, str(r["raw"])) for c, rows in m.items() for r in rows]
 
 
+def fact_list(facts: list, subs: list, whose: str) -> list:
+    """[(subject key, measure or None)] from the settings' short form: a
+    subject's key, or {subject key: measure}."""
+    have = {s.key: s for s in subs}
+    out = [next(iter(f.items())) if isinstance(f, dict) else (f, None) for f in facts]
+    for k, m in out:
+        if k not in have or (m is not None and m not in have[k].own_measures()):
+            raise ValueError(f"{whose} names a fact the subjects do not have: "
+                             f"{k if m is None else (k, m)}")
+    return out
+
+
 def topics(conf: dict, subs: list) -> list:
     """The ``topics`` part of the settings: {key, name, meaning, facts, general}.
-    A fact is a subject's key, or {subject key: measure}. With no such part there
-    is one topic for each subject, and a general one over all of them."""
+    With no such part there is one topic for each subject, and a general one
+    over all of them."""
     if not conf.get("topics"):
         return [Topic(s.key, s.name, [(s.key, None)]) for s in subs] + \
                [Topic("general", "General", [(s.key, None) for s in subs], True)]
-    have, out = {s.key: s for s in subs}, []
-    for t in conf["topics"]:
-        facts = [next(iter(f.items())) if isinstance(f, dict) else (f, None) for f in t["facts"]]
-        for k, m in facts:
-            if k not in have or (m is not None and m not in have[k].own_measures()):
-                raise ValueError(f"topic '{t['name']}' names a fact the subjects do not have: "
-                                 f"{k if m is None else (k, m)}")
-        out.append(Topic(t["key"], t["name"], facts, bool(t.get("general")),
-                         (t.get("meaning") or "").strip()))
+    out = [Topic(t["key"], t["name"], fact_list(t["facts"], subs, f"topic '{t['name']}'"),
+                 bool(t.get("general")), (t.get("meaning") or "").strip()) for t in conf["topics"]]
     if len({t.key for t in out}) != len(out):
         raise ValueError("two topics share a key")
     if sum(t.general for t in out) != 1:
@@ -313,6 +319,7 @@ def build(conf: dict, roles, file: str, view: str, relabel=None, pack="",
         records_about=conf.get("records_about") or conf["rows"]["many"],
         background=(conf.get("background") or "").strip(),
         counting_note=(conf.get("counting_note") or "").strip(),
+        small_line=fact_list(conf.get("small_line") or [], subs, "small_line"),
         code_pattern=code_pattern)
 
 
