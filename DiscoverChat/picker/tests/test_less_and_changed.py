@@ -33,11 +33,15 @@ def base(request):
     return pack, view, st, pd.read_parquet(VIEWS / st.file)
 
 
+def gaps(st):
+    return {s.key for s in st.subjects if s.kind == "gap"}
+
+
 def everything(p, names):
     """All shapes of question; returns the lines of each."""
-    g, all_topics = p.topics.general, [i for i, (k, _) in enumerate(p.topics.items, 1)]
-    out = []
-    for ns, ts in [([], all_topics), ([names[0]], [g]), (names[:2], [g])]:
+    g, out = p.topics.general, []
+    money = next(i for i, t in enumerate(p.st.topics, 1) if t.facts[0][0] in gaps(p.st))
+    for ns, ts in [([], [money]), ([names[0]], [g]), (names[:2], [g])]:
         r = p.run("How is it going?", None, dict(names=ns, topics=ts))
         assert r.lines and r.first
         p.read_prompt(r)

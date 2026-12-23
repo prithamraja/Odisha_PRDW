@@ -1,6 +1,7 @@
 """Pattern lines on a made-up store: how each kind is said, and what is dropped."""
 import pytest
 
+from DiscoverChat.picker.fetch import Group
 from DiscoverChat.picker.patterns import Patterns, WHOLE, build_store
 from . import made_up
 
@@ -32,8 +33,10 @@ def got():
     p = made_up.picker()
     store = build_store(fs, ls, {1: .9, 2: .8, 3: .7, 4: .6}, {}, dirty=[("specialty", "Kardio")])
     p.patterns = Patterns(store, p.st, p.t)
-    say = lambda g: [ln.text for ln in p.patterns.lines(g, set(), set(), p.facts)]
-    return say([[("division", "West")]]), say([[WHOLE, ("measure", "stay_days")]])
+    P = p.patterns
+    say = lambda names: [ln.text for ln in P.lines([(Group([]), [P.merged(names)], None)],
+                                                   set(), set(), False, p.facts)]
+    return say([("division", "West")]), say([WHOLE, ("measure", "stay_days")])
 
 
 def test_a_name_that_differs_and_a_pattern_inside_it(got):

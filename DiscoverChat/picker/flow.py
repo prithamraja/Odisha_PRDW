@@ -10,9 +10,10 @@ from dataclasses import dataclass, field
 
 from . import prompts, replies
 from .facts import Facts
-from .listing import Topics, order
+from .fetch import Fetch
+from .listing import Topics
 from .names import Names
-from .patterns import WHOLE, Patterns
+from .patterns import Patterns
 from .settings import Settings
 from .table import Table
 
@@ -20,8 +21,8 @@ from .table import Table
 @dataclass
 class Result:
     question: str
-    names: list = field(default_factory=list)
-    parts_named: list = field(default_factory=list)
+    names: list = field(default_factory=list)      # who the answer is about, side by side
+    narrow: list = field(default_factory=list)     # names of other kinds that narrow it
     topics: list = field(default_factory=list)
     stopped: bool = False
     lines: list = field(default_factory=list)
@@ -30,6 +31,7 @@ class Result:
     added: list = field(default_factory=list)      # main lines code added to support
     menu: list = field(default_factory=list)
     opened: list = field(default_factory=list)     # {label, name, part, lines}
+    read: list = field(default_factory=list)       # every name the words were read as
     how: list = field(default_factory=list)        # how each word was read; never shown to the user
     missed: list = field(default_factory=list)     # words that are no name of ours
     log: list = field(default_factory=list)
@@ -88,8 +90,8 @@ class Picker:
 
     def set_names(self, r: Result, items: list):
         m = self.names.read(items, r.question)
-        r.names, r.parts_named = self.names.split_roles(m["names"])
-        r.how, r.missed = m["how"], m["missed"]
+        r.names, r.narrow = self.names.split_roles(m["names"])
+        r.read, r.how, r.missed = m["names"], m["how"], m["missed"]
         for x in m["missed"]:
             r.log.append(f"names: not in our records: {x!r}")
         for x in m["clashes"]:
@@ -98,18 +100,8 @@ class Picker:
 
     # -- the list ----------------------------------------------------------------
     def build_list(self, r: Result):
-        on = self.topics.subjects(r.topics)
-        facts = self.facts.build(r.names, on)
-        pats = []
-        if self.patterns:
-            ms, cs = self.topics.measures(r.topics), self.topics.columns(r.topics)
-            if r.names:
-                groups = [self.names.twins(n) for n in r.names]
-            else:                             # the whole table, and the topic's measures
-                groups = [[WHOLE] + [("measure", m) for m in sorted(ms)]]
-            pats = self.patterns.lines(groups, ms, cs, self.facts,
-                                       self.topics.is_general(r.topics))
-        r.lines = order(facts, pats, on)
+        r.lines = Fetch(self.st, self.facts, self.names, self.topics, self.patterns).build(
+            r.names, r.narrow, r.topics)
         return r.lines
 
     # -- Call 2 ----------------------------------------------------------------
@@ -152,37 +144,33 @@ class Picker:
         for i in r.first:
             for p in r.lines[i - 1].parts:
                 p = tuple(p)
-                if p in seen or p[0] not in self.t.codes or p in r.names or p in r.parts_named:
+                if p in seen or p[0] not in self.t.codes or p in r.names or p in r.narrow:
                     continue
                 seen.add(p)
-                if self._openable(names, p):
+                if self._openable(names, p, r.narrow):
                     menu.append(self._item(r, p))
         return menu
 
-    def _openable(self, names, p) -> bool:
+    def _openable(self, names, p, narrow=()) -> bool:
         for n in names:
             if n and (p[0] == n[0] or p[0] in self.facts.anc.get(n[0], ())):
                 return False
-            m = self.t.where([p] + ([n] if n else []))
+            m = self.t.where([p, *narrow] + ([n] if n else []))
             if m.sum() < self.st.counts["part_min_rows"]:
                 return False
-            if n and m.sum() == self.t.where([n]).sum():     # the name itself
+            if n and m.sum() == self.t.where([n, *narrow]).sum():     # the name itself
                 return False
         return True
 
     def _item(self, r, p):
-        inside = " and ".join(self.st.say(*n) for n in r.names)
+        inside = self.st.say_group(r.names, r.narrow) if r.names else ""
         lab = self.st.say(*p)
         return dict(part=list(p), label=f"{lab} in {inside}" if inside else lab)
 
     def open_parts(self, r: Result, ask):
         c = self.st.counts
-        named = [self._item(r, p) for p in r.parts_named if self._openable(r.names or [None], p)]
-        for m in named[:c["max_parts"]]:
-            self._open(r, m, "named in the question")
         r.menu = self.make_menu(r)
-        left = c["max_parts"] - len(r.opened)
-        if not r.menu or left <= 0:
+        if not r.menu:
             return
         if ask is None:
             r.prompts["call3"] = prompts.call3(self.st, r.question, r.menu, self.templates)
@@ -190,20 +178,20 @@ class Picker:
         got = self._call(
             r, ask, "call3", prompts.call3(self.st, r.question, r.menu, self.templates),
             replies.schema3(len(r.menu), c["max_parts"]),
-            lambda d: replies.repair3(d, len(r.menu), left))
+            lambda d: replies.repair3(d, len(r.menu), c["max_parts"]))
         for i in (got[0] if got else []):
             self._open(r, r.menu[i - 1], "chosen by the model")
 
     def _open(self, r, item, why):
         part = tuple(item["part"])
-        r.opened.append(dict(item, why=why, lines=self.facts.build(r.names, [], part)))
+        r.opened.append(dict(item, why=why, lines=self.facts.about(r.names, [part, *r.narrow])))
 
     # -- all of it -----------------------------------------------------------------
     def run(self, question: str, ask=None, given=None) -> Result:
         """``given``: {names: [(column, value)], topics: [numbers]} skips the reading."""
         r = Result(question)
         if given is not None:
-            r.names, r.parts_named = self.names.split_roles([tuple(n) for n in given["names"]])
+            r.names, r.narrow = self.names.split_roles([tuple(n) for n in given["names"]])
             r.topics = list(given["topics"])
         else:
             self.read_question(r, ask)

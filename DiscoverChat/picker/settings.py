@@ -17,6 +17,8 @@ from pathlib import Path
 
 import yaml
 
+from . import words as w
+
 REPO = Path(__file__).resolve().parents[2]
 ENGINE = REPO / "Insights" / "src"
 
@@ -26,7 +28,9 @@ COUNTS = dict(
     n_first=8, n_support=17,          # Call 2
     max_topics=3,                     # Call 1
     max_parts=2, part_min_rows=30,    # Call 3
-    max_patterns=60, pattern_min_rows=30,
+    max_facts=20, max_insights=60,    # the list for the judge
+    narrow_min_rows=30,               # fewer rows about several names together: only a count
+    insight_min_rows=30,
     part_min_share=0.10,              # a stand-out part holds at least this much
     part_min_lead=0.05,               # and is this far above its share of rows
     near_same_rows=0.90,              # two parts covering the same rows
@@ -158,6 +162,42 @@ class Settings:
         if v in self.not_recorded(col):
             return str(v).strip()
         return k.say.format(v=str(v).strip())
+
+    @property
+    def place_columns(self) -> list:
+        """The ladder that holds the first kind of the settings: where things are."""
+        first = next(iter(self.kinds))
+        return next((lad for lad in self.roles.ladders if first in lad), [first])
+
+    def say_all(self, names) -> str:
+        """Names of different kinds as one phrase: "heart care in Easton".
+        A name may hold several values: ("specialty", ("heart care", "eyes"))."""
+        def one(col, v):
+            return w.join(self.say(col, x) for x in v) if isinstance(v, (tuple, list)) else self.say(col, v)
+        where = [one(*n) for n in names if n[0] in self.place_columns]
+        what = [one(*n) for n in names if n[0] not in self.place_columns]
+        if not where or not what:
+            return ", ".join(what or where)
+        return ", ".join(what) + (", in " if len(what) > 1 else " in ") + ", ".join(where)
+
+    def say_frame(self, narrow, short=False) -> str:
+        """What a share is a share of: the whole table, or what is left of it."""
+        whole = self.whole_short if short else self.whole
+        if not narrow:
+            return whole
+        said = self.say_all(narrow)
+        return said if any(c in self.place_columns for c, _ in narrow) else f"{said} in {whole}"
+
+    def say_group(self, names, narrow=()) -> str:
+        """A heading: who the lines under it are about."""
+        if len(names) > 1:                    # side by side
+            both = w.join(self.say(*n) for n in names)
+            return f"{both}, {self.say_all(narrow)}" if narrow else both
+        all_ = [*names, *narrow]
+        if not all_:
+            return self.whole
+        said = self.say_all(all_)
+        return said if any(c in self.place_columns for c, _ in all_) else f"{said}, {self.whole_short}"
 
     def measure_name(self, m) -> str:
         return self.measure_words.get(m) or m.replace("_", " ")

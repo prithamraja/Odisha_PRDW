@@ -23,7 +23,9 @@ class Line:
     text: str
     subject: str
     main: bool = True                 # the subject's main line
+    measure: str | None = None        # which of the subject's measures, if it has several lines
     heading: str = "Facts"
+    group: str = ""                   # who the line is about, for its heading
     measures: list = field(default_factory=list)
     shows: list = field(default_factory=list)      # addresses visible in the text
     details: list = field(default_factory=list)    # {text, shows}
@@ -36,13 +38,13 @@ class Line:
 
 @dataclass
 class Scope:
-    """One name inside a frame. The frame is the whole table, or an opened
-    part of it; peers are the other members of the name's own column."""
+    """One name inside a frame. The frame is the whole table, or what the
+    narrowing names leave of it: with "heart care" narrowing a town, every row
+    about heart care. Peers are the other members of the name's own column in the frame."""
     name: tuple | None                # (column, value) or None for the frame
-    part: tuple | None
+    narrow: tuple                     # ((column, value or values), …), or empty
     mask: np.ndarray
     frame: np.ndarray
-    label: str
 
 
 class Facts:
@@ -70,20 +72,29 @@ class Facts:
                 self.describes[c] = d
 
     # ------------------------------------------------------------- scopes
-    def scope(self, name=None, part=None) -> Scope:
-        frame = self.t.where([part]) if part else self.t.all()
+    def scope(self, name=None, narrow=()) -> Scope:
+        frame = self.t.where(narrow)
         mask = frame & self.t.where([name]) if name else frame
-        bits = [self.st.say(*x) for x in (part, name) if x]
-        return Scope(name, part, mask, frame, " in ".join(bits) or self.st.whole)
+        return Scope(name, tuple(narrow), mask, frame)
+
+    def frame_of(self, sc: Scope) -> Scope:
+        return Scope(None, sc.narrow, sc.frame, sc.frame)
+
+    def whole(self, sc: Scope, short=False) -> str:
+        """What a share is a share of: the whole table, or one subject in it."""
+        return self.st.say_frame(sc.narrow, short)
+
+    def across(self, sc: Scope) -> str:
+        return f"{'for' if sc.narrow else 'across'} {self.whole(sc, short=True)}"
 
     def _where(self, sc: Scope, *extra):
-        return [list(x) for x in (sc.name, sc.part, *extra) if x]
+        return [list(x) for x in (sc.name, *sc.narrow, *extra) if x]
 
     def _addr(self, sc: Scope, subject, measure=None, grouping=None, member=None, stage=None,
               what=None):
         a = dict(name=(list(sc.name) if sc.name else None), subject=subject)
-        if sc.part:
-            a["part"] = list(sc.part)
+        if sc.narrow:
+            a["part"] = [list(x) for x in sc.narrow]
         for k, v in (("measure", measure), ("grouping", grouping), ("member", member),
                      ("stage", stage), ("what", what)):
             if v is not None:
@@ -172,9 +183,10 @@ class Facts:
 
     # ------------------------------------------------------------- parts
     def _splits(self, sc: Scope):
-        """The groupings a name can be split by: not its own, nor its parents."""
-        own = sc.name[0] if sc.name else None
-        skip = {own, sc.part[0] if sc.part else None} | self.anc.get(own, set())
+        """The groupings a name can be split by: not its own, nor its parents,
+        nor those of a name that narrows it."""
+        own = [c for c, _ in (sc.name, *sc.narrow) if c] if sc.name else [c for c, _ in sc.narrow]
+        skip = set(own).union(*[self.anc.get(c, set()) for c in own])
         return [g for g in self.st.groupings if g not in skip]
 
     def parts_of(self, sc: Scope, s: Subject, m, col) -> list:
@@ -280,11 +292,11 @@ class Facts:
     def _title(self, s: Subject, m) -> str:
         return w.cap(self.st.measure_name(m)) if len(s.measures) > 1 else s.name
 
-    def _part_text(self, s, d) -> str:
+    def _part_text(self, sc, s, d) -> str:
         who = w.cap(self.st.say(d["col"], d["member"]))
         if s.kind == "count":
             return (f"{who}: {w.pct(d['share'])} of them, against "
-                    f"{w.pct(d['against'])} across {self.st.whole_short}.")
+                    f"{w.pct(d['against'])} {self.across(sc)}.")
         rows = s.rate_rows_word if d["rate"] and s.rate_rows_word else (
             self.st.rows.many + (" with a figure" if d["some"] else ""))
         return (f"{who}: {w.pct(d['share'])} of it, with "
@@ -377,9 +389,9 @@ class Facts:
             figs.append(dict(what="total", measure=s.out_of, where=wh, value=o))
         elif s.kind in ("amount", "count", "yes_no") and rate is None and sc.name \
                 and whole and not self.t.is_average(m):
-            head += f", {w.pct(x / whole)} of the total for {self.st.whole}"
+            head += f", {w.pct(x / whole)} of the total for {self.whole(sc)}"
             figs.append(dict(what="share", measure=key, where=wh,
-                             of=self._where(Scope(None, sc.part, None, None, "")),
+                             of=self._where(self.frame_of(sc)),
                              value=x / whole))
         if rate is not None:
             say = f"({w.pct(rate)})" if s.kind == "yes_no" else self._rate_text(s, rate)
@@ -392,10 +404,10 @@ class Facts:
                 if rtxt:
                     figs.append(dict(rf, by="rate", subject=s.key, measure=m, where=wh))
                 if allr is not None:
-                    a = f"{w.pct(allr)} across {self.st.whole_short}"
+                    a = f"{w.pct(allr)} {self.across(sc)}"
                     rtxt = f"{rtxt} ({a})" if rtxt else f"against {a}"
                     figs.append(dict(what="rate", subject=s.key, measure=m, value=allr,
-                                     where=self._where(Scope(None, sc.part, None, None, ""))))
+                                     where=self._where(self.frame_of(sc))))
         elif sc.name:
             vals = {v: a for v, (a, _, _) in self.t.split(pm, sc.name[0], key).items()}
             rtxt, rf = self.rank(sc, vals, "largest", "smallest")
@@ -404,6 +416,11 @@ class Facts:
         return dict(none=False, text=head, rank=rtxt or "", figs=figs, shows=shows, value=x)
 
     # ------------------------------------------------------------- lines
+    @staticmethod
+    def _own(s: Subject, m):
+        """The measure that tells a subject's lines apart, if it has its own."""
+        return m if m in s.own_measures() else None
+
     def _subject_measures(self, s: Subject):
         if s.kind == "count":
             return [self.t.count]
@@ -432,7 +449,7 @@ class Facts:
                 continue
             for i, m in enumerate(self._subject_measures(s)):
                 p = self.pieces(sc, s, m)
-                ln = Line(text="", subject=s.key, main=(i == 0),
+                ln = Line(text="", subject=s.key, main=(i == 0), measure=self._own(s, m),
                           measures=s.topic_measures(), shows=p["shows"], figures=p["figs"])
                 txt = f"{self._title(s, m)}: {p['text']}"
                 if p["rank"]:
@@ -442,7 +459,7 @@ class Facts:
                 if not p["none"]:
                     d = self.standout(sc, s, key, used)
                     if d:
-                        txt += " " + self._part_text(s, d)
+                        txt += " " + self._part_text(sc, s, d)
                         self._add_part(ln, sc, s, m, key, d)
                     ln.details = self.detail(sc, s, key)
                     ln.details += self._more(sc, s, m, key)
@@ -586,7 +603,7 @@ class Facts:
 
     def stage_line(self, sc, s, used):
         col = s.column
-        if sc.name and sc.name[0] == col or sc.part and sc.part[0] == col:
+        if col in [c for c, _ in (*([sc.name] if sc.name else []), *sc.narrow)]:
             return None
         sts = self._stages(sc, col)
         if not sts:
@@ -608,13 +625,14 @@ class Facts:
                 r = self._stage_rank(sc, col, d["stage"])
                 txt += (f" {w.cap(self.st.say(col, d['stage']))}: {w.number(d['rows'])} "
                         f"({w.pct(d['share'])}{', ' + r if r else ''}); that is "
-                        f"{w.number(d['rows'])} of the {w.number(d['all'])} in {self.st.whole}, "
-                        f"with {w.pct(d['of_rows'])} of the {many}.")
+                        f"{w.number(d['rows'])} of the {w.number(d['all'])} "
+                        f"{'for' if sc.narrow else 'in'} {self.whole(sc)}, "
+                        f"with {w.pct(d['of_rows'])} of {'those' if sc.narrow else 'the'} {many}.")
                 ln.shows.append(self._addr(sc, s.key, stage=d["stage"]))
                 ln.figures += [dict(what="rows", where=self._where(sc, (col, d["stage"])),
                                     value=d["rows"]),
                                dict(what="rows", value=d["all"], where=self._where(
-                                   Scope(None, sc.part, None, None, ""), (col, d["stage"])))]
+                                   self.frame_of(sc), (col, d["stage"])))]
                 ln.parts.append((col, d["stage"]))
         ln.text = txt
         for d in sts:
@@ -625,7 +643,7 @@ class Facts:
                 ln.details.append(dict(
                     text=(f"{w.cap(self.st.say(col, d['stage']))}: {w.number(d['rows'])} {many} "
                           f"({w.pct(d['share'])}{', ' + r if r else ''}; "
-                          f"{w.pct(d['all_share'])} across {self.st.whole_short})"
+                          f"{w.pct(d['all_share'])} {self.across(sc)})"
                           + (f", {w.pct(sh)} of {g.noun or g.name.lower()}"
                              if g and sh and 0 < sh <= 1 else "") + "."),
                     shows=[self._addr(sc, s.key, stage=d["stage"])]))
@@ -642,26 +660,20 @@ class Facts:
         return r or ""
 
     # ------------------------------------------------------------- whole table
-    def whole_lines(self, on_topic: list) -> list:
-        """No name in the question: one line per subject for the whole table,
-        and for each on-topic subject one line per grouping."""
-        sc = self.scope()
-        base = self.lines(sc)
-        out = []
-        for ln in base:
-            out.append(ln)
-        for key in on_topic:
-            s = self.st.subject(key)
-            if s.kind == "stages":
-                out += self._whole_stage_lines(sc, s)
-            elif s.kind == "blanks":
-                out += self._whole_blank_lines(sc, s)
-            else:
-                out += self._grouping_lines(sc, s)
-        return out
+    def splits(self, sc: Scope, s: Subject, m=None) -> list:
+        """The lines under one fact of the whole table, the most telling first:
+        one per grouping, or one per stage or "not recorded" group."""
+        if s.kind == "stages":
+            out = self._whole_stage_lines(sc, s)
+        elif s.kind == "blanks":
+            out = self._whole_blank_lines(sc, s)
+        else:
+            out = self._grouping_lines(sc, s, m or self._subject_measures(s)[0])
+        for ln in out:
+            ln.measure = self._own(s, m)
+        return sorted(out, key=lambda ln: ln.order)
 
-    def _grouping_lines(self, sc, s):
-        m = self._subject_measures(s)[0]
+    def _grouping_lines(self, sc, s, m):
         key = self.amount_key(s, m)
         base_m = key[0] if isinstance(key, tuple) else key
         rows, told = [], []
@@ -712,8 +724,8 @@ class Facts:
     def _whole_stage_lines(self, sc, s):
         out, col = [], s.column
         for d in self._stages(sc, col):
-            inside = Scope((col, d["stage"]), None, sc.mask & self.t.member(col, d["stage"]),
-                           sc.frame, "")
+            inside = Scope((col, d["stage"]), sc.narrow,
+                           sc.mask & self.t.member(col, d["stage"]), sc.frame)
             sh, _ = self._weigh(sc.mask, inside.mask)
             g = self.main_gap()
             txt = (f"{w.cap(self.st.say(col, d['stage']))}: {w.number(d['rows'])} of "
@@ -727,7 +739,7 @@ class Facts:
             cs = Subject(key=s.key, name=s.name, kind="count")
             p = self.standout(inside, cs, self.t.count, [])
             if p:
-                ln.text += " " + self._part_text(cs, p)
+                ln.text += " " + self._part_text(inside, cs, p)
                 ln.parts.append((p["col"], p["member"]))
                 a = self._addr(sc, s.key, None, p["col"], p["member"], d["stage"])
                 ln.shows.append(a)
@@ -753,10 +765,10 @@ class Facts:
         return out
 
     # ------------------------------------------------------------- side by side
-    def side_by_side(self, names: list, part=None) -> list:
+    def side_by_side(self, names: list, narrow=()) -> list:
         """Two (or more) names on the same step: one line per subject carrying
         them all, and the one part whose share differs most between them."""
-        scs = [self.scope(n, part) for n in names]
+        scs = [self.scope(n, narrow) for n in names]
         out, used = [], []
         say = [self.st.say(*n) for n in names]
         first = {"gap": 0, "count": 2}
@@ -777,7 +789,8 @@ class Facts:
 
     def _amounts_side(self, scs, say, s, m, main, used):
         ps = [self.pieces(sc, s, m) for sc in scs]
-        ln = Line(text="", subject=s.key, main=main, measures=s.topic_measures(),
+        ln = Line(text="", subject=s.key, main=main, measure=self._own(s, m),
+                  measures=s.topic_measures(),
                   shows=[a for p in ps for a in p["shows"]],
                   figures=[f for p in ps for f in p["figs"]])
         txt = f"{self._title(s, m)}. " + " ".join(
@@ -830,7 +843,7 @@ class Facts:
 
     def _stages_side(self, scs, say, s):
         col = s.column
-        if col in (scs[0].name[0], (scs[0].part or [None])[0]):   # stages of a stage
+        if col in [c for c, _ in (scs[0].name, *scs[0].narrow)]:   # stages of a stage
             return None
         sts = [{d["stage"]: d for d in self._stages(sc, col)} for sc in scs]
         names = [v for v in sts[0] if any(x[v]["rows"] >= self.c["stage_min_rows"] for x in sts)]
@@ -877,9 +890,27 @@ class Facts:
         return ln
 
     # ------------------------------------------------------------- everything
-    def build(self, names: list, on_topic: list, part=None) -> list:
-        if not names and not part:
-            return self.whole_lines(on_topic)
+    def about(self, names: list, narrow=()) -> list:
+        """Every subject's line for a name, for several side by side, or (no
+        name) for the whole table or what the narrowing names leave of it."""
         if len(names) > 1:
-            return self.side_by_side(names, part)
-        return self.lines(self.scope(names[0] if names else None, part))
+            return self.side_by_side(names, narrow)
+        return self.lines(self.scope(names[0] if names else None, narrow))
+
+    def rows(self, name, narrow=()) -> int:
+        return int(self.scope(name, narrow).mask.sum())
+
+    def count_line(self, names: list, narrow) -> Line:
+        """Too few rows to describe: how many there are, and no more."""
+        many, bits, scs = self.st.rows.many, [], [self.scope(n, narrow) for n in names]
+        for sc in scs:
+            n = int(sc.mask.sum())
+            bits.append((f"{self.st.say(*sc.name)}: " if len(names) > 1 else "")
+                        + (f"{w.number(n)} {self.st.rows.one if n == 1 else many}" if n else f"no {many}"))
+        s = next((s for s in self.st.subjects if s.kind == "count"), None)
+        return Line(text=f"{s.name if s else w.cap(many)}: {'; '.join(bits)}. "
+                         f"Too few to say more about.",
+                    subject=s.key if s else "", measures=[self.t.count],
+                    shows=[self._addr(sc, s.key if s else "", self.t.count) for sc in scs],
+                    figures=[dict(what="rows", where=self._where(sc), value=int(sc.mask.sum()))
+                             for sc in scs])

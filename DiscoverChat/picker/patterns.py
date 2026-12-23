@@ -1,21 +1,18 @@
-"""Pattern lines for the picker's list.
+"""Insight lines for the list: what the mining found.
 
 Reads a store of mined findings already grouped into lines per name (built once
 per data refresh; see ``build_store``). At question time: fetch the names'
-lines, merge copies, drop the empty ones, choose up to 60 by the engine's own
-score less overlap, and say each in one plain sentence.
+lines, merge copies, drop the empty ones, rank by the engine's own score, and
+say each in one plain sentence.
 """
 from __future__ import annotations
 
 import gzip
 import json
-import math
-import sys
-from types import SimpleNamespace
 
 from . import words as w
 from .facts import Line
-from .settings import ENGINE, Settings
+from .settings import Settings
 
 WHOLE = ("all", "whole table")
 
@@ -68,11 +65,6 @@ class Patterns:
         self.by_name = {}
         for x in store["lines"]:
             self.by_name.setdefault(tuple(x["name"]), []).append(x)
-        if str(ENGINE) not in sys.path:
-            sys.path.insert(0, str(ENGINE))
-        from phase5_ranking import compute_pairwise_overlap
-        self._overlap = compute_pairwise_overlap
-        self._mi = {}
 
     @classmethod
     def load(cls, path, st, table):
@@ -80,17 +72,6 @@ class Patterns:
             return cls(json.load(fh), st, table)
 
     # -- choosing -----------------------------------------------------------
-    def _finding(self, fid):
-        if fid not in self._mi:
-            f = self.f[fid]
-            # as the engine's ranking reads a finding
-            self._mi[fid] = SimpleNamespace(
-                extending_strategy="measure" if f["x"] == "measure" else "subspace",
-                extending_dimension=f["x"], pattern_type=f["p"], measure=f["m"],
-                breakdown=f["b"], score=f["score"],
-                base_subspace=SimpleNamespace(filters=frozenset(tuple(x) for x in f["s"])))
-        return self._mi[fid]
-
     def _empty(self, x) -> bool:
         """Lines that tell the reader nothing."""
         if x["kind"] == "differs" and x["cat"] == "TYPE_CHANGE":
@@ -99,7 +80,7 @@ class Patterns:
             return True                       # "no clear leader"
         return self.st.standout_off.get(x["b"]) is True    # unlabelled codes
 
-    def _merged(self, names: list) -> list:
+    def merged(self, names: list) -> list:
         """One name's lines (with its same-row twins), copies merged."""
         groups = {}
         for nm in names:
@@ -114,74 +95,101 @@ class Patterns:
                     k += (tuple(x["lead"]),)
                 if x["kind"].startswith("differs"):
                     k += (tuple(x["instead"]), x["cat"])
-                g = groups.setdefault(k, dict(x, fids=set(), ids=[], names=[]))
+                g = groups.setdefault(k, dict(x, fids=set(), ids=[], names=[], asked=tuple(names[0])))
                 g["fids"] |= set(x["fids"])
                 g["ids"].append(x["id"])
                 if tuple(x["name"]) not in g["names"]:
                     g["names"].append(tuple(x["name"]))
         return list(groups.values())
 
-    def choose(self, groups: list, topic_measures: set, topic_groupings: set,
-               all_on=False) -> list:
-        """groups: for each asked name, the list of its twins. Returns the
-        chosen lines, best score first, each with ``fid`` = its best finding.
-        ``all_on``: a general question, so every insight is on topic."""
-        kept = []
-        for gi, names in enumerate(groups):
-            for x in self._merged(names):
-                broad = max((self.f[i] for i in x["fids"]), key=lambda f: f["rows"])
-                if names[0][0] in self.t.codes:
-                    m = self.t.where([names[0], *[s for s in broad["s"] if s[0] in self.t.codes]])
-                    if m.sum() < self.c["pattern_min_rows"]:
-                        continue
-                on = [i for i in x["fids"] if self.f[i]["m"] in topic_measures]
-                x["on"] = all_on or bool(on) or x["b"] in topic_groupings
-                x["best"] = max(x["fids"], key=lambda i: (self.f[i]["score"], -i))
-                # said by its broadest finding, as WP-D20 did; on the asked
-                # name's own column where twins were merged
-                pool = on or list(x["fids"])
-                pool = [i for i in pool if self.f[i]["b"] == names[0][0]] or pool
-                x["fid"] = max(pool, key=lambda i: (self.f[i]["m"] != "(varies)", self.f[i]["rows"],
-                                                    self.f[i]["score"], -i))
-                x["score"] = self.f[x["best"]]["score"]
-                x["group"], x["asked"] = gi, names[0]
-                kept.append(x)
-        taken = []
-        if len(groups) > 1:                   # lines that rest on both names first
-            fs = [set().union(*[x["fids"] for x in kept if x["group"] == g] or [set()])
-                  for g in range(len(groups))]
-            both = set.intersection(*fs)
-            cross = [x for x in kept if x["fids"] & both]
-            drop = set()
-            for a in cross:
-                for b in cross:
-                    if a["group"] != b["group"] and a["kind"] == "inside" \
-                            and b["kind"] != "inside" and a["fids"] & b["fids"]:
-                        drop.add(id(a))
-            ids = {id(x) for x in cross}
-            taken = sorted((x for x in cross if id(x) not in drop),
-                           key=lambda x: -x["score"])[:self.c["max_patterns"]]
-            kept = [x for x in kept if id(x) not in ids]
-        self._greedy([x for x in kept if x["on"]], taken)
-        self._greedy([x for x in kept if not x["on"]], taken)
-        return sorted(taken, key=lambda x: (not x["on"], -x["score"], x["ids"][0]))
+    def _mentions(self, x, fid, twins) -> bool:
+        """Does the line, said by this finding, speak of the other name too?
+        The finding is about it alone; or it is one of the leading groups; or
+        the line says that the asked name leads there instead."""
+        f, twins = self.f[fid], set(twins)
+        if any(tuple(b) in twins for b in f["s"]):
+            return True
+        if any((f["b"], v) in twins for v in [*f["lead"], *x["instead"]]):
+            return True
+        mine = {v for c, v in x["names"] if c == f["b"]}
+        return x["kind"] == "leads" and any(
+            (f["x"], e[0]) in twins and mine & set(e[1]) for e in f["e"])
 
-    def _greedy(self, pool, taken):
-        while pool and len(taken) < self.c["max_patterns"]:
-            best, bm = None, -math.inf
-            for i, x in enumerate(pool):
-                m = x.get("_m")
-                if m is None:
-                    m = x["_m"] = x["score"] - sum(self._ov(x, t) for t in taken)
-                if m > bm:
-                    best, bm = i, m
-            t = pool.pop(best)
-            taken.append(t)
-            for x in pool:
-                x["_m"] -= self._ov(x, t)
+    def about_all(self, twins: list, narrow: list) -> list:
+        """One name's lines that speak of every narrowing name as well.
+        ``narrow`` holds, for each narrowing name, the twins of each of its
+        values. The leading name says it, unless the news is that the other name
+        is the exception: "in Easton, in most specialties …; in heart care, …"."""
+        def about(x, others):
+            fids = {i for i in x["fids"]
+                    if all(any(self._mentions(x, i, tw) for tw in values) for values in others)}
+            return [dict(x, fids=fids)] if fids else []
+        whole = self.merged(twins)
+        mine = [y for x in whole for y in about(x, narrow)]
+        plain = set().union(*[x["fids"] for x in whole if x["kind"] == "inside"])
+        out = []
+        for k, values in enumerate(narrow):
+            rest = [[twins], *narrow[:k], *narrow[k + 1:]]
+            for x in (x for tw in values for x in self.merged(tw) if x["kind"].startswith("differs")):
+                for y in about(dict(x, fids=x["fids"] & plain), rest):
+                    plain -= y["fids"]
+                    out.append(y)
+        told = set().union(*[y["fids"] for y in out])
+        return out + self.without(mine, told)
 
-    def _ov(self, a, b):
-        return self._overlap(self._finding(a["best"]), self._finding(b["best"]))
+    @staticmethod
+    def without(lines: list, used: set) -> list:
+        """The lines, less findings told already; a line with none left goes."""
+        return [dict(x, fids=x["fids"] - used) for x in lines if x["fids"] - used]
+
+    def _ready(self, x, topic_measures, topic_columns, all_on):
+        """Is the line on topic, which finding says it, and its score. None
+        when it rests on too few rows."""
+        asked = x["asked"]
+        fids = x.get("said_by") or x["fids"]
+        broad = max((self.f[i] for i in fids), key=lambda f: f["rows"])
+        if asked[0] in self.t.codes:
+            m = self.t.where([asked, *[s for s in broad["s"] if s[0] in self.t.codes]])
+            if m.sum() < self.c["insight_min_rows"]:
+                return None
+        on = [i for i in fids if self.f[i]["m"] in topic_measures]
+        pool = on or list(fids)
+        score = max(self.f[i]["score"] for i in pool)
+        # said by its broadest finding; on the asked name's own column where
+        # twins were merged
+        pool = [i for i in pool if self.f[i]["b"] == asked[0]] or pool
+        return dict(x, on=all_on or bool(on) or x["b"] in topic_columns, score=score,
+                    fid=max(pool, key=lambda i: (self.f[i]["m"] != "(varies)", self.f[i]["rows"],
+                                                 self.f[i]["score"], -i)))
+
+    def _ranked(self, pools: list, on: bool) -> list:
+        """Best score first. With several names side by side: lines that rest on
+        all of them first, then the names take turns."""
+        pools = [sorted((x for x in pool if x["on"] == on), key=lambda x: (-x["score"], x["ids"][0]))
+                 for pool in pools]
+        if len(pools) == 1:
+            return pools[0]
+        cross = [x for pool in pools for x in pool if x.get("said_by")]
+        out = sorted(cross, key=lambda x: -x["score"])
+        alone = [[x for x in pool if not x.get("said_by")] for pool in pools]
+        for i in range(max(map(len, alone))):
+            out += [x for pool in alone for x in pool[i:i + 1]]
+        return out
+
+    @staticmethod
+    def _side_by_side(pools: list) -> list:
+        """Marks the lines that rest on all the names; of two that say one
+        finding from inside and as an exception, the exception stays."""
+        if len(pools) < 2:
+            return pools
+        both = set.intersection(*[set().union(*[x["fids"] for x in pool]) for pool in pools])
+        loud = [set().union(*[x["fids"] & both for x in pool if x["kind"] != "inside"]) for pool in pools]
+        out = []
+        for i, pool in enumerate(pools):
+            theirs = set().union(*[f for j, f in enumerate(loud) if j != i])
+            out.append([dict(x, said_by=x["fids"] & both) if x["fids"] & both else x for x in pool
+                        if not (x["kind"] == "inside" and x["fids"] & theirs)])
+        return out
 
     # -- saying -------------------------------------------------------------
     def _rule(self, d, vals, col):
@@ -280,19 +288,31 @@ class Patterns:
                                 shows=[]))
         return out
 
-    def lines(self, groups, measures: set, columns: set, facts, all_on=False) -> list:
+    def lines(self, stages: list, topic_measures: set, topic_columns: set, all_on: bool,
+              facts, fact_lines=()) -> list:
+        """stages: (group, one pool of lines per name side by side, which: on
+        topic, the others, or None for both). At most ``max_insights`` lines,
+        filled stage by stage."""
         out, said = [], set()
-        for x in self.choose(groups, measures, columns, all_on):
-            txt = self.sentence(x)
-            if txt in said:
-                continue
-            said.add(txt)
-            f = self.f[x["fid"]]
-            named = [(x["b"], v) for v in (x["instead"] or f["lead"])]
-            out.append(Line(
-                text=txt, subject="", main=False, heading="Patterns", measures=[f["m"]],
-                shows=[dict(pattern=x["b"], name=list(n), kind=x["kind"], lead=list(f["lead"]),
-                            instead=list(x["instead"])) for n in x["names"]],
-                details=self.details(x, facts), parts=named, score=x["score"],
-                order=0 if x["on"] else 1, id=x["ids"][0]))
+        for g, pools, which in stages:
+            pools = [[y for x in pool if (y := self._ready(x, topic_measures, topic_columns, all_on))]
+                     for pool in self._side_by_side(pools)]
+            for on in (True, False) if which is None else (which,):
+                for x in self._ranked(pools, on):
+                    if len(out) == self.c["max_insights"]:
+                        return out
+                    text = self.sentence(x)
+                    if text in said:
+                        continue
+                    said.add(text)
+                    out.append(self._line(x, text, g.label, facts))
         return out
+
+    def _line(self, x, text, group, facts) -> Line:
+        f = self.f[x["fid"]]
+        return Line(
+            text=text, subject="", main=False, heading="Insights", group=group, measures=[f["m"]],
+            shows=[dict(pattern=x["b"], name=list(n), kind=x["kind"], lead=list(f["lead"]),
+                        instead=list(x["instead"])) for n in x["names"]],
+            details=self.details(x, facts), parts=[(x["b"], v) for v in (x["instead"] or f["lead"])],
+            score=x["score"], order=0 if x["on"] else 1, id=x["ids"][0])

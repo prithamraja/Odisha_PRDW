@@ -73,7 +73,7 @@ def test_a_member_with_no_money_record_has_no_figure_not_zero(p):
 def test_an_opened_part_uses_the_frame_of_that_part(p):
     df = made_up.frame()
     part = ("specialty", "Cardio")
-    lines = {ln.subject: ln for ln in p.facts.build([("division", "West")], [], part)}
+    lines = {ln.subject: ln for ln in p.facts.about([("division", "West")], [part])}
     n = ((df.division == "West") & (df.specialty == "Cardio")).sum()
     assert f"{n} claims" in lines["count"].text
 

@@ -77,7 +77,7 @@ def coverage(p, qs):
 def summary(p, q, r: Result, sc: Scorer) -> dict:
     s = sc.score(r, q)
     text = handover.text(r)
-    pat = lambda xs: sum(r.lines[i - 1].heading == "Patterns" for i in xs)
+    pat = lambda xs: sum(r.lines[i - 1].heading == "Insights" for i in xs)
     return dict(id=q["id"], question=q["question"], names=[list(n) for n in r.names],
                 topics=r.topics, stopped=r.stopped, lines=len(r.lines), first=r.first,
                 support=r.support, added=r.added, score=s,
@@ -150,7 +150,7 @@ def reading_questions(k, tune=False) -> list:
 
 
 def judge_reading(p, q, r) -> dict:
-    names = {tuple(n) for n in r.names + r.parts_named}
+    names = {tuple(n) for n in r.read}
     keys = [t.key for t in p.topics.chosen(r.topics)]
     row = dict(names=sorted(map(list, names)), topics=keys, stopped=r.stopped,
                missed=r.missed, how=r.how, log=r.log)

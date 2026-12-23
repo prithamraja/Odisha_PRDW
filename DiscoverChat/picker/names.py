@@ -160,10 +160,29 @@ class Names:
         """The same, for bare words copied from the question."""
         return self.read([dict(words=x) for x in copied], question)
 
+    # -- which name does what ---------------------------------------------------
     def split_roles(self, names: list) -> tuple[list, list]:
-        """(the names the answer is about, parts named inside them). Names on
-        the same column stand side by side; a name of another kind is a part."""
-        if not names:
+        """(the names the answer is about, the names that narrow them), whatever
+        the order in the question. The kind that comes first in the settings
+        leads: a place before a subject. Several names of one kind stand side by
+        side, so if only a later kind has several, that kind leads instead."""
+        by = {}
+        for c in self.st.kinds:
+            vs = [n for n in names if n[0] == c]
+            if vs:
+                by[c] = vs
+        for wide in list(by):                 # a town's own county adds nothing to the town
+            for c in by:
+                if c != wide and any(wide in lad[:lad.index(c)] for lad in self.st.roles.ladders if c in lad):
+                    by[wide] = [n for n in by[wide]
+                                if not any(self.t.where([m]).sum() == self.t.where([m, n]).sum()
+                                           for m in by[c])]
+        by = {c: vs for c, vs in by.items() if vs}
+        if not by:
             return [], []
-        main = [n for n in names if n[0] == names[0][0]]
-        return main, [n for n in names if n[0] != names[0][0]]
+        lead = next(iter(by))
+        if len(by[lead]) == 1:
+            lead = next((c for c in by if len(by[c]) > 1), lead)
+        narrow = [vs[0] if len(vs) == 1 else (c, tuple(v for _, v in vs))
+                  for c, vs in by.items() if c != lead]
+        return by[lead], narrow
