@@ -151,7 +151,8 @@ SETUPS = {                                    # calls, reasoning
 
 
 ASKED = {"new": "reading", "check": "reading_check",      # set -> part of the key file
-         "in_hints": "reading_in_hints", "beyond": "reading_beyond_hints", "refuse": "reading_refuse"}
+         "in_hints": "reading_in_hints", "beyond": "reading_beyond_hints", "refuse": "reading_refuse",
+         "subject": "reading_subject", "no_subject": "reading_no_subject", "refuse_too": "reading_refuse_too"}
 
 
 def reading_questions(k, tune=False) -> list:
@@ -324,7 +325,7 @@ def main(argv=None) -> int:
     ap.add_argument("--reference", help="lists: a saved `code` run with no limit on the list")
     ap.add_argument("--tune", action="store_true")
     ap.add_argument("--setup", choices=list(SETUPS), help="read: which of the three set-ups")
-    ap.add_argument("--sets", help="read: only these sets of questions (new,check,in_hints,beyond,refuse,cannot,extra,held,key)")
+    ap.add_argument("--sets", help="read: only these sets of questions (new,check,in_hints,beyond,refuse,subject,no_subject,refuse_too,cannot,extra,held,key)")
     ap.add_argument("--leave-out", help="blank these texts of the reading prompt: background,meanings,counting_note,hints,subject_ask")
     ap.add_argument("--arm", default="B")
     ap.add_argument("--runs", type=int, default=3)

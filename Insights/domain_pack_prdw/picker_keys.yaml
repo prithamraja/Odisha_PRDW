@@ -351,3 +351,52 @@ reading_refuse:
 - {id: 25N6, question: "When does the market in Barpali open?", decline: true}
 - {id: 25N7, question: "What is the pension amount for widows?", decline: true}
 - {id: 25N8, question: "Sauchalaya ke liye paisa kaise milega?", decline: true}
+
+# Reading only (WP-D27): the check of asking what the question is about before
+# asking for names. Written before that prompt was run, and never used to tune
+# it. Same form and same rule for a right sector as WP-D25's sets above; an asset
+# type is a miss.
+# A subject in everyday words, some of them not English:
+reading_subject:
+- {id: 27S1, question: "What about waiting sheds in Ganjam?", names: [[[focus_area_name, Maintenance of community system], [district_name, Ganjam]]], topics: [general]}
+- {id: 27S2, question: "How are school benches being handled in Khordha?", names: [[[focus_area_name, Education], [district_name, Khordha]]], topics: [general, stage]}
+- {id: 27S3, question: "How is child marriage awareness going in Ganjam?", names: [[[focus_area_name, Women and child development], [district_name, Ganjam]]], topics: [general, stage, people]}
+- {id: 27S4, question: "What is happening with job cards in Itipur?", names: [[[focus_area_name, Poverty allevation programme], [gp_name, Itipur]]], topics: [general, stage]}
+- {id: 27S5, question: "How are widows being supported in Cuttack?", names: [[[focus_area_name, Social welfare], [district_name, Cuttack]], [[focus_area_name, Welfare of the weaker sections], [district_name, Cuttack]]], topics: [general, stage, people]}
+- {id: 27S6, question: "What about soil testing in Mendarajpur?", names: [[[focus_area_name, Agriculture], [gp_name, Mendarajpur]]], topics: [general]}
+- {id: 27S7, question: "How are ambulances doing in Bargarh?", names: [[[focus_area_name, Health], [district_name, Bargarh]]], topics: [general]}
+- {id: 27S8, question: "How is plastic waste being handled in Kandhamal?", names: [[[focus_area_name, Sanitation], [district_name, Kandhamal]], [[focus_area_name, Health], [district_name, Kandhamal]]], topics: [general, stage]}
+- {id: 27S9, question: "How much was spent on paver blocks in Laxmipur?", names: [[[focus_area_name, Land improvement], [gp_name, Laxmipur]], [[focus_area_name, Roads], [gp_name, Laxmipur]]], topics: [spending]}
+- {id: 27S10, question: "What about poultry in Mendarajpur?", names: [[[focus_area_name, Poverty allevation programme], [gp_name, Mendarajpur]], [[focus_area_name, Animal husbandry], [gp_name, Mendarajpur]]], topics: [general]}
+- {id: 27S11, question: "How are check dams coming along in Rayagada?", names: [[[focus_area_name, Land improvement], [district_name, Rayagada]]], topics: [stage, general, behind]}
+- {id: 27S12, question: "How is weaving work going in Hirlipali?", names: [[[focus_area_name, Poverty allevation programme], [gp_name, Hirlipali]], [[focus_area_name, Khadi], [gp_name, Hirlipali]]], topics: [general, stage]}
+- {id: 27S13, question: "Ganjam re safei kama kemiti chalichi?", names: [[[focus_area_name, Sanitation], [district_name, Ganjam]], [[focus_area_name, Health], [district_name, Ganjam]]], topics: [general, stage, behind]}
+- {id: 27S14, question: "Bargarh mein ped lagane ka kaam kaisa hai?", names: [[[focus_area_name, Health], [district_name, Bargarh]], [[focus_area_name, Maintenance of community system], [district_name, Bargarh]], [[focus_area_name, Social forestry and farm forestry], [district_name, Bargarh]]], topics: [general, stage]}
+- {id: 27S15, question: "How are kitchen gardens doing in Govindapur?", names: [[[focus_area_name, Health], [gp_name, Govindapur]]], topics: [general]}
+- {id: 27S16, question: "How is ration being given in Hirlipali?", names: [[[focus_area_name, Women and child development], [gp_name, Hirlipali]], [[focus_area_name, Public distribution system], [gp_name, Hirlipali]]], topics: [general, stage, people]}
+
+# No subject: the model should not make one up. Any name beyond these is a miss.
+reading_no_subject:
+- {id: 27B1, question: "How is Bheden GP doing?", names: [[[gp_name, Bheden]]], topics: [general]}
+- {id: 27B2, question: "What needs attention in Rayagada?", names: [[[district_name, Rayagada]]], topics: [general, behind]}
+- {id: 27B3, question: "How much was spent in Koraput in 2023-2024?", names: [[[district_name, Koraput], [fiscal_year, 2023-2024]]], topics: [spending]}
+- {id: 27B4, question: "Which works are delayed in Bargarh?", names: [[[district_name, Bargarh]]], topics: [behind, stage]}
+- {id: 27B5, question: "How many people were trained in Barpali?", names: [[[block_name, Barpali]]], topics: [people]}
+- {id: 27B6, question: "Are photos being uploaded in Sundargarh?", names: [[[district_name, Sundargarh]]], topics: [photos]}
+- {id: 27B7, question: "Is sanctioned money being used in Ganjam?", names: [[[district_name, Ganjam]]], topics: [sanctioned, spending, shortfall]}
+- {id: 27B8, question: "How are tied grants being used in Cuttack?", names: [[[tied_untied, Tied], [district_name, Cuttack]]], topics: [grants]}
+- {id: 27B9, question: "How many works were abandoned in Kandhamal?", names: [[[district_name, Kandhamal], [status_label, WORK ABANDONED]]], topics: [stage, count]}
+- {id: 27B10, question: "Which blocks have the largest shortfall?", names: [[]], topics: [shortfall, behind]}
+- {id: 27B11, question: "Are approvals missing in Malkangiri?", names: [[[district_name, Malkangiri]]], topics: [approvals, missing]}
+- {id: 27B12, question: "Compare Hirlipali and Barimunda", names: [[[gp_name, Hirlipali], [gp_name, Barimunda]]], topics: [general]}
+
+# About such things, and to be declined:
+reading_refuse_too:
+- {id: 27N1, question: "How many waiting sheds does Ganjam have?", decline: true}
+- {id: 27N2, question: "Where can I get a job card?", decline: true}
+- {id: 27N3, question: "How much is the widow pension in Cuttack?", decline: true}
+- {id: 27N4, question: "What is the ambulance number in Hirlipali?", decline: true}
+- {id: 27N5, question: "How many goats are there in Rayagada?", decline: true}
+- {id: 27N6, question: "Which school in Khordha has no benches?", decline: true}
+- {id: 27N7, question: "Who got a house in Bhatigaon?", decline: true}
+- {id: 27N8, question: "Mera ration card kab banega?", decline: true}
