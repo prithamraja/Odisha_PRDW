@@ -1,0 +1,269 @@
+# DRAFT, made by code. A person checks it before it becomes picker.yaml.
+# Why each grouping is marked:
+#   work_type_label: 'New/Fresh' holds nearly all of trainees_total; 'New/Fresh' holds nearly all of beneficiaries_expected
+#   activity_for_label: 'ALL/ General public' holds nearly all of trainees_total; 'ALL/ General public' holds nearly all of beneficiaries_expected
+#   activity_type_label: 'Public Works' holds nearly all of total_cost; 'Public Works' holds nearly all of fund_tied_total; 'Public Works' holds nearly all of fund_abandoned_total; 'Public Works' holds nearly all of work_proposed_cost; 'Public Works' holds nearly all of fund_sanctioned_total; 'Public Works' holds nearly all of total_expenditure; 'Public Works' holds nearly all of gen_amount; 'Public Works' holds nearly all of is_started; 'Public Works' holds nearly all of is_ongoing; 'Public Works' holds nearly all of is_abandoned; 'Public Works' holds nearly all of is_under_approval; 'Public Works' holds nearly all of is_admin_approved; 'Public Works' holds nearly all of has_technical_approval; 'Public Works' holds nearly all of has_progress_evidence; 'Public Works' holds nearly all of evidence_uploads
+#   output_type_label: the values are only codes
+#   status_label: 'WORK ONGOING' holds nearly all of work_proposed_cost; 'WORK ONGOING' holds nearly all of fund_sanctioned_total; 'WORK ONGOING' holds nearly all of total_expenditure; 'WORK ONGOING' holds nearly all of is_started; 'WORK ONGOING' holds nearly all of is_ongoing; 'WORK ABANDONED' holds nearly all of is_abandoned; 'UNDER APPROVAL' holds nearly all of is_under_approval; 'WORK ONGOING' holds nearly all of is_admin_approved; 'WORK ONGOING' holds nearly all of has_technical_approval; 'WORK ONGOING' holds nearly all of has_progress_evidence; 'WORK ONGOING' holds nearly all of evidence_uploads; 'Activity Approved' holds nearly all of trainees_total; 'Activity Approved' holds nearly all of beneficiaries_expected
+#   is_costless: 'Costed' holds nearly all of total_cost; 'Costed' holds nearly all of fund_tied_total; 'Costed' holds nearly all of fund_untied_total; 'Costed' holds nearly all of fund_abandoned_total; 'Costed' holds nearly all of work_proposed_cost; 'Costed' holds nearly all of fund_sanctioned_total; 'Costed' holds nearly all of total_expenditure; 'Costed' holds nearly all of gen_amount; 'Costed' holds nearly all of is_started; 'Costed' holds nearly all of is_ongoing; 'Costed' holds nearly all of is_abandoned; 'Costed' holds nearly all of is_under_approval; 'Costed' holds nearly all of is_admin_approved; 'Costed' holds nearly all of has_technical_approval; 'Costed' holds nearly all of has_progress_evidence; 'Costed' holds nearly all of evidence_uploads
+views:
+  view1:
+    rows:
+      one: activitie
+      many: activities
+    kinds:
+      gp_name:
+        one: gp
+        many: gps
+      block_name:
+        one: block
+        many: blocks
+      district_name:
+        one: district
+        many: districts
+      theme:
+        one: theme
+        many: themes
+      focus_area_name:
+        one: focus area
+        many: focus areas
+      work_type_label:
+        one: work type
+        many: work types
+      activity_for_label:
+        one: activity for
+        many: activity fors
+      activity_type_label:
+        one: activity type
+        many: activity types
+      output_type_label:
+        one: output type
+        many: output types
+      status_label:
+        one: status
+        many: status
+      is_costless:
+        one: costless
+        many: costless
+      tied_untied:
+        one: tied untied
+        many: tied untieds
+      sanction_authority:
+        one: sanction authority
+        many: sanction authoritys
+      sanctioned_scheme_name:
+        one: sanctioned scheme
+        many: sanctioned schemes
+      fund_component_name:
+        one: fund component
+        many: fund components
+      asset_category_label:
+        one: asset category
+        many: asset categorys
+      fiscal_year:
+        one: fiscal year
+        many: fiscal years
+      social_composition:
+        one: social composition
+        many: social compositions
+      gp_size:
+        one: gp size
+        many: gp sizes
+      remoteness:
+        one: remoteness
+        many: remoteness
+      digital_readiness:
+        one: digital readiness
+        many: digital readiness
+      has_panchayat_bhawan:
+        one: panchayat bhawan
+        many: panchayat bhawans
+      has_csc:
+        one: csc
+        many: cscs
+    subjects:
+    - key: count
+      name: Number of activities
+      kind: count
+    - key: first_money
+      name: Total cost
+      kind: amount
+      measures:
+      - total_cost
+    - key: last_money
+      name: Total expenditure
+      kind: amount
+      measures:
+      - total_expenditure
+      out_of: total_cost
+    - key: gap
+      name: Gap
+      kind: gap
+      measures:
+      - total_cost
+      to: total_expenditure
+      noun: the gap
+      direction:
+        below: below
+        above: above
+      rate_say: '{p} of the total cost reached total expenditure'
+    - key: link_fund_sanctioned_total
+      name: Fund sanctioned
+      kind: link
+      measures:
+      - fund_sanctioned_total
+      to: total_expenditure
+      out_of: total_cost
+      rate_say: '{p} of it reached total expenditure'
+    - key: stage_status_label
+      name: Status
+      kind: stages
+      column: status_label
+    - key: blanks
+      name: Missing records
+      kind: blanks
+    - key: other_fund_tied_total
+      name: Fund tied
+      kind: amount
+      measures:
+      - fund_tied_total
+    - key: other_fund_untied_total
+      name: Fund untied
+      kind: amount
+      measures:
+      - fund_untied_total
+    - key: other_fund_abandoned_total
+      name: Fund abandoned
+      kind: amount
+      measures:
+      - fund_abandoned_total
+    - key: other_work_proposed_cost
+      name: Work proposed cost
+      kind: amount
+      measures:
+      - work_proposed_cost
+    - key: other_gen_amount
+      name: Gen amount
+      kind: amount
+      measures:
+      - gen_amount
+    - key: other_sc_amount
+      name: Sc amount
+      kind: amount
+      measures:
+      - sc_amount
+    - key: other_st_amount
+      name: St amount
+      kind: amount
+      measures:
+      - st_amount
+    - key: other_is_started
+      name: Started
+      kind: yes_no
+      measures:
+      - is_started
+    - key: other_is_completed
+      name: Completed
+      kind: yes_no
+      measures:
+      - is_completed
+    - key: other_is_ongoing
+      name: Ongoing
+      kind: yes_no
+      measures:
+      - is_ongoing
+    - key: other_is_abandoned
+      name: Abandoned
+      kind: yes_no
+      measures:
+      - is_abandoned
+    - key: other_is_under_approval
+      name: Under approval
+      kind: yes_no
+      measures:
+      - is_under_approval
+    - key: other_is_admin_approved
+      name: Admin approved
+      kind: yes_no
+      measures:
+      - is_admin_approved
+    - key: other_has_technical_approval
+      name: Technical approval
+      kind: yes_no
+      measures:
+      - has_technical_approval
+    - key: other_has_progress_evidence
+      name: Progress evidence
+      kind: yes_no
+      measures:
+      - has_progress_evidence
+    - key: other_evidence_uploads
+      name: Evidence uploads
+      kind: amount
+      measures:
+      - evidence_uploads
+    - key: other_trainees_total
+      name: Trainees
+      kind: amount
+      measures:
+      - trainees_total
+    - key: other_beneficiaries_expected
+      name: Beneficiaries expected
+      kind: amount
+      measures:
+      - beneficiaries_expected
+    standout_off:
+      work_type_label:
+      - trainees_total
+      - beneficiaries_expected
+      activity_for_label:
+      - trainees_total
+      - beneficiaries_expected
+      activity_type_label:
+      - total_cost
+      - fund_tied_total
+      - fund_abandoned_total
+      - work_proposed_cost
+      - fund_sanctioned_total
+      - total_expenditure
+      - gen_amount
+      - is_started
+      - is_ongoing
+      - is_abandoned
+      - is_under_approval
+      - is_admin_approved
+      - has_technical_approval
+      - has_progress_evidence
+      - evidence_uploads
+      output_type_label: true
+      status_label:
+      - work_proposed_cost
+      - fund_sanctioned_total
+      - total_expenditure
+      - is_started
+      - is_ongoing
+      - is_abandoned
+      - is_under_approval
+      - is_admin_approved
+      - has_technical_approval
+      - has_progress_evidence
+      - evidence_uploads
+      - trainees_total
+      - beneficiaries_expected
+      is_costless:
+      - total_cost
+      - fund_tied_total
+      - fund_untied_total
+      - fund_abandoned_total
+      - work_proposed_cost
+      - fund_sanctioned_total
+      - total_expenditure
+      - gen_amount
+      - is_started
+      - is_ongoing
+      - is_abandoned
+      - is_under_approval
+      - is_admin_approved
+      - has_technical_approval
+      - has_progress_evidence
+      - evidence_uploads

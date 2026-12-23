@@ -1,0 +1,130 @@
+"""Score a picker run against answer keys that hold addresses, never figures."""
+from __future__ import annotations
+
+LIST, DETAIL, NOWHERE = "on the list", "only in detail", "nowhere"
+
+
+class Scorer:
+    def __init__(self, picker):
+        self.p = picker
+
+    def _same_name(self, a, b) -> bool:
+        if a is None or b is None:
+            return a is b
+        return tuple(a) == tuple(b) or tuple(b) in self.p.names.twins(tuple(a))
+
+    def _fact(self, show, addr, name) -> bool:
+        """Does one address shown on a line answer one address of the key?"""
+        if show.get("subject") != addr["subject"] or not self._same_name(name, show.get("name")):
+            return False
+        for k in ("measure", "grouping", "member", "stage", "what", "inside_of"):
+            if k in addr and show.get(k) != addr[k]:
+                return False
+        # no grouping, member or stage asked for: the subject's own main address
+        if not any(k in addr for k in ("grouping", "member", "stage", "inside_of")):
+            return not any(k in show for k in ("grouping", "member", "stage"))
+        return True
+
+    def _pattern(self, show, addr, name) -> bool:
+        if show.get("pattern") != addr["split"]:
+            return False
+        if name is not None and show["name"][0] in self.p.t.codes \
+                and not self._same_name(name, show["name"]):
+            return False
+        return (set(addr.get("lead", [])) <= set(show["lead"])
+                and set(addr.get("instead", [])) <= set(show["instead"]))
+
+    def _names(self, addr, names):
+        if "at" in addr:
+            return [tuple(addr["at"])]
+        return [tuple(n) for n in names] or [None]
+
+    def where(self, r, addr, names, test) -> dict:
+        """Line numbers that hold this address: {visible: set, detail: set}.
+        With two names every name must be covered, by one line or by several."""
+        per = []
+        for nm in self._names(addr, names):
+            vis = {i for i, ln in enumerate(r.lines, 1)
+                   if any(test(s, addr, nm) for s in ln.shows)}
+            det = {i for i, ln in enumerate(r.lines, 1)
+                   if any(test(s, addr, nm) for d in ln.details for s in d["shows"])}
+            per.append((vis, det - vis))
+        return per
+
+    def item(self, r, must, names) -> dict:
+        """One must-have: where each of its addresses is, before any pick."""
+        out = dict(say=must["say"], facts=[], patterns=[], opened=must.get("opened"))
+        for a in must.get("facts", []):
+            out["facts"].append(dict(addr=a, at=self.where(r, a, names, self._fact)))
+        for a in must.get("patterns", []):
+            out["patterns"].append(dict(addr=a, at=self.where(r, a, names, self._pattern)))
+        return out
+
+    @staticmethod
+    def status(per) -> str:
+        if any(not v and not d for v, d in per):
+            return NOWHERE
+        return LIST if all(v for v, _ in per) else DETAIL
+
+    @staticmethod
+    def _covered(per, picked) -> bool:
+        return all((v | d) & picked for v, d in per)
+
+    @staticmethod
+    def _seen(per, picked) -> bool:
+        """Stricter: on the picked line itself, not in its attached detail."""
+        return all(v & picked for v, _ in per)
+
+    def score(self, r, key) -> dict:
+        """Per must-have: found in the first 8, in the 25. A must-have counts
+        on its fact addresses; where it has only patterns, on those (any one
+        per name is enough). Addresses that are nowhere are left out."""
+        names = key["names"]
+        first, both = set(r.first), set(r.first) | set(r.support)
+        rows = []
+        for must in key["must"]:
+            it = self.item(r, must, names)
+            row = dict(say=must["say"], gaps=[], in_first=None, in_all=None,
+                       pattern_first=None, pattern_all=None)
+            if it["opened"]:
+                row["kind"] = "opened"
+                row["opened"] = all(self._opened(r, a) for a in it["opened"])
+                rows.append(row)
+                continue
+            have = [f for f in it["facts"] if self.status(f["at"]) != NOWHERE]
+            row["gaps"] = [f["addr"] for f in it["facts"] if self.status(f["at"]) == NOWHERE]
+            pats = [p for p in it["patterns"] if self.status(p["at"]) != NOWHERE]
+            row["gaps"] += [p["addr"] for p in it["patterns"] if self.status(p["at"]) == NOWHERE]
+            row["status"] = (NOWHERE if not have and not pats else
+                             LIST if all(self.status(f["at"]) == LIST for f in have or pats)
+                             else DETAIL)
+            if pats:
+                row["pattern_first"] = all(self._covered(p["at"], first) for p in pats)
+                row["pattern_all"] = all(self._covered(p["at"], both) for p in pats)
+            if have:
+                row["kind"] = "fact"
+                row["in_first"] = all(self._covered(f["at"], first) for f in have)
+                row["in_all"] = all(self._covered(f["at"], both) for f in have)
+                row["seen_first"] = all(self._seen(f["at"], first) for f in have)
+                row["seen_all"] = all(self._seen(f["at"], both) for f in have)
+            elif pats:
+                row["kind"] = "pattern"
+                row["in_first"], row["in_all"] = row["pattern_first"], row["pattern_all"]
+                row["seen_first"], row["seen_all"] = row["in_first"], row["in_all"]
+            else:
+                row["kind"] = "gap"
+            rows.append(row)
+        n = [x for x in rows if x["in_first"] is not None]
+        return dict(rows=rows, scored=len(n), first=sum(x["in_first"] for x in n),
+                    all=sum(x["in_all"] for x in n),
+                    seen_first=sum(x["seen_first"] for x in n),
+                    seen_all=sum(x["seen_all"] for x in n))
+
+    def _opened(self, r, addr) -> bool:
+        for o in r.opened:
+            if list(o["part"]) == list(addr["part"]):
+                for ln in o["lines"]:
+                    for s in ln.shows + [s for d in ln.details for s in d["shows"]]:
+                        if s.get("stage") == addr.get("stage"):
+                            return True
+        return False

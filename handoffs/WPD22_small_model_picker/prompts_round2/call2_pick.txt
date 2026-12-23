@@ -1,0 +1,12 @@
+{numbered_list}
+
+An officer asked: {question}
+
+Choose the lines above that best answer the officer. Do not write the answer.
+
+"first": the {n_first} lines that answer the question most directly, most important first.
+"support": the next {n_support} lines that explain them or add to them.
+
+Facts and Patterns count equally. Together, the {n_first} lines in "first" must cover different sides of the question: how much, how that compares with others, where it is concentrated, and what is unusual. Prefer a line that says something particular about {names} over one that would be true of most {peer_noun}. Do not choose two lines that say the same thing.
+
+Reply with JSON only: {"first": [numbers], "support": [numbers]}

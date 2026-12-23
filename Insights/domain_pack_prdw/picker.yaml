@@ -1,0 +1,211 @@
+# The picker's settings for the Odisha PR&DW activities table (WP-D22).
+#
+# Read by DiscoverChat/picker/settings.py, with describe.yaml (column roles)
+# and cleaning.yaml ("not recorded" labels). The code and the prompt templates
+# hold no name, word or figure of this deployment: they are all here.
+#
+# `subjects` and `standout_off` were DRAFTED BY CODE
+# (python -m DiscoverChat.picker.draft_settings; the draft is in
+# handoffs/WPD22_small_model_picker/drafted_settings_view1.yaml), then renamed
+# and regrouped by hand. THE OPERATOR HAS NOT CHECKED THEM YET.
+
+views:
+  view1:
+    rows: {one: activity, many: activities}
+    whole: all GPs together
+    whole_short: all GPs
+    money:
+      prefix: "Rs "
+      steps:
+        - {at: 10000000, word: crore, decimals: 2}
+        - {at: 100000, word: lakh, decimals: 1}
+
+    # Peers for a rank: whole_table (PM default 1) or same_parent.
+    peers: whole_table
+    # Which rows a "share spent" is worked out on. matched: only rows that have
+    # both amounts, as the gap is. all: every row, so spending on works with no
+    # sanction record counts as spending of sanctioned money.
+    rate_rows: matched
+
+    # Plain words for each kind of name. `name: false` = a question is not
+    # expected to name it. `say` is how one value is said; `words` replaces it.
+    kinds:
+      gp_name:       {one: GP, many: GPs, say: "{v} GP", also: [gram panchayat, panchayat]}
+      block_name:    {one: block, many: blocks, say: "{v} block"}
+      district_name: {one: district, many: districts, say: "{v} district"}
+      theme:         {one: theme, many: themes, say: "{v}"}
+      focus_area_name: {one: sector, many: sectors, also: [focus area]}
+      sanctioned_scheme_name:
+        one: scheme
+        many: schemes
+        words: {XV Finance Commission: XV Finance Commission, 5TH STATE FINANCE COMMISSION: 5th State Finance Commission}
+      tied_untied:
+        one: grant type
+        many: grant types
+        words: {Tied: tied grants, Untied: untied grants, Other: other grants}
+      fund_component_name: {one: fund component, many: fund components, say: "fund component {v}"}
+      fiscal_year:   {one: year, many: years}
+      status_label:
+        one: stage
+        many: stages
+        words:
+          UNDER APPROVAL: under approval
+          Activity Approved: approved, not started
+          WORK ONGOING: ongoing
+          WORK COMPLETED: completed
+          WORK ABANDONED: abandoned
+      asset_category_label: {one: asset type, many: asset types, say: "asset type {v}"}
+      work_type_label:
+        one: type of work
+        many: types of work
+        say: "{v} works"
+        words: {New/Fresh: new works, Maintenance: maintenance works, Upgradation: upgrade works}
+      activity_type_label:
+        one: activity type
+        many: activity types
+        name: false
+        words: {Public Works: public works, Beneficiary Oriented Programmes: beneficiary programmes}
+      activity_for_label:
+        one: group the work is for
+        many: groups the work is for
+        name: false
+        words: {ALL/ General public: work for everyone, General: work for the general category, sc: work for SC households, st: work for ST households}
+      output_type_label: {one: output type, many: output types, name: false, say: "output type {v}"}
+      is_costless:
+        one: costed or costless
+        many: costed or costless groups
+        name: false
+        words: {Costed: works with a cost, Costless: activities with no cost}
+      sanction_authority: {one: sanctioning authority, many: sanctioning authorities, name: false, say: "works sanctioned by {v}"}
+      social_composition: {one: social make-up, many: social make-up groups, name: false, say: "{v} GPs"}
+      gp_size:       {one: GP size, many: GP sizes, name: false, say: "GPs of {v} people"}
+      remoteness:    {one: distance, many: distance groups, name: false, say: "{v} GPs"}
+      digital_readiness:
+        one: digital readiness
+        many: digital readiness groups
+        name: false
+        words: {Ready: digitally ready GPs, Not ready: GPs not digitally ready}
+      has_panchayat_bhawan:
+        one: panchayat bhawan
+        many: panchayat bhawan groups
+        name: false
+        words: {"Yes": GPs with a panchayat bhawan, "No": GPs with no panchayat bhawan}
+      has_csc:
+        one: common service centre
+        many: common service centre groups
+        name: false
+        words: {"Yes": GPs with a common service centre, "No": GPs with no common service centre}
+
+    # Words people type that are not a value of the table.
+    aliases:
+      - {column: tied_untied, value: Untied, words: [untied, untied funds, untied fund, untied grant, untied money]}
+      - {column: tied_untied, value: Tied, words: [tied, tied funds, tied fund, tied grant, tied money]}
+      - {column: sanctioned_scheme_name, value: XV Finance Commission, words: [XV FC, 15th FC, 15th Finance Commission, Fifteenth Finance Commission, XVFC]}
+      - {column: sanctioned_scheme_name, value: 5TH STATE FINANCE COMMISSION, words: [5th SFC, fifth state finance commission, State Finance Commission, SFC]}
+
+    measure_words:
+      n_activities: number of activities
+      total_cost: planned cost
+      total_expenditure: spending
+      fund_sanctioned_total: sanctioned money
+      fund_tied_total: planned tied grants
+      fund_untied_total: planned untied grants
+      fund_abandoned_total: money on abandoned works
+      work_proposed_cost: proposed cost at sanction
+      gen_amount: spending from the general component
+      sc_amount: spending from the SC component
+      st_amount: spending from the ST component
+      is_admin_approved: administrative approval
+      has_technical_approval: technical approval
+      has_progress_evidence: works with a photo
+      evidence_uploads: photos uploaded
+      trainees_total: trainees
+      beneficiaries_expected: expected beneficiaries
+      is_started: works started
+      is_completed: works completed
+      is_ongoing: works ongoing
+      is_abandoned: works abandoned
+      is_under_approval: works under approval
+
+    # One subject = one topic in Call 1 and one line per name (one per measure
+    # where a subject has several).
+    subjects:
+      - {key: count, name: Number of activities, kind: count}
+      - {key: planned, name: Planned cost, kind: amount, measures: [total_cost]}
+      - {key: spending, name: Spending, kind: amount, measures: [total_expenditure], out_of: total_cost}
+      - key: shortfall
+        name: Shortfall
+        kind: gap
+        measures: [total_cost]
+        to: total_expenditure
+        noun: the shortfall
+        direction: {below: below plan, above: above plan}
+        rate_say: "{p} of the plan is spent"
+        rate_name: share of plan spent
+      - key: sanctioned
+        name: Sanctioned money
+        kind: link
+        measures: [fund_sanctioned_total]
+        to: total_expenditure
+        out_of: total_cost
+        rate_say: "{p} of it is spent"
+        rate_name: share of sanctioned money spent
+      - {key: stage, name: Stage of work, kind: stages, column: status_label}
+      - {key: missing, name: Missing records, kind: blanks}
+      - key: grants
+        name: Grants and schemes
+        kind: amount
+        measures: [fund_tied_total, fund_untied_total]
+        groupings: [tied_untied, sanctioned_scheme_name, fund_component_name]
+      - key: approvals
+        name: Approvals
+        kind: yes_no
+        measures: [is_admin_approved, has_technical_approval]
+        rate_rows_word: activities with a sanction record
+        rate_name: share approved
+      - key: photos
+        name: Photo evidence
+        kind: yes_no
+        measures: [has_progress_evidence, evidence_uploads]
+        rate_where: {status_label: [WORK ONGOING]}
+        rate_rows_word: ongoing works
+        rate_name: share of ongoing works with a photo
+      - key: people
+        name: Training and beneficiaries
+        kind: amount
+        measures: [trainees_total, beneficiaries_expected]
+
+    # Topics that live only in another table: they bring patterns, no facts yet.
+    topics_elsewhere:
+      - {key: payments, name: Payments by month}
+
+    blank_say:
+      No sanction record: have no sanction record
+      Authority not recorded: have a sanction record that does not say who sanctioned it
+      Status not recorded: have no stage recorded
+      Asset type not recorded: have no asset type recorded
+      Theme not mapped: have no theme
+      Work type not recorded: have no type of work recorded
+
+    # Groupings that cannot carry news as a stand-out part (WP-D22 1.3).
+    # true: never. A list: not for these measures, because one member holds all
+    # of the measure by definition.
+    standout_off:
+      output_type_label: true          # the values are only codes
+      # beneficiary programmes and costless activities carry almost no money
+      is_costless: [total_cost, total_expenditure, fund_sanctioned_total, fund_tied_total, fund_untied_total, is_admin_approved, has_technical_approval, has_progress_evidence, evidence_uploads]
+      activity_type_label: [total_cost, total_expenditure, fund_sanctioned_total, fund_tied_total, is_admin_approved, has_technical_approval, has_progress_evidence, evidence_uploads]
+      # a sanction, a payment or a photo makes a work "ongoing"
+      status_label: [fund_sanctioned_total, total_expenditure, is_admin_approved, has_technical_approval, has_progress_evidence, evidence_uploads, trainees_total, beneficiaries_expected]
+      work_type_label: [trainees_total, beneficiaries_expected]
+      activity_for_label: [trainees_total, beneficiaries_expected]
+
+    model:
+      id: google/gemma-4-31b-it
+      base_url: https://openrouter.ai/api/v1
+      key_env: OPENROUTER_API_KEY
+      temperature: 0
+      reasoning: {effort: none}
+      # 8-bit hosts of the November 2026 trial, pinned one at a time.
+      provider: {order: [parasail/fp8], allow_fallbacks: false}
+      max_output_tokens: 400

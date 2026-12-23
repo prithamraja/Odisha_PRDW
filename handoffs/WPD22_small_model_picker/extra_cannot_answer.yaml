@@ -1,0 +1,14 @@
+# Written before round 1 was run, to check the stop rule on questions it was not made for.
+cannot_answer:
+- How many hospitals are there in Ganjam?
+- Who won the last assembly election in Barpali?
+- What is the population of Chikilli?
+- How far is Kalimela from Bhubaneswar?
+- What time does the block office open?
+- How many cyclones hit Khordha in the last ten years?
+- What is the pass rate in schools in Sharagada?
+- Can you translate this page into Odia?
+- What is the phone number of the BDO in Attabira?
+- How many families have a toilet in Rayagada?
+must_not_stop: []
+questions: []

@@ -1,0 +1,56 @@
+"""Fill the prompt templates. A template holds slots only: a sentence whose
+slot has nothing to say (no name in the question) is left out."""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+from . import words as w
+from .listing import Topics, number
+from .settings import Settings
+
+HERE = Path(__file__).parent / "prompts"
+
+
+def fill(name: str, folder=None, **slots) -> str:
+    text = (Path(folder or HERE) / f"{name}.txt").read_text(encoding="utf-8")
+    known = set(re.findall(r"\{([a-z_0-9]+)\}", text))
+    missing = known - set(slots)
+    if missing:
+        raise ValueError(f"template {name} has slots nobody filled: {sorted(missing)}")
+    # one pass, so a question that contains braces is never filled in turn
+    return re.sub(r"\{([a-z_0-9]+)\}", lambda m: str(slots[m.group(1)]), text).strip()
+
+
+def call1(st: Settings, topics: Topics, question: str, folder=None) -> str:
+    kinds = w.join([k.many for k in st.kinds.values() if k.name]).replace(" and ", " or ")
+    return fill("call1_topics", folder, question=question, name_kinds=kinds,
+                max_topics=st.counts["max_topics"], numbered_topics=topics.numbered(),
+                general_number=topics.general, last_topic=topics.general - 1)
+
+
+def call2(st: Settings, question: str, lines: list, names: list, folder=None) -> str:
+    n_first, n_support = sizes(st, len(lines))
+    text = fill("call2_pick", folder, numbered_list=number(lines), question=question,
+                n_first=n_first, n_support=n_support or st.counts["n_support"],
+                names=w.join(st.say(*n) for n in names) or "\0",
+                peer_noun=st.kind_many(names[0][0]) if names else "\0")
+    if "\0" in text:                          # no name: drop that sentence
+        text = re.sub(r"(?<=\. )[^.\n]*\0[^.\n]*\0[^.\n]*\. ?", "", text)
+    if not n_support:                         # short list: ask for "first" only
+        text = re.sub(r'\n"support":[^\n]*', "", text).replace(', "support": [numbers]', "")
+    return text
+
+
+def sizes(st: Settings, n: int) -> tuple[int, int]:
+    """(first, support) to ask for, given how long the list is."""
+    f, s = st.counts["n_first"], st.counts["n_support"]
+    if n <= f:
+        return 0, 0                           # no call at all
+    return (f, 0) if n <= f + s else (f, s)
+
+
+def call3(st: Settings, question: str, menu: list, folder=None) -> str:
+    return fill("call3_open", folder, question=question,
+                numbered_parts="\n".join(f"{i}. {m['label']}" for i, m in enumerate(menu, 1)),
+                max_parts=st.counts["max_parts"])

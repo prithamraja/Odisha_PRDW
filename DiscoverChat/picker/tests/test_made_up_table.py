@@ -1,0 +1,86 @@
+"""Part 7.1: another deployment, by settings only."""
+import re
+
+import pytest
+
+from DiscoverChat.picker import prompts
+from . import made_up
+
+QUESTIONS = {
+    "one name": dict(names=[("division", "East")], topics=["unpaid"]),
+    "bottom step": dict(names=[("district", "W1")], topics=[]),
+    "no name": dict(names=[], topics=["unpaid", "claimed"]),
+    "two names": dict(names=[("district", "E1"), ("district", "W2")], topics=[]),
+    "two stages": dict(names=[("claim_status", "Submitted"), ("claim_status", "Paid")], topics=[]),
+}
+
+
+@pytest.fixture(scope="module")
+def p():
+    return made_up.picker()
+
+
+def run(p, q):
+    pos = {k: i for i, (k, _) in enumerate(p.topics.items, 1)}
+    g = dict(names=q["names"], topics=[pos[t] for t in q["topics"]] or [p.topics.general])
+    return p.run("How are payments going?", None, g)
+
+
+@pytest.mark.parametrize("name", QUESTIONS)
+def test_facts_list_and_three_prompts_build(p, name):
+    r = run(p, QUESTIONS[name])
+    assert r.lines and r.first
+    texts = [ln.text for ln in r.lines] + [d["text"] for ln in r.lines for d in ln.details]
+    assert not [t for t in texts if re.search(r"\bnan\b|None|\{|\}", t)]
+    call1 = prompts.call1(p.st, p.topics, r.question)
+    call2 = prompts.call2(p.st, r.question, r.lines, r.names)
+    call3 = prompts.call3(p.st, r.question, r.menu or [dict(label="East division")])
+    assert "Unpaid money" in call1 and "zones" in call1
+    for text in (call1, call2, call3):
+        assert not re.search(r"\{[a-z_0-9]+\}|\0", text)
+
+
+def test_the_figures_are_the_tables(p):
+    df = made_up.frame()
+    e = df[df.division == "East"]
+    lines = {ln.subject: ln for ln in run(p, QUESTIONS["one name"]).lines}
+    # matched rows: claims that have both amounts; paid is 0 when nothing was approved
+    assert f"{e.amount_paid.sum() / e.amount_claimed.sum():.0%} of claims money is paid" in lines["unpaid"].text
+    assert f"{(e.amount_claimed - e.amount_paid).sum() / 1000:.1f} thousand not paid" in lines["unpaid"].text
+    assert "250 claims" in lines["count"].text
+    # an average is a mean, and has no share and no stand-out part
+    stay = [f for f in lines["stay"].figures if f["what"] == "total"][0]
+    assert stay["value"] == pytest.approx(e.stay_days.mean())
+    assert "%" not in lines["stay"].text
+
+
+def test_blank_group_is_never_the_stand_out_part(p):
+    for q in QUESTIONS.values():
+        for ln in run(p, q).lines:
+            if ln.subject != "missing":
+                assert "Specialty not recorded:" not in ln.text
+
+
+def test_a_member_with_no_money_record_has_no_figure_not_zero(p):
+    df = made_up.frame()
+    df.loc[df.district == "W1", "amount_approved"] = float("nan")
+    q = made_up.picker(df)
+    r = run(q, QUESTIONS["bottom step"])
+    text = next(ln.text for ln in r.lines if ln.subject == "approved")
+    assert "no figure" in text and "$0" not in text
+
+
+def test_an_opened_part_uses_the_frame_of_that_part(p):
+    df = made_up.frame()
+    part = ("specialty", "Cardio")
+    lines = {ln.subject: ln for ln in p.facts.build([("division", "West")], [], part)}
+    n = ((df.division == "West") & (df.specialty == "Cardio")).sum()
+    assert f"{n} claims" in lines["count"].text
+
+
+def test_a_wrong_column_in_the_settings_is_refused():
+    import yaml
+    b = yaml.safe_load(made_up.PICKER)
+    b["subjects"][1]["measures"] = ["amount_clamed"]
+    with pytest.raises(ValueError, match="amount_clamed"):
+        made_up.picker(conf=b)

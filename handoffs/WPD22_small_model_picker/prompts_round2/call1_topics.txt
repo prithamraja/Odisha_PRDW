@@ -1,0 +1,12 @@
+Question: {question}
+
+1. Copy every name in the question: {name_kinds}. Copy the words exactly as they are written. If there are none, give an empty list.
+
+2. Choose up to {max_topics} topics that the question is about, by number:
+{numbered_topics}
+{general_number}. General: the question asks about a place or thing overall
+0. None of these
+
+The records hold only what topics 1 to {last_topic} name. If the question asks for some other fact, the answer is 0, even when it names a place or thing in the records. {general_number} is only for a question about how a place or thing is doing overall, or what was found about it.
+
+Reply with JSON only: {"names": ["..."], "topics": [1]}

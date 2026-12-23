@@ -1,0 +1,8 @@
+An officer asked: {question}
+
+These parts can be opened to show what is inside them:
+{numbered_parts}
+
+Choose up to {max_parts} parts whose inside would help to answer the officer. Choose none if it would not help.
+
+Reply with JSON only: {"open": [numbers]}

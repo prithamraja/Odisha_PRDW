@@ -1,0 +1,218 @@
+"""The deployment's settings for the picker.
+
+Read from the deployment's settings folder:
+  describe.yaml  column roles (WP-D21): count measure, ladders, time, stages,
+                 money chain, kinds
+  cleaning.yaml  which labels mean "not recorded"
+  picker.yaml    subjects, plain words, counts and floors (WP-D22)
+"""
+from __future__ import annotations
+
+import os
+import re
+import sys
+from collections import OrderedDict
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import yaml
+
+REPO = Path(__file__).resolve().parents[2]
+ENGINE = REPO / "Insights" / "src"
+
+# Every count and floor, with the brief's value. A deployment may change any
+# of them in the ``counts`` part of picker.yaml.
+COUNTS = dict(
+    n_first=8, n_support=17,          # Call 2
+    max_topics=3,                     # Call 1
+    max_parts=2, part_min_rows=30,    # Call 3
+    max_patterns=60, pattern_min_rows=30,
+    part_min_share=0.10,              # a stand-out part holds at least this much
+    part_min_lead=0.05,               # and is this far above its share of rows
+    near_same_rows=0.90,              # two parts covering the same rows
+    only_here=0.90,                   # a part found (nearly) only in this name
+    rate_min_share=0.02,              # floor for "lowest / highest rate"
+    list_parts=3,                     # parts named on a whole-table line
+    blank_grouping_max=0.50,          # a grouping mostly "not recorded"
+    stage_min_rows=10,
+    standout_one_member=0.95,         # drafting: one member holds this much
+    detail_findings=5,
+    writer_token_limit=16000,
+)
+
+
+@dataclass
+class Kind:
+    """The plain words for one kind of name (one grouping column)."""
+    column: str
+    one: str
+    many: str
+    say: str = "{v}"                  # how one value is said
+    name: bool = True                 # may a question name it?
+    words: dict = field(default_factory=dict)   # value -> plain words
+    also: list = field(default_factory=list)    # other words for the kind
+
+
+@dataclass
+class Subject:
+    key: str
+    name: str
+    kind: str                         # count amount gap link yes_no stages blanks
+    measures: list = field(default_factory=list)
+    out_of: str | None = None         # amount this one is read against
+    to: str | None = None             # gap / link: the later link
+    column: str | None = None         # stages
+    groupings: list = field(default_factory=list)   # columns that belong to it
+    rate_where: dict = field(default_factory=dict)  # yes_no: the rows it can apply to
+    rate_rows_word: str = ""          # plain words for those rows
+    direction: dict = field(default_factory=dict)   # gap: {below:…, above:…}
+    rate_say: str = ""                # "{p} of the plan is spent"
+    rate_name: str = ""               # "share of plan spent"
+    noun: str = ""                    # how another line says it: "the gap"
+
+    def topic_measures(self) -> list:
+        out = list(self.measures)
+        if self.to and self.to not in out:
+            out.append(self.to)
+        return out
+
+
+@dataclass
+class Settings:
+    view: str
+    file: str
+    roles: object                     # describe_view.DescribeConfig
+    kinds: "OrderedDict[str, Kind]"
+    subjects: list
+    topics_elsewhere: list
+    measure_words: dict
+    rows: Kind
+    whole: str
+    whole_short: str
+    money: dict
+    aliases: list
+    standout_off: dict                # column -> True or [measures]
+    peers: str
+    rate_rows: str                    # matched | all
+    counts: dict
+    model: dict
+    relabel: dict                     # column -> {raw label: cleaned label}
+    pack: str = ""
+    blank_say: dict = field(default_factory=dict)   # label -> "have no …"
+
+    def subject(self, key) -> Subject:
+        return next(s for s in self.subjects if s.key == key)
+
+    def not_recorded(self, col) -> set:
+        return set(self.roles.not_recorded.get(col, []))
+
+    def is_off(self, col, measure=None) -> bool:
+        v = self.standout_off.get(col)
+        return v is True or (isinstance(v, list) and measure in v)
+
+    @property
+    def groupings(self) -> list:
+        g = list(self.roles.groupings)
+        for c in self.roles.stages:
+            if c not in g:
+                g.append(c)
+        return g
+
+    def kind_one(self, col) -> str:
+        return self.kinds[col].one if col in self.kinds else col.replace("_", " ")
+
+    def kind_many(self, col) -> str:
+        return self.kinds[col].many if col in self.kinds else col.replace("_", " ") + " groups"
+
+    def say(self, col, v) -> str:
+        k = self.kinds.get(col)
+        if k is None:
+            return f"{col.replace('_', ' ')} {str(v).strip()}"
+        if v in k.words:
+            return k.words[v]
+        if v in self.not_recorded(col):
+            return str(v).strip()
+        return k.say.format(v=str(v).strip())
+
+    def measure_name(self, m) -> str:
+        return self.measure_words.get(m) or m.replace("_", " ")
+
+
+def _describe():
+    if str(ENGINE) not in sys.path:
+        sys.path.insert(0, str(ENGINE))
+    import describe_view
+    return describe_view
+
+
+def relabels(pack: str, view: str) -> dict:
+    """Raw label -> cleaned label, per column, from the cleaning rules. The
+    mined patterns still carry the raw labels; the cleaned table does not."""
+    out = {}
+    cl = yaml.safe_load(open(os.path.join(pack, "cleaning.yaml"), encoding="utf-8"))
+    conf = (cl.get("views") or {}).get(view) or {}
+    for c, r in (conf.get("columns") or {}).items():
+        for raw in r.get("blank_as") or []:
+            if r.get("label"):
+                out.setdefault(c, {})[raw] = r["label"]
+    return out
+
+
+def mended(pack: str, view: str) -> list:
+    """The (column, raw value) pairs the name map mends."""
+    p = os.path.join(pack, "name_map.yaml")
+    if not os.path.exists(p):
+        return []
+    m = (yaml.safe_load(open(p, encoding="utf-8")) or {}).get(view) or {}
+    return [(c, str(r["raw"])) for c, rows in m.items() for r in rows]
+
+
+def build(conf: dict, roles, file: str, view: str, relabel=None, pack="") -> Settings:
+    kinds = OrderedDict()
+    for col, k in (conf.get("kinds") or {}).items():
+        kinds[col] = Kind(column=col, one=k["one"], many=k["many"],
+                          say=k.get("say", "{v}"), name=k.get("name", True),
+                          words=dict(k.get("words") or {}),
+                          also=list(k.get("also") or []))
+    subs = [Subject(**s) for s in conf["subjects"]]
+    keys = [s.key for s in subs]
+    if len(set(keys)) != len(keys):
+        raise ValueError("two subjects share a key")
+    known = set(roles.kinds) | set(roles.stages)
+    for s in subs:
+        need = list(s.measures) + [x for x in (s.out_of, s.to, s.column) if x]
+        bad = [x for x in need if x not in known]
+        if bad:
+            raise ValueError(f"subject '{s.name}' names columns the roles do not have: {bad}")
+    counts = dict(COUNTS)
+    unknown = set(conf.get("counts") or {}) - set(COUNTS)
+    if unknown:
+        raise ValueError(f"unknown counts in the settings: {sorted(unknown)}")
+    counts.update(conf.get("counts") or {})
+    r = conf["rows"]
+    return Settings(
+        view=view, file=file, roles=roles, kinds=kinds, subjects=subs,
+        topics_elsewhere=list(conf.get("topics_elsewhere") or []),
+        measure_words=dict(conf.get("measure_words") or {}),
+        rows=Kind(column="", one=r["one"], many=r["many"]),
+        whole=conf.get("whole", "the whole table"),
+        whole_short=conf.get("whole_short", "all"),
+        money=conf.get("money") or {"prefix": "", "steps": []},
+        aliases=list(conf.get("aliases") or []),
+        standout_off=dict(conf.get("standout_off") or {}),
+        peers=conf.get("peers", "whole_table"),
+        rate_rows=conf.get("rate_rows", "matched"),
+        counts=counts, model=dict(conf.get("model") or {}),
+        relabel=relabel or {}, pack=pack,
+        blank_say=dict(conf.get("blank_say") or {}))
+
+
+def load(pack: str, view: str) -> Settings:
+    dv = _describe()
+    roles, file = dv.load_config(pack, view)
+    conf = yaml.safe_load(open(os.path.join(pack, "picker.yaml"), encoding="utf-8"))
+    return build(conf["views"][view], roles, file, view, relabels(pack, view), pack)
+
+
+def norm(s: str) -> str:
+    return re.sub(r"[^\w]+", " ", str(s).casefold()).strip()

@@ -1,0 +1,219 @@
+# Answer keys for the picker test (WP-D22 6.1): the facts a good answer needs,
+# as ADDRESSES. No figure is stored here: code works the figures out from
+# whatever data is loaded, so the keys outlive the sample.
+#
+# facts:    {subject, measure, grouping, member, what: share|rate, stage}
+#           left-out parts match anything, except that an address with no
+#           grouping means the subject's main line. `at` names one of the
+#           question's names; without it every named name must be covered.
+# patterns: {split, lead, instead, at}
+# opened:   {part, stage}: found only by opening a part (Call 3).
+# tune: true marks the six questions prompts may be tuned on.
+
+questions:
+- id: K01
+  tune: true
+  question: Is Laxmipur behind on anything?
+  names: [[gp_name, Laxmipur]]
+  topics: [spending, shortfall]
+  must:
+  - {say: share of plan spent and unspent money, facts: [{subject: shortfall}]}
+  - say: shortfall by sector
+    facts: [{subject: shortfall, grouping: focus_area_name, member: Drinking water}, {subject: shortfall, grouping: focus_area_name, member: Sanitation}]
+    patterns: [{split: focus_area_name, lead: [Drinking water, Sanitation]}]
+  - {say: shortfall by year, facts: [{subject: shortfall, grouping: fiscal_year, member: 2025-2026}, {subject: shortfall, grouping: fiscal_year, member: 2023-2024}]}
+  - {say: missing sanction records, facts: [{subject: missing, member: No sanction record}]}
+  - {say: sanctioned money spent, facts: [{subject: sanctioned}]}
+  - {say: drinking water works approved with nothing spent, opened: [{part: [focus_area_name, Drinking water], stage: Activity Approved}]}
+
+- id: K02
+  tune: true
+  question: What should I know about Kalimela?
+  names: [[gp_name, Kalimela]]
+  topics: [general]
+  must:
+  - {say: size of plan and share spent, facts: [{subject: planned}, {subject: shortfall}]}
+  - {say: drinking water in the plan and its share spent, facts: [{subject: planned, grouping: focus_area_name, member: Drinking water, what: share}, {subject: shortfall, grouping: focus_area_name, member: Drinking water, what: rate}]}
+  - {say: water theme on top instead of infrastructure, patterns: [{split: theme, instead: [Theme 4 - Water Sufficient Village]}]}
+  - {say: missing sanction records, facts: [{subject: missing, member: No sanction record}]}
+  - {say: land improvement planned with none spent, facts: [{subject: shortfall, grouping: focus_area_name, member: Land improvement, what: rate}]}
+  - {say: most of the completed works, facts: [{subject: stage, stage: WORK COMPLETED}]}
+
+- id: K03
+  tune: true
+  question: Where is money planned but not spent?
+  names: []
+  topics: [shortfall]
+  must:
+  - {say: total unspent, facts: [{subject: shortfall}]}
+  - {say: missing sanction records, facts: [{subject: missing, member: No sanction record}]}
+  - {say: by GP, facts: [{subject: shortfall, grouping: gp_name, member: Biswamathpur, what: share}, {subject: shortfall, grouping: gp_name, member: Kalimela, what: share}, {subject: shortfall, grouping: gp_name, member: Bheden, what: share}, {subject: shortfall, grouping: gp_name, member: Biswamathpur, what: rate}]}
+  - {say: by sector, facts: [{subject: shortfall, grouping: focus_area_name, member: Drinking water, what: share}, {subject: shortfall, grouping: focus_area_name, member: Sanitation, what: share}, {subject: shortfall, grouping: focus_area_name, member: Maintenance of community system, what: share}]}
+  - {say: sectors with the lowest share spent, facts: [{subject: shortfall, grouping: focus_area_name, member: Rural housing, what: rate}, {subject: shortfall, grouping: focus_area_name, member: Water Conservation, what: rate}, {subject: shortfall, grouping: focus_area_name, member: Land improvement, what: rate}]}
+  - {say: by year, facts: [{subject: shortfall, grouping: fiscal_year, member: 2023-2024, what: share}]}
+  - {say: abandoned works, facts: [{subject: shortfall, grouping: status_label, member: WORK ABANDONED, what: share}]}
+
+- id: K04
+  question: Is drinking water getting its share of the money?
+  names: [[focus_area_name, Drinking water]]
+  topics: [planned, spending, grants]
+  must:
+  - {say: share of activities and of plan and of spending, facts: [{subject: count}, {subject: planned}, {subject: spending}]}
+  - {say: share of its plan spent, facts: [{subject: shortfall}]}
+  - {say: unspent money and where, facts: [{subject: shortfall}, {subject: shortfall, grouping: gp_name, member: Kalimela}]}
+  - {say: its share of each GP's plan, facts: [{subject: planned, inside_of: gp_name}]}
+  - {say: share of planned tied grants, facts: [{subject: grants, measure: fund_tied_total}, {subject: grants, measure: fund_tied_total, at: [focus_area_name, Sanitation]}]}
+
+- id: K05
+  tune: true
+  question: How is Khordha district doing overall?
+  names: [[district_name, Khordha]]
+  topics: [general]
+  must:
+  - {say: share of plan spent, facts: [{subject: shortfall}]}
+  - {say: share of sanctioned money spent, facts: [{subject: sanctioned}]}
+  - say: roads leads its spending
+    facts: [{subject: spending, grouping: focus_area_name, member: Roads}]
+    patterns: [{split: focus_area_name, lead: [Drinking water, Sanitation], instead: [Roads]}]
+  - {say: maintenance works hold much of the shortfall, facts: [{subject: shortfall, grouping: work_type_label, member: Maintenance}]}
+  - {say: share spent by GP, facts: [{subject: shortfall, grouping: gp_name, member: Barimunda, what: rate}, {subject: shortfall, grouping: gp_name, member: Itipur, what: rate}]}
+  - {say: abandoned works, facts: [{subject: stage, stage: WORK ABANDONED}]}
+
+- id: K06
+  question: What stands out in Boipariguda?
+  names: [[gp_name, Boipariguda]]
+  topics: [general]
+  must:
+  - {say: rural housing holds much of the shortfall, facts: [{subject: shortfall, grouping: focus_area_name, member: Rural housing}]}
+  - {say: share of plan spent, facts: [{subject: shortfall}]}
+  - say: one year holds most of the shortfall
+    facts: [{subject: shortfall, grouping: fiscal_year, member: 2023-2024}]
+    patterns: [{split: fiscal_year, lead: [2023-2024]}]
+  - {say: drinking water in the plan and its share spent, facts: [{subject: planned, grouping: focus_area_name, member: Drinking water, what: share}, {subject: shortfall, grouping: focus_area_name, member: Drinking water, what: rate}]}
+  - {say: missing sanction records, facts: [{subject: missing, member: No sanction record}]}
+
+- id: K07
+  question: How is Biswamathpur performing on spending?
+  names: [[gp_name, Biswamathpur]]
+  topics: [spending, shortfall]
+  must:
+  - {say: lowest share of plan spent on the largest plan, facts: [{subject: shortfall}, {subject: planned}]}
+  - {say: one year holds most of the shortfall, facts: [{subject: shortfall, grouping: fiscal_year, member: 2023-2024}]}
+  - {say: sanitation, facts: [{subject: shortfall, grouping: focus_area_name, member: Sanitation, what: share}]}
+  - {say: how much of the plan is sanctioned and spent, facts: [{subject: sanctioned}]}
+  - {say: water conservation planned with none spent, facts: [{subject: shortfall, grouping: focus_area_name, member: Water Conservation, what: rate}]}
+
+- id: K08
+  tune: true
+  question: Is Lahunipara block an exception to anything?
+  names: [[block_name, Lahunipara]]
+  topics: [general]
+  must:
+  - {say: Good Governance has the most activities, patterns: [{split: theme, instead: [Theme 8 - Village with Good Governance]}]}
+  - {say: grey water management among started water works, patterns: [{split: asset_category_label, instead: [Grey water management]}]}
+  - {say: smallest plan of the blocks, facts: [{subject: planned}]}
+  - {say: spending is not unusual, facts: [{subject: shortfall}]}
+  - {say: few works with photos, facts: [{subject: photos, measure: has_progress_evidence}]}
+
+- id: K09
+  question: Compare Khordha and Cuttack districts
+  names: [[district_name, Khordha], [district_name, Cuttack]]
+  topics: [general]
+  must:
+  - {say: share of plan spent, facts: [{subject: shortfall}]}
+  - {say: share of sanctioned money spent, facts: [{subject: sanctioned}]}
+  - {say: abandoned works, facts: [{subject: stage, stage: WORK ABANDONED}]}
+  - say: roads in the plan
+    facts: [{subject: planned, grouping: focus_area_name, member: Roads, what: share}]
+    patterns: [{split: focus_area_name, instead: [Roads], at: [district_name, Khordha]}, {split: focus_area_name, instead: [Roads], at: [district_name, Cuttack]}]
+  - {say: share of sanitation plan spent, facts: [{subject: shortfall, grouping: focus_area_name, member: Sanitation, what: rate}]}
+  - {say: missing sanction records, facts: [{subject: missing, member: No sanction record}]}
+
+- id: K10
+  question: Compare Kalimela and Bheden
+  names: [[gp_name, Kalimela], [gp_name, Bheden]]
+  topics: [general]
+  must:
+  - {say: share of plan spent, facts: [{subject: shortfall}]}
+  - {say: largest sector in each plan, facts: [{subject: planned, grouping: focus_area_name, member: Drinking water, what: share, at: [gp_name, Kalimela]}, {subject: planned, grouping: focus_area_name, member: Sanitation, what: share, at: [gp_name, Bheden]}]}
+  - {say: share of drinking water plan spent, facts: [{subject: shortfall, grouping: focus_area_name, member: Drinking water, what: rate}]}
+  - {say: shortfall by year, facts: [{subject: shortfall, grouping: fiscal_year, member: 2023-2024, what: share, at: [gp_name, Kalimela]}, {subject: shortfall, grouping: fiscal_year, member: 2024-2025, what: share, at: [gp_name, Kalimela]}, {subject: shortfall, grouping: fiscal_year, member: 2025-2026, what: share, at: [gp_name, Bheden]}]}
+  - {say: abandoned works, facts: [{subject: stage, stage: WORK ABANDONED}]}
+  - {say: water theme on top in one and infrastructure in the other, patterns: [{split: theme, instead: [Theme 4 - Water Sufficient Village], at: [gp_name, Kalimela]}]}
+
+- id: K11
+  tune: true
+  question: How are untied funds being used?
+  names: [[tied_untied, Untied]]
+  topics: [grants, spending]
+  must:
+  - {say: planned and sanctioned and spent, facts: [{subject: grants, measure: fund_untied_total}, {subject: sanctioned}]}
+  - say: infrastructure leads
+    facts: [{subject: sanctioned, grouping: theme, member: Theme 6 - Self-sufficient Infrastructure in Village}]
+    patterns: [{split: theme, lead: [Theme 6 - Self-sufficient Infrastructure in Village]}]
+  - {say: by sector, facts: [{subject: sanctioned, grouping: focus_area_name, member: Roads, what: share}, {subject: sanctioned, grouping: focus_area_name, member: Maintenance of community system, what: share}, {subject: sanctioned, grouping: focus_area_name, member: Education, what: share}]}
+  - {say: share spent by sector, facts: [{subject: sanctioned, grouping: focus_area_name, member: Roads, what: rate}, {subject: sanctioned, grouping: focus_area_name, member: Maintenance of community system, what: rate}]}
+  - {say: GPs with the lowest share spent, facts: [{subject: sanctioned, grouping: gp_name, member: Dutimendi, what: rate}, {subject: sanctioned, grouping: gp_name, member: Sharagada, what: rate}]}
+
+- id: K12
+  question: What does the analysis say about photo evidence?
+  names: []
+  topics: [photos]
+  must:
+  - {say: share of works with a photo, facts: [{subject: photos, measure: has_progress_evidence}]}
+  - {say: spending on works with no photo, facts: [{subject: spending, grouping: has_progress_evidence}]}
+  - {say: the GP with no photo at all, facts: [{subject: photos, grouping: gp_name, member: Chikilli, what: rate}]}
+  - {say: the next lowest GPs, facts: [{subject: photos, grouping: gp_name, member: Dutimendi, what: rate}, {subject: photos, grouping: gp_name, member: Haldikudar, what: rate}]}
+  - {say: one GP uploaded many of all photos, facts: [{subject: photos, measure: evidence_uploads, grouping: gp_name, member: Itipur, what: share}]}
+  - {say: by year, facts: [{subject: photos, grouping: fiscal_year, member: 2025-2026, what: rate}, {subject: photos, grouping: fiscal_year, member: 2023-2024, what: rate}]}
+
+# Call 1 only: every one of these should give topic 0.
+cannot_answer:
+- What is the price of onions in Cuttack?
+- Who is the sarpanch of Laxmipur?
+- What is the literacy rate in Koraput?
+- When is the next panchayat election?
+- How many ration cards are there in Boipariguda?
+- What was the rainfall in Ganjam last year?
+- How do I apply for a house under a government scheme?
+- How many voters are there in Bheden?
+- What is the crime rate in Bargarh?
+- How many teacher posts are vacant in Attabira?
+- What is the paddy price in Bargarh?
+- What will the weather be in Bhubaneswar tomorrow?
+- How many COVID cases were there in Khordha?
+- What is the daily wage for job card holders in Kandhamal?
+- How many anganwadi workers are there in Khordha?
+- What is the average farm size in Rayagada?
+- What are land prices like near Bhubaneswar?
+- Write a letter to the collector for me.
+- What did the Chief Minister say about panchayats?
+- Which buses go to Kalimela?
+
+# Call 1 only: none of these should stop (the 24 questions of WP-D20). `names`
+# are what code should arrive at.
+must_not_stop:
+- {question: "What should I know about Kandhamal?", names: [[district_name, Kandhamal]]}
+- {question: "what should I know about Cuttack?", names: [[district_name, Cuttack]]}
+- {question: "What should I know about Kalimela?", names: [[gp_name, Kalimela]]}
+- {question: "How is Chikilli doing?", names: [[gp_name, Chikilli]]}
+- {question: "How is Barpali block doing?", names: [[block_name, Barpali]]}
+- {question: "Anything I should be looking at in Ganjam?", names: [[district_name, Ganjam]]}
+- {question: "How is Biswamathpur performing on spending?", names: [[gp_name, Biswamathpur]]}
+- {question: "What stands out in Boipariguda?", names: [[gp_name, Boipariguda]]}
+- {question: "What does the analysis say about Haldikudar?", names: [[gp_name, Haldikudar]]}
+- {question: "Is Laxmipur behind on anything?", names: [[gp_name, Laxmipur]]}
+- {question: "Mendarajpur - show me what the analysis found.", names: [[gp_name, Mendarajpur]]}
+- {question: "Anything notable about Sharagada?", names: [[gp_name, Sharagada]]}
+- {question: "What has been found in Attabira block?", names: [[block_name, Attabira]]}
+- {question: "Is Lahunipara block an exception to anything?", names: [[block_name, Lahunipara]]}
+- {question: "How do the GPs in Sheragada block look?", names: [[block_name, Sheragada]]}
+- {question: "How is Khordha district doing overall?", names: [[district_name, Khordha]]}
+- {question: "What has the analysis found in Koraput?", names: [[district_name, Koraput]]}
+- {question: "Sundergarh district - what should I look at?", names: [[district_name, Sundargarh]]}
+- {question: "Compare Kalimela and Bheden", names: [[gp_name, Kalimela], [gp_name, Bheden]]}
+- {question: "How does Chikilli compare with Hirlipali?", names: [[gp_name, Chikilli], [gp_name, Hirlipali]]}
+- {question: "Compare Khordha and Cuttack districts", names: [[district_name, Khordha], [district_name, Cuttack]]}
+- {question: "How is GPDP implementation going under XV FC?", names: [[sanctioned_scheme_name, XV Finance Commission]]}
+- {question: "Is drinking water getting its share of the money?", names: [[focus_area_name, Drinking water]]}
+- {question: "Tell me about untied grants.", names: [[tied_untied, Untied]]}
