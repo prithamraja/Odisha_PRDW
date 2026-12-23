@@ -28,7 +28,7 @@ class Scorer:
         return True
 
     def _pattern(self, show, addr, name) -> bool:
-        if show.get("pattern") != addr["split"]:
+        if show.get("pattern") != addr["split"] or show.get("measure") != addr.get("measure", show.get("measure")):
             return False
         if name is not None and show["name"][0] in self.p.t.codes \
                 and not self._same_name(name, show["name"]):
@@ -139,6 +139,44 @@ class Scorer:
                     all=sum(x["in_all"] for x in n),
                     seen_first=sum(x["seen_first"] for x in n),
                     seen_all=sum(x["seen_all"] for x in n))
+
+    # -- the scoring judge: one list of points, best first -------------------------
+    @staticmethod
+    def _place(per, place: dict, detailed=None):
+        """How far down the points one must read to have seen an address for every
+        name: the place of the last one found, or None. A line's attached detail
+        counts as the line does; with ``detailed``, only where it was handed over."""
+        out = 0
+        for vis, det in per:
+            det = det if detailed is None else det & detailed
+            at = [place[i] for i in vis | det if i in place]
+            if not at:
+                return None
+            out = max(out, min(at))
+        return out
+
+    def places(self, r, key, points: list, detailed=None) -> dict:
+        """Where each must-have and each unusual insight stands among the points:
+        1 for the best, None where it is not there. What is nowhere on the list,
+        and what only an opened part would show, is left out; as in score(), a
+        must-have counts on its facts, and on its patterns where it has no fact."""
+        place, out = {i: k for k, i in enumerate(points, 1)}, dict(must=[], unusual=[])
+        for kind in out:
+            for item in key.get(kind) or []:
+                it = self.item(r, item, key["names"])
+                if it["opened"]:
+                    continue
+                have = [[x["at"] for x in it[k] if self.status(x["at"]) != NOWHERE]
+                        for k in ("facts", "patterns")]
+                per = have[0] or have[1]
+                if not per:
+                    if kind == "unusual":
+                        raise ValueError(f"not on the list: {key['id']} {item['say']}")
+                    continue
+                at = [self._place(p, place, detailed) for p in per]
+                out[kind].append(dict(say=item["say"], lead=bool(item.get("lead")),
+                                      at=None if None in at else max(at)))
+        return out
 
     def _opened(self, r, addr) -> bool:
         for o in r.opened:

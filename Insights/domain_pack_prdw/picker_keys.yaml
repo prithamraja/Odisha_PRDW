@@ -6,11 +6,17 @@
 #           left-out parts match anything, except that an address with no
 #           grouping means the subject's main line. `at` names one of the
 #           question's names; without it every named name must be covered.
-# patterns: {split, lead, instead, at}
+# patterns: {split, measure, lead, instead, at}. `measure` (WP-D26) is what the
+#           insight is about: a line on another measure does not meet it.
 # opened:   {part, stage}: found only by opening a part (Call 3).
 # topics:   keys of the `topics` part of picker.yaml. K01 is "Falling behind"
 #           since WP-D23 gave that question a topic of its own.
 # tune: true marks the six questions prompts may be tuned on.
+# lead:     true on a must-have that belongs near the very top (WP-D26).
+# unusual:  insights that set the asked name apart and bear on the question
+#           (WP-D26). Same addresses as must; scored on their own, not in the 64.
+#           Written before the scoring judge was run. K01, K03, K04, K11 and K12
+#           have none.
 
 questions:
 - id: K01
@@ -19,12 +25,12 @@ questions:
   names: [[gp_name, Laxmipur]]
   topics: [behind]
   must:
-  - {say: share of plan spent and unspent money, facts: [{subject: shortfall}]}
+  - {say: share of plan spent and unspent money, lead: true, facts: [{subject: shortfall}]}
   - say: shortfall by sector
     facts: [{subject: shortfall, grouping: focus_area_name, member: Drinking water}, {subject: shortfall, grouping: focus_area_name, member: Sanitation}]
     patterns: [{split: focus_area_name, lead: [Drinking water, Sanitation]}]
   - {say: shortfall by year, facts: [{subject: shortfall, grouping: fiscal_year, member: 2025-2026}, {subject: shortfall, grouping: fiscal_year, member: 2023-2024}]}
-  - {say: missing sanction records, facts: [{subject: missing, member: No sanction record}]}
+  - {say: missing sanction records, lead: true, facts: [{subject: missing, member: No sanction record}]}
   - {say: sanctioned money spent, facts: [{subject: sanctioned}]}
   - {say: drinking water works approved with nothing spent, opened: [{part: [focus_area_name, Drinking water], stage: Activity Approved}]}
 
@@ -34,12 +40,14 @@ questions:
   names: [[gp_name, Kalimela]]
   topics: [general]
   must:
-  - {say: size of plan and share spent, facts: [{subject: planned}, {subject: shortfall}]}
-  - {say: drinking water in the plan and its share spent, facts: [{subject: planned, grouping: focus_area_name, member: Drinking water, what: share}, {subject: shortfall, grouping: focus_area_name, member: Drinking water, what: rate}]}
+  - {say: size of plan and share spent, lead: true, facts: [{subject: planned}, {subject: shortfall}]}
+  - {say: drinking water in the plan and its share spent, lead: true, facts: [{subject: planned, grouping: focus_area_name, member: Drinking water, what: share}, {subject: shortfall, grouping: focus_area_name, member: Drinking water, what: rate}]}
   - {say: water theme on top instead of infrastructure, patterns: [{split: theme, instead: [Theme 4 - Water Sufficient Village]}]}
   - {say: missing sanction records, facts: [{subject: missing, member: No sanction record}]}
   - {say: land improvement planned with none spent, facts: [{subject: shortfall, grouping: focus_area_name, member: Land improvement, what: rate}]}
   - {say: most of the completed works, facts: [{subject: stage, stage: WORK COMPLETED}]}
+  unusual:
+  - {say: abandoned works are mostly solid waste, patterns: [{split: asset_category_label, measure: is_abandoned, instead: [Solid Waste Management]}]}
 
 - id: K03
   tune: true
@@ -47,10 +55,10 @@ questions:
   names: []
   topics: [shortfall]
   must:
-  - {say: total unspent, facts: [{subject: shortfall}]}
+  - {say: total unspent, lead: true, facts: [{subject: shortfall}]}
   - {say: missing sanction records, facts: [{subject: missing, member: No sanction record}]}
-  - {say: by GP, facts: [{subject: shortfall, grouping: gp_name, member: Biswamathpur, what: share}, {subject: shortfall, grouping: gp_name, member: Kalimela, what: share}, {subject: shortfall, grouping: gp_name, member: Bheden, what: share}, {subject: shortfall, grouping: gp_name, member: Biswamathpur, what: rate}]}
-  - {say: by sector, facts: [{subject: shortfall, grouping: focus_area_name, member: Drinking water, what: share}, {subject: shortfall, grouping: focus_area_name, member: Sanitation, what: share}, {subject: shortfall, grouping: focus_area_name, member: Maintenance of community system, what: share}]}
+  - {say: by GP, lead: true, facts: [{subject: shortfall, grouping: gp_name, member: Biswamathpur, what: share}, {subject: shortfall, grouping: gp_name, member: Kalimela, what: share}, {subject: shortfall, grouping: gp_name, member: Bheden, what: share}, {subject: shortfall, grouping: gp_name, member: Biswamathpur, what: rate}]}
+  - {say: by sector, lead: true, facts: [{subject: shortfall, grouping: focus_area_name, member: Drinking water, what: share}, {subject: shortfall, grouping: focus_area_name, member: Sanitation, what: share}, {subject: shortfall, grouping: focus_area_name, member: Maintenance of community system, what: share}]}
   - {say: sectors with the lowest share spent, facts: [{subject: shortfall, grouping: focus_area_name, member: Rural housing, what: rate}, {subject: shortfall, grouping: focus_area_name, member: Water Conservation, what: rate}, {subject: shortfall, grouping: focus_area_name, member: Land improvement, what: rate}]}
   - {say: by year, facts: [{subject: shortfall, grouping: fiscal_year, member: 2023-2024, what: share}]}
   - {say: abandoned works, facts: [{subject: shortfall, grouping: status_label, member: WORK ABANDONED, what: share}]}
@@ -60,8 +68,8 @@ questions:
   names: [[focus_area_name, Drinking water]]
   topics: [planned, spending, grants]
   must:
-  - {say: share of activities and of plan and of spending, facts: [{subject: count}, {subject: planned}, {subject: spending}]}
-  - {say: share of its plan spent, facts: [{subject: shortfall}]}
+  - {say: share of activities and of plan and of spending, lead: true, facts: [{subject: count}, {subject: planned}, {subject: spending}]}
+  - {say: share of its plan spent, lead: true, facts: [{subject: shortfall}]}
   - {say: unspent money and where, facts: [{subject: shortfall}, {subject: shortfall, grouping: gp_name, member: Kalimela}]}
   - {say: its share of each GP's plan, facts: [{subject: planned, inside_of: gp_name}]}
   - {say: share of planned tied grants, facts: [{subject: grants, measure: fund_tied_total}, {subject: grants, measure: fund_tied_total, at: [focus_area_name, Sanitation]}]}
@@ -72,38 +80,45 @@ questions:
   names: [[district_name, Khordha]]
   topics: [general]
   must:
-  - {say: share of plan spent, facts: [{subject: shortfall}]}
+  - {say: share of plan spent, lead: true, facts: [{subject: shortfall}]}
   - {say: share of sanctioned money spent, facts: [{subject: sanctioned}]}
   - say: roads leads its spending
+    lead: true
     facts: [{subject: spending, grouping: focus_area_name, member: Roads}]
     patterns: [{split: focus_area_name, lead: [Drinking water, Sanitation], instead: [Roads]}]
   - {say: maintenance works hold much of the shortfall, facts: [{subject: shortfall, grouping: work_type_label, member: Maintenance}]}
   - {say: share spent by GP, facts: [{subject: shortfall, grouping: gp_name, member: Barimunda, what: rate}, {subject: shortfall, grouping: gp_name, member: Itipur, what: rate}]}
   - {say: abandoned works, facts: [{subject: stage, stage: WORK ABANDONED}]}
+  unusual:
+  - {say: roads leads spending, patterns: [{split: focus_area_name, measure: total_expenditure, instead: [Roads]}]}
 
 - id: K06
   question: What stands out in Boipariguda?
   names: [[gp_name, Boipariguda]]
   topics: [general]
   must:
-  - {say: rural housing holds much of the shortfall, facts: [{subject: shortfall, grouping: focus_area_name, member: Rural housing}]}
-  - {say: share of plan spent, facts: [{subject: shortfall}]}
+  - {say: rural housing holds much of the shortfall, lead: true, facts: [{subject: shortfall, grouping: focus_area_name, member: Rural housing}]}
+  - {say: share of plan spent, lead: true, facts: [{subject: shortfall}]}
   - say: one year holds most of the shortfall
     facts: [{subject: shortfall, grouping: fiscal_year, member: 2023-2024}]
     patterns: [{split: fiscal_year, lead: [2023-2024]}]
   - {say: drinking water in the plan and its share spent, facts: [{subject: planned, grouping: focus_area_name, member: Drinking water, what: share}, {subject: shortfall, grouping: focus_area_name, member: Drinking water, what: rate}]}
   - {say: missing sanction records, facts: [{subject: missing, member: No sanction record}]}
+  unusual:
+  - {say: most untied grants have no theme mapped, patterns: [{split: theme, measure: fund_untied_total, instead: [Theme not mapped]}]}
 
 - id: K07
   question: How is Biswamathpur performing on spending?
   names: [[gp_name, Biswamathpur]]
   topics: [spending, shortfall]
   must:
-  - {say: lowest share of plan spent on the largest plan, facts: [{subject: shortfall}, {subject: planned}]}
+  - {say: lowest share of plan spent on the largest plan, lead: true, facts: [{subject: shortfall}, {subject: planned}]}
   - {say: one year holds most of the shortfall, facts: [{subject: shortfall, grouping: fiscal_year, member: 2023-2024}]}
   - {say: sanitation, facts: [{subject: shortfall, grouping: focus_area_name, member: Sanitation, what: share}]}
   - {say: how much of the plan is sanctioned and spent, facts: [{subject: sanctioned}]}
   - {say: water conservation planned with none spent, facts: [{subject: shortfall, grouping: focus_area_name, member: Water Conservation, what: rate}]}
+  unusual:
+  - {say: the clean and green theme is mostly approved and not started, patterns: [{split: status_label, measure: total_cost, instead: [Activity Approved]}]}
 
 - id: K08
   tune: true
@@ -111,37 +126,47 @@ questions:
   names: [[block_name, Lahunipara]]
   topics: [general]
   must:
-  - {say: Good Governance has the most activities, patterns: [{split: theme, instead: [Theme 8 - Village with Good Governance]}]}
+  - {say: Good Governance has the most activities, lead: true, patterns: [{split: theme, instead: [Theme 8 - Village with Good Governance]}]}
   - {say: grey water management among started water works, patterns: [{split: asset_category_label, instead: [Grey water management]}]}
-  - {say: smallest plan of the blocks, facts: [{subject: planned}]}
+  - {say: smallest plan of the blocks, lead: true, facts: [{subject: planned}]}
   - {say: spending is not unusual, facts: [{subject: shortfall}]}
   - {say: few works with photos, facts: [{subject: photos, measure: has_progress_evidence}]}
+  unusual:
+  - {say: Good Governance has the most activities, patterns: [{split: theme, measure: n_activities, instead: [Theme 8 - Village with Good Governance]}]}
+  - {say: hardly any maintenance works, patterns: [{split: work_type_label, measure: n_activities, instead: [New/Fresh, Work type not recorded]}]}
 
 - id: K09
   question: Compare Khordha and Cuttack districts
   names: [[district_name, Khordha], [district_name, Cuttack]]
   topics: [general]
   must:
-  - {say: share of plan spent, facts: [{subject: shortfall}]}
+  - {say: share of plan spent, lead: true, facts: [{subject: shortfall}]}
   - {say: share of sanctioned money spent, facts: [{subject: sanctioned}]}
   - {say: abandoned works, facts: [{subject: stage, stage: WORK ABANDONED}]}
   - say: roads in the plan
+    lead: true
     facts: [{subject: planned, grouping: focus_area_name, member: Roads, what: share}]
     patterns: [{split: focus_area_name, instead: [Roads], at: [district_name, Khordha]}, {split: focus_area_name, instead: [Roads], at: [district_name, Cuttack]}]
   - {say: share of sanitation plan spent, facts: [{subject: shortfall, grouping: focus_area_name, member: Sanitation, what: rate}]}
   - {say: missing sanction records, facts: [{subject: missing, member: No sanction record}]}
+  unusual:
+  - {say: roads leads spending in Khordha, patterns: [{split: focus_area_name, measure: total_expenditure, instead: [Roads], at: [district_name, Khordha]}]}
+  - {say: roads leads spending in Cuttack, patterns: [{split: focus_area_name, measure: total_expenditure, instead: [Roads], at: [district_name, Cuttack]}]}
+  - {say: abandoned works in Cuttack are mostly household sanitation, patterns: [{split: asset_category_label, measure: is_abandoned, instead: [Household Sanitation], at: [district_name, Cuttack]}]}
 
 - id: K10
   question: Compare Kalimela and Bheden
   names: [[gp_name, Kalimela], [gp_name, Bheden]]
   topics: [general]
   must:
-  - {say: share of plan spent, facts: [{subject: shortfall}]}
-  - {say: largest sector in each plan, facts: [{subject: planned, grouping: focus_area_name, member: Drinking water, what: share, at: [gp_name, Kalimela]}, {subject: planned, grouping: focus_area_name, member: Sanitation, what: share, at: [gp_name, Bheden]}]}
+  - {say: share of plan spent, lead: true, facts: [{subject: shortfall}]}
+  - {say: largest sector in each plan, lead: true, facts: [{subject: planned, grouping: focus_area_name, member: Drinking water, what: share, at: [gp_name, Kalimela]}, {subject: planned, grouping: focus_area_name, member: Sanitation, what: share, at: [gp_name, Bheden]}]}
   - {say: share of drinking water plan spent, facts: [{subject: shortfall, grouping: focus_area_name, member: Drinking water, what: rate}]}
   - {say: shortfall by year, facts: [{subject: shortfall, grouping: fiscal_year, member: 2023-2024, what: share, at: [gp_name, Kalimela]}, {subject: shortfall, grouping: fiscal_year, member: 2024-2025, what: share, at: [gp_name, Kalimela]}, {subject: shortfall, grouping: fiscal_year, member: 2025-2026, what: share, at: [gp_name, Bheden]}]}
   - {say: abandoned works, facts: [{subject: stage, stage: WORK ABANDONED}]}
   - {say: water theme on top in one and infrastructure in the other, patterns: [{split: theme, instead: [Theme 4 - Water Sufficient Village], at: [gp_name, Kalimela]}]}
+  unusual:
+  - {say: abandoned works in Kalimela are mostly solid waste, patterns: [{split: asset_category_label, measure: is_abandoned, instead: [Solid Waste Management], at: [gp_name, Kalimela]}]}
 
 - id: K11
   tune: true
@@ -149,8 +174,9 @@ questions:
   names: [[tied_untied, Untied]]
   topics: [grants, spending]
   must:
-  - {say: planned and sanctioned and spent, facts: [{subject: grants, measure: fund_untied_total}, {subject: sanctioned}]}
+  - {say: planned and sanctioned and spent, lead: true, facts: [{subject: grants, measure: fund_untied_total}, {subject: sanctioned}]}
   - say: infrastructure leads
+    lead: true
     facts: [{subject: sanctioned, grouping: theme, member: Theme 6 - Self-sufficient Infrastructure in Village}]
     patterns: [{split: theme, lead: [Theme 6 - Self-sufficient Infrastructure in Village]}]
   - {say: by sector, facts: [{subject: sanctioned, grouping: focus_area_name, member: Roads, what: share}, {subject: sanctioned, grouping: focus_area_name, member: Maintenance of community system, what: share}, {subject: sanctioned, grouping: focus_area_name, member: Education, what: share}]}
@@ -162,9 +188,9 @@ questions:
   names: []
   topics: [photos]
   must:
-  - {say: share of works with a photo, facts: [{subject: photos, measure: has_progress_evidence}]}
+  - {say: share of works with a photo, lead: true, facts: [{subject: photos, measure: has_progress_evidence}]}
   - {say: spending on works with no photo, facts: [{subject: spending, grouping: has_progress_evidence}]}
-  - {say: the GP with no photo at all, facts: [{subject: photos, grouping: gp_name, member: Chikilli, what: rate}]}
+  - {say: the GP with no photo at all, lead: true, facts: [{subject: photos, grouping: gp_name, member: Chikilli, what: rate}]}
   - {say: the next lowest GPs, facts: [{subject: photos, grouping: gp_name, member: Dutimendi, what: rate}, {subject: photos, grouping: gp_name, member: Haldikudar, what: rate}]}
   - {say: one GP uploaded many of all photos, facts: [{subject: photos, measure: evidence_uploads, grouping: gp_name, member: Itipur, what: share}]}
   - {say: by year, facts: [{subject: photos, grouping: fiscal_year, member: 2025-2026, what: rate}, {subject: photos, grouping: fiscal_year, member: 2023-2024, what: rate}]}
