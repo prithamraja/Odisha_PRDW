@@ -1,0 +1,5574 @@
+{
+ "today": "2026-12-23",
+ "conversations": [
+  {
+   "id": "C01",
+   "group": "Another place",
+   "title": "District, block, back up to the district, whole state",
+   "messages": [
+    {
+     "n": 1,
+     "text": "How much was spent in Khordha in 2024-25?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Khordha, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "₹55,50,255",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "and in Ganjam?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Ganjam, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": "1",
+       "keep": "Y",
+       "truth": "₹1,01,07,568",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "Rangeilunda block?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Rangeilunda block, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": "2",
+       "keep": "Y",
+       "truth": "₹39,50,777",
+       "details": {
+        "block_name": "Rangeilunda",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "no, all of Ganjam",
+     "gap_minutes": 0,
+     "note": "The block must be dropped, or Ask answers for Rangeilunda again.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Ganjam, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": "3",
+       "keep": "Y",
+       "truth": "₹1,01,07,568",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "whole state",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in the whole state, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": "4",
+       "keep": "Y",
+       "truth": "₹4,25,78,450",
+       "details": {
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "text": "and the unspent amount?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Unspent amount in the whole state, 2024-25",
+       "ids": [
+        "EXP-004"
+       ],
+       "on": "5",
+       "keep": "Y",
+       "truth": "₹7,03,43,493",
+       "details": {
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "group": "Another place",
+   "title": "Place and type of work change one at a time",
+   "messages": [
+    {
+     "n": 1,
+     "text": "How many activities are planned under drinking water in Khordha in 2024-25?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Planned drinking water activities in Khordha, 2024-25",
+       "ids": [
+        "PLN-049"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "21",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2024-2025",
+        "focus_area": "Drinking water"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "in Ganjam?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Planned drinking water activities in Ganjam, 2024-25",
+       "ids": [
+        "PLN-049"
+       ],
+       "on": "1",
+       "keep": "Y",
+       "truth": "28",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2024-2025",
+        "focus_area": "Drinking water"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "only Mendarajpur GP",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Planned drinking water activities in Mendarajpur GP, 2024-25",
+       "ids": [
+        "PLN-049"
+       ],
+       "on": "2",
+       "keep": "Y",
+       "truth": "10",
+       "details": {
+        "gp_name": "Mendarajpur",
+        "date_range": "2024-2025",
+        "focus_area": "Drinking water"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "and sanitation there?",
+     "gap_minutes": 0,
+     "note": "Sanitation replaces drinking water. It is not added to it.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Planned sanitation activities in Mendarajpur GP, 2024-25",
+       "ids": [
+        "PLN-049"
+       ],
+       "on": "3",
+       "keep": "PY",
+       "truth": "27",
+       "details": {
+        "gp_name": "Mendarajpur",
+        "date_range": "2024-2025",
+        "focus_area": "Sanitation"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Mendarajpur"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "same for Andhrua",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Planned sanitation activities in Andhrua GP, 2024-25",
+       "ids": [
+        "PLN-049"
+       ],
+       "on": "4",
+       "keep": "Y",
+       "truth": "21",
+       "details": {
+        "gp_name": "Andhrua",
+        "date_range": "2024-2025",
+        "focus_area": "Sanitation"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "group": "Another place",
+   "title": "A name that is both a block and a Gram Panchayat",
+   "messages": [
+    {
+     "n": 1,
+     "text": "How many activities got administrative approval in Barpali block in 2024-25?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Activities with administrative approval in Barpali block, 2024-25",
+       "ids": [
+        "SAN-001"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "29",
+       "details": {
+        "block_name": "Barpali",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "and Laxmipur?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "ask",
+       "means": "Laxmipur block or Laxmipur GP?",
+       "why": "The name belongs to both."
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "block",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Activities with administrative approval in Laxmipur block, 2024-25",
+       "ids": [
+        "SAN-001"
+       ],
+       "on": "2",
+       "keep": "PY",
+       "truth": "22",
+       "details": {
+        "block_name": "Laxmipur",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Laxmipur"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "and Kalimela GP?",
+     "gap_minutes": 0,
+     "note": "The officer said GP, so Ask should not ask.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Activities with administrative approval in Kalimela GP, 2024-25",
+       "ids": [
+        "SAN-001"
+       ],
+       "on": "3",
+       "keep": "Y",
+       "truth": "45",
+       "details": {
+        "gp_name": "Kalimela",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "how many are still waiting there?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Activities still waiting for administrative approval in Kalimela GP, 2024-25",
+       "ids": [
+        "SAN-002"
+       ],
+       "on": "4",
+       "keep": "PY",
+       "truth": "223",
+       "details": {
+        "gp_name": "Kalimela",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Kalimela"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "group": "Another place",
+   "title": "Compare with another district, then keep only one",
+   "messages": [
+    {
+     "n": 1,
+     "text": "Total expenditure of Khordha in 2024-25",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Khordha, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "₹55,50,255",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "compare with Ganjam",
+     "gap_minutes": 0,
+     "note": "Ganjam is added to Khordha, not swapped for it.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Khordha and in Ganjam, 2024-25",
+       "ids": [
+        "EXP-003",
+        "EXP-004",
+        "EXP-001"
+       ],
+       "on": "1",
+       "keep": "PY",
+       "truth": "Khordha: ₹55,50,255; Ganjam: ₹1,01,07,568",
+       "details": {
+        "district_name": [
+         "Khordha",
+         "Ganjam"
+        ],
+        "date_range": "2024-2025",
+        "group_by": "district"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Khordha"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "what about 2025-26?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Khordha and in Ganjam, 2025-26",
+       "ids": [
+        "EXP-003",
+        "EXP-004",
+        "EXP-001"
+       ],
+       "on": "2",
+       "keep": "P",
+       "truth": "Ganjam: ₹61,96,374; Khordha: ₹31,47,952",
+       "details": {
+        "district_name": [
+         "Khordha",
+         "Ganjam"
+        ],
+        "date_range": "2025-2026",
+        "group_by": "district"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Khordha",
+         "Ganjam"
+        ],
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "only Ganjam now",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Ganjam, 2025-26",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": "3",
+       "keep": "Y",
+       "truth": "₹61,96,374",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "how much of it went on repair and maintenance?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Spending on repair and maintenance in Ganjam, 2025-26",
+       "ids": [
+        "EXP-037",
+        "WRK-001",
+        "WRK-002",
+        "WRK-003"
+       ],
+       "on": "4",
+       "keep": "PY",
+       "truth": "₹18,80,436",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Ganjam"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "group": "Another year",
+   "title": "\"Last year\" follows today's date",
+   "messages": [
+    {
+     "n": 1,
+     "text": "What is the total expenditure of Andhrua GP in 2023-24?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending of Andhrua GP, 2023-24",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "₹24,01,720",
+       "details": {
+        "gp_name": "Andhrua",
+        "date_range": "2023-2024"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "what about last year?",
+     "gap_minutes": 0,
+     "note": "By your ruling this is 2025-26, not 2022-23.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending of Andhrua GP, 2025-26",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": "1",
+       "keep": "P",
+       "truth": "₹16,01,731",
+       "details": {
+        "gp_name": "Andhrua",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Andhrua"
+        ],
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "and the year before that?",
+     "gap_minutes": 0,
+     "note": "\"Before that\" points at the year on screen.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending of Andhrua GP, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": "2",
+       "keep": "P",
+       "truth": "₹26,49,400",
+       "details": {
+        "gp_name": "Andhrua",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Andhrua"
+        ],
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "show me all the years",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Spending of Andhrua GP in each year",
+       "ids": [
+        "EXP-002",
+        "TRD-003",
+        "TRD-006"
+       ],
+       "on": "3",
+       "keep": "P",
+       "truth": "2020-2021: ₹34,32,694; 2021-2022: ₹16,61,841; 2022-2023: ₹31,07,156; 2023-2024: ₹24,01,720; 2024-2025: ₹26,49,400; 2025-2026: ₹16,01,731",
+       "details": {
+        "gp_name": "Andhrua"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Andhrua"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "which year was the highest?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "calculate",
+       "means": "The year with the highest spending",
+       "on": "4",
+       "op": "highest",
+       "col": "actual_expenditure",
+       "n": null,
+       "truth": "2020-2021: ₹34,32,694"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "group": "Another year",
+   "title": "The answer on screen is already last year",
+   "messages": [
+    {
+     "n": 1,
+     "text": "How many planned activities have started in Ganjam in 2025-26?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Planned activities started in Ganjam, 2025-26",
+       "ids": [
+        "IMP-001"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "59",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "what about last year?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "already_shown",
+       "means": "Say this answer is already for last year (2025-26), and offer 2024-25",
+       "on": "1"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "2024-25",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Planned activities started in Ganjam, 2024-25",
+       "ids": [
+        "IMP-001"
+       ],
+       "on": "1",
+       "keep": "P",
+       "truth": "79",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Ganjam"
+        ],
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "and for 2023-24?",
+     "gap_minutes": 0,
+     "note": "Today's Ask can keep the old year here.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Planned activities started in Ganjam, 2023-24",
+       "ids": [
+        "IMP-001"
+       ],
+       "on": "3",
+       "keep": "P",
+       "truth": "78",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2023-2024"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Ganjam"
+        ],
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "how many have not started?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Planned activities not started in Ganjam, 2023-24",
+       "ids": [
+        "IMP-003",
+        "STS-008"
+       ],
+       "on": "4",
+       "keep": "PY",
+       "truth": "1,012",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2023-2024"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Ganjam"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "group": "Another year",
+   "title": "\"This year\" has no data",
+   "messages": [
+    {
+     "n": 1,
+     "text": "How many toilets in public institutions were planned this year?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "no_data",
+       "means": "Say there is no data for 2026-27 yet, and offer 2025-26"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "ok 2025-26 then",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Toilets planned in public institutions, whole state, 2025-26",
+       "ids": [
+        "SBM-SI-001"
+       ],
+       "on": "1",
+       "keep": "",
+       "truth": "52",
+       "details": {
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "how many of them are approved?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Toilets approved in public institutions, whole state, 2025-26",
+       "ids": [
+        "SBM-SI-002"
+       ],
+       "on": "2",
+       "keep": "Y",
+       "truth": "6",
+       "details": {
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "in Bargarh",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Toilets approved in public institutions, Bargarh, 2025-26",
+       "ids": [
+        "SBM-SI-002"
+       ],
+       "on": "3",
+       "keep": "Y",
+       "truth": "0",
+       "details": {
+        "district_name": "Bargarh",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "group": "Another year",
+   "title": "A bare year, and two years together",
+   "messages": [
+    {
+     "n": 1,
+     "text": "Drinking water expenditure in Bargarh 2024-25",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Spending on drinking water in Bargarh, 2024-25",
+       "ids": [
+        "EXP-010",
+        "EXP-001",
+        "EXP-003",
+        "EXP-026",
+        "EXP-030"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "₹40,94,646",
+       "details": {
+        "district_name": "Bargarh",
+        "date_range": "2024-2025",
+        "focus_area": "Drinking water"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "2023-24?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Spending on drinking water in Bargarh, 2023-24",
+       "ids": [
+        "EXP-010",
+        "EXP-001",
+        "EXP-003",
+        "EXP-026",
+        "EXP-030"
+       ],
+       "on": "1",
+       "keep": "P",
+       "truth": "₹27,10,606",
+       "details": {
+        "district_name": "Bargarh",
+        "date_range": "2023-2024",
+        "focus_area": "Drinking water"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Bargarh"
+        ],
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "last two years",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Spending on drinking water in Bargarh, 2024-25 and 2025-26",
+       "ids": [
+        "EXP-010",
+        "EXP-001",
+        "EXP-003",
+        "EXP-026",
+        "EXP-030"
+       ],
+       "on": "2",
+       "keep": "P",
+       "truth": "₹62,92,886",
+       "details": {
+        "district_name": "Bargarh",
+        "date_range": [
+         "2024-2025",
+         "2025-2026"
+        ],
+        "focus_area": "Drinking water"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Bargarh"
+        ],
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "and for sanitation?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Spending on sanitation in Bargarh, 2024-25 and 2025-26",
+       "ids": [
+        "EXP-010",
+        "EXP-001",
+        "EXP-003",
+        "EXP-026",
+        "EXP-030"
+       ],
+       "on": "3",
+       "keep": "PY",
+       "truth": "₹17,88,883",
+       "details": {
+        "district_name": "Bargarh",
+        "date_range": [
+         "2024-2025",
+         "2025-2026"
+        ],
+        "focus_area": "Sanitation"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Bargarh"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "just 2025-26",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Spending on sanitation in Bargarh, 2025-26",
+       "ids": [
+        "EXP-010",
+        "EXP-001",
+        "EXP-003",
+        "EXP-026",
+        "EXP-030"
+       ],
+       "on": "4",
+       "keep": "P",
+       "truth": "₹3,38,390",
+       "details": {
+        "district_name": "Bargarh",
+        "date_range": "2025-2026",
+        "focus_area": "Sanitation"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Bargarh"
+        ],
+        "year": "in the message"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C09",
+   "group": "Another year",
+   "title": "No year in the first question",
+   "messages": [
+    {
+     "n": 1,
+     "text": "Which GPs have the most abandoned works?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "ask",
+       "means": "Which year?",
+       "why": "No year was named, and there is nothing earlier to take it from."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "2024-25",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "GPs with the most abandoned works, 2024-25",
+       "ids": [
+        "STS-004"
+       ],
+       "on": "1",
+       "keep": "",
+       "truth": "Kalimela: 21; Govindapur: 4; Bheden: 4 … (6 rows)",
+       "details": {
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "list the works for the first one",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Abandoned works in Kalimela GP, 2024-25",
+       "ids": [
+        "STS-005"
+       ],
+       "on": "2",
+       "keep": "Y",
+       "truth": "21 rows",
+       "details": {
+        "gp_name": "Kalimela",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "from a row of an earlier table",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "any in 2025-26?",
+     "gap_minutes": 0,
+     "note": "The right answer is \"none\". Ask should say so, not switch place or year.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Abandoned works in Kalimela GP, 2025-26",
+       "ids": [
+        "STS-005"
+       ],
+       "on": "3",
+       "keep": "P",
+       "truth": "0 rows",
+       "details": {
+        "gp_name": "Kalimela",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Kalimela"
+        ],
+        "year": "in the message"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "group": "Another thing measured",
+   "title": "Planned, approved, ongoing, spent",
+   "messages": [
+    {
+     "n": 1,
+     "text": "How many community soak pits were planned in 2024-25?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Community soak pits planned, whole state, 2024-25",
+       "ids": [
+        "SBM-GWM-003"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "61",
+       "details": {
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "and approved?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Community soak pits approved, whole state, 2024-25",
+       "ids": [
+        "SBM-GWM-004"
+       ],
+       "on": "1",
+       "keep": "Y",
+       "truth": "14",
+       "details": {
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "ongoing?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Community soak pits ongoing, whole state, 2024-25",
+       "ids": [
+        "SBM-GWM-005"
+       ],
+       "on": "2",
+       "keep": "Y",
+       "truth": "14",
+       "details": {
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "household ones?",
+     "gap_minutes": 0,
+     "note": "\"Ongoing\" stays. Only community changes to household.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Household soak pits ongoing, whole state, 2024-25",
+       "ids": [
+        "SBM-GWM-010"
+       ],
+       "on": "3",
+       "keep": "Y",
+       "truth": "13",
+       "details": {
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "how much was spent on them?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Spending on household soak pits, whole state, 2024-25",
+       "ids": [
+        "SBM-GWM-012"
+       ],
+       "on": "4",
+       "keep": "Y",
+       "truth": "₹4,74,808",
+       "details": {
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "group": "Another thing measured",
+   "title": "Sanctioned, planned and spent money",
+   "messages": [
+    {
+     "n": 1,
+     "text": "Sanctioned amount for drinking water in Bargarh in 2024-25",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Amount sanctioned for drinking water in Bargarh, 2024-25",
+       "ids": [
+        "SAN-003",
+        "SAN-004"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "₹43,64,824",
+       "details": {
+        "district_name": "Bargarh",
+        "date_range": "2024-2025",
+        "focus_area": "Drinking water"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "and planned?",
+     "gap_minutes": 0,
+     "note": "The officer was asking about money, so this is planned cost, not the number of works.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Planned cost of drinking water works in Bargarh, 2024-25",
+       "ids": [
+        "EXP-003",
+        "EXP-004",
+        "PLN-049",
+        "BUD-022",
+        "BUD-024"
+       ],
+       "on": "1",
+       "keep": "PY",
+       "truth": "₹53,94,824",
+       "details": {
+        "district_name": "Bargarh",
+        "date_range": "2024-2025",
+        "focus_area": "Drinking water"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Bargarh"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "spent?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Spending on drinking water in Bargarh, 2024-25",
+       "ids": [
+        "EXP-003",
+        "EXP-001",
+        "EXP-004",
+        "EXP-010",
+        "EXP-026",
+        "EXP-030"
+       ],
+       "on": "2",
+       "keep": "PY",
+       "truth": "₹40,94,646",
+       "details": {
+        "district_name": "Bargarh",
+        "date_range": "2024-2025",
+        "focus_area": "Drinking water"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Bargarh"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "what percent of the planned amount is that?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Share of planned cost spent on drinking water in Bargarh, 2024-25",
+       "ids": [
+        "EXP-003"
+       ],
+       "on": "3",
+       "keep": "PY",
+       "truth": "75.9%",
+       "details": {
+        "district_name": "Bargarh",
+        "date_range": "2024-2025",
+        "focus_area": "Drinking water"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Bargarh"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "same for sanitation",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Share of planned cost spent on sanitation in Bargarh, 2024-25",
+       "ids": [
+        "EXP-003"
+       ],
+       "on": "4",
+       "keep": "PY",
+       "truth": "45.83%",
+       "details": {
+        "district_name": "Bargarh",
+        "date_range": "2024-2025",
+        "focus_area": "Sanitation"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Bargarh"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "group": "Another thing measured",
+   "title": "Status of works",
+   "messages": [
+    {
+     "n": 1,
+     "text": "How many activities are ongoing in Sundargarh in 2024-25?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Ongoing activities in Sundargarh, 2024-25",
+       "ids": [
+        "STS-003"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "35",
+       "details": {
+        "district_name": "Sundargarh",
+        "date_range": "2024-2025",
+        "status": "WORK ONGOING"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "completed?",
+     "gap_minutes": 0,
+     "note": "The right answer is 0.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Completed activities in Sundargarh, 2024-25",
+       "ids": [
+        "STS-003",
+        "IMP-002",
+        "STS-006"
+       ],
+       "on": "1",
+       "keep": "PY",
+       "truth": "0",
+       "details": {
+        "district_name": "Sundargarh",
+        "date_range": "2024-2025",
+        "status": "WORK COMPLETED"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Sundargarh"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "not started yet?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Activities not started in Sundargarh, 2024-25",
+       "ids": [
+        "IMP-003",
+        "STS-008"
+       ],
+       "on": "2",
+       "keep": "PY",
+       "truth": "210",
+       "details": {
+        "district_name": "Sundargarh",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Sundargarh"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "show it block wise",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Activities not started in each block of Sundargarh, 2024-25",
+       "ids": [
+        "IMP-003",
+        "STS-002",
+        "STS-008"
+       ],
+       "on": "3",
+       "keep": "PY",
+       "truth": "Lahunipara: 89; Balisankara: 121",
+       "details": {
+        "district_name": "Sundargarh",
+        "date_range": "2024-2025",
+        "group_by": "block"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Sundargarh"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "which block has more?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "calculate",
+       "means": "The block with the most activities not started",
+       "on": "4",
+       "op": "highest",
+       "col": "not_initiated",
+       "n": null,
+       "truth": "Balisankara: 121"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "group": "Pointing at a row",
+   "title": "The first one, then the second one",
+   "messages": [
+    {
+     "n": 1,
+     "text": "Which GPs have the largest unspent balance in 2024-25?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "GPs with the largest unspent balance, 2024-25",
+       "ids": [
+        "DSS-006"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "Kalimela: ₹2,68,35,310; Chikilli: ₹1,37,77,876; Karuabahal: ₹42,47,663 … (20 rows)",
+       "details": {
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "how many works are ongoing in the first one?",
+     "gap_minutes": 0,
+     "note": "The row is a GP, so Ask should not ask \"block or GP?\".",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Ongoing activities in Kalimela GP, 2024-25",
+       "ids": [
+        "STS-003"
+       ],
+       "on": "1",
+       "keep": "Y",
+       "truth": "43",
+       "details": {
+        "gp_name": "Kalimela",
+        "date_range": "2024-2025",
+        "status": "WORK ONGOING"
+       },
+       "from": {
+        "place": "from a row of an earlier table",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "and the second one?",
+     "gap_minutes": 0,
+     "note": "\"Second\" points at the list in the first answer. The last answer had only one row.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Ongoing activities in Chikilli GP, 2024-25",
+       "ids": [
+        "STS-003"
+       ],
+       "on": "2",
+       "keep": "Y",
+       "truth": "13",
+       "details": {
+        "gp_name": "Chikilli",
+        "date_range": "2024-2025",
+        "status": "WORK ONGOING"
+       },
+       "from": {
+        "place": "from a row of an earlier table",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "total amount spent there",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending of Chikilli GP, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": "3",
+       "keep": "PY",
+       "truth": "₹26,63,216",
+       "details": {
+        "gp_name": "Chikilli",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Chikilli"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "2025-26?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending of Chikilli GP, 2025-26",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": "4",
+       "keep": "P",
+       "truth": "₹9,30,570",
+       "details": {
+        "gp_name": "Chikilli",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Chikilli"
+        ],
+        "year": "in the message"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C14",
+   "group": "Pointing at a row",
+   "title": "A block list, a question about one row, then back to the list",
+   "messages": [
+    {
+     "n": 1,
+     "text": "Block-wise sanctioned amount in Ganjam for 2024-25",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Amount sanctioned in each block of Ganjam, 2024-25",
+       "ids": [
+        "SAN-004",
+        "SAN-003"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "Rangeilunda: ₹52,84,612; Sheragada: ₹38,91,558; Khallikote: ₹28,46,253",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "how many household soak pits were planned in the last one?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Household soak pits planned in Khallikote block, 2024-25",
+       "ids": [
+        "SBM-GWM-008"
+       ],
+       "on": "1",
+       "keep": "Y",
+       "truth": "2",
+       "details": {
+        "block_name": "Khallikote",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "from a row of an earlier table",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "show me the block list again",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "show_again",
+       "means": "The block-wise table for Ganjam",
+       "on": "1"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "which one spent the least?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "calculate",
+       "means": "The block with the lowest spending",
+       "on": "1",
+       "op": "lowest",
+       "col": "expenditure",
+       "n": null,
+       "truth": "Khallikote: ₹26,63,216"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "what is the total sanctioned?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "calculate",
+       "means": "Total sanctioned across the three blocks",
+       "on": "1",
+       "op": "sum",
+       "col": "admin_sanctioned_amount",
+       "n": null,
+       "truth": "₹1,20,22,423"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C15",
+   "group": "Pointing at a row",
+   "title": "Rows that are types of work, not places",
+   "messages": [
+    {
+     "n": 1,
+     "text": "Which focus areas had the highest expenditure in 2024-25?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Focus areas with the highest spending, 2024-25",
+       "ids": [
+        "EXP-028"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "Drinking water: ₹1,33,30,888; Sanitation: ₹93,48,306; Maintenance of community system: ₹62,15,080 … (25 rows)",
+       "details": {
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "list the works under the fourth one",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Works with spending under roads, whole state, 2024-25",
+       "ids": [
+        "EXP-027",
+        "BUD-020",
+        "EXP-031",
+        "EXP-032"
+       ],
+       "on": "1",
+       "keep": "Y",
+       "truth": "35 rows",
+       "details": {
+        "date_range": "2024-2025",
+        "focus_area": "Roads"
+       },
+       "from": {
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "only in Khordha",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Works with spending under roads in Khordha, 2024-25",
+       "ids": [
+        "EXP-027",
+        "BUD-020",
+        "EXP-031",
+        "EXP-032"
+       ],
+       "on": "2",
+       "keep": "Y",
+       "truth": "11 rows",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2024-2025",
+        "focus_area": "Roads"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "how many road works are planned there in total?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Planned road works in Khordha, 2024-25",
+       "ids": [
+        "PLN-049"
+       ],
+       "on": "3",
+       "keep": "PY",
+       "truth": "12",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2024-2025",
+        "focus_area": "Roads"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Khordha"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "and drinking water?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Planned drinking water works in Khordha, 2024-25",
+       "ids": [
+        "PLN-049"
+       ],
+       "on": "4",
+       "keep": "PY",
+       "truth": "21",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2024-2025",
+        "focus_area": "Drinking water"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Khordha"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C16",
+   "group": "Pointing at a row",
+   "title": "\"It\" after a ranking, then a comparison",
+   "messages": [
+    {
+     "n": 1,
+     "text": "Which GP planned the most activities under the Water Sufficient Village theme in 2024-25?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "GPs with the most planned activities under Water Sufficient Village, 2024-25",
+       "ids": [
+        "PLN-031"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "Kalimela: 103; Bandhpali: 94; Bheden: 56 … (20 rows)",
+       "details": {
+        "date_range": "2024-2025",
+        "theme": "Theme 4 - Water Sufficient Village"
+       },
+       "from": {
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "how much did it spend in total?",
+     "gap_minutes": 0,
+     "note": "\"In total\" means all its spending, not only this theme.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending of Kalimela GP, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": "1",
+       "keep": "Y",
+       "truth": "₹31,59,940",
+       "details": {
+        "gp_name": "Kalimela",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "from a row of an earlier table",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "compare it with Bandhpali",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Spending of Kalimela GP and Bandhpali GP, 2024-25",
+       "ids": [
+        "TRD-010"
+       ],
+       "on": "2",
+       "keep": "PY",
+       "truth": "Kalimela: ₹31,59,940; Bandhpali: ₹21,22,619",
+       "details": {
+        "gp_name": "Kalimela",
+        "gp_name_2": "Bandhpali",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Kalimela"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "same comparison for 2025-26",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Spending of Kalimela GP and Bandhpali GP, 2025-26",
+       "ids": [
+        "TRD-010"
+       ],
+       "on": "3",
+       "keep": "P",
+       "truth": "Bandhpali: ₹17,77,200; Kalimela: ₹11,19,882",
+       "details": {
+        "gp_name": "Kalimela",
+        "gp_name_2": "Bandhpali",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Kalimela",
+         "Bandhpali"
+        ],
+        "year": "in the message"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C17",
+   "group": "Working from the table",
+   "title": "Totals and rankings, no new search",
+   "messages": [
+    {
+     "n": 1,
+     "text": "District-wise activity status for 2025-26",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Activity status in each district, 2025-26",
+       "ids": [
+        "STS-013"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "Bargarh: 851; Ganjam: 538; Sundargarh: 357 … (9 rows)",
+       "details": {
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "how many ongoing in total?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "calculate",
+       "means": "Total ongoing across districts",
+       "on": "1",
+       "op": "sum",
+       "col": "ongoing",
+       "n": null,
+       "truth": "285"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "which district has the least ongoing?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "calculate",
+       "means": "The district with the fewest ongoing",
+       "on": "1",
+       "op": "lowest",
+       "col": "ongoing",
+       "n": null,
+       "truth": "Rayagada: 10"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "top 3 by abandoned",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "calculate",
+       "means": "The three districts with the most abandoned",
+       "on": "1",
+       "op": "top",
+       "col": "abandoned",
+       "n": 3,
+       "truth": "Ganjam: 17; Khordha: 7; Bargarh: 3"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "which GPs are these in the first one?",
+     "gap_minutes": 0,
+     "note": "\"First one\" is the first row of the top 3, so Ganjam. In the full table the first row is Bargarh.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "GPs with abandoned works in Ganjam, 2025-26",
+       "ids": [
+        "STS-004"
+       ],
+       "on": "4",
+       "keep": "Y",
+       "truth": "Sharagada: 6; Biswamathpur: 6; Chikilli: 4; Mendarajpur: 1",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "from a row of an earlier table",
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C18",
+   "group": "Working from the table",
+   "title": "Year-wise table",
+   "messages": [
+    {
+     "n": 1,
+     "text": "Year wise expenditure of Khordha district",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Spending in Khordha in each year",
+       "ids": [
+        "EXP-002",
+        "TRD-003",
+        "TRD-006"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "2020-2021: ₹72,96,634; 2021-2022: ₹41,38,536; 2022-2023: ₹71,06,991; 2023-2024: ₹60,24,921; 2024-2025: ₹55,50,255; 2025-2026: ₹31,47,952",
+       "details": {
+        "district_name": "Khordha"
+       },
+       "from": {
+        "place": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "average per year?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "calculate",
+       "means": "Average yearly spending",
+       "on": "1",
+       "op": "average",
+       "col": "actual_expenditure",
+       "n": null,
+       "truth": "₹55,44,215"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "which year was lowest",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "calculate",
+       "means": "The year with the lowest spending",
+       "on": "1",
+       "op": "lowest",
+       "col": "actual_expenditure",
+       "n": null,
+       "truth": "2025-2026: ₹31,47,952"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "and for Cuttack",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Spending in Cuttack in each year",
+       "ids": [
+        "EXP-002",
+        "TRD-003",
+        "TRD-006"
+       ],
+       "on": "1",
+       "keep": "",
+       "truth": "2020-2021: ₹48,65,567; 2021-2022: ₹38,56,857; 2022-2023: ₹37,62,986; 2023-2024: ₹33,19,229; 2024-2025: ₹30,20,963; 2025-2026: ₹28,40,393",
+       "details": {
+        "district_name": "Cuttack"
+       },
+       "from": {
+        "place": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "total of all years",
+     "gap_minutes": 0,
+     "note": "The total must be Cuttack's, not Khordha's.",
+     "expect": [
+      {
+       "do": "calculate",
+       "means": "Total spending over all years",
+       "on": "4",
+       "op": "sum",
+       "col": "actual_expenditure",
+       "n": null,
+       "truth": "₹2,16,65,995"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C19",
+   "group": "Working from the table",
+   "title": "The table does not have the answer",
+   "messages": [
+    {
+     "n": 1,
+     "text": "Block wise sanctioned amount in Bargarh in 2024-25",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Amount sanctioned in each block of Bargarh, 2024-25",
+       "ids": [
+        "SAN-004",
+        "SAN-003"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "Barpali: ₹45,92,286; Bheden: ₹31,05,310; Attabira: ₹20,46,620",
+       "details": {
+        "district_name": "Bargarh",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "which one has the most abandoned works?",
+     "gap_minutes": 0,
+     "note": "The table has no column for abandoned works. Ask must look it up, not use another column.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Blocks of Bargarh by abandoned works, 2024-25",
+       "ids": [
+        "STS-004",
+        "STS-002"
+       ],
+       "on": "1",
+       "keep": "PY",
+       "truth": "Bheden: 4; Attabira: 1; Barpali: 1",
+       "details": {
+        "district_name": "Bargarh",
+        "date_range": "2024-2025",
+        "group_by": "block"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Bargarh"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "and planned the most?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Blocks of Bargarh by planned activities, 2024-25",
+       "ids": [
+        "IMP-001",
+        "STS-012",
+        "STS-002"
+       ],
+       "on": "2",
+       "keep": "PY",
+       "truth": "Attabira: 233; Barpali: 469; Bheden: 220",
+       "details": {
+        "district_name": "Bargarh",
+        "date_range": "2024-2025",
+        "group_by": "block"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Bargarh"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "show the first table again",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "show_again",
+       "means": "Block-wise sanctioned amount in Bargarh",
+       "on": "1"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "sort it by spending",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "calculate",
+       "means": "The same table, highest spending first",
+       "on": "1",
+       "op": "sort",
+       "col": "expenditure",
+       "n": null,
+       "truth": "Barpali: ₹43,84,807; Bheden: ₹28,79,384; Attabira: ₹18,74,344"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C20",
+   "group": "Working from the table",
+   "title": "The table shows only the top rows",
+   "messages": [
+    {
+     "n": 1,
+     "text": "Which focus areas have the most planned activities in 2024-25?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Focus areas with the most planned activities, 2024-25",
+       "ids": [
+        "PLN-052"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "Poverty allevation programme: 561; Sanitation: 560; Health: 430 … (25 rows)",
+       "details": {
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "and the lowest?",
+     "gap_minutes": 0,
+     "note": "Ask must look this up. The last row of a top-10 table is not the lowest.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Focus areas with the fewest planned activities, 2024-25",
+       "ids": [
+        "PLN-053"
+       ],
+       "on": "1",
+       "keep": "Y",
+       "truth": "Small-scale industries: 1; Social forestry and farm forestry: 2; Libraries: 3 … (25 rows)",
+       "details": {
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "in Cuttack",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Focus areas with the fewest planned activities in Cuttack, 2024-25",
+       "ids": [
+        "PLN-053",
+        "PLN-057"
+       ],
+       "on": "2",
+       "keep": "Y",
+       "truth": "Land improvement: 1; GP Office Infrastructure: 1; Khadi: 1 … (21 rows)",
+       "details": {
+        "district_name": "Cuttack",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "no I want highest",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Focus areas with the most planned activities in Cuttack, 2024-25",
+       "ids": [
+        "PLN-052",
+        "PLN-056"
+       ],
+       "on": "3",
+       "keep": "PY",
+       "truth": "Sanitation: 71; Maintenance of community system: 35; Health: 21 … (21 rows)",
+       "details": {
+        "district_name": "Cuttack",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Cuttack"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C21",
+   "group": "Two or three questions at once",
+   "title": "Two questions, then a follow-up on both",
+   "messages": [
+    {
+     "n": 1,
+     "text": "How much was spent in Khordha in 2024-25 and how many works are ongoing?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Khordha, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "₹55,50,255",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      },
+      {
+       "do": "answer",
+       "means": "Ongoing activities in Khordha, 2024-25",
+       "ids": [
+        "STS-003"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "48",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2024-2025",
+        "status": "WORK ONGOING"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "and in Ganjam?",
+     "gap_minutes": 0,
+     "note": "By your ruling, this applies to both parts.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Ganjam, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": "1.1",
+       "keep": "Y",
+       "truth": "₹1,01,07,568",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      },
+      {
+       "do": "answer",
+       "means": "Ongoing activities in Ganjam, 2024-25",
+       "ids": [
+        "STS-003"
+       ],
+       "on": "1.2",
+       "keep": "Y",
+       "truth": "79",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2024-2025",
+        "status": "WORK ONGOING"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "last year?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Ganjam, 2025-26",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": "2.1",
+       "keep": "P",
+       "truth": "₹61,96,374",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Ganjam"
+        ],
+        "year": "in the message"
+       }
+      },
+      {
+       "do": "answer",
+       "means": "Ongoing activities in Ganjam, 2025-26",
+       "ids": [
+        "STS-003"
+       ],
+       "on": "2.2",
+       "keep": "P",
+       "truth": "59",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2025-2026",
+        "status": "WORK ONGOING"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Ganjam"
+        ],
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "only the spending, for Bargarh",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Bargarh, 2025-26",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": "3.1",
+       "keep": "Y",
+       "truth": "₹60,34,818",
+       "details": {
+        "district_name": "Bargarh",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C22",
+   "group": "Two or three questions at once",
+   "title": "The second question needs the first answer",
+   "messages": [
+    {
+     "n": 1,
+     "text": "Which GP has the most abandoned works in 2024-25 and how much did it spend?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "GPs with the most abandoned works, 2024-25",
+       "ids": [
+        "STS-004"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "Kalimela: 21; Govindapur: 4; Bheden: 4 … (6 rows)",
+       "details": {
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "year": "in the message"
+       }
+      },
+      {
+       "do": "answer",
+       "means": "Total spending of Kalimela GP, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": "1.1",
+       "keep": "Y",
+       "truth": "₹31,59,940",
+       "details": {
+        "gp_name": "Kalimela",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "from a row of an earlier table",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "same for 2023-24",
+     "gap_minutes": 0,
+     "note": "The second part must move to Govindapur, because the first answer changed.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "GPs with the most abandoned works, 2023-24",
+       "ids": [
+        "STS-004"
+       ],
+       "on": "1.1",
+       "keep": "",
+       "truth": "Govindapur: 95; Chikilli: 6; Hirlipali: 4",
+       "details": {
+        "date_range": "2023-2024"
+       },
+       "from": {
+        "year": "in the message"
+       }
+      },
+      {
+       "do": "answer",
+       "means": "Total spending of Govindapur GP, 2023-24",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": "2.1",
+       "keep": "Y",
+       "truth": "₹16,91,863",
+       "details": {
+        "gp_name": "Govindapur",
+        "date_range": "2023-2024"
+       },
+       "from": {
+        "place": "from a row of an earlier table",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "how many works are ongoing there?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Ongoing activities in Govindapur GP, 2023-24",
+       "ids": [
+        "STS-003"
+       ],
+       "on": "2.2",
+       "keep": "PY",
+       "truth": "14",
+       "details": {
+        "gp_name": "Govindapur",
+        "date_range": "2023-2024",
+        "status": "WORK ONGOING"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Govindapur"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "list the abandoned ones",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Abandoned works in Govindapur GP, 2023-24",
+       "ids": [
+        "STS-005"
+       ],
+       "on": "3",
+       "keep": "PY",
+       "truth": "95 rows",
+       "details": {
+        "gp_name": "Govindapur",
+        "date_range": "2023-2024"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Govindapur"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C23",
+   "group": "Two or three questions at once",
+   "title": "Three questions",
+   "messages": [
+    {
+     "n": 1,
+     "text": "Community soak pits planned, household compost pits approved and money spent on segregation bins in 2024-25",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Community soak pits planned, whole state, 2024-25",
+       "ids": [
+        "SBM-GWM-003"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "61",
+       "details": {
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "year": "in the message"
+       }
+      },
+      {
+       "do": "answer",
+       "means": "Household compost pits approved, whole state, 2024-25",
+       "ids": [
+        "SBM-SWM-008"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "14",
+       "details": {
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "year": "in the message"
+       }
+      },
+      {
+       "do": "answer",
+       "means": "Spending on segregation bins, whole state, 2024-25",
+       "ids": [
+        "SBM-SWM-023"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "₹7,74,691",
+       "details": {
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "same for Khordha",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Community soak pits planned in Khordha, 2024-25",
+       "ids": [
+        "SBM-GWM-003"
+       ],
+       "on": "1.1",
+       "keep": "Y",
+       "truth": "1",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      },
+      {
+       "do": "answer",
+       "means": "Household compost pits approved in Khordha, 2024-25",
+       "ids": [
+        "SBM-SWM-008"
+       ],
+       "on": "1.2",
+       "keep": "Y",
+       "truth": "1",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      },
+      {
+       "do": "answer",
+       "means": "Spending on segregation bins in Khordha, 2024-25",
+       "ids": [
+        "SBM-SWM-023"
+       ],
+       "on": "1.3",
+       "keep": "Y",
+       "truth": "₹2,17,541",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "only the bins, in Ganjam",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Spending on segregation bins in Ganjam, 2024-25",
+       "ids": [
+        "SBM-SWM-023"
+       ],
+       "on": "2.3",
+       "keep": "Y",
+       "truth": "₹0",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "how many bins were planned?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Segregation bins planned in Ganjam, 2024-25",
+       "ids": [
+        "SBM-SWM-017"
+       ],
+       "on": "3",
+       "keep": "PY",
+       "truth": "16",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Ganjam"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C24",
+   "group": "Two or three questions at once",
+   "title": "One question that looks like several",
+   "messages": [
+    {
+     "n": 1,
+     "text": "Planned and actual expenditure on roads and drinking water in Khordha and Ganjam for 2024-25",
+     "gap_minutes": 0,
+     "note": "One question. It must not be split. The figure here is actual spending.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Planned and actual spending on roads and drinking water in Khordha and Ganjam, 2024-25",
+       "ids": [
+        "EXP-003",
+        "EXP-004",
+        "TRD-008"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "₹62,62,916",
+       "details": {
+        "district_name": [
+         "Khordha",
+         "Ganjam"
+        ],
+        "date_range": "2024-2025",
+        "focus_area": [
+         "Roads",
+         "Drinking water"
+        ]
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "and 2025-26?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Planned and actual spending on roads and drinking water in Khordha and Ganjam, 2025-26",
+       "ids": [
+        "EXP-003",
+        "EXP-004",
+        "TRD-008"
+       ],
+       "on": "1",
+       "keep": "P",
+       "truth": "₹48,25,958",
+       "details": {
+        "district_name": [
+         "Khordha",
+         "Ganjam"
+        ],
+        "date_range": "2025-2026",
+        "focus_area": [
+         "Roads",
+         "Drinking water"
+        ]
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Khordha",
+         "Ganjam"
+        ],
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "only roads",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Planned and actual spending on roads in Khordha and Ganjam, 2025-26",
+       "ids": [
+        "EXP-003",
+        "EXP-004",
+        "TRD-008"
+       ],
+       "on": "2",
+       "keep": "PY",
+       "truth": "₹27,53,326",
+       "details": {
+        "district_name": [
+         "Khordha",
+         "Ganjam"
+        ],
+        "date_range": "2025-2026",
+        "focus_area": "Roads"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Khordha",
+         "Ganjam"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "what percentage of sanctioned funds is tied in these two districts?",
+     "gap_minutes": 0,
+     "note": "A different subject, so roads must be dropped.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Share of sanctioned funds that is tied in Khordha and Ganjam, 2025-26",
+       "ids": [
+        "FND-004",
+        "BUD-005"
+       ],
+       "on": "3",
+       "keep": "PY",
+       "truth": "46.78%",
+       "details": {
+        "district_name": [
+         "Khordha",
+         "Ganjam"
+        ],
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Khordha",
+         "Ganjam"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C25",
+   "group": "Two or three questions at once",
+   "title": "One part is clear, the other is not",
+   "messages": [
+    {
+     "n": 1,
+     "text": "How many works are ongoing in Cuttack in 2024-25 and how many GPs uploaded the GPDP late?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Ongoing activities in Cuttack, 2024-25",
+       "ids": [
+        "STS-003"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "34",
+       "details": {
+        "district_name": "Cuttack",
+        "date_range": "2024-2025",
+        "status": "WORK ONGOING"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      },
+      {
+       "do": "ask",
+       "means": "Late means after which date?",
+       "why": "The first part is answered. Only this part needs a detail."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "30 June 2024",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "GPs in Cuttack that uploaded the GPDP after 30 June 2024, for 2024-25",
+       "ids": [
+        "PLN-009",
+        "PLN-008",
+        "PLN-011"
+       ],
+       "on": "1.2",
+       "keep": "PY",
+       "truth": "1",
+       "details": {
+        "district_name": "Cuttack",
+        "date_range": "2024-2025",
+        "deadline": "2024-06-30"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Cuttack"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "which GPs?",
+     "gap_minutes": 0,
+     "note": "One GP, Govindapur. It has two rows because both its main and its supplementary plan were late.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Which GPs in Cuttack uploaded the GPDP after 30 June 2024, for 2024-25",
+       "ids": [
+        "PLN-010"
+       ],
+       "on": "2",
+       "keep": "PY",
+       "truth": "2 rows",
+       "details": {
+        "district_name": "Cuttack",
+        "date_range": "2024-2025",
+        "deadline": "2024-06-30"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Cuttack"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "ok. how many household compost pits were planned here",
+     "gap_minutes": 0,
+     "note": "\"ok.\" needs no reply, and the date must be dropped.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Household compost pits planned in Cuttack, 2024-25",
+       "ids": [
+        "SBM-SWM-007"
+       ],
+       "on": null,
+       "keep": "PY",
+       "truth": "1",
+       "details": {
+        "district_name": "Cuttack",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Cuttack"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C26",
+   "group": "Two or three questions at once",
+   "title": "Two Gram Panchayats at once",
+   "messages": [
+    {
+     "n": 1,
+     "text": "Expenditure of Andhrua and Barimunda GPs in 2024-25",
+     "gap_minutes": 0,
+     "note": "One table comparing the two (TRD-010) is just as good.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending of Andhrua GP, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "₹26,49,400",
+       "details": {
+        "gp_name": "Andhrua",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      },
+      {
+       "do": "answer",
+       "means": "Total spending of Barimunda GP, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "₹15,85,935",
+       "details": {
+        "gp_name": "Barimunda",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "and Itipur?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending of Itipur GP, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": "1.1",
+       "keep": "Y",
+       "truth": "₹13,14,920",
+       "details": {
+        "gp_name": "Itipur",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "receipts and payments of Itipur",
+     "gap_minutes": 0,
+     "note": "One prepared question covers both, so one part is best.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Receipts, payments and closing balance of Itipur GP, 2024-25",
+       "ids": [
+        "EXP-024"
+       ],
+       "on": null,
+       "keep": "Y",
+       "truth": "₹9,91,888",
+       "details": {
+        "gp_name": "Itipur",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "last year",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Receipts, payments and closing balance of Itipur GP, 2025-26",
+       "ids": [
+        "EXP-024"
+       ],
+       "on": "3",
+       "keep": "P",
+       "truth": "₹2,04,069",
+       "details": {
+        "gp_name": "Itipur",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Itipur"
+        ],
+        "year": "in the message"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C27",
+   "group": "Change of subject",
+   "title": "New subject, then back to the old one",
+   "messages": [
+    {
+     "n": 1,
+     "text": "How much was sanctioned for roads in Khordha in 2024-25?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Amount sanctioned for roads in Khordha, 2024-25",
+       "ids": [
+        "SAN-003",
+        "SAN-004"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "₹20,03,652",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2024-2025",
+        "focus_area": "Roads"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "How many toilets in public institutions were planned?",
+     "gap_minutes": 0,
+     "note": "A new question. Khordha and 2024-25 stay, roads goes.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Toilets planned in public institutions in Khordha, 2024-25",
+       "ids": [
+        "SBM-SI-001"
+       ],
+       "on": null,
+       "keep": "PY",
+       "truth": "5",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Khordha"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "what about Ganjam",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Toilets planned in public institutions in Ganjam, 2024-25",
+       "ids": [
+        "SBM-SI-001"
+       ],
+       "on": "2",
+       "keep": "Y",
+       "truth": "10",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "go back to the roads one",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "show_again",
+       "means": "Amount sanctioned for roads in Khordha, 2024-25",
+       "on": "1"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "and in Ganjam?",
+     "gap_minutes": 0,
+     "note": "After going back, roads is the live question, not toilets.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Amount sanctioned for roads in Ganjam, 2024-25",
+       "ids": [
+        "SAN-003",
+        "SAN-004"
+       ],
+       "on": "1",
+       "keep": "Y",
+       "truth": "₹4,80,000",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2024-2025",
+        "focus_area": "Roads"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C28",
+   "group": "Change of subject",
+   "title": "Questions that compare places drop the old place",
+   "messages": [
+    {
+     "n": 1,
+     "text": "How many works were abandoned in Cuttack in 2024-25?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Abandoned activities in Cuttack, 2024-25",
+       "ids": [
+        "STS-003",
+        "STS-004"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "4",
+       "details": {
+        "district_name": "Cuttack",
+        "date_range": "2024-2025",
+        "status": "WORK ABANDONED"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "Which district has the most abandoned works?",
+     "gap_minutes": 0,
+     "note": "Keeping Cuttack here would compare one district with itself.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Districts by abandoned works, 2024-25",
+       "ids": [
+        "STS-004",
+        "STS-013"
+       ],
+       "on": null,
+       "keep": "Y",
+       "truth": "Malkangiri: 21; Bargarh: 6; Cuttack: 4 … (4 rows)",
+       "details": {
+        "date_range": "2024-2025",
+        "group_by": "district"
+       },
+       "from": {
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "Which blocks in Bargarh have the highest sanctioned amount?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Blocks of Bargarh by sanctioned amount, 2024-25",
+       "ids": [
+        "SAN-004",
+        "SAN-003"
+       ],
+       "on": null,
+       "keep": "Y",
+       "truth": "Barpali: ₹45,92,286; Bheden: ₹31,05,310; Attabira: ₹20,46,620",
+       "details": {
+        "district_name": "Bargarh",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "How many GPs uploaded a supplementary plan?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "GPs in Bargarh that uploaded a supplementary plan, 2024-25",
+       "ids": [
+        "PLU-004"
+       ],
+       "on": null,
+       "keep": "PY",
+       "truth": "3",
+       "details": {
+        "district_name": "Bargarh",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Bargarh"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "no, for the whole state",
+     "gap_minutes": 0,
+     "note": "The officer removes the place that was carried.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "GPs in the whole state that uploaded a supplementary plan, 2024-25",
+       "ids": [
+        "PLU-004"
+       ],
+       "on": "4",
+       "keep": "Y",
+       "truth": "7",
+       "details": {
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C29",
+   "group": "Change of subject",
+   "title": "A scheme must not leak into the next question",
+   "messages": [
+    {
+     "n": 1,
+     "text": "How many activities are under XV Finance Commission in Koraput in 2024-25?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Activities under XV Finance Commission in Koraput, 2024-25",
+       "ids": [
+        "SCH-001"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "34",
+       "details": {
+        "district_name": "Koraput",
+        "date_range": "2024-2025",
+        "scheme": "XV Finance Commission"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "How many activities got administrative approval?",
+     "gap_minutes": 0,
+     "note": "All schemes. If XV Finance Commission stays, the number is wrong and nothing shows it.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Activities with administrative approval in Koraput, 2024-25",
+       "ids": [
+        "SAN-001"
+       ],
+       "on": null,
+       "keep": "PY",
+       "truth": "50",
+       "details": {
+        "district_name": "Koraput",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Koraput"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "Which activities have the highest expenditure?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Activities with the highest spending in Koraput, 2024-25",
+       "ids": [
+        "EXP-031",
+        "EXP-032"
+       ],
+       "on": null,
+       "keep": "PY",
+       "truth": "440 rows. First: Charages / Fees and other activites for ISO Certification, ₹5,66,572",
+       "details": {
+        "district_name": "Koraput",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Koraput"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "only under the 5th State Finance Commission",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Activities with the highest spending under the 5th State Finance Commission in Koraput, 2024-25",
+       "ids": [
+        "EXP-031",
+        "EXP-032"
+       ],
+       "on": "3",
+       "keep": "PY",
+       "truth": "16 rows. First: Construction of Store Room in GP Bhawan, ₹5,00,000",
+       "details": {
+        "district_name": "Koraput",
+        "date_range": "2024-2025",
+        "scheme": "5TH STATE FINANCE COMMISSION"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Koraput"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C30",
+   "group": "Change of subject",
+   "title": "Coming back after a break",
+   "messages": [
+    {
+     "n": 1,
+     "text": "GPDP status of Hirlipali in 2024-25",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "GPDP status of Hirlipali GP, 2024-25 (main and supplementary plan)",
+       "ids": [
+        "PLN-012",
+        "PLU-001"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "Hirlipali: Approved; Hirlipali: Approved",
+       "details": {
+        "gp_name": "Hirlipali",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "how many activities are ongoing there?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Ongoing activities in Hirlipali GP, 2024-25",
+       "ids": [
+        "STS-003",
+        "STS-001"
+       ],
+       "on": "1",
+       "keep": "PY",
+       "truth": "13",
+       "details": {
+        "gp_name": "Hirlipali",
+        "date_range": "2024-2025",
+        "status": "WORK ONGOING"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Hirlipali"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "how much was spent on drinking water?",
+     "gap_minutes": 45,
+     "note": null,
+     "expect": [
+      {
+       "do": "ask",
+       "means": "Which year?",
+       "why": "After 45 minutes nothing carries over, not Hirlipali and not 2024-25."
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "last year",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Spending on drinking water, whole state, 2025-26",
+       "ids": [
+        "EXP-010",
+        "EXP-001",
+        "EXP-003",
+        "EXP-026",
+        "EXP-030"
+       ],
+       "on": "3",
+       "keep": "",
+       "truth": "₹80,52,182",
+       "details": {
+        "date_range": "2025-2026",
+        "focus_area": "Drinking water"
+       },
+       "from": {
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "in Bargarh",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Spending on drinking water in Bargarh, 2025-26",
+       "ids": [
+        "EXP-010",
+        "EXP-001",
+        "EXP-003",
+        "EXP-026",
+        "EXP-030"
+       ],
+       "on": "4",
+       "keep": "Y",
+       "truth": "₹21,98,240",
+       "details": {
+        "district_name": "Bargarh",
+        "date_range": "2025-2026",
+        "focus_area": "Drinking water"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C31",
+   "group": "Going back and correcting",
+   "title": "Naming an older question",
+   "messages": [
+    {
+     "n": 1,
+     "text": "Receipts and payments of Itipur in 2024-25",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Receipts, payments and closing balance of Itipur GP, 2024-25",
+       "ids": [
+        "EXP-024"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "₹9,91,888",
+       "details": {
+        "gp_name": "Itipur",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "How many household soak pits were planned in Kandhamal?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Household soak pits planned in Kandhamal, 2024-25",
+       "ids": [
+        "SBM-GWM-008"
+       ],
+       "on": null,
+       "keep": "Y",
+       "truth": "17",
+       "details": {
+        "district_name": "Kandhamal",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "How many activities are waiting for administrative approval?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Activities waiting for administrative approval in Kandhamal, 2024-25",
+       "ids": [
+        "SAN-002"
+       ],
+       "on": null,
+       "keep": "PY",
+       "truth": "90",
+       "details": {
+        "district_name": "Kandhamal",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Kandhamal"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "show me the Itipur one again",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "show_again",
+       "means": "Receipts and payments of Itipur GP, 2024-25",
+       "on": "1"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "same for Andhrua",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Receipts, payments and closing balance of Andhrua GP, 2024-25",
+       "ids": [
+        "EXP-024"
+       ],
+       "on": "1",
+       "keep": "Y",
+       "truth": "-₹7,02,181",
+       "details": {
+        "gp_name": "Andhrua",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "text": "in the soak pits question, what was it for Rayagada?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Household soak pits planned in Rayagada, 2024-25",
+       "ids": [
+        "SBM-GWM-008"
+       ],
+       "on": "2",
+       "keep": "Y",
+       "truth": "3",
+       "details": {
+        "district_name": "Rayagada",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C32",
+   "group": "Going back and correcting",
+   "title": "The officer corrects themselves",
+   "messages": [
+    {
+     "n": 1,
+     "text": "Expenditure in Khordha 2023-24",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Khordha, 2023-24",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "₹60,24,921",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2023-2024"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "sorry I meant 2024-25",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Khordha, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": "1",
+       "keep": "P",
+       "truth": "₹55,50,255",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Khordha"
+        ],
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "no, Ganjam not Khordha",
+     "gap_minutes": 0,
+     "note": "Both names are in the message. Only Ganjam is wanted.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Ganjam, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": "2",
+       "keep": "Y",
+       "truth": "₹1,01,07,568",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "actually I want sanctioned, not spent",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Amount sanctioned in Ganjam, 2024-25",
+       "ids": [
+        "SAN-003",
+        "SAN-004"
+       ],
+       "on": "3",
+       "keep": "PY",
+       "truth": "₹1,20,22,423",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Ganjam"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "thanks",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "reply",
+       "means": "A short reply. No search"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C33",
+   "group": "Going back and correcting",
+   "title": "The officer ignores Ask's question",
+   "messages": [
+    {
+     "n": 1,
+     "text": "How many segregation sheds were planned in Bargarh?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "ask",
+       "means": "Which year?",
+       "why": "No year was named."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "How much was spent in Ganjam in 2024-25?",
+     "gap_minutes": 0,
+     "note": "A full new question. It is not a reply to \"Which year?\".",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Ganjam, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "₹1,01,07,568",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "2025-26",
+     "gap_minutes": 0,
+     "note": "This changes the Ganjam question. It does not answer the old \"Which year?\".",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Ganjam, 2025-26",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": "2",
+       "keep": "P",
+       "truth": "₹61,96,374",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Ganjam"
+        ],
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "ok and the segregation sheds, for 2025-26",
+     "gap_minutes": 0,
+     "note": "Bargarh comes back with that question.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Segregation sheds planned in Bargarh, 2025-26",
+       "ids": [
+        "SBM-SWM-012"
+       ],
+       "on": "1",
+       "keep": "P",
+       "truth": "2",
+       "details": {
+        "district_name": "Bargarh",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Bargarh"
+        ],
+        "year": "in the message"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C34",
+   "group": "Hindi",
+   "title": "Hindi in Roman letters",
+   "messages": [
+    {
+     "n": 1,
+     "text": "Khordha me 2024-25 me kitna kharcha hua?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Khordha, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "₹55,50,255",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "aur Ganjam me?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Ganjam, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": "1",
+       "keep": "Y",
+       "truth": "₹1,01,07,568",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "pichle saal?",
+     "gap_minutes": 0,
+     "note": "\"Pichle saal\" is last year.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Ganjam, 2025-26",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": "2",
+       "keep": "P",
+       "truth": "₹61,96,374",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Ganjam"
+        ],
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "sabse zyada kharcha kis GP ka hai?",
+     "gap_minutes": 0,
+     "note": "Looking it up again is also fine.",
+     "expect": [
+      {
+       "do": "calculate",
+       "means": "The GP with the highest spending",
+       "on": "3",
+       "op": "highest",
+       "col": "total_expenditure",
+       "n": null,
+       "truth": "Sharagada: ₹21,42,057"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "uska sanction kitna tha?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Amount sanctioned for Sharagada GP, 2025-26",
+       "ids": [
+        "SAN-003"
+       ],
+       "on": "4",
+       "keep": "Y",
+       "truth": "₹40,62,422",
+       "details": {
+        "gp_name": "Sharagada",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "from a row of an earlier table",
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C37",
+   "group": "Everything else",
+   "title": "Greeting, why, and thanks with a question",
+   "messages": [
+    {
+     "n": 1,
+     "text": "namaskar",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "reply",
+       "means": "A short greeting. No search"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "How much was spent in Malkangiri in 2024-25?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Malkangiri, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "₹31,59,940",
+       "details": {
+        "district_name": "Malkangiri",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "why is it so low?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "research",
+       "means": "Offer to open this question in Research",
+       "on": "2"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "ok thanks. and in Koraput?",
+     "gap_minutes": 0,
+     "note": "\"ok thanks\" needs no separate reply.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Koraput, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": "2",
+       "keep": "Y",
+       "truth": "₹56,68,983",
+       "details": {
+        "district_name": "Koraput",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "what can you do?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "reply",
+       "means": "A short note on what Ask can answer"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C38",
+   "group": "Everything else",
+   "title": "Things that are not in the data",
+   "messages": [
+    {
+     "n": 1,
+     "text": "What is the MGNREGA wage rate in Odisha in 2024-25?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "no_data",
+       "means": "Say Ask does not have wage rates"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "How many household compost pits were planned in 2024-25?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Household compost pits planned, whole state, 2024-25",
+       "ids": [
+        "SBM-SWM-007"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "245",
+       "details": {
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "and in Puri?",
+     "gap_minutes": 0,
+     "note": "Puri is a real district, but this data does not cover it.",
+     "expect": [
+      {
+       "do": "no_data",
+       "means": "Say there is no data for Puri. Never show another place's number"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "Sundargarh then",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Household compost pits planned in Sundargarh, 2024-25",
+       "ids": [
+        "SBM-SWM-007"
+       ],
+       "on": "2",
+       "keep": "Y",
+       "truth": "1",
+       "details": {
+        "district_name": "Sundargarh",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "who is the sarpanch of Karuabahal?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "no_data",
+       "means": "Say Ask does not have names of sarpanches"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C39",
+   "group": "Everything else",
+   "title": "Spelling mistakes",
+   "messages": [
+    {
+     "n": 1,
+     "text": "Kordha expenditure 24-25",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Total spending in Khordha, 2024-25",
+       "ids": [
+        "EXP-001",
+        "EXP-003",
+        "EXP-004"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "₹55,50,255",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "aproved works?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Activities with administrative approval in Khordha, 2024-25",
+       "ids": [
+        "SAN-001"
+       ],
+       "on": "1",
+       "keep": "PY",
+       "truth": "48",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Khordha"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "Bhubaneshwar block",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Activities with administrative approval in Bhubaneswar block, 2024-25",
+       "ids": [
+        "SAN-001"
+       ],
+       "on": "2",
+       "keep": "Y",
+       "truth": "48",
+       "details": {
+        "block_name": "Bhubaneswar",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "unspnt amount",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Unspent amount in Bhubaneswar block, 2024-25",
+       "ids": [
+        "EXP-004"
+       ],
+       "on": "3",
+       "keep": "PY",
+       "truth": "₹25,25,865",
+       "details": {
+        "block_name": "Bhubaneswar",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Bhubaneswar"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C40",
+   "group": "Everything else",
+   "title": "Getting ready for a Khordha review meeting",
+   "messages": [
+    {
+     "n": 1,
+     "text": "How many planned activities have started in Khordha in 2025-26?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Planned activities started in Khordha, 2025-26",
+       "ids": [
+        "IMP-001"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "44",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "and not started?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Planned activities not started in Khordha, 2025-26",
+       "ids": [
+        "IMP-003",
+        "STS-008"
+       ],
+       "on": "1",
+       "keep": "PY",
+       "truth": "259",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Khordha"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "GP wise",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Activities not started in each GP of Khordha, 2025-26",
+       "ids": [
+        "IMP-003",
+        "STS-008"
+       ],
+       "on": "2",
+       "keep": "PY",
+       "truth": "Andhrua: 69; Barimunda: 121; Itipur: 69",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2025-2026",
+        "group_by": "gp"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Khordha"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "which one is the worst?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "calculate",
+       "means": "The GP with the most activities not started",
+       "on": "3",
+       "op": "highest",
+       "col": "not_initiated",
+       "n": null,
+       "truth": "Barimunda: 121"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "how much money is unspent there?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Unspent amount in Barimunda GP, 2025-26",
+       "ids": [
+        "EXP-004"
+       ],
+       "on": "4",
+       "keep": "Y",
+       "truth": "₹18,44,576",
+       "details": {
+        "gp_name": "Barimunda",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "from a row of an earlier table",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "text": "How many toilets in schools and anganwadis were planned?",
+     "gap_minutes": 0,
+     "note": "The place on screen is now Barimunda, so that is what carries over. It is shown, with one tap to remove.",
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Toilets and handwash units planned in schools and anganwadis in Barimunda GP, 2025-26",
+       "ids": [
+        "SBM-SI-011"
+       ],
+       "on": null,
+       "keep": "PY",
+       "truth": "1",
+       "details": {
+        "gp_name": "Barimunda",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Barimunda"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "text": "for all of Khordha",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Toilets and handwash units planned in schools and anganwadis in Khordha, 2025-26",
+       "ids": [
+        "SBM-SI-011"
+       ],
+       "on": "6",
+       "keep": "Y",
+       "truth": "4",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "text": "first question again but for Cuttack",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Planned activities started in Cuttack, 2025-26",
+       "ids": [
+        "IMP-001"
+       ],
+       "on": "1",
+       "keep": "Y",
+       "truth": "26",
+       "details": {
+        "district_name": "Cuttack",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C41",
+   "group": "Everything else",
+   "title": "A long conversation on waste work",
+   "messages": [
+    {
+     "n": 1,
+     "text": "How many solid waste management activities were planned in 2024-25?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Solid waste management activities planned, whole state, 2024-25",
+       "ids": [
+        "SBM-SWM-001"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "350",
+       "details": {
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "and grey water?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Grey water management activities planned, whole state, 2024-25",
+       "ids": [
+        "SBM-GWM-001"
+       ],
+       "on": "1",
+       "keep": "Y",
+       "truth": "258",
+       "details": {
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "how much was spent on it?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Spending on grey water management, whole state, 2024-25",
+       "ids": [
+        "SBM-GWM-002"
+       ],
+       "on": "2",
+       "keep": "Y",
+       "truth": "₹8,25,985",
+       "details": {
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "district wise",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Spending on grey water management in each district, 2024-25",
+       "ids": [
+        "SBM-GWM-002"
+       ],
+       "on": "3",
+       "keep": "Y",
+       "truth": "Kandhamal: ₹0; Sundargarh: ₹0; Ganjam: ₹28,990; Bargarh: ₹1,73,306; Koraput: ₹2,67,803; Malkangiri: ₹1,37,075; Cuttack: ₹27,684; Khordha: ₹0; Rayagada: ₹1,91,127",
+       "details": {
+        "date_range": "2024-2025",
+        "group_by": "district"
+       },
+       "from": {
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "which district spent the most?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "calculate",
+       "means": "The district with the highest spending",
+       "on": "4",
+       "op": "highest",
+       "col": "expenditure",
+       "n": null,
+       "truth": "Koraput: ₹2,67,803"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "text": "household soak pits planned there?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Household soak pits planned in the district that spent the most, 2024-25",
+       "ids": [
+        "SBM-GWM-008"
+       ],
+       "on": "5",
+       "keep": "Y",
+       "truth": "5",
+       "details": {
+        "district_name": "Koraput",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "from a row of an earlier table",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "text": "2025-26",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Household soak pits planned in the same district, 2025-26",
+       "ids": [
+        "SBM-GWM-008"
+       ],
+       "on": "6",
+       "keep": "P",
+       "truth": "5",
+       "details": {
+        "district_name": "Koraput",
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Koraput"
+        ],
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "text": "total for the state",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Household soak pits planned, whole state, 2025-26",
+       "ids": [
+        "SBM-GWM-008"
+       ],
+       "on": "7",
+       "keep": "Y",
+       "truth": "35",
+       "details": {
+        "date_range": "2025-2026"
+       },
+       "from": {
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C42",
+   "group": "Everything else",
+   "title": "Schemes, one after another",
+   "messages": [
+    {
+     "n": 1,
+     "text": "Which scheme has the highest expenditure in Ganjam in 2024-25?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Schemes by spending in Ganjam, 2024-25",
+       "ids": [
+        "SCH-005",
+        "EXP-006"
+       ],
+       "on": null,
+       "keep": "",
+       "truth": "XV Finance Commission: ₹71,74,135; 5TH STATE FINANCE COMMISSION: ₹29,33,433; (not recorded): ₹0",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2024-2025"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "in the message"
+       }
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "text": "what percent was used under it?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Share of planned cost spent under XV Finance Commission in Ganjam, 2024-25",
+       "ids": [
+        "EXP-003",
+        "EXP-012",
+        "EXP-023"
+       ],
+       "on": "1",
+       "keep": "PY",
+       "truth": "84.45%",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2024-2025",
+        "scheme": "XV Finance Commission"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Ganjam"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "text": "what about the 5th State Finance Commission?",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Share of planned cost spent under the 5th State Finance Commission in Ganjam, 2024-25",
+       "ids": [
+        "EXP-003",
+        "EXP-012",
+        "EXP-023"
+       ],
+       "on": "2",
+       "keep": "PY",
+       "truth": "83.16%",
+       "details": {
+        "district_name": "Ganjam",
+        "date_range": "2024-2025",
+        "scheme": "5TH STATE FINANCE COMMISSION"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Ganjam"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "text": "in Khordha",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Share of planned cost spent under the 5th State Finance Commission in Khordha, 2024-25",
+       "ids": [
+        "EXP-003",
+        "EXP-012",
+        "EXP-023"
+       ],
+       "on": "3",
+       "keep": "Y",
+       "truth": "86.31%",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2024-2025",
+        "scheme": "5TH STATE FINANCE COMMISSION"
+       },
+       "from": {
+        "place": "in the message",
+        "year": "kept"
+       }
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "text": "list the works",
+     "gap_minutes": 0,
+     "note": null,
+     "expect": [
+      {
+       "do": "answer",
+       "means": "Works under the 5th State Finance Commission in Khordha, 2024-25",
+       "ids": [
+        "SCH-002",
+        "EXP-027",
+        "EXP-031",
+        "EXP-032"
+       ],
+       "on": "4",
+       "keep": "PY",
+       "truth": "13 rows",
+       "details": {
+        "district_name": "Khordha",
+        "date_range": "2024-2025",
+        "scheme": "5TH STATE FINANCE COMMISSION"
+       },
+       "from": {
+        "place": "kept",
+        "kept": [
+         "Khordha"
+        ],
+        "year": "kept"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
