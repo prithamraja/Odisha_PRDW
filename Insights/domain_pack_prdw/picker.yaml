@@ -103,8 +103,24 @@ views:
     # so reading "toilets" as an asset type would hide most of the work.
     match_order: [gp_name, block_name, district_name, focus_area_name, theme, sanctioned_scheme_name, tied_untied, fund_component_name, fiscal_year, status_label, work_type_label, asset_category_label]
 
+    # Who asks, and what the records hold (WP-D24). Opens the prompt that reads
+    # the question. It belongs to no one prompt: the judge is to use it too.
+    background: |
+      You are reading a question from an officer of the Panchayati Raj and Drinking Water Department in Odisha, India. The department works through gram panchayats (GPs), which are village councils. GPs sit inside blocks, and blocks sit inside districts.
+
+      Every year each GP makes a plan. Our records have one row for each activity in those plans, such as repairing a road or holding a training. A row can say:
+      - Where and when: GP, block, district, year
+      - What it is for: sector (such as Roads), theme and type of work. Every activity has a sector. Many have no asset type recorded.
+      - Its money: planned cost, money sanctioned, money spent, and the scheme or grant that pays for it
+      - Its progress: stage of work, approvals, photos
+      - People: for some activities, the number of trainees or beneficiaries
+
+      The records are about planned works. They do not say what exists in a village or how good a service is.
+
     # What the records hold, for the prompt that reads the question.
     records_about: "works and other activities that GPs planned: how many, their money, their stage and their records"
+    # What the records count, for the same prompt (WP-D24).
+    counting_note: 'We count works, not things that exist. "How many wells are there?" is 0. "How many works on wells are planned?" is not 0.'
 
     # Words people type that are not a value of the table.
     aliases:
@@ -189,20 +205,21 @@ views:
     # order. A fact is a subject, or one measure of a subject. An insight is on
     # topic when its measure, or the column it splits by, belongs to one of the
     # facts; under the general topic every insight is.
+    # `meaning` follows the name in the prompt that reads the question (WP-D24).
     topics:
-      - {key: count, name: Number of activities, facts: [count, stage, planned]}
-      - {key: planned, name: Planned cost, facts: [planned, {grants: fund_tied_total}, {grants: fund_untied_total}, count]}
-      - {key: spending, name: Spending, facts: [spending, shortfall, sanctioned, planned]}
-      - {key: shortfall, name: Shortfall, facts: [shortfall, sanctioned, stage, missing]}
-      - {key: sanctioned, name: Sanctioned money, facts: [sanctioned, spending, missing, approvals]}
-      - {key: stage, name: Stage of work, facts: [stage, count, shortfall, missing]}
-      - {key: missing, name: Missing records, facts: [missing, sanctioned, shortfall]}
-      - {key: grants, name: Grants and schemes, facts: [{grants: fund_tied_total}, {grants: fund_untied_total}, planned, spending]}
-      - {key: approvals, name: Approvals, facts: [approvals, missing, sanctioned]}
-      - {key: photos, name: Photo evidence, facts: [{photos: has_progress_evidence}, {photos: evidence_uploads}, stage]}
-      - {key: people, name: Training and beneficiaries, facts: [{people: trainees_total}, {people: beneficiaries_expected}, count]}
-      - {key: behind, name: Falling behind, facts: [shortfall, stage, missing, {photos: has_progress_evidence}]}
-      - {key: general, name: General, general: true, facts: [planned, spending, shortfall, stage, missing, count]}
+      - {key: count, name: Number of activities, meaning: "how many works were planned", facts: [count, stage, planned]}
+      - {key: planned, name: Planned cost, meaning: "how much the planned works are expected to cost", facts: [planned, {grants: fund_tied_total}, {grants: fund_untied_total}, count]}
+      - {key: spending, name: Spending, meaning: "money actually spent", facts: [spending, shortfall, sanctioned, planned]}
+      - {key: shortfall, name: Shortfall, meaning: "money planned but not yet spent", facts: [shortfall, sanctioned, stage, missing]}
+      - {key: sanctioned, name: Sanctioned money, meaning: "money formally approved for a work", facts: [sanctioned, spending, missing, approvals]}
+      - {key: stage, name: Stage of work, meaning: "whether work is approved, ongoing, completed or abandoned", facts: [stage, count, shortfall, missing]}
+      - {key: missing, name: Missing records, meaning: "activities with no sanction record, or with other details not recorded", facts: [missing, sanctioned, shortfall]}
+      - {key: grants, name: Grants and schemes, meaning: "tied and untied grants, and the schemes that pay for the work", facts: [{grants: fund_tied_total}, {grants: fund_untied_total}, planned, spending]}
+      - {key: approvals, name: Approvals, meaning: "administrative and technical approval", facts: [approvals, missing, sanctioned]}
+      - {key: photos, name: Photo evidence, meaning: "photos uploaded to show progress", facts: [{photos: has_progress_evidence}, {photos: evidence_uploads}, stage]}
+      - {key: people, name: Training and beneficiaries, meaning: "people trained, and people expected to benefit", facts: [{people: trainees_total}, {people: beneficiaries_expected}, count]}
+      - {key: behind, name: Falling behind, meaning: "work or spending that is late or incomplete", facts: [shortfall, stage, missing, {photos: has_progress_evidence}]}
+      - {key: general, name: General, meaning: "how a place or thing is doing overall, or what was found about it", general: true, facts: [planned, spending, shortfall, stage, missing, count]}
 
     blank_say:
       No sanction record: have no sanction record

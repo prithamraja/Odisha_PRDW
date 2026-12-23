@@ -1,10 +1,11 @@
 """The three calls with a stand-in model: repair, retry, fallback, names."""
 import json
+import re
 
 import pytest
 import yaml
 
-from DiscoverChat.picker import replies
+from DiscoverChat.picker import bench, prompts, replies
 from . import made_up
 
 
@@ -179,6 +180,62 @@ def test_the_same_words_read_twice_take_the_preferred_kind():
 def test_a_name_we_do_not_have_is_logged_and_the_answer_goes_on(p):
     r = p.run("How is Mars doing?", model(read=[said("Mars", [p.topics.general], "division")]))
     assert not r.stopped and r.names == [] and r.missed == ["Mars"] and r.lines
+
+
+BACKGROUND = "You help a claims officer.\n\nA row is one claim:\n- Who and when"
+NOTE = 'We count claims, not patients. "How many beds?" is 0.'
+TEXTS = dict(background=BACKGROUND + "\n", counting_note=NOTE)
+
+
+def shown(*texts, meanings=False, template="read_question") -> str:
+    """The reading prompt of a deployment that has only these texts."""
+    conf = made_up.with_topics()
+    conf.update({k: TEXTS[k] for k in texts})
+    if meanings:
+        conf["topics"][1]["meaning"] = "how far each claim has got"
+    p = made_up.picker(conf=conf)
+    return prompts.read(p.st, p.topics, p.short_lists, "How is East?", template=template)
+
+
+def test_the_settings_texts_stand_where_they_belong():
+    text = shown("background", "counting_note", meanings=True)
+    assert text.startswith(BACKGROUND + "\n\nQuestion: How is East?\n")
+    assert "\n1. Unpaid and paid\n2. Where claims are: how far each claim has got\n3. Overall\n" in text
+    assert f'place or thing in our records. {NOTE} "Overall" is only for' in text
+
+
+def test_a_deployment_without_the_texts_gets_a_sound_prompt():
+    bare = shown()
+    assert bare.startswith("Question: How is East?\n\nNames in our records:\n")
+    assert "\n1. Unpaid and paid\n2. Where claims are\n3. Overall\n0. None of these\n" in bare
+    assert 'place or thing in our records. "Overall" is only for' in bare
+    # each text can be left out on its own, and takes nothing else with it
+    assert shown("background") == f"{BACKGROUND}\n\n{bare}"
+    assert shown("counting_note").replace(f"{NOTE} ", "") == bare
+    assert shown(meanings=True).replace(": how far each claim has got", "") == bare
+    for text in (bare, shown("background"), shown("counting_note"), shown(meanings=True)):
+        assert "\0" not in text and "\n\n\n" not in text and "  " not in text.replace("\n   ", "\n")
+        assert not re.search(r"\{[a-z_]+\}", text) and text == text.strip()
+
+
+def test_the_name_of_a_topic_stays_as_it_is():
+    conf = made_up.with_topics()
+    conf["topics"][1]["meaning"] = "how far each claim has got"
+    p = made_up.picker(conf=conf)
+    assert p.topics.items[1] == ("steps", "Where claims are")
+    # the two-call set-up keeps its own prompts, without the three texts
+    for t in ("read_topics", "read_names"):
+        assert shown("background", "counting_note", meanings=True, template=t) == shown(template=t)
+
+
+def test_leaving_a_text_out_for_a_test_is_the_same_as_not_having_it():
+    conf = dict(made_up.with_topics(), **TEXTS)
+    conf["topics"][1]["meaning"] = "how far each claim has got"
+    p = made_up.picker(conf=conf)
+    bench.leave_out(p.st, "background,meanings,counting_note")
+    assert prompts.read(p.st, p.topics, p.short_lists, "How is East?") == shown()
+    with pytest.raises(SystemExit):
+        bench.leave_out(p.st, "lists")
 
 
 def test_what_the_model_is_shown():

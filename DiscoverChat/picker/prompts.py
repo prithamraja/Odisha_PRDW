@@ -25,17 +25,20 @@ def fill(name: str, folder=None, **slots) -> str:
 def read(st: Settings, topics: Topics, short_lists: str, question: str, folder=None,
          template="read_question") -> str:
     """The reading step: one template asks for names and topics together, two
-    others ask for one each. All three draw on the same slots."""
+    others ask for one each. All three draw on the same slots. A slot the
+    settings leave empty takes its line, or its place in the line, with it."""
     kinds = [st.kinds[c] for c in st.match_order]
     hidden = [k.many for k in kinds if not k.listed]
     text = fill(template, folder, question=question, short_lists=short_lists,
                 unlisted_sentence=f"The names of {w.join(hidden)} are not listed." if hidden else "\0",
                 name_kinds=w.either([k.one for k in kinds]),
                 max_topics=st.counts["max_topics"], numbered_topics=topics.numbered(),
+                explained_topics=topics.numbered(explained=True),
+                background=st.background or "\0", counting_note=st.counting_note or "\0",
                 records_about=st.records_about,
                 topic_names=w.join([n for _, n in topics.items]),
                 general_name=topics.items[topics.general - 1][1])
-    return text.replace("\0\n", "")
+    return text.replace("\0\n", "").replace("\0 ", "").strip()
 
 
 def call2(st: Settings, question: str, lines: list, names: list, folder=None) -> str:

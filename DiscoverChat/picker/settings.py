@@ -96,6 +96,7 @@ class Topic:
     name: str
     facts: list = field(default_factory=list)
     general: bool = False             # "how is it doing overall"
+    meaning: str = ""                 # a few words, for the prompt that reads the question
 
 
 @dataclass
@@ -122,6 +123,8 @@ class Settings:
     blank_say: dict = field(default_factory=dict)   # label -> "have no …"
     match_order: list = field(default_factory=list)  # kinds, the preferred one first
     records_about: str = ""           # one plain sentence part for the reading prompt
+    background: str = ""              # who asks and what the records hold, for any prompt
+    counting_note: str = ""           # what the records count, for the reading prompt
     code_pattern: str = ""            # values that are only a code
 
     def subject(self, key) -> Subject:
@@ -233,9 +236,9 @@ def mended(pack: str, view: str) -> list:
 
 
 def topics(conf: dict, subs: list) -> list:
-    """The ``topics`` part of the settings: {key, name, facts, general}. A fact
-    is a subject's key, or {subject key: measure}. With no such part there is
-    one topic for each subject, and a general one over all of them."""
+    """The ``topics`` part of the settings: {key, name, meaning, facts, general}.
+    A fact is a subject's key, or {subject key: measure}. With no such part there
+    is one topic for each subject, and a general one over all of them."""
     if not conf.get("topics"):
         return [Topic(s.key, s.name, [(s.key, None)]) for s in subs] + \
                [Topic("general", "General", [(s.key, None) for s in subs], True)]
@@ -246,7 +249,8 @@ def topics(conf: dict, subs: list) -> list:
             if k not in have or (m is not None and m not in have[k].own_measures()):
                 raise ValueError(f"topic '{t['name']}' names a fact the subjects do not have: "
                                  f"{k if m is None else (k, m)}")
-        out.append(Topic(t["key"], t["name"], facts, bool(t.get("general"))))
+        out.append(Topic(t["key"], t["name"], facts, bool(t.get("general")),
+                         (t.get("meaning") or "").strip()))
     if len({t.key for t in out}) != len(out):
         raise ValueError("two topics share a key")
     if sum(t.general for t in out) != 1:
@@ -307,6 +311,8 @@ def build(conf: dict, roles, file: str, view: str, relabel=None, pack="",
         blank_say=dict(conf.get("blank_say") or {}),
         match_order=match_order(conf, kinds),
         records_about=conf.get("records_about") or conf["rows"]["many"],
+        background=(conf.get("background") or "").strip(),
+        counting_note=(conf.get("counting_note") or "").strip(),
         code_pattern=code_pattern)
 
 

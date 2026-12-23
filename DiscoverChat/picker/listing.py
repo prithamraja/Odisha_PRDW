@@ -25,8 +25,10 @@ class Topics:
         self.items = [(t.key, t.name) for t in st.topics]
         self.general = next(i for i, t in enumerate(st.topics, 1) if t.general)
 
-    def numbered(self) -> str:
-        return "\n".join(f"{i}. {n}" for i, (_, n) in enumerate(self.items, 1))
+    def numbered(self, explained=False) -> str:
+        """One topic a line; ``explained`` adds what it means, where the settings say."""
+        return "\n".join(f"{i}. {t.name}" + (f": {t.meaning}" if explained and t.meaning else "")
+                         for i, t in enumerate(self.st.topics, 1))
 
     def chosen(self, numbers: list) -> list:
         return [self.st.topics[i - 1] for i in numbers if 1 <= i <= len(self.items)]

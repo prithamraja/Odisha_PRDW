@@ -1,3 +1,5 @@
+{background}
+
 Question: {question}
 
 Names in our records:
@@ -11,9 +13,9 @@ Names in our records:
    Do not list a word that only describes a topic in step 2.
 
 2. Choose up to {max_topics} topics that the question is about, by number:
-{numbered_topics}
+{explained_topics}
 0. None of these
 
-Our records are about {records_about}. They hold only what the topics name. If the question asks for some other fact, the answer is 0, even when it names a place or thing in our records. "{general_name}" is only for a question about how a place or thing is doing overall, or what was found about it.
+Our records are about {records_about}. They hold only what the topics name. If the question asks for some other fact, the answer is 0, even when it names a place or thing in our records. {counting_note} "{general_name}" is only for a question about how a place or thing is doing overall, or what was found about it.
 
 Reply with JSON only: {"names": [{"words": "...", "kind": "...", "name": "..."}], "topics": [1]}

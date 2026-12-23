@@ -40,10 +40,24 @@ def load(a):
     if getattr(a, "reasoning", None):         # thinking counts as output: a longer limit
         st.model = dict(st.model, reasoning=dict(effort=a.reasoning), timeout=600,
                         max_output_tokens=16000)
+    leave_out(st, getattr(a, "leave_out", None))
     df = pd.read_parquet(os.path.join(a.views_dir, st.file))
     t = Table(df, st.roles, st.groupings)
     pats = Patterns.load(a.patterns, st, t) if a.patterns else None
     return Picker(t, st, pats, a.templates)
+
+
+def leave_out(st, parts):
+    """Blank some of the settings' texts for the reading prompt, to see what
+    each one does. Left out here, or missing from the settings: the same prompt."""
+    for x in filter(None, (parts or "").split(",")):
+        if x == "meanings":
+            for t in st.topics:
+                t.meaning = ""
+        elif x in ("background", "counting_note"):
+            setattr(st, x, "")
+        else:
+            raise SystemExit(f"nothing called '{x}' to leave out")
 
 
 def keys(a):
@@ -133,10 +147,13 @@ SETUPS = {                                    # calls, reasoning
 }
 
 
+ASKED = {"new": "reading", "check": "reading_check"}     # set -> part of the key file
+
+
 def reading_questions(k, tune=False) -> list:
     """Every question whose reading is checked, with what is right: {set, id,
     question, names: [right answers] or None, topics or None, decline}."""
-    out = [dict(q, set="new") for q in k.get("reading") or []]
+    out = [dict(q, set=s) for s, part in ASKED.items() for q in k.get(part) or []]
     cut = k.get("tune_first", 0)
     out += [dict(set="cannot", id=f"C{i:02}", question=q, decline=True, tune=i <= cut)
             for i, q in enumerate(k["cannot_answer"], 1)]
@@ -173,6 +190,8 @@ def read_run(p, a, k) -> list:
     qs = reading_questions(k, a.tune)
     if a.ids:
         qs = [q for q in qs if q["id"] in a.ids.split(",")]
+    if a.sets:
+        qs = [q for q in qs if q["set"] in a.sets.split(",")]
     cl = Client(p.st.model, a.log, a.stop)
 
     def one(job):
@@ -197,13 +216,14 @@ def reading_table(rows):
         return f"{sum(bool(f(x)) for x in xs)} of {len(xs)}" if xs else "-"
     runs = sorted({r["run"] for r in rows})
     asked = lambda r: "names_ok" in r
-    lines = [("names right, held 24", lambda r: r["names_ok"] if r["set"] == "held" else None),
-             ("names right, new", lambda r: r["names_ok"] if r["set"] == "new" and asked(r) else None),
-             ("  wrong but harmless", lambda r: r["harmless"] if r["set"] == "new" and asked(r) else None),
-             ("topic right, new", lambda r: r["topic_ok"] if r["set"] == "new" and asked(r) else None),
-             ("declined, 20 and 10", lambda r: r["stopped"] if r["set"] in ("cannot", "extra") else None),
-             ("declined, new", lambda r: r["stopped"] if r["set"] == "new" and not asked(r) else None),
-             ("wrongly declined", lambda r: r["stopped"] if asked(r) else None)]
+    lines = [("names right, held 24", lambda r: r["names_ok"] if r["set"] == "held" else None)]
+    for s in [s for s in ASKED if any(r["set"] == s for r in rows)]:
+        lines += [(f"names right, {s}", lambda r, s=s: r["names_ok"] if r["set"] == s and asked(r) else None),
+                  ("  wrong but harmless", lambda r, s=s: r["harmless"] if r["set"] == s and asked(r) else None),
+                  (f"topic right, {s}", lambda r, s=s: r["topic_ok"] if r["set"] == s and asked(r) else None),
+                  (f"declined, {s}", lambda r, s=s: r["stopped"] if r["set"] == s and not asked(r) else None)]
+    lines += [("declined, 20 and 10", lambda r: r["stopped"] if r["set"] in ("cannot", "extra") else None),
+              ("wrongly declined", lambda r: r["stopped"] if asked(r) else None)]
     print(f"{'':<24}" + "".join(f"{'run ' + str(n):>12}" for n in runs))
     for name, f in lines:
         print(f"{name:<24}" + "".join(f"{count([r for r in rows if r['run'] == n], f):>12}" for n in runs))
@@ -295,6 +315,8 @@ def main(argv=None) -> int:
     ap.add_argument("--reference", help="lists: a saved `code` run with no limit on the list")
     ap.add_argument("--tune", action="store_true")
     ap.add_argument("--setup", choices=list(SETUPS), help="read: which of the three set-ups")
+    ap.add_argument("--sets", help="read: only these sets of questions (new,check,cannot,extra,held,key)")
+    ap.add_argument("--leave-out", help="blank these texts of the reading prompt: background,meanings,counting_note")
     ap.add_argument("--arm", default="B")
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--model")
