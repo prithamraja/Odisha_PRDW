@@ -11,6 +11,10 @@ from pathlib import Path
 
 import httpx
 
+# How a host says that a reply stopped because it did not match the shape, or
+# because the model declined. Such a reply is not used, whatever it holds.
+NO_REPLY = {"content_filter", "refusal", "schema_enforcement_failed"}
+
 
 class Client:
     def __init__(self, spec: dict, log_path, stop_at_usd: float, key: str | None = None):
@@ -40,18 +44,26 @@ class Client:
         return dict(total=d["total_credits"], used=d["total_usage"],
                     left=d["total_credits"] - d["total_usage"])
 
-    def ask(self, call: str, prompt: str, schema: dict) -> str:
-        if self.spent >= self.stop_at:
-            raise SystemExit(f"STOP: USD {self.spent:.3f} spent, the limit is {self.stop_at}")
+    def body(self, call: str, prompt: str, schema: dict) -> dict:
+        """The request. ``temperature: null`` in the settings leaves the field
+        out, for a model that does not take one; without the setting it is 0."""
         s = self.spec
         body = dict(model=s["id"], messages=[dict(role="user", content=prompt)],
                     temperature=s.get("temperature", 0), max_tokens=s["max_output_tokens"],
                     response_format=dict(type="json_schema", json_schema=dict(
                         name=call, strict=True, schema=schema)),
                     usage=dict(include=True))
+        if body["temperature"] is None:
+            del body["temperature"]
         for k in ("reasoning", "provider"):
             if s.get(k):
                 body[k] = s[k]
+        return body
+
+    def ask(self, call: str, prompt: str, schema: dict) -> str:
+        if self.spent >= self.stop_at:
+            raise SystemExit(f"STOP: USD {self.spent:.3f} spent, the limit is {self.stop_at}")
+        s, body = self.spec, self.body(call, prompt, schema)
         t0, d, err = time.time(), None, None
         for attempt in range(4):
             try:
@@ -75,12 +87,16 @@ class Client:
         out = ""
         if d is not None:
             u = d.get("usage") or {}
-            out = d["choices"][0]["message"].get("content") or ""
-            rec.update(host=d.get("provider"), reply=out, finish=d["choices"][0].get("finish_reason"),
+            c = d["choices"][0]
+            out = c["message"].get("content") or ""
+            why = c.get("finish_reason"), c.get("native_finish_reason")
+            rec.update(host=d.get("provider"), reply=out, finish=why[0], finish_said=why[1],
                        tokens_in=u.get("prompt_tokens"), tokens_out=u.get("completion_tokens"),
                        tokens_thinking=(u.get("completion_tokens_details") or {}).get("reasoning_tokens"),
                        usd=u.get("cost"))
             self.spent += u.get("cost") or 0
+            if NO_REPLY & set(why):
+                out = ""
         with open(self.log, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
         return out

@@ -5,6 +5,7 @@ import yaml
 
 from DiscoverChat.picker import bench, prompts, settings
 from . import made_up
+from .conftest import ROOT
 
 NAMES = dict(division={"East": "Eastmarch", "West": "Westmarch"},
              district={"E1": "Eastmarch", "E2": "Oakhurst", "W1": "Stonebridge", "W2": "Stonefridge"},
@@ -168,6 +169,22 @@ def test_a_version_holds_only_what_differs():
     assert text(settings.version(dict(conf, version="two"), "base")) == base == text(conf)     # and a test's own choice
     with pytest.raises(ValueError, match="no version 'three'"):
         settings.version(conf, "three")
+
+
+def test_in_our_own_settings_v3_is_v2_with_one_line_changed():
+    """WP-D29: what grants means, and nothing else."""
+    found = 0
+    for f in ROOT.glob("Insights/domain_pack_*/picker.yaml"):
+        for conf in yaml.safe_load(f.read_text(encoding="utf-8"))["views"].values():
+            if "v3" not in conf.get("versions", {}):
+                continue
+            found += 1
+            v2, v3 = (settings.version(conf, v) for v in ("v2", "v3"))
+            old, new = v2.pop("meanings"), v3.pop("meanings")
+            assert v2 == v3 and list(old) == list(new)
+            assert [k for k in old if old[k] != new[k]] == ["grants"]
+    if not found:
+        pytest.skip("no such settings here")
 
 
 def test_a_meaning_for_a_topic_that_is_not_there_is_refused():

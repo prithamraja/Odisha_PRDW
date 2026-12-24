@@ -275,11 +275,11 @@ views:
         kinds: {district_name: {listed: false}}
         subject_ask: 'What kind of work is the question about? Copy the words from the question: the thing being built, repaired, provided or run. Leave out places, years, money and progress. If it is about all works, or names no kind of work, give "". In "How much was spent on libraries?" it is "libraries". In "How much was spent this year?" it is "". In "How many people were trained?" it is "".'
       # v1, and the topics explained in other words.
-      v2:
+      v2: &v2
         <<: *v1
         topic_ask: "Which topics would answer this question? Choose the fewest that do, up to {max_topics}, by number:"
         topic_note: 'An open question about a service or facility, such as "How are libraries doing?", is about the works planned for it, so it is not 0.'
-        meanings:
+        meanings: &v2_meanings
           count: "how many works were planned, or how many are of one kind or at one stage"
           planned: "what the planned works are expected to cost; the size of a plan or budget"
           spending: "money actually spent; who or what spent the most or the least"
@@ -293,6 +293,12 @@ views:
           people: "how many people were trained, or are expected to benefit"
           behind: "who or what is late, slow or doing badly"
           general: "an open question with no single topic: how a place or a kind of work is doing, what stands out, what needs attention, or a comparison of two places. Do not add it to another topic."
+      # v2, and Grants and schemes explained in other words (WP-D29).
+      v3:
+        <<: *v2
+        meanings:
+          <<: *v2_meanings
+          grants: "tied and untied grants and named schemes: how much, and how they were used"
 
     # What is said of several names together when fewer than narrow_min_rows
     # activities are about all of them (WP-D25): their count, then these facts, in

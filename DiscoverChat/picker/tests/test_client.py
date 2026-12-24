@@ -1,0 +1,64 @@
+"""What is sent to the model, and which replies are used (WP-D29). Nothing is
+sent: the transport is replaced."""
+import json
+
+import httpx
+import pytest
+
+from DiscoverChat.picker import bench
+from DiscoverChat.picker.client import Client
+from . import made_up
+
+SPEC = dict(id="maker/model", base_url="https://example.test", key_env="NO_KEY", max_output_tokens=400,
+            reasoning=dict(effort="none"), provider=dict(order=["host"], allow_fallbacks=False))
+SHAPE = dict(type="object")
+
+
+def client(tmp_path, **more):
+    return Client(dict(SPEC, **more), tmp_path / "calls.jsonl", 1.0, key="k")
+
+
+def test_a_model_without_a_temperature_gets_none(tmp_path):
+    body = client(tmp_path, temperature=None).body("read", "Q", SHAPE)
+    assert "temperature" not in body
+    assert body == {k: v for k, v in client(tmp_path).body("read", "Q", SHAPE).items() if k != "temperature"}
+
+
+def test_the_request_of_the_usual_model_is_as_before(tmp_path):
+    as_before = dict(model="maker/model", messages=[dict(role="user", content="Q")], temperature=0, max_tokens=400,
+                     response_format=dict(type="json_schema", json_schema=dict(name="read", strict=True, schema=SHAPE)),
+                     usage=dict(include=True), reasoning=dict(effort="none"),
+                     provider=dict(order=["host"], allow_fallbacks=False))
+    for spec in ({}, dict(temperature=0)):                         # not said, or said
+        got = client(tmp_path, **spec).body("read", "Q", SHAPE)
+        assert json.dumps(got) == json.dumps(as_before)            # and in the same order
+    assert client(tmp_path, temperature=0.3).body("read", "Q", SHAPE)["temperature"] == 0.3
+
+
+@pytest.mark.parametrize("finish,said,used", [
+    ("stop", "stop", True), ("stop", None, True), ("length", "max_tokens", True),
+    ("content_filter", "refusal", False), ("stop", "refusal", False), ("error", "schema_enforcement_failed", False),
+])
+def test_a_reply_that_stopped_for_its_shape_or_was_declined_is_not_used(tmp_path, monkeypatch, finish, said, used):
+    text = '{"topics": [1]}'
+    reply = dict(choices=[dict(message=dict(content=text), finish_reason=finish, native_finish_reason=said)],
+                 usage=dict(cost=0.01))
+    monkeypatch.setattr(httpx, "post", lambda *a, **k: httpx.Response(
+        200, json=reply, request=httpx.Request("POST", "https://example.test")))
+    c = client(tmp_path)
+    assert c.ask("read", "Q", SHAPE) == (text if used else "")
+    rec = json.loads(c.log.read_text(encoding="utf-8"))            # logged and paid for all the same
+    assert rec["reply"] == text and rec["finish_said"] == said and c.spent == 0.01
+
+
+def test_the_bench_can_leave_the_temperature_out(tmp_path, monkeypatch):
+    st, sent = made_up.picker().st, []
+    monkeypatch.setattr(bench.settings, "load", lambda *a: st)
+    monkeypatch.setattr(bench.pd, "read_parquet", lambda *a: made_up.frame())
+    monkeypatch.setattr(bench, "keys", lambda a: ({}, []))
+    monkeypatch.setattr(bench, "coverage", lambda p, qs: sent.append(
+        Client(p.st.model, tmp_path / "calls.jsonl", 1.0, key="k").body("read", "Q", SHAPE)))
+    for more in ([], ["--no-temperature"]):
+        st.model = dict(SPEC, temperature=0)
+        bench.main(["coverage", "--pack", "x", "--view", "v", "--views-dir", "d", *more])
+    assert sent[0].pop("temperature") == 0 and sent[0] == sent[1]
