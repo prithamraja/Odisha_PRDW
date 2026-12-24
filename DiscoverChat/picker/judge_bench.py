@@ -11,6 +11,7 @@ choice of lines is tested. No part is opened (Call 3).
 from __future__ import annotations
 
 import argparse
+import copy
 import itertools
 import json
 import statistics
@@ -24,26 +25,48 @@ from .score import Scorer
 
 THINKS = dict(id="deepseek/deepseek-v4.1-flash-1017", reasoning=dict(effort="low"),
               timeout=600, max_output_tokens=16000)
-SETUPS = {                                    # model settings, judge settings, figures on the insights
-    "C": ({}, dict(step="score"), True),
-    "P1": ({}, dict(step="pick"), True),
-    "P2": (THINKS, dict(step="pick"), True),
-    "S1": ({}, dict(step="score", calls=1), True),
-    "S2": ({}, dict(step="score", calls=3), True),
-    "S3": (THINKS, dict(step="score", calls=1, fixed_rows=False), True),
-    "S1x": ({}, dict(step="score", calls=1, shuffle=7), True),
-    "S3x": (THINKS, dict(step="score", calls=1, shuffle=7, fixed_rows=False), True),
-    "S1n": ({}, dict(step="score", calls=1), False),
-    "S3n": (THINKS, dict(step="score", calls=1, fixed_rows=False), False),
+CLAUDE = dict(reasoning=dict(effort="low"), temperature=None, timeout=600, max_output_tokens=16000,
+              provider=dict(order=["anthropic"], allow_fallbacks=False))
+
+
+def first(shown=True, **conf):
+    """WP-D26's: its weights, the background's own opening, and the figures for
+    both the judge and the writer or for neither."""
+    return (dict(dict(step="score", weight_answers=2, weight_matters=1, weight_unusual=1), **conf),
+            dict(judge_opening="", judge_figures=shown, writer_figures=shown))
+
+
+def now(**conf):
+    """WP-D32's: the opening, the weights and the figures as picker.yaml has them."""
+    return dict(step="score", calls=1, **conf), {}
+
+
+SETUPS = {                                    # model settings, judge settings, the other settings
+    "C": ({}, *first()),
+    "P1": ({}, *first(step="pick")),
+    "P2": (THINKS, *first(step="pick")),
+    "S1": ({}, *first(calls=1)),
+    "S2": ({}, *first(calls=3)),
+    "S3": (THINKS, *first(calls=1, fixed_rows=False)),
+    "S1x": ({}, *first(calls=1, shuffle=7)),
+    "S3x": (THINKS, *first(calls=1, shuffle=7, fixed_rows=False)),
+    "S1n": ({}, *first(False, calls=1)),
+    "S3n": (THINKS, *first(False, calls=1, fixed_rows=False)),
+    "G": ({}, *now()),
+    "D": (THINKS, *now(fixed_rows=False)),
+    "N": (dict(CLAUDE, id="anthropic/claude-sonnet-5.6"), *now()),
+    "O": (dict(CLAUDE, id="anthropic/claude-opus-5.6"), *now()),
 }
 SUMS = {"as decided": {}, "plain sum": dict(weight_answers=1, weight_unusual=0), "answers once": dict(weight_answers=1)}
 
 
 def set_up(p, name):
-    model, conf, figures = SETUPS[name]
-    p.st.model = dict(p.st.model, **model)
-    p.st.judge.update(conf)
-    p.st.insight_figures = figures
+    """One set-up, whatever the picker was set to before."""
+    p.as_loaded = st = getattr(p, "as_loaded", None) or copy.copy(p.st)
+    model, conf, other = SETUPS[name]
+    for k in ("judge_opening", "judge_figures", "writer_figures"):
+        setattr(p.st, k, other.get(k, getattr(st, k)))
+    p.st.model, p.st.judge = dict(st.model, **model), dict(st.judge, **conf)
     p.st.counts["max_parts"] = 0
     return p
 
@@ -55,6 +78,7 @@ def result(p, sc, q, r) -> dict:
     full = handover.count_tokens(handover.points(r)[0]) if not r.first else None
     return dict(id=q["id"], question=q["question"], tune=bool(q.get("tune")), n=len(r.lines),
                 facts=sum(ln.heading == "Facts" for ln in r.lines), lines=[ln.text for ln in r.lines],
+                judge_lines=[ln.judge_text or ln.text for ln in r.lines],
                 points=r.points, scores=r.scores, added=r.added, log=r.log,
                 places=sc.places(r, q, r.points), given=sc.places(r, q, r.points, set(detailed)),
                 handover=handover.count_tokens(text), full_handover=full, detailed=len(detailed))
@@ -171,8 +195,8 @@ def report(p, a, k):
             o = [overlap(r["points"], by_question(z)[r["id"]]["points"]) for x in runs for r in x if r["id"] in by_question(z)]
             print(f"  {s} and shuffled: {mean(o):.0%} (the lowest question {min(o):.0%})")
     print("\nscores")
-    for s in [s for s in SETUPS if s in saved and s.startswith("S")]:
-        details(p, s, saved[s], lists, sc, qs)
+    for s in [s for s in SETUPS if s in saved and s not in ("C", "P1", "P2")]:
+        details(set_up(p, s), s, saved[s], lists, sc, qs)
 
 
 def details(p, s, runs, lists, sc, qs):

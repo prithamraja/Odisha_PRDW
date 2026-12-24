@@ -241,9 +241,9 @@ def job(chunk):
     for names, topics in chunk:
         names = [(k, tuple(v) if isinstance(v, list) else v) for k, v in names]
         given = dict(names=names, topics=topics or [p.topics.general])
-        st.insight_figures = False
+        st.writer_figures = False
         plain = p.run("x", None, given)
-        st.insight_figures = True
+        st.writer_figures = True
         r = p.run("x", None, given)
         c["questions"] += 1
         c["characters before"] += sum(len(x.text) for x in plain.lines)

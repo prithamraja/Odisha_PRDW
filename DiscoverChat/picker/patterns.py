@@ -349,18 +349,21 @@ class Patterns:
                 for x in self._ranked(pools, on):
                     if len(out) == self.c["max_insights"]:
                         return out
-                    text, figs = self.sentence(x), []
-                    if text in said:          # figures left out: they never make two lines of one
+                    plain, figs = self.sentence(x), []
+                    if plain in said:         # figures left out: they never make two lines of one
                         continue
-                    said.add(text)
-                    if self.st.insight_figures:
+                    said.add(plain)
+                    text = judge_text = plain
+                    if self.st.writer_figures or self.st.judge_figures:
                         beside, figs = self.with_figures(x, facts)
-                        text = self.sentence(x, beside)
+                        full = self.sentence(x, beside)
+                        text = full if self.st.writer_figures else plain
+                        judge_text = full if self.st.judge_figures else plain
                     same = self._repeats(x, fact_lines)
                     if same:                  # one line for one piece of news
                         same.details.append(dict(text=text, shows=self._shows(x)))
                         continue
-                    out.append(self._line(x, text, g.label, facts, figs))
+                    out.append(self._line(x, text, g.label, facts, figs, judge_text))
         return out
 
     def _repeats(self, x, fact_lines):
@@ -386,10 +389,10 @@ class Patterns:
         return [dict(pattern=x["b"], measure=f["m"], name=list(n), kind=x["kind"], lead=list(f["lead"]),
                      instead=list(x["instead"])) for n in x["names"]]
 
-    def _line(self, x, text, group, facts, figures=()) -> Line:
+    def _line(self, x, text, group, facts, figures=(), judge_text="") -> Line:
         f = self.f[x["fid"]]
         return Line(
             text=text, subject="", main=False, heading="Insights", group=group, measures=[f["m"]],
             shows=self._shows(x), figures=list(figures), about=x["about"],
             details=self.details(x, facts), parts=[(x["b"], v) for v in (x["instead"] or f["lead"])],
-            score=x["score"], order=0 if x["on"] else 1, id=x["ids"][0])
+            score=x["score"], order=0 if x["on"] else 1, id=x["ids"][0], judge_text=judge_text)

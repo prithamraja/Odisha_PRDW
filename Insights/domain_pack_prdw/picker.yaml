@@ -122,11 +122,18 @@ views:
     # What the records count, for the same prompt (WP-D24).
     counting_note: 'We count works, not things that exist. "How many wells are there?" is 0. "How many works on wells are planned?" is not 0.'
 
+    # The judge's prompt opens with `background` too, with this sentence in the
+    # place of its first one (WP-D32). The reading step's prompt does not use it.
+    judge_opening: "You are helping an officer of the Panchayati Raj and Drinking Water Department in Odisha, India."
+
     # What the officer decides, for the judge's prompt (WP-D26).
     officer_needs: "Officers decide which places to follow up, where money is stuck and what to fix first. They are busy people with limited attention."
 
-    # Say the count, the amounts and the shares on the insight lines (WP-D26).
-    insight_figures: true
+    # Say the count, the amounts and the shares on the insight lines (WP-D26): on
+    # the lines the writer gets, and on the same lines when the judge reads them.
+    # They did not help the judge in WP-D26's test, so it reads them without.
+    writer_figures: true
+    judge_figures: false
 
     # How lines are chosen for the writer (WP-D26). The model scores every line
     # from 1 to 10 on ANSWERS, MATTERS and UNUSUAL and says which lines repeat an
@@ -139,7 +146,7 @@ views:
       min_matters: 3                   # below this: dropped, unless …
       stays_at: 9                      # … one of the other two scores is at least this
       weight_answers: 2
-      weight_matters: 1
+      weight_matters: 1.5              # 1 in WP-D26's test
       weight_unusual: 1
       max_lines: 25                    # points for the writer, best first
       handover_tokens: 13000           # detail is added from the top down until here

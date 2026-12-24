@@ -283,10 +283,73 @@ def test_the_prompt_says_who_asks_and_does_without_it():
     assert "\n1. " in bare and '{"scores": [[1, 0, 0, 0, 0], [2, 0, 0, 0, 0]]}' in bare
 
 
+def test_the_judges_own_opening_changes_nothing_else():
+    texts = dict(background="You read a question from a claims officer. A row is one claim.\n\nIt says who paid.",
+                 officer_needs="Officers decide which claims to check.")
+    def shown(**more):
+        p = made_up.picker(conf=dict(yaml.safe_load(made_up.PICKER), judge=dict(step="score"), **{**texts, **more}))
+        r = p.run("How is East?", None, GIVEN)
+        return r.prompts["judge"], [p.read_prompt(r, t) for t in ("read_question", "read_names", "read_topics")]
+    (old, read), (new, read_after) = shown(), shown(judge_opening="You help a claims officer.")
+    assert new == old.replace("You read a question from a claims officer.", "You help a claims officer.") != old
+    assert read_after == read and read[0].startswith(texts["background"])
+    assert shown(judge_opening="You help.", background="")[0].startswith("You help.\n\nOfficers decide")
+
+
+@pytest.mark.parametrize("text,want", [
+    ("One. Two.", "New. Two."), ("One?\n\nTwo.", "New.\n\nTwo."), ("One.", "New."), ("", "New."),
+    ("Paid 2.5 per row. Two.", "New. Two."), ("No stop", "New. No stop"), ("A list\n- one. two.", "New. A list\n- one. two."),
+])
+def test_the_first_sentence_gives_way_to_the_opening(text, want):
+    assert prompts.opened_by(text, "New.") == want and prompts.opened_by(text, "") == text
+
+
+def test_the_weights_come_from_the_settings_and_may_be_fractions():
+    p = scorer(weight_matters=1.5)
+    n = len(p.run("x", None, GIVEN).lines)
+    rows = dict(l2=(6, 9, 5), l3=(7, 6, 7), l4=(8, 6, 4))          # 26, 27, 26, or with a half more: 30.5, 30, 29
+    assert p.run("x", model(judge=[reply(n, **rows)]), GIVEN).points[:3] == [2, 3, 4]
+    assert scorer().run("x", model(judge=[reply(n, **rows)]), GIVEN).points[:3] == [3, 4, 2]
+
+
 def test_the_settings_of_the_judge_are_checked():
     for bad in (dict(step="guess"), dict(weight=2)):
         with pytest.raises(ValueError):
             made_up.picker(conf=dict(yaml.safe_load(made_up.PICKER), judge=bad))
+
+
+# ---- figures for the writer, not for the judge ------------------------------------------
+def seen_and_given(judge, writer):
+    """The numbered lines of the judge's prompt, and the writer's text of each."""
+    f = finding(1, "specialty", "amount_paid", "division", ["Cardio"], [("West", ["Ortho"])])
+    g = finding(2, "year", "amount_paid", "specialty", ["2021"], base=[WEST])
+    ls = {WEST: [line("differs-instead", "specialty", "division", ["Cardio"], [1], ["Ortho"]),
+                 line("inside", "year", "specialty", ["2021"], [2])]}
+    p = made_up.picker(conf=dict(yaml.safe_load(made_up.PICKER), judge=dict(step="score"),
+                                 judge_figures=judge, writer_figures=writer))
+    p.patterns = Patterns(build_store([f, g], ls, {1: .9, 2: .8}, {}), p.st, p.t)
+    r = p.run("How is West?", None, dict(names=[WEST], topics=[1]))
+    seen = dict(re.findall(r"^(\d+)\. (.*)$", r.prompts["judge"], re.M))
+    given = dict(re.findall(r"^(\d+)\. (.*)$", handover.points(r)[0], re.M))
+    assert r.points == list(range(1, len(r.lines) + 1))              # list order: point 3 is line 3
+    return seen, given, [str(i) for i, ln in enumerate(r.lines, 1) if ln.heading == "Insights"]
+
+
+def test_the_judge_and_the_writer_have_a_switch_each():
+    plain, plain_too, own = seen_and_given(False, False)
+    full, full_too, _ = seen_and_given(True, True)
+    assert plain == plain_too and full == full_too and plain.keys() == full.keys() and len(own) == 2
+    assert all("$" not in plain[i] and "$" in full[i] for i in own)
+    assert all(plain[i] == full[i] for i in plain if i not in own)       # facts always have theirs
+    assert seen_and_given(False, True)[:2] == (plain, full)              # line by line, the same numbers
+    assert seen_and_given(True, False)[:2] == (full, plain)
+
+
+def test_without_a_word_in_the_settings_only_the_writer_gets_figures():
+    conf = dict(yaml.safe_load(made_up.PICKER))
+    p = made_up.picker(conf=conf)
+    st = settings.build(conf, p.st.roles, "claims.parquet", "claims")
+    assert st.writer_figures and not st.judge_figures and not st.judge_opening
 
 
 # ---- the hand-over --------------------------------------------------------------------

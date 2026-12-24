@@ -54,10 +54,20 @@ def call2(st: Settings, question: str, lines: list, names: list, folder=None) ->
     return text
 
 
+def opened_by(text: str, sentence: str) -> str:
+    """A text with ``sentence`` in the place of its first one, which ends at the
+    first full stop. A text without one gets the sentence in front."""
+    if not sentence:
+        return text
+    first = re.match(r".*?[.?!](?=\s|$)", text)
+    return sentence + (text[first.end():] if first else f" {text}".rstrip())
+
+
 def score(st: Settings, question: str, lines: list, folder=None) -> str:
     """The judge's prompt: every line gets its scores. The numbers run from 1."""
     text = fill("judge_score", folder, question=question, numbered_list=number(lines),
-                background=st.background or "\0", officer_needs=st.officer_needs or "\0")
+                background=opened_by(st.background, st.judge_opening) or "\0",
+                officer_needs=st.officer_needs or "\0")
     return text.replace("\0\n", "").replace("\0 ", "").strip()
 
 

@@ -143,7 +143,9 @@ class Settings:
     background: str = ""              # who asks and what the records hold, for any prompt
     counting_note: str = ""           # what the records count, for the reading prompt
     code_pattern: str = ""            # values that are only a code
-    insight_figures: bool = True      # say counts, amounts and shares on the insight lines
+    writer_figures: bool = True       # say counts, amounts and shares on the insight lines the writer gets
+    judge_figures: bool = False       # and on the same lines when the judge reads them
+    judge_opening: str = ""           # takes the place of the background's first sentence in the judge's prompt
     officer_needs: str = ""           # what the reader decides, for the judge's prompt
     judge: dict = field(default_factory=lambda: dict(JUDGE))
 
@@ -337,7 +339,9 @@ def build(conf: dict, roles, file: str, view: str, relabel=None, pack="",
         background=(conf.get("background") or "").strip(),
         counting_note=(conf.get("counting_note") or "").strip(),
         code_pattern=code_pattern,
-        insight_figures=bool(conf.get("insight_figures", True)),
+        writer_figures=bool(conf.get("writer_figures", True)),
+        judge_figures=bool(conf.get("judge_figures", False)),
+        judge_opening=(conf.get("judge_opening") or "").strip(),
         officer_needs=(conf.get("officer_needs") or "").strip(), judge=judge)
 
 

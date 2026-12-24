@@ -35,6 +35,7 @@ class Line:
     score: float = 0.0
     id: str = ""
     about: frozenset = frozenset()    # every name the line is about; empty: the whole table
+    judge_text: str = ""              # what the judge reads, where it is not the writer's text
 
 
 @dataclass
