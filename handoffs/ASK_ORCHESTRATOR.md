@@ -1,6 +1,8 @@
 # Ask orchestrator: how it works, and the prompts
 
-Built on 23 December 2026 behind an on/off switch, and rewritten on 24 December so that the model decides what the officer means and code only carries it out (ruling 16). With the real engine, 43 of 111 messages in the hardest test set came out right, and about 48 when read by eye (see **The fifth set with the real engine**). Scores with a stand-in for the engine are much higher (75% on the same set), and too kind. It is not switched on, the code is not committed, and it is not on the live service. The code is in `C:\dev\odisha-ask-orch` (branch `ask-orchestrator`), in `Ask/orchestrator/`. Results with the real engine are under **Test on 40 conversations**; they are from the 23 December version.
+**Parked on 24 December 2026 (user): saved, not in use.** Ask keeps working as it does today, without it.
+
+Built on 23 December 2026 behind an on/off switch, and rewritten on 24 December so that the model decides what the officer means and code only carries it out (ruling 16). With the real engine, 43 of 111 messages in the hardest test set came out right, and about 48 when read by eye (see **The fifth set with the real engine**). Scores with a stand-in for the engine are much higher (75% on the same set), and too kind. It is not switched on and not on the live service. The code is saved on its own branch and is not merged. The code is in `C:\dev\odisha-ask-orch` (branch `ask-orchestrator`), in `Ask/orchestrator/`. Results with the real engine are under **Test on 40 conversations**; they are from the 23 December version.
 
 Odia is left out for now (user, 23 December). Hindi in Roman letters stays.
 
