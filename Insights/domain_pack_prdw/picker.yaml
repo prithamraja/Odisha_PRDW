@@ -262,9 +262,12 @@ views:
     # Versions of the reading step (WP-D28). A version holds only what differs from
     # the settings above, which are version `base`. `version` says which one is on;
     # a test may choose another (bench --version).
-    # v1 and v2 are OFF: in their test both missed targets about questions on people
-    # trained, and v2 one on topics (handoffs/WPD28_REPORT.md).
-    version: base
+    # v4 is ON (24 December 2026, the operator's decision). It has not been run on
+    # a model: what was tested is v3, which differs from it only in what topic 0 is
+    # for and in the paragraph under the topics (handoffs/WPD29_REPORT.md).
+    # base and v1 to v3 are off, and stay here to compare with. v1 and v2 missed
+    # targets in their test (handoffs/WPD28_REPORT.md).
+    version: v4
     versions:
       # Places are matched by spelling in code, so districts are not listed either;
       # the prompt first asks what the question is about.
