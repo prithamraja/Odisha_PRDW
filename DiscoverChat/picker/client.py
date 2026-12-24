@@ -71,7 +71,7 @@ class Client:
                 err = repr(e)
                 time.sleep(2 ** attempt * 2)
         rec = dict(self.tag, ts=time.strftime("%Y-%m-%dT%H:%M:%S"), call=call, model=s["id"],
-                   seconds=round(time.time() - t0, 2), prompt=prompt, error=err if d is None else None)
+                   tries=attempt + 1, seconds=round(time.time() - t0, 2), prompt=prompt, error=err if d is None else None)
         out = ""
         if d is not None:
             u = d.get("usage") or {}

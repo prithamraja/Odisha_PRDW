@@ -4,7 +4,8 @@ Read from the deployment's settings folder:
   describe.yaml  column roles (WP-D21): count measure, ladders, time, stages,
                  money chain, kinds
   cleaning.yaml  which labels mean "not recorded"
-  picker.yaml    subjects, topics, plain words, counts and floors (WP-D22, WP-D23)
+  picker.yaml    subjects, topics, plain words, counts and floors (WP-D22, WP-D23),
+                 and versions of them to choose from (WP-D28)
 """
 from __future__ import annotations
 
@@ -43,6 +44,12 @@ COUNTS = dict(
     detail_findings=5,
     writer_token_limit=16000,
 )
+
+# How the reading prompt asks for the topics, and its last word on them, where
+# the settings do not say it in their own way.
+TOPIC_ASK = "Choose up to {max_topics} topics that the question is about, by number:"
+TOPIC_NOTE = ('"{general_name}" is only for a question about how a place or thing is doing overall, '
+              'or what was found about it.')
 
 
 @dataclass
@@ -127,6 +134,9 @@ class Settings:
     background: str = ""              # who asks and what the records hold, for any prompt
     counting_note: str = ""           # what the records count, for the reading prompt
     subject_ask: str = ""             # how that prompt asks what the question is about
+    topic_ask: str = TOPIC_ASK        # how it asks for the topics
+    topic_note: str = TOPIC_NOTE      # what it says last about choosing them
+    place_cutoff: float = 0           # how alike a place name must be; 0: places are not looked up on their own
     small_line: list = field(default_factory=list)   # facts said of a few rows, after their count
     code_pattern: str = ""            # values that are only a code
 
@@ -253,12 +263,18 @@ def fact_list(facts: list, subs: list, whose: str) -> list:
 def topics(conf: dict, subs: list) -> list:
     """The ``topics`` part of the settings: {key, name, meaning, facts, general}.
     With no such part there is one topic for each subject, and a general one
-    over all of them."""
+    over all of them. ``meanings`` {key: meaning} puts other words in place of
+    the topics' own."""
+    meanings = conf.get("meanings") or {}
+    unknown = set(meanings) - {t["key"] for t in conf.get("topics") or []}
+    if unknown:
+        raise ValueError(f"meanings for topics that are not there: {sorted(unknown)}")
     if not conf.get("topics"):
         return [Topic(s.key, s.name, [(s.key, None)]) for s in subs] + \
                [Topic("general", "General", [(s.key, None) for s in subs], True)]
     out = [Topic(t["key"], t["name"], fact_list(t["facts"], subs, f"topic '{t['name']}'"),
-                 bool(t.get("general")), (t.get("meaning") or "").strip()) for t in conf["topics"]]
+                 bool(t.get("general")), (meanings.get(t["key"]) or t.get("meaning") or "").strip())
+           for t in conf["topics"]]
     if len({t.key for t in out}) != len(out):
         raise ValueError("two topics share a key")
     if sum(t.general for t in out) != 1:
@@ -323,16 +339,43 @@ def build(conf: dict, roles, file: str, view: str, relabel=None, pack="",
         background=(conf.get("background") or "").strip(),
         counting_note=(conf.get("counting_note") or "").strip(),
         subject_ask=(conf.get("subject_ask") or "").strip(),
+        topic_ask=(conf.get("topic_ask") or TOPIC_ASK).strip(),
+        topic_note=(conf.get("topic_note") or TOPIC_NOTE).strip(),
+        place_cutoff=conf.get("place_cutoff") or 0,
         small_line=fact_list(conf.get("small_line") or [], subs, "small_line"),
         code_pattern=code_pattern)
 
 
-def load(pack: str, view: str) -> Settings:
+BASE = "base"                         # the settings alone, with no version over them
+
+
+def over(conf: dict, change: dict) -> dict:
+    """The settings with a version's changes laid over them, part by part."""
+    out = dict(conf)
+    for k, v in change.items():
+        out[k] = over(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
+
+
+def version(conf: dict, name: str | None = None) -> dict:
+    """The settings of one version: the named one, else the one that the
+    settings say is on. A version holds only what differs from the rest."""
+    name = name or conf.get("version") or BASE
+    if name == BASE:
+        return conf
+    have = conf.get("versions") or {}
+    if name not in have:
+        raise ValueError(f"no version '{name}' in the settings: {[BASE, *have]}")
+    return over(conf, have[name])
+
+
+def load(pack: str, view: str, use: str | None = None) -> Settings:
+    """``use``: a version by name, instead of the one that is on."""
     dv = _describe()
     roles, file = dv.load_config(pack, view)
     conf = yaml.safe_load(open(os.path.join(pack, "picker.yaml"), encoding="utf-8"))
     clean = yaml.safe_load(open(os.path.join(pack, "cleaning.yaml"), encoding="utf-8"))
-    return build(conf["views"][view], roles, file, view, relabels(pack, view), pack,
+    return build(version(conf["views"][view], use), roles, file, view, relabels(pack, view), pack,
                  clean.get("code_pattern") or "")
 
 

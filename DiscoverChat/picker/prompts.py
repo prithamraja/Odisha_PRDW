@@ -40,6 +40,10 @@ def read(st: Settings, topics: Topics, names: Names, question: str, folder=None,
     ask = asks_subject(st, names)
     kinds = [st.kinds[c] for c in st.match_order]
     hidden = [k.many for k in kinds if not k.listed]
+    general = topics.items[topics.general - 1][1]
+
+    def said(text):                           # the settings' own words, with their slots
+        return text.replace("{max_topics}", str(st.counts["max_topics"])).replace("{general_name}", general)
     text = fill(template, folder, ask, question=question, subject_ask=st.subject_ask,
                 step_names=1 + ask, step_topics=2 + ask, short_lists=names.short_lists(),
                 explained_lists=names.short_lists(explained=True),
@@ -50,8 +54,8 @@ def read(st: Settings, topics: Topics, names: Names, question: str, folder=None,
                 explained_topics=topics.numbered(explained=True),
                 background=st.background or "\0", counting_note=st.counting_note or "\0",
                 records_about=st.records_about,
-                topic_names=w.join([n for _, n in topics.items]),
-                general_name=topics.items[topics.general - 1][1])
+                topic_ask=said(st.topic_ask), topic_note=said(st.topic_note),
+                topic_names=w.join([n for _, n in topics.items]), general_name=general)
     text = re.sub("[^\n]*\1[^\n]*\n", "", text)
     return text.replace("\0\n", "").replace("\0 ", "").strip()
 

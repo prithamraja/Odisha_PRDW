@@ -32,7 +32,7 @@ from .table import Table
 
 
 def load(a):
-    st = settings.load(a.pack, a.view)
+    st = settings.load(a.pack, a.view, getattr(a, "version", None))
     if a.model:
         st.model = dict(st.model, id=a.model)
     if getattr(a, "setup", None):
@@ -40,6 +40,10 @@ def load(a):
     if getattr(a, "reasoning", None):         # thinking counts as output: a longer limit
         st.model = dict(st.model, reasoning=dict(effort=a.reasoning), timeout=600,
                         max_output_tokens=16000)
+    if getattr(a, "host", None):              # this host and no other
+        st.model = dict(st.model, provider=dict(order=[a.host], allow_fallbacks=False))
+    if getattr(a, "room", None):
+        st.model = dict(st.model, max_output_tokens=a.room)
     leave_out(st, getattr(a, "leave_out", None))
     df = pd.read_parquet(os.path.join(a.views_dir, st.file))
     t = Table(df, st.roles, st.groupings)
@@ -152,7 +156,9 @@ SETUPS = {                                    # calls, reasoning
 
 ASKED = {"new": "reading", "check": "reading_check",      # set -> part of the key file
          "in_hints": "reading_in_hints", "beyond": "reading_beyond_hints", "refuse": "reading_refuse",
-         "subject": "reading_subject", "no_subject": "reading_no_subject", "refuse_too": "reading_refuse_too"}
+         "subject": "reading_subject", "no_subject": "reading_no_subject", "refuse_too": "reading_refuse_too",
+         "places": "reading_places", "people": "reading_people", "topics": "reading_topics",
+         "refuse_more": "reading_refuse_more"}
 
 
 def reading_questions(k, tune=False) -> list:
@@ -186,6 +192,8 @@ def judge_reading(p, q, r) -> dict:
         {n if n not in swap else next(m for m in x if m[1] == swap[n]) for n in names} == x
         for x in right)
     row["topic_ok"] = bool(set(keys) & set(q["topics"])) if q.get("topics") else None
+    if "allowed" in q:                        # strict: no topic beyond the right ones and these
+        row["topic_ok"] = row["topic_ok"] and set(keys) <= {*q["topics"], *q["allowed"]}
     row["ok"] = row["names_ok"] and row["topic_ok"] is not False and not r.stopped
     return row
 
@@ -325,12 +333,16 @@ def main(argv=None) -> int:
     ap.add_argument("--reference", help="lists: a saved `code` run with no limit on the list")
     ap.add_argument("--tune", action="store_true")
     ap.add_argument("--setup", choices=list(SETUPS), help="read: which of the three set-ups")
-    ap.add_argument("--sets", help="read: only these sets of questions (new,check,in_hints,beyond,refuse,subject,no_subject,refuse_too,cannot,extra,held,key)")
+    ap.add_argument("--sets", help="read: only these sets of questions (new,check,in_hints,beyond,refuse,subject,no_subject,"
+                                   "refuse_too,places,people,topics,refuse_more,cannot,extra,held,key)")
+    ap.add_argument("--version", help="a version of the settings by name, or 'base', instead of the one that is on")
     ap.add_argument("--leave-out", help="blank these texts of the reading prompt: background,meanings,counting_note,hints,subject_ask")
     ap.add_argument("--arm", default="B")
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--model")
     ap.add_argument("--reasoning", choices=["low", "medium", "high"])
+    ap.add_argument("--host", help="ask only this host for the model")
+    ap.add_argument("--room", type=int, help="the most tokens a reply may have, thinking included")
     ap.add_argument("--log", default="local_only/picker_calls_d23.jsonl")
     ap.add_argument("--stop", type=float, default=0.19, help="USD, over the whole log")
     ap.add_argument("--workers", type=int, default=6)

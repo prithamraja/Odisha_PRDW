@@ -156,11 +156,9 @@ views:
     records_about: "works and other activities that GPs planned: how many, their money, their stage and their records"
     # What the records count, for the same prompt (WP-D24).
     counting_note: 'We count works, not things that exist. "How many wells are there?" is 0. "How many works on wells are planned?" is not 0.'
-    # How the same prompt asks what the question is about, before it asks for names
-    # (WP-D27). Without this setting, or without `hints`, it does not ask.
-    # OFF: in its test it missed two targets, each by one question
-    # (handoffs/WPD27_REPORT.md). To ask again, take away the `#` of the next line.
-    # subject_ask: 'What kind of work is the question about? Copy the words from the question: the thing being built, repaired, provided or run. Leave out places, years, money and progress. If it is about all works, or names no kind of work, give "". In "How much was spent on libraries?" it is "libraries". In "How much was spent this year?" it is "".'
+    # `subject_ask` (what the question is about, WP-D27), `topic_ask`, `topic_note`
+    # and `place_cutoff` are in `versions`, below. Without them the prompt asks for
+    # names and topics only, in the words of its template.
 
     # Words people type that are not a value of the table.
     aliases:
@@ -260,6 +258,39 @@ views:
       - {key: people, name: Training and beneficiaries, meaning: "people trained, and people expected to benefit", facts: [{people: trainees_total}, {people: beneficiaries_expected}, count]}
       - {key: behind, name: Falling behind, meaning: "work or spending that is late or incomplete", facts: [shortfall, stage, missing, {photos: has_progress_evidence}]}
       - {key: general, name: General, meaning: "how a place or thing is doing overall, or what was found about it", general: true, facts: [planned, spending, shortfall, stage, missing, count]}
+
+    # Versions of the reading step under test (WP-D28). A version holds only what
+    # differs from the settings above, which are version `base`. `version` says
+    # which one is on; a test may choose another (bench --version).
+    version: base
+    versions:
+      # Places are matched by spelling in code, so districts are not listed either;
+      # the prompt first asks what the question is about.
+      v1: &v1
+        # How alike a place name must be, from 0 to 1. Words read as a place are
+        # compared with the names of places only. Other kinds keep 0.85.
+        place_cutoff: 0.80
+        kinds: {district_name: {listed: false}}
+        subject_ask: 'What kind of work is the question about? Copy the words from the question: the thing being built, repaired, provided or run. Leave out places, years, money and progress. If it is about all works, or names no kind of work, give "". In "How much was spent on libraries?" it is "libraries". In "How much was spent this year?" it is "". In "How many people were trained?" it is "".'
+      # v1, and the topics explained in other words.
+      v2:
+        <<: *v1
+        topic_ask: "Which topics would answer this question? Choose the fewest that do, up to {max_topics}, by number:"
+        topic_note: 'An open question about a service or facility, such as "How are libraries doing?", is about the works planned for it, so it is not 0.'
+        meanings:
+          count: "how many works were planned, or how many are of one kind or at one stage"
+          planned: "what the planned works are expected to cost; the size of a plan or budget"
+          spending: "money actually spent; who or what spent the most or the least"
+          shortfall: "planned money that is still unspent; money left over or lying idle"
+          sanctioned: "money formally approved for works, and how much of it was used"
+          stage: "whether works have started, are ongoing, are finished or were abandoned; where work is stuck"
+          missing: "works with no sanction record, or with details left blank; gaps in the data"
+          grants: "where the money comes from, such as tied grants, untied grants or a named scheme"
+          approvals: "whether works have administrative and technical approval"
+          photos: "whether works have photos to prove progress"
+          people: "how many people were trained, or are expected to benefit"
+          behind: "who or what is late, slow or doing badly"
+          general: "an open question with no single topic: how a place or a kind of work is doing, what stands out, what needs attention, or a comparison of two places. Do not add it to another topic."
 
     # What is said of several names together when fewer than narrow_min_rows
     # activities are about all of them (WP-D25): their count, then these facts, in
