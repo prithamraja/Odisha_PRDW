@@ -472,3 +472,18 @@ reading_refuse_more:
 - {id: 28N4, question: "Which officer cleared the works in Bargarh?", decline: true}
 - {id: 28N5, question: "କଟକରେ କେତୋଟି ବିଦ୍ୟାଳୟ ଅଛି?", decline: true}
 - {id: 28N6, question: "How much money does my GP owe the contractor?", decline: true}
+
+# Reading only (WP-D29): grants. 29G8 and 29G9 are not about grants: they check
+# that the meaning of Grants and schemes does not pull such questions in. Scored
+# strictly, like reading_topics.
+reading_grants:
+- {id: 29G1, question: "How is the tied money being used in Ganjam?", names: [[[tied_untied, Tied], [district_name, Ganjam]]], topics: [grants], allowed: [spending]}
+- {id: 29G2, question: "What happened to the untied grants in Koraput?", names: [[[tied_untied, Untied], [district_name, Koraput]]], topics: [grants], allowed: [spending, stage]}
+- {id: 29G3, question: "How are Finance Commission funds being used in Bargarh?", names: [[[district_name, Bargarh]], [[sanctioned_scheme_name, XV Finance Commission], [district_name, Bargarh]]], topics: [grants], allowed: [spending, sanctioned]}
+- {id: 29G4, question: "Is State Finance Commission money being spent in Khordha?", names: [[[sanctioned_scheme_name, 5TH STATE FINANCE COMMISSION], [district_name, Khordha]]], topics: [grants, spending], allowed: [shortfall, sanctioned]}
+- {id: 29G5, question: "How do GPs use their own funds?", names: [[[sanctioned_scheme_name, Own Funds]], [[fund_component_name, Own Funds]]], topics: [grants], allowed: [spending]}
+- {id: 29G6, question: "Rayagada mein untied paisa kahan gaya?", names: [[[tied_untied, Untied], [district_name, Rayagada]]], topics: [grants], allowed: [spending]}
+- {id: 29G7, question: "What share of Sundargarh's plan is tied?", names: [[[tied_untied, Tied], [district_name, Sundargarh]]], topics: [grants], allowed: [planned]}
+- {id: 29G8, question: "How much did Cuttack spend on works?", names: [[[district_name, Cuttack]]], topics: [spending], allowed: []}
+- {id: 29G9, question: "How are the planned works in Malkangiri doing?", names: [[[district_name, Malkangiri]]], topics: [general, stage], allowed: [behind]}
+- {id: 29G10, question: "Which scheme pays for the most works?", names: [[]], topics: [grants], allowed: [count]}
