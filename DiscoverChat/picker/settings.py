@@ -80,6 +80,23 @@ JUDGE = dict(
 )
 
 
+# How the answer is written. The ``writer`` part of picker.yaml holds the model
+# and every word of the deployment that the prompt needs.
+WRITER = dict(
+    model={},                         # the model that writes, where it is not the general one
+    background="",                    # who reads the answer; {units} is the number of the smallest places
+    whole_note="",                    # what "all" of them means
+    terms={},                         # word -> its meaning, a few words
+    length="1,000 to 1,300 words",
+    covers_what="the place or subject, the years and the size",   # the first part of the overview
+    period="{first} to {last}", one_period="{first}",             # how the years are said
+    list_up_to=5,                     # more places than this are counted, not named
+    part_example="",                  # the end of a main point that names one part
+    heading_example=(),               # a heading that says what was found, and one that does not
+    example="",                       # made-up points and the answer to them
+)
+
+
 @dataclass
 class Kind:
     """The plain words for one kind of name (one grouping column)."""
@@ -174,12 +191,18 @@ class Settings:
     judge_opening: str = ""           # takes the place of the background's first sentence in the judge's prompt
     officer_needs: str = ""           # what the reader decides, for the judge's prompt
     judge: dict = field(default_factory=lambda: dict(JUDGE))
+    writer: dict = field(default_factory=lambda: dict(WRITER))
 
     @property
     def judge_model(self) -> dict:
         """The model that scores the lines. What the judge's part does not say
         comes from the general ``model`` part."""
         return {**self.model, **self.judge["model"]}
+
+    @property
+    def writer_model(self) -> dict:
+        """The model that writes the answer, in the same way."""
+        return {**self.model, **self.writer["model"]}
 
     def subject(self, key) -> Subject:
         return next(s for s in self.subjects if s.key == key)
@@ -363,6 +386,10 @@ def build(conf: dict, roles, file: str, view: str, relabel=None, pack="",
     judge["model"] = judge["model"] or {}
     if set(judge) - set(JUDGE) or judge["step"] not in ("score", "pick") or not isinstance(judge["model"], dict):
         raise ValueError(f"the judge part of the settings is wrong: {conf['judge']}")
+    writer = {**WRITER, **(conf.get("writer") or {})}
+    writer["model"] = writer["model"] or {}
+    if set(writer) - set(WRITER) or len(writer["heading_example"]) not in (0, 2):
+        raise ValueError(f"the writer part of the settings is wrong: {sorted(set(writer) - set(WRITER))}")
     tops = topics(conf, subs)
     said = re.findall(TOPIC_NUMBER, " ".join(conf.get(k) or "" for k in ("topic_zero", "topic_last")))
     if set(said) - {t.key for t in tops}:
@@ -398,7 +425,7 @@ def build(conf: dict, roles, file: str, view: str, relabel=None, pack="",
         writer_figures=bool(conf.get("writer_figures", True)),
         judge_figures=bool(conf.get("judge_figures", False)),
         judge_opening=(conf.get("judge_opening") or "").strip(),
-        officer_needs=(conf.get("officer_needs") or "").strip(), judge=judge)
+        officer_needs=(conf.get("officer_needs") or "").strip(), judge=judge, writer=writer)
 
 
 BASE = "base"                         # the settings alone, with no version over them

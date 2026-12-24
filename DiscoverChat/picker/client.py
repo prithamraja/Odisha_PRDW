@@ -1,5 +1,5 @@
 """The models behind the picker: the one of the settings' ``model`` part, and the
-judge's own where the ``judge`` part names one. Every call is logged in full to a
+judge's and the writer's own where their parts name one. Every call is logged in full to a
 local file. No retry on a paid reply: only a transport error is tried again."""
 from __future__ import annotations
 
@@ -47,8 +47,10 @@ class Client:
 
     @classmethod
     def of(cls, st, log_path, stop_at_usd: float, key: str | None = None) -> "Client":
-        """The client that the settings ask for, with the judge's own model."""
+        """The client that the settings ask for, with the judge's and the writer's own models."""
         own = dict(judge=st.judge_model) if st.judge["step"] == "score" else {}
+        if st.writer["model"]:
+            own["write"] = st.writer_model
         return cls(st.model, log_path, stop_at_usd, key, dict(judge=st.judge["max_output_tokens"]), own)
 
     @staticmethod
@@ -69,8 +71,8 @@ class Client:
         return dict(total=d["total_credits"], used=d["total_usage"],
                     left=d["total_credits"] - d["total_usage"])
 
-    def body(self, call: str, prompt: str, schema: dict) -> dict:
-        """The request. ``temperature: null`` in the settings leaves the field
+    def body(self, call: str, prompt: str, schema: dict | None) -> dict:
+        """The request. No ``schema``: the reply is plain text. ``temperature: null`` in the settings leaves the field
         out, for a model that does not take one; without the setting it is 0."""
         s = self.model_of(call)
         body = dict(model=s["id"], messages=[dict(role="user", content=prompt)],
@@ -81,12 +83,14 @@ class Client:
                     usage=dict(include=True))
         if body["temperature"] is None:
             del body["temperature"]
+        if schema is None:
+            del body["response_format"]
         for k in ("reasoning", "provider"):
             if s.get(k):
                 body[k] = s[k]
         return body
 
-    def ask(self, call: str, prompt: str, schema: dict, tag=None, keep=None) -> str:
+    def ask(self, call: str, prompt: str, schema: dict | None, tag=None, keep=None) -> str:
         """``tag``: what to write beside the call in the log. ``keep``: a list that
         gets the call's figures (seconds, tokens, cost)."""
         if self.spent >= self.stop_at:

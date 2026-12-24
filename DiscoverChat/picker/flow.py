@@ -1,6 +1,7 @@
-"""One question from start to hand-over: small calls with code between.
+"""One question from start to answer: small calls with code between.
 
-``ask(call, prompt, schema)`` returns the model's reply as text. Pass None to
+``ask(call, prompt, schema)`` returns the model's reply as text; a call with no
+schema wants plain text. Pass None to
 run code only (arm A): the first lines of the list in list order.
 ``embed(text)`` returns the vector of the question's subject. Pass None to have
 the insights in the order of the engine's score alone.
@@ -10,7 +11,7 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
-from . import closeness, judge, prompts, replies
+from . import closeness, judge, prompts, replies, writer
 from . import words as w
 from .facts import Facts
 from .fetch import Fetch
@@ -45,6 +46,7 @@ class Result:
     read: list = field(default_factory=list)       # every name the words were read as
     how: list = field(default_factory=list)        # how each word was read; never shown to the user
     missed: list = field(default_factory=list)     # words that are no name of ours
+    answer: str = ""                               # what the officer reads
     log: list = field(default_factory=list)
     prompts: dict = field(default_factory=dict)
 
@@ -279,10 +281,11 @@ class Picker:
         r.opened.append(dict(item, why=why, lines=self.facts.about(r.names, [part, *r.narrow])))
 
     # -- all of it -----------------------------------------------------------------
-    def run(self, question: str, ask=None, given=None, embed=None) -> Result:
+    def run(self, question: str, ask=None, given=None, embed=None, write=False) -> Result:
         """``given``: {names: [(column, value)], topics: [numbers]} skips the
         reading. A saved reading may also give its subject and how each word
-        was read: {subject, how}."""
+        was read: {subject, how}. ``write``: go on to the answer; without it
+        the run ends with the points."""
         r = Result(question)
         if given is not None:
             r.names, r.narrow = self.names.split_roles([tuple(n) for n in given["names"]])
@@ -296,4 +299,6 @@ class Picker:
         self.build_list(r, embed)
         (self.judge if self.st.judge["step"] == "score" else self.pick)(r, ask)
         self.open_parts(r, ask)
+        if write:
+            writer.write(self, r, ask)
         return r

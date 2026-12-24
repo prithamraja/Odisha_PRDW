@@ -213,17 +213,19 @@ def test_two_splits_of_one_fact_free_both_their_places():
 
 
 def test_a_joined_split_is_said_once_and_nothing_of_it_is_lost():
+    def splits(fact, chosen):
+        return tuple([x["text"] for x in part] for part in handover.splits(fact, chosen))
     a, b = "paid by a with amounts", "paid by b with amounts"
-    assert handover.splits(total(), []) == ([], [a, b])
-    assert handover.splits(total(), [split("b")]) == ([b], [a])
-    assert handover.splits(total(), [split("b"), split("a")]) == ([b, a], [])            # the better one first
+    assert splits(total(), []) == ([], [a, b])
+    assert splits(total(), [split("b")]) == ([b], [a])
+    assert splits(total(), [split("b"), split("a")]) == ([b, a], [])            # the better one first
     # a part that the fact's own detail leaves out is added to it
-    assert handover.splits(total(), [split("b", members="xz")]) == ([b + " Also z."], [a])
+    assert splits(total(), [split("b", members="xz")]) == ([b + " Also z."], [a])
     # a note on the split stays, and does not keep it from joining
     noted = split("b")
     noted.details = [dict(text="largest in every year", shows=[dict(pattern="b", measure="paid", name=list(EAST))])]
     assert choose([(9, 9, 9), (8, 8, 8)], [total(), noted]).joined == {1: [2]}
-    assert handover.splits(total(), [noted]) == ([b], ["largest in every year", a])
+    assert splits(total(), [noted]) == ([b], ["largest in every year", a])
 
 
 def by_topic(**conf):
