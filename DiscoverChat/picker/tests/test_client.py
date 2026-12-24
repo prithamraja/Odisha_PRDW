@@ -5,7 +5,7 @@ import json
 import httpx
 import pytest
 
-from DiscoverChat.picker import judge_bench
+from DiscoverChat.picker import bench, judge_bench
 from DiscoverChat.picker.client import Client, paid
 from . import made_up
 
@@ -67,6 +67,19 @@ def test_money_billed_to_the_accounts_own_key_counts_towards_the_limit(tmp_path,
         c.ask("read", "Q", SHAPE)
     with pytest.raises(SystemExit, match="the limit is"):                         # and a later run reads the log
         client(tmp_path).ask("read", "Q", SHAPE)
+
+
+def test_the_bench_can_leave_the_temperature_out(tmp_path, monkeypatch):
+    st, sent = made_up.picker().st, []
+    monkeypatch.setattr(bench.settings, "load", lambda *a: st)
+    monkeypatch.setattr(bench.pd, "read_parquet", lambda *a: made_up.frame())
+    monkeypatch.setattr(bench, "keys", lambda a: ({}, []))
+    monkeypatch.setattr(bench, "coverage", lambda p, qs: sent.append(
+        Client(p.st.model, tmp_path / "calls.jsonl", 1.0, key="k").body("read", "Q", SHAPE)))
+    for more in ([], ["--no-temperature"]):
+        st.model = dict(SPEC, temperature=0)
+        bench.main(["coverage", "--pack", "x", "--view", "v", "--views-dir", "d", *more])
+    assert sent[0].pop("temperature") == 0 and sent[0] == sent[1]
 
 
 def test_a_call_with_more_room_of_its_own_still_gets_it(tmp_path):

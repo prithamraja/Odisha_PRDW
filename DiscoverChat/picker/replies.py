@@ -25,8 +25,11 @@ NOT_SAID = "not said"
 
 
 def schema_read(kinds: list, n_topics: int, max_topics: int, want=("names", "topics")):
-    """One call asks for both; two calls ask for one each."""
+    """One call asks for both, and may ask for the subject before them; two
+    calls ask for one each."""
     p = {}
+    if "subject" in want:                     # first, so that it is written first
+        p["subject"] = {"type": "string"}
     if "names" in want:
         text = {"type": "string"}
         p["names"] = {"type": "array", "items": _obj(
@@ -83,6 +86,12 @@ def _ints(xs):
         except (TypeError, ValueError):
             out.append(None)
     return out
+
+
+def repair_subject(d):
+    """(subject, notes). Without a subject the rest of the reply still counts."""
+    s = d.get("subject")
+    return (s.strip(), []) if isinstance(s, str) else ("", ["no subject in the reply"])
 
 
 def repair_names(d):

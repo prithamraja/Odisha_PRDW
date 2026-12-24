@@ -23,7 +23,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-from . import handover, settings
+from . import closeness, handover, settings
 from .flow import Picker, Result
 from .listing import number
 from .patterns import Patterns
@@ -32,7 +32,7 @@ from .table import Table
 
 
 def load(a):
-    st = settings.load(a.pack, a.view)
+    st = settings.load(a.pack, a.view, getattr(a, "version", None))
     if a.model:
         st.model = dict(st.model, id=a.model)
     if getattr(a, "setup", None):
@@ -40,11 +40,24 @@ def load(a):
     if getattr(a, "reasoning", None):         # thinking counts as output: a longer limit
         st.model = dict(st.model, reasoning=dict(effort=a.reasoning), timeout=600,
                         max_output_tokens=16000)
+    if getattr(a, "host", None):              # this host and no other
+        st.model = dict(st.model, provider=dict(order=[a.host], allow_fallbacks=False))
+    if getattr(a, "room", None):
+        st.model = dict(st.model, max_output_tokens=a.room)
+    if getattr(a, "no_temperature", False):   # leave the field out of the request
+        st.model = dict(st.model, temperature=None)
     leave_out(st, getattr(a, "leave_out", None))
     df = pd.read_parquet(os.path.join(a.views_dir, st.file))
     t = Table(df, st.roles, st.groupings)
     pats = Patterns.load(a.patterns, st, t) if a.patterns else None
+    if pats and getattr(a, "vectors", None):
+        pats.vectors = closeness.Vectors.load(a.vectors, pats.key, closeness.pin().semantic_pin())
     return Picker(t, st, pats, a.templates)
+
+
+def embedder(a):
+    """The service for the subject of a question, where there are vectors to compare it with."""
+    return closeness.Service().question if a.vectors else None
 
 
 def leave_out(st, parts):
@@ -54,7 +67,10 @@ def leave_out(st, parts):
         if x == "meanings":
             for t in st.topics:
                 t.meaning = ""
-        elif x in ("background", "counting_note"):
+        elif x == "hints":
+            for kind in st.kinds.values():
+                kind.hints = {}
+        elif x in ("background", "counting_note", "subject_ask"):
             setattr(st, x, "")
         else:
             raise SystemExit(f"nothing called '{x}' to leave out")
@@ -125,12 +141,12 @@ def model_run(p, a, qs, full_call1=True):
     """Runs questions side by side; each keeps its own calls in order."""
     from .client import Client
     cl = Client(p.st.model, a.log, a.stop)
-    sc, t0 = Scorer(p), time.time()
+    sc, embed, t0 = Scorer(p), embedder(a), time.time()
 
     def one(job):
         q, run = job
         ask = lambda call, prompt, schema: cl.ask(call, prompt, schema)
-        r = p.run(q["question"], ask, None if full_call1 else given(p, q))
+        r = p.run(q["question"], ask, None if full_call1 else given(p, q), embed)
         return dict(summary(p, q, r, sc), run=run, arm=a.arm)
     jobs = [(q, k) for k in range(1, a.runs + 1) for q in qs]
     with ThreadPoolExecutor(a.workers) as ex:
@@ -147,7 +163,11 @@ SETUPS = {                                    # calls, reasoning
 }
 
 
-ASKED = {"new": "reading", "check": "reading_check"}     # set -> part of the key file
+ASKED = {"new": "reading", "check": "reading_check",      # set -> part of the key file
+         "in_hints": "reading_in_hints", "beyond": "reading_beyond_hints", "refuse": "reading_refuse",
+         "subject": "reading_subject", "no_subject": "reading_no_subject", "refuse_too": "reading_refuse_too",
+         "places": "reading_places", "people": "reading_people", "topics": "reading_topics",
+         "refuse_more": "reading_refuse_more", "grants": "reading_grants"}
 
 
 def reading_questions(k, tune=False) -> list:
@@ -170,7 +190,7 @@ def reading_questions(k, tune=False) -> list:
 def judge_reading(p, q, r) -> dict:
     names = {tuple(n) for n in r.read}
     keys = [t.key for t in p.topics.chosen(r.topics)]
-    row = dict(names=sorted(map(list, names)), topics=keys, stopped=r.stopped,
+    row = dict(subject=r.subject, placed=r.placed, names=sorted(map(list, names)), topics=keys, stopped=r.stopped,
                missed=r.missed, how=r.how, log=r.log)
     if q.get("decline"):
         return dict(row, ok=r.stopped)
@@ -181,6 +201,8 @@ def judge_reading(p, q, r) -> dict:
         {n if n not in swap else next(m for m in x if m[1] == swap[n]) for n in names} == x
         for x in right)
     row["topic_ok"] = bool(set(keys) & set(q["topics"])) if q.get("topics") else None
+    if "allowed" in q:                        # strict: no topic beyond the right ones and these
+        row["topic_ok"] = row["topic_ok"] and set(keys) <= {*q["topics"], *q["allowed"]}
     row["ok"] = row["names_ok"] and row["topic_ok"] is not False and not r.stopped
     return row
 
@@ -249,18 +271,21 @@ def lists(p, a, k, qs) -> list:
     if a.reading:
         for x in json.load(open(a.reading, encoding="utf-8")):
             if x["run"] == a.run:
-                read[x["question"]] = dict(names=x["names"], topics=[pos[t] for t in x["topics"]] or [0])
+                read[x["question"]] = dict(names=x["names"], topics=[pos[t] for t in x["topics"]] or [0],
+                                           subject=x.get("subject"), how=x.get("how"))
     ref = {x["id"]: {m["say"]: m["gaps"] for m in x["score"]["rows"] if m["kind"] != "gap"}
            for x in json.load(open(a.reference, encoding="utf-8"))} if a.reference else {}
-    c, sc, rows, tot = p.st.counts, Scorer(p), [], Counter()
-    asked = [dict(q, names=q["names"][0]) for q in k.get("reading") or [] if not q.get("decline")]
+    c, sc, rows, tot, embed = p.st.counts, Scorer(p), [], Counter(), embedder(a)
+    asked = [dict(q, names=q["names"][0]) for part in ASKED.values() for q in k.get(part) or []
+             if not q.get("decline")]
     for q in [*qs, *asked]:
         g = read.get(q["question"]) or given(p, dict(q, topics=q["topics"] if "must" in q else q["topics"][:1]))
-        r = p.run(q["question"], None, g)
+        r = p.run(q["question"], None, g, embed)
         n = Counter(ln.heading for ln in r.lines)
         row = dict(id=q["id"], question=q["question"], names=g["names"],
                    topics=[t.key for t in p.topics.chosen(g["topics"])],
                    facts=n["Facts"], insights=n["Insights"],
+                   matches=Counter(ln.group for ln in r.lines if ln.heading == "Insights"),
                    too_long=n["Facts"] > c["max_facts"] or n["Insights"] > c["max_insights"])
         if q["id"] in ref:
             row["must"] = sc.must_haves(r, q, ref[q["id"]])
@@ -288,16 +313,20 @@ def opening(p, r) -> str:
     units = p.topics.facts(r.topics)
     label = p.st.say_group(r.names, r.narrow)
     head = [ln for ln in r.lines if ln.heading == "Facts" and ln.group == label]
-    if len(head) == 1 and r.lines[0] is head[0]:
-        then = [ln for ln in r.lines if ln.heading == "Facts"][1:]
+    n = sum(ln.opens for ln in head)          # a plain line for few rows, or for a stage
+    if n and r.lines[:n] != [ln for ln in head if ln.opens]:
+        return "SOMETHING ELSE"
+    first, head = f"{n} plain line{'s' * (n > 1)}, then " if n else "", head[n:]
+    if n and not head:
+        then = [ln for ln in r.lines if ln.heading == "Facts"][n:]
         want = [u for u in units if u in {(ln.subject, ln.measure) for ln in then}]
         ok = [(ln.subject, ln.measure) for ln in then][:len(want)] == want
-        return f"a count line, then {then[0].group}" + ("" if ok else " NOT ON TOPIC")
+        return first + then[0].group + ("" if ok else " NOT ON TOPIC")
     have = {(ln.subject, ln.measure) for ln in head}
     want = [u for u in units if u in have]
-    ok = r.lines[:len(want)] == head[:len(want)] \
+    ok = r.lines[n:n + len(want)] == head[:len(want)] \
         and [(ln.subject, ln.measure) for ln in head[:len(want)]] == want
-    return f"{len(want)} facts of the topic about {label}" if ok and want else "SOMETHING ELSE"
+    return f"{first}{len(want)} facts of the topic about {label}" if ok and want else "SOMETHING ELSE"
 
 
 def main(argv=None) -> int:
@@ -307,6 +336,8 @@ def main(argv=None) -> int:
     ap.add_argument("--view", required=True)
     ap.add_argument("--views-dir", required=True)
     ap.add_argument("--patterns")
+    ap.add_argument("--vectors", help="made from these patterns by closeness.py; the subject of a question is then "
+                                      "sent to the embedding service")
     ap.add_argument("--keys")
     ap.add_argument("--templates")
     ap.add_argument("--ids")
@@ -315,12 +346,17 @@ def main(argv=None) -> int:
     ap.add_argument("--reference", help="lists: a saved `code` run with no limit on the list")
     ap.add_argument("--tune", action="store_true")
     ap.add_argument("--setup", choices=list(SETUPS), help="read: which of the three set-ups")
-    ap.add_argument("--sets", help="read: only these sets of questions (new,check,cannot,extra,held,key)")
-    ap.add_argument("--leave-out", help="blank these texts of the reading prompt: background,meanings,counting_note")
+    ap.add_argument("--sets", help="read: only these sets of questions (new,check,in_hints,beyond,refuse,subject,no_subject,"
+                                   "refuse_too,places,people,topics,refuse_more,grants,cannot,extra,held,key)")
+    ap.add_argument("--version", help="a version of the settings by name, or 'base', instead of the one that is on")
+    ap.add_argument("--leave-out", help="blank these texts of the reading prompt: background,meanings,counting_note,hints,subject_ask")
     ap.add_argument("--arm", default="B")
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--model")
     ap.add_argument("--reasoning", choices=["low", "medium", "high"])
+    ap.add_argument("--host", help="ask only this host for the model")
+    ap.add_argument("--no-temperature", action="store_true", help="for a model that does not take one")
+    ap.add_argument("--room", type=int, help="the most tokens a reply may have, thinking included")
     ap.add_argument("--log", default="local_only/picker_calls_d23.jsonl")
     ap.add_argument("--stop", type=float, default=0.19, help="USD, over the whole log")
     ap.add_argument("--workers", type=int, default=6)

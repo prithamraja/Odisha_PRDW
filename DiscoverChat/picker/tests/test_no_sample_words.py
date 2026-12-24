@@ -11,6 +11,7 @@ import pandas as pd
 import pytest
 import yaml
 
+from DiscoverChat.picker import settings
 from . import made_up
 from .conftest import ROOT
 
@@ -32,11 +33,14 @@ ORDINARY = {
 def said(b: dict) -> set:
     """What the settings' texts for the prompts hold (WP-D24, WP-D26): each
     sentence, each quoted example, and each proper name inside a sentence."""
-    out = {t["meaning"] for t in b.get("topics") or [] if t.get("meaning")}
-    for text in (b.get("background") or "", b.get("counting_note") or "", b.get("officer_needs") or "",
-                 b.get("judge_opening") or ""):
+    out = {t["meaning"] for t in b.get("topics") or [] if t.get("meaning")} | set((b.get("meanings") or {}).values())
+    for k in (b.get("kinds") or {}).values():             # each hint, and each thing it names (WP-D25)
+        for h in (k.get("hints") or {}).values():
+            out |= {h, *(x.strip() for x in h.split(","))}
+    for text in (b.get(k) or "" for k in ("background", "counting_note", "subject_ask", "topic_ask", "topic_note",
+                                              "topic_zero", "topic_last", "officer_needs", "judge_opening")):
         out |= {s.strip(" -").rstrip(".?") for s in re.split(r"\n|(?<=[.?]) ", text)}
-        out |= {s.rstrip(".?") for s in re.findall(r'"([^"]+)"', text)}
+        out |= {s.rstrip(".?") for s in re.findall(r'"([^"]*)"', text) if s}
         out |= set(re.findall(r"(?<=[a-z,(] )[A-Z][A-Za-z]+(?: (?:and )?[A-Z][a-z]+)*", text))
     return out
 
@@ -47,7 +51,7 @@ def words() -> set:
         views = yaml.safe_load((pack / "picker.yaml").read_text(encoding="utf-8"))["views"]
         roles = yaml.safe_load((pack / "describe.yaml").read_text(encoding="utf-8"))
         out |= set(re.findall(r"[A-Za-z]+(?:_[A-Za-z0-9]+)+", str(roles.get("views", roles))))
-        for view, b in views.items():
+        for b in (settings.version(b, v) for b in views.values() for v in (settings.BASE, *b.get("versions", {}))):
             for col, k in b["kinds"].items():
                 out |= {col, k["one"], k["many"], *k.get("also", []),
                         *map(str, (k.get("words") or {}).values()), *map(str, k.get("words") or {})}
@@ -107,7 +111,14 @@ def test_the_scan_has_teeth(ws):
 def test_the_scan_covers_the_texts_of_the_reading_prompt():
     b = dict(topics=[dict(name="x", meaning="how far it got")], counting_note='We count A. "How many?" is 0.',
              background="You help the Board of Trade in Atlantis, Oz.\n\nA row says:\n- Who and when")
-    assert {"how far it got", "We count A", "How many", "Atlantis", "Oz", "Who and when", "Board"} <= said(b)
+    b["kinds"] = dict(x=dict(hints=dict(Bones="broken arms, casts")))
+    b["subject_ask"] = 'What is it about? If nothing, give "". In "How are casts?" it is "plaster".'
+    b.update(topic_ask="Which would help? Give few", topic_note="Never say more", meanings=dict(x="who limps"),
+             topic_zero="Not about ships", topic_last='If in doubt, sail. "How many sails?" is {topic:x}.')
+    assert {"how far it got", "We count A", "How many", "Atlantis", "Oz", "Who and when", "Board",
+            "broken arms", "casts", "What is it about", "How are casts", "plaster",
+            "Which would help", "Give few", "Never say more", "who limps",
+            "Not about ships", "If in doubt, sail", "How many sails"} <= said(b)
 
 
 @pytest.mark.parametrize("f", FILES, ids=lambda f: str(f.relative_to(HERE)))

@@ -4,7 +4,8 @@ Read from the deployment's settings folder:
   describe.yaml  column roles (WP-D21): count measure, ladders, time, stages,
                  money chain, kinds
   cleaning.yaml  which labels mean "not recorded"
-  picker.yaml    subjects, topics, plain words, counts and floors (WP-D22, WP-D23)
+  picker.yaml    subjects, topics, plain words, counts and floors (WP-D22, WP-D23),
+                 and versions of them to choose from (WP-D28)
 """
 from __future__ import annotations
 
@@ -29,8 +30,11 @@ COUNTS = dict(
     max_topics=3,                     # Call 1
     max_parts=2, part_min_rows=30,    # Call 3
     max_facts=20, max_insights=60,    # the list for the judge
-    narrow_min_rows=30,               # fewer rows about several names together: only a count
+    narrow_min_rows=30,               # fewer rows about several names together: one plain line
     insight_min_rows=30,
+    max_matches=5,                    # sets of the question's names that insights are taken from
+    closeness_weight=0.5,             # closeness in meaning against the engine's score, in their order
+    closeness_seconds=2,              # longer than this, and the score alone decides
     part_min_share=0.10,              # a stand-out part holds at least this much
     part_min_lead=0.05,               # and is this far above its share of rows
     near_same_rows=0.90,              # two parts covering the same rows
@@ -43,6 +47,18 @@ COUNTS = dict(
     detail_findings=5,
     writer_token_limit=16000,
 )
+
+# How the reading prompt asks for the topics, and its last word on them, where
+# the settings do not say it in their own way.
+TOPIC_ASK = "Choose up to {max_topics} topics that the question is about, by number:"
+TOPIC_NOTE = ('"{general_name}" is only for a question about how a place or thing is doing overall, '
+              'or what was found about it.')
+# What topic 0 is, and the paragraph under the topics.
+TOPIC_ZERO = "None of these"
+TOPIC_LAST = ("Our records are about {records_about}. They hold only what the topics name. If the question asks for "
+              "some other fact, the answer is 0, even when it names a place or thing in our records. "
+              "{counting_note} {topic_note}")
+TOPIC_NUMBER = r"\{topic:(\w+)\}"      # in these two: a topic's number in the list, by its key
 
 # How the judge works, with the brief's values. A deployment may change any of
 # them in the ``judge`` part of picker.yaml.
@@ -73,6 +89,7 @@ class Kind:
     listed: bool = True               # short enough to show the model in full?
     words: dict = field(default_factory=dict)   # value -> plain words
     also: list = field(default_factory=list)    # other words for the kind
+    hints: dict = field(default_factory=dict)   # value -> examples of what is filed under it
 
 
 @dataclass
@@ -142,6 +159,13 @@ class Settings:
     records_about: str = ""           # one plain sentence part for the reading prompt
     background: str = ""              # who asks and what the records hold, for any prompt
     counting_note: str = ""           # what the records count, for the reading prompt
+    subject_ask: str = ""             # how that prompt asks what the question is about
+    topic_ask: str = TOPIC_ASK        # how it asks for the topics
+    topic_note: str = TOPIC_NOTE      # what it says last about choosing them
+    topic_zero: str = TOPIC_ZERO      # what the number 0 is for
+    topic_last: str = TOPIC_LAST      # the paragraph under the topics; the two notes have their place in it
+    place_cutoff: float = 0           # how alike a place name must be; 0: places are not looked up on their own
+    small_line: list = field(default_factory=list)   # facts said of a few rows, after their count
     code_pattern: str = ""            # values that are only a code
     writer_figures: bool = True       # say counts, amounts and shares on the insight lines the writer gets
     judge_figures: bool = False       # and on the same lines when the judge reads them
@@ -257,22 +281,33 @@ def mended(pack: str, view: str) -> list:
     return [(c, str(r["raw"])) for c, rows in m.items() for r in rows]
 
 
+def fact_list(facts: list, subs: list, whose: str) -> list:
+    """[(subject key, measure or None)] from the settings' short form: a
+    subject's key, or {subject key: measure}."""
+    have = {s.key: s for s in subs}
+    out = [next(iter(f.items())) if isinstance(f, dict) else (f, None) for f in facts]
+    for k, m in out:
+        if k not in have or (m is not None and m not in have[k].own_measures()):
+            raise ValueError(f"{whose} names a fact the subjects do not have: "
+                             f"{k if m is None else (k, m)}")
+    return out
+
+
 def topics(conf: dict, subs: list) -> list:
     """The ``topics`` part of the settings: {key, name, meaning, facts, general}.
-    A fact is a subject's key, or {subject key: measure}. With no such part there
-    is one topic for each subject, and a general one over all of them."""
+    With no such part there is one topic for each subject, and a general one
+    over all of them. ``meanings`` {key: meaning} puts other words in place of
+    the topics' own."""
+    meanings = conf.get("meanings") or {}
+    unknown = set(meanings) - {t["key"] for t in conf.get("topics") or []}
+    if unknown:
+        raise ValueError(f"meanings for topics that are not there: {sorted(unknown)}")
     if not conf.get("topics"):
         return [Topic(s.key, s.name, [(s.key, None)]) for s in subs] + \
                [Topic("general", "General", [(s.key, None) for s in subs], True)]
-    have, out = {s.key: s for s in subs}, []
-    for t in conf["topics"]:
-        facts = [next(iter(f.items())) if isinstance(f, dict) else (f, None) for f in t["facts"]]
-        for k, m in facts:
-            if k not in have or (m is not None and m not in have[k].own_measures()):
-                raise ValueError(f"topic '{t['name']}' names a fact the subjects do not have: "
-                                 f"{k if m is None else (k, m)}")
-        out.append(Topic(t["key"], t["name"], facts, bool(t.get("general")),
-                         (t.get("meaning") or "").strip()))
+    out = [Topic(t["key"], t["name"], fact_list(t["facts"], subs, f"topic '{t['name']}'"),
+                 bool(t.get("general")), (meanings.get(t["key"]) or t.get("meaning") or "").strip())
+           for t in conf["topics"]]
     if len({t.key for t in out}) != len(out):
         raise ValueError("two topics share a key")
     if sum(t.general for t in out) != 1:
@@ -299,7 +334,8 @@ def build(conf: dict, roles, file: str, view: str, relabel=None, pack="",
                           say=k.get("say", "{v}"), name=k.get("name", True),
                           listed=k.get("listed", True),
                           words=dict(k.get("words") or {}),
-                          also=list(k.get("also") or []))
+                          also=list(k.get("also") or []),
+                          hints={str(v): h.strip() for v, h in (k.get("hints") or {}).items() if h})
     subs = [Subject(**s) for s in conf["subjects"]]
     keys = [s.key for s in subs]
     if len(set(keys)) != len(keys):
@@ -318,10 +354,14 @@ def build(conf: dict, roles, file: str, view: str, relabel=None, pack="",
     judge = {**JUDGE, **(conf.get("judge") or {})}
     if set(judge) - set(JUDGE) or judge["step"] not in ("score", "pick"):
         raise ValueError(f"the judge part of the settings is wrong: {conf['judge']}")
+    tops = topics(conf, subs)
+    said = re.findall(TOPIC_NUMBER, " ".join(conf.get(k) or "" for k in ("topic_zero", "topic_last")))
+    if set(said) - {t.key for t in tops}:
+        raise ValueError(f"the number of a topic that is not there: {sorted(set(said) - {t.key for t in tops})}")
     r = conf["rows"]
     return Settings(
         view=view, file=file, roles=roles, kinds=kinds, subjects=subs,
-        topics=topics(conf, subs),
+        topics=tops,
         measure_words=dict(conf.get("measure_words") or {}),
         rows=Kind(column="", one=r["one"], many=r["many"]),
         whole=conf.get("whole", "the whole table"),
@@ -338,6 +378,13 @@ def build(conf: dict, roles, file: str, view: str, relabel=None, pack="",
         records_about=conf.get("records_about") or conf["rows"]["many"],
         background=(conf.get("background") or "").strip(),
         counting_note=(conf.get("counting_note") or "").strip(),
+        subject_ask=(conf.get("subject_ask") or "").strip(),
+        topic_ask=(conf.get("topic_ask") or TOPIC_ASK).strip(),
+        topic_note=(conf.get("topic_note") or TOPIC_NOTE).strip(),
+        topic_zero=conf.get("topic_zero") or TOPIC_ZERO,
+        topic_last=(conf.get("topic_last") or TOPIC_LAST).strip(),
+        place_cutoff=conf.get("place_cutoff") or 0,
+        small_line=fact_list(conf.get("small_line") or [], subs, "small_line"),
         code_pattern=code_pattern,
         writer_figures=bool(conf.get("writer_figures", True)),
         judge_figures=bool(conf.get("judge_figures", False)),
@@ -345,12 +392,36 @@ def build(conf: dict, roles, file: str, view: str, relabel=None, pack="",
         officer_needs=(conf.get("officer_needs") or "").strip(), judge=judge)
 
 
-def load(pack: str, view: str) -> Settings:
+BASE = "base"                         # the settings alone, with no version over them
+
+
+def over(conf: dict, change: dict) -> dict:
+    """The settings with a version's changes laid over them, part by part."""
+    out = dict(conf)
+    for k, v in change.items():
+        out[k] = over(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
+
+
+def version(conf: dict, name: str | None = None) -> dict:
+    """The settings of one version: the named one, else the one that the
+    settings say is on. A version holds only what differs from the rest."""
+    name = name or conf.get("version") or BASE
+    if name == BASE:
+        return conf
+    have = conf.get("versions") or {}
+    if name not in have:
+        raise ValueError(f"no version '{name}' in the settings: {[BASE, *have]}")
+    return over(conf, have[name])
+
+
+def load(pack: str, view: str, use: str | None = None) -> Settings:
+    """``use``: a version by name, instead of the one that is on."""
     dv = _describe()
     roles, file = dv.load_config(pack, view)
     conf = yaml.safe_load(open(os.path.join(pack, "picker.yaml"), encoding="utf-8"))
     clean = yaml.safe_load(open(os.path.join(pack, "cleaning.yaml"), encoding="utf-8"))
-    return build(conf["views"][view], roles, file, view, relabels(pack, view), pack,
+    return build(version(conf["views"][view], use), roles, file, view, relabels(pack, view), pack,
                  clean.get("code_pattern") or "")
 
 

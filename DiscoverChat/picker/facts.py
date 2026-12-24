@@ -31,6 +31,7 @@ class Line:
     details: list = field(default_factory=list)    # {text, shows}
     figures: list = field(default_factory=list)    # for the check against the table
     parts: list = field(default_factory=list)      # (column, value) named on the line
+    opens: bool = False               # said before a group's facts: few rows, or few at a stage
     order: float = 0.0
     score: float = 0.0
     id: str = ""
@@ -903,17 +904,159 @@ class Facts:
     def rows(self, name, narrow=()) -> int:
         return int(self.scope(name, narrow).mask.sum())
 
-    def count_line(self, names: list, narrow) -> Line:
-        """Too few rows to describe: how many there are, and no more."""
-        many, bits, scs = self.st.rows.many, [], [self.scope(n, narrow) for n in names]
-        for sc in scs:
+    # ------------------------------------------------------------- few rows
+    def _count_subject(self) -> Subject:
+        return next((s for s in self.st.subjects if s.kind == "count"),
+                    Subject(key="", name="", kind="count"))
+
+    def _each(self, names, narrow) -> list:
+        """(what the line opens with, scope) for each name: the name is said
+        only when there are several, since the heading says it otherwise."""
+        return [(f"{w.cap(self.st.say(*n))}. " if len(names) > 1 else "", self.scope(n, narrow))
+                for n in names or [None]]
+
+    def _n_rows(self, n) -> str:
+        return f"{w.number(n)} {self.st.rows.one if n == 1 else self.st.rows.many}"
+
+    def stage_counts(self, names: list, narrow, stages: list) -> list:
+        """Stages that the question names and few rows are at: how many, out of
+        how many, also when it is none. One line for each name."""
+        out = []
+        for who, sc in self._each(names, narrow):
             n = int(sc.mask.sum())
-            bits.append((f"{self.st.say(*sc.name)}: " if len(names) > 1 else "")
-                        + (f"{w.number(n)} {self.st.rows.one if n == 1 else many}" if n else f"no {many}"))
-        s = next((s for s in self.st.subjects if s.kind == "count"), None)
-        return Line(text=f"{s.name if s else w.cap(many)}: {'; '.join(bits)}. "
-                         f"Too few to say more about.",
-                    subject=s.key if s else "", measures=[self.t.count],
-                    shows=[self._addr(sc, s.key if s else "", self.t.count) for sc in scs],
-                    figures=[dict(what="rows", where=self._where(sc), value=int(sc.mask.sum()))
-                             for sc in scs])
+            if not n:                         # its own line says that there is nothing
+                continue
+            ln = Line(text="", subject="", measures=[self.t.count], opens=True,
+                      figures=[dict(what="rows", where=self._where(sc), value=n)])
+            bits = []
+            for col, v in stages:
+                k = int((sc.mask & self.t.member(col, v)).sum())
+                s = next((s for s in self.st.subjects if s.column == col), None)
+                bits.append(f"{w.cap(self.st.say(col, v))}: {w.number(k) if k else 'none'} of {self._n_rows(n)}.")
+                ln.subject = ln.subject or (s or self._count_subject()).key
+                ln.shows.append(self._addr(sc, s.key, stage=v) if s else
+                                self._addr(sc, self._count_subject().key, self.t.count, col, v))
+                ln.figures.append(dict(what="rows", where=self._where(sc, (col, v)), value=k))
+            ln.text = who + " ".join(bits)
+            out.append(ln)
+        return out
+
+    def small_lines(self, names: list, narrow, topics=()) -> list:
+        """Several names together with few rows: one line for each name, in
+        plain counts and amounts. The settings say what it holds; a topic about
+        something else adds its first fact. No share and no rank: they say
+        little about a handful of rows."""
+        return [self._small_line(who, sc, topics) for who, sc in self._each(names, narrow)]
+
+    def _small_line(self, who, sc, topics) -> Line:
+        n, s0 = int(sc.mask.sum()), self._count_subject()
+        ln = Line(text="", subject=s0.key, measures=[self.t.count], opens=True,
+                  shows=[self._addr(sc, s0.key, self.t.count)],
+                  figures=[dict(what="rows", where=self._where(sc), value=n)])
+        if not n:
+            ln.text = f"{who}No {self.st.rows.many}."
+            return ln
+        facts = [(self.st.subject(k), x) for k, m in self.st.small_line for x in self._units(k, m)]
+        for t in topics:
+            facts += self._first_fact(sc, t)
+        # Sentences: the count with its stages, then the amounts together, then
+        # each other fact. A fact whose columns are all told already is left out.
+        out, told, amounts = [self._n_rows(n)], {self.t.count}, None
+        for s, m in facts:
+            cols = self._columns_of(s, m)
+            if cols <= told:
+                continue
+            told |= cols
+            text, shows, figs = self._small_fact(sc, s, m)
+            if not text:
+                continue
+            ln.shows += shows
+            ln.figures += figs
+            if s.kind == "stages" and len(out) == 1:
+                out[0] += f": {text}"
+            elif s.kind == "stages":
+                out.append(f"{s.name}: {text}")
+            elif self._is_amount(s, m) and amounts is not None:
+                out[amounts] += f", {text}"
+            else:
+                out.append(text)
+                amounts = len(out) - 1 if self._is_amount(s, m) else amounts
+        ln.text = who + " ".join(w.cap(x) + "." for x in out)
+        return ln
+
+    def _units(self, key, m=None) -> list:
+        """The measures that a fact of the settings stands for."""
+        return [m] if m else self.st.subject(key).own_measures() or [None]
+
+    def _first_fact(self, sc, topic) -> list:
+        """The first fact of a topic, as [(subject, measure)]. An amount of
+        nothing gives way to the topic's next amount of the same subject."""
+        key, m = topic.facts[0]
+        s = self.st.subject(key)
+        if m and s.kind == "amount":
+            m = next((x for k, x in topic.facts if k == key and x and self.t.total(sc.mask, x)), m)
+        return [(s, x) for x in self._units(key, m)]
+
+    def _columns_of(self, s, m) -> set:
+        """What a fact is worked out from: with these told, it adds nothing."""
+        if s.kind == "count":
+            return {self.t.count}
+        if s.kind == "stages":
+            return {s.column}
+        if s.kind == "gap":
+            return {s.measures[0], s.to}
+        return {m or (s.measures[0] if s.measures else s.key)}
+
+    def _is_amount(self, s, m) -> bool:
+        return s.kind in ("amount", "link") or s.kind == "yes_no" and self.rate_arrays(s, m) is None
+
+    def _small_fact(self, sc, s, m) -> tuple:
+        """(text, addresses, figures) of one fact, with no share in it."""
+        wh, n = self._where(sc), int(sc.mask.sum())
+        if s.kind == "stages":
+            if s.column in [c for c, _ in wh]:
+                return "", [], []
+            return self._small_stages(sc, s, n)
+        if s.kind == "blanks":
+            g = self.blank_choice(sc)
+            if not g:
+                return f"{s.name}: none", [self._addr(sc, s.key)], []
+            say = self.st.blank_say.get(g["label"], f"are in the group \"{g['label']}\"")
+            return (f"{w.number(g['rows'])} of {self._n_rows(n)} {say}",
+                    [self._addr(sc, s.key), self._addr(sc, s.key, None, g["col"], g["label"])],
+                    [dict(what="rows", where=self._where(sc, (g["col"], g["label"])), value=g["rows"])])
+        m = m or s.measures[0]
+        key = self.amount_key(s, m)
+        x, name = self.t.total(sc.mask, key), self.st.measure_name(m)
+        shows = [self._addr(sc, s.key, m)]
+        figs = [] if x is None else [dict(what="total", measure=key, where=wh, value=x)]
+        if s.kind == "gap":
+            return f"{s.name}: {'no figure' if x is None else self._gap_words(s, x)}", shows, figs
+        if not self._is_amount(s, m):             # yes or no, of the rows it can apply to
+            num, den = self.rate_arrays(s, m)
+            of, k = int(np.nansum(den[sc.mask])), int(round(np.nansum(num[sc.mask])))
+            rows = s.rate_rows_word or self.st.rows.many
+            return (f"{name}: " + (f"{w.number(k) if k else 'none'} of {w.number(of)} {rows}" if of
+                                   else f"there are no {rows}"), shows, figs)
+        if not x:
+            return f"no {name}" + (" recorded" if x is None else ""), shows, figs
+        plain = self.st.roles.kinds.get(m) in ("count", "people")
+        return (f"{self.fmt(m, x)} {name}" if plain else f"{name} {self.fmt(m, x)}"), shows, figs
+
+    def _small_stages(self, sc, s, n) -> tuple:
+        """The number at each stage, largest first. Rows with no stage recorded
+        come last, so that the numbers add up to the count."""
+        col, nr = s.column, self.st.not_recorded(s.column)
+        rows = {v: k for v, (_, k, _) in self.t.split(sc.mask, col, self.t.count).items()}
+        order = list(self.st.roles.stages[col])
+        at = sorted(rows.items(), key=lambda x: (x[0] in nr, -x[1], order.index(x[0])
+                                                 if x[0] in order else len(order), x[0]))
+
+        def say(v):
+            said = self.st.say(col, v)
+            return said[:1].lower() + said[1:] if v in nr else said
+        text = "; ".join(f"{w.number(k)} {say(v)}" for v, k in at)
+        if len(at) == 1 and at[0][1] == n:
+            text = ("all " if n > 1 else "") + say(at[0][0])
+        return (text, [self._addr(sc, s.key)] + [self._addr(sc, s.key, stage=v) for v, _ in at],
+                [dict(what="rows", where=self._where(sc, (col, v)), value=k) for v, k in at])

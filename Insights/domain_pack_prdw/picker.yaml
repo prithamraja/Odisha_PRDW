@@ -36,7 +36,42 @@ views:
       block_name:    {one: block, many: blocks, say: "{v} block", listed: false}
       district_name: {one: district, many: districts, say: "{v} district"}
       theme:         {one: theme, many: themes, say: "{v}"}
-      focus_area_name: {one: sector, many: sectors, also: [focus area]}
+      # `hints`: a few examples of what is filed under a name, for the prompt that
+      # reads the question (WP-D25). Drafted from the names of the works. They are
+      # shown to the model only; code never matches a question's words to them.
+      focus_area_name:
+        one: sector
+        many: sectors
+        also: [focus area]
+        hints:
+          Administrative & Technical Support: "staff wages, office bills, internet, audit fees"
+          Agriculture: "help for farmers, farm produce, soil, farm bunds"
+          Animal husbandry: "poultry farms, animal health centres"
+          Drinking water: "piped water, tube wells, rainwater harvesting"
+          Education: "school furniture, uniforms, mid-day meals"
+          Fisheries: "fish farming"
+          Fuel and fodder: "cooking gas connections, firewood"
+          GP Office Infrastructure: "panchayat bhawan, store rooms, office Wi-Fi"
+          Health: "health sub-centres, health cards, kitchen gardens, cleanliness drives, care in pregnancy"
+          Khadi: "handloom, weaving centres"
+          Land improvement: "land levelling, check dams, paver blocks"
+          Libraries: "books, journals"
+          Maintenance of community system: "community halls, boundary walls, crematoriums"
+          Markets and fairs: "markets, bathing ghats"
+          Non-conventional energy sources: "biogas units"
+          Poverty allevation programme: "self-help groups, cattle and goats, job scheme works"
+          Public distribution system: "food ration benefits"
+          Roads: "village roads, concrete roads"
+          Rural electrification: "street lights, household electricity connections"
+          Rural housing: "houses under government schemes"
+          Sanitation: "toilets, drains, soak pits, compost, waste"
+          Small-scale industries: "processing units"
+          Social forestry and farm forestry: "tree planting"
+          Social welfare: "pensions, help for people with disabilities"
+          Technical training and vocational education: "skill training, career counselling"
+          Water Conservation: "water bodies, drip irrigation, water treatment"
+          Welfare of the weaker sections: "help for migrant workers and sanitation workers"
+          Women and child development: "child nutrition, anganwadis"
       sanctioned_scheme_name:
         one: scheme
         many: schemes
@@ -121,6 +156,9 @@ views:
     records_about: "works and other activities that GPs planned: how many, their money, their stage and their records"
     # What the records count, for the same prompt (WP-D24).
     counting_note: 'We count works, not things that exist. "How many wells are there?" is 0. "How many works on wells are planned?" is not 0.'
+    # `subject_ask` (what the question is about, WP-D27), `topic_ask`, `topic_note`
+    # and `place_cutoff` are in `versions`, below. Without them the prompt asks for
+    # names and topics only, in the words of its template.
 
     # The judge's prompt opens with `background` too, with this sentence in the
     # place of its first one (WP-D32). The reading step's prompt does not use it.
@@ -254,6 +292,62 @@ views:
       - {key: people, name: Training and beneficiaries, meaning: "people trained, and people expected to benefit", facts: [{people: trainees_total}, {people: beneficiaries_expected}, count]}
       - {key: behind, name: Falling behind, meaning: "work or spending that is late or incomplete", facts: [shortfall, stage, missing, {photos: has_progress_evidence}]}
       - {key: general, name: General, meaning: "how a place or thing is doing overall, or what was found about it", general: true, facts: [planned, spending, shortfall, stage, missing, count]}
+
+    # Versions of the reading step (WP-D28). A version holds only what differs from
+    # the settings above, which are version `base`. `version` says which one is on;
+    # a test may choose another (bench --version).
+    # v4 is ON (24 December 2026, the operator's decision). It has not been run on
+    # a model: what was tested is v3, which differs from it only in what topic 0 is
+    # for and in the paragraph under the topics (handoffs/WPD29_REPORT.md).
+    # base and v1 to v3 are off, and stay here to compare with. v1 and v2 missed
+    # targets in their test (handoffs/WPD28_REPORT.md).
+    version: v4
+    versions:
+      # Places are matched by spelling in code, so districts are not listed either;
+      # the prompt first asks what the question is about.
+      v1: &v1
+        # How alike a place name must be, from 0 to 1. Words read as a place are
+        # compared with the names of places only. Other kinds keep 0.85.
+        place_cutoff: 0.80
+        kinds: {district_name: {listed: false}}
+        subject_ask: 'What kind of work is the question about? Copy the words from the question: the thing being built, repaired, provided or run. Leave out places, years, money and progress. If it is about all works, or names no kind of work, give "". In "How much was spent on libraries?" it is "libraries". In "How much was spent this year?" it is "". In "How many people were trained?" it is "".'
+      # v1, and the topics explained in other words.
+      v2: &v2
+        <<: *v1
+        topic_ask: "Which topics would answer this question? Choose the fewest that do, up to {max_topics}, by number:"
+        topic_note: 'An open question about a service or facility, such as "How are libraries doing?", is about the works planned for it, so it is not 0.'
+        meanings: &v2_meanings
+          count: "how many works were planned, or how many are of one kind or at one stage"
+          planned: "what the planned works are expected to cost; the size of a plan or budget"
+          spending: "money actually spent; who or what spent the most or the least"
+          shortfall: "planned money that is still unspent; money left over or lying idle"
+          sanctioned: "money formally approved for works, and how much of it was used"
+          stage: "whether works have started, are ongoing, are finished or were abandoned; where work is stuck"
+          missing: "works with no sanction record, or with details left blank; gaps in the data"
+          grants: "where the money comes from, such as tied grants, untied grants or a named scheme"
+          approvals: "whether works have administrative and technical approval"
+          photos: "whether works have photos to prove progress"
+          people: "how many people were trained, or are expected to benefit"
+          behind: "who or what is late, slow or doing badly"
+          general: "an open question with no single topic: how a place or a kind of work is doing, what stands out, what needs attention, or a comparison of two places. Do not add it to another topic."
+      # v2, and Grants and schemes explained in other words (WP-D29).
+      v3: &v3
+        <<: *v2
+        meanings:
+          <<: *v2_meanings
+          grants: "tied and untied grants and named schemes: how much, and how they were used"
+      # v3, and 0 kept for what has nothing to do with the department (WP-D30). Code
+      # puts in the topics' numbers.
+      v4:
+        <<: *v3
+        topic_zero: "Nothing to do with GPs, their work or the services in villages, such as the weather or bus times"
+        topic_last: 'If the question asks for something our records do not hold, do not give 0. Give the topic that comes closest, or {topic:general}. "How many wells are there?" is {topic:count}: we can show the works planned on wells. "Write a speech about libraries" is {topic:general}. If in doubt, do not give 0.'
+
+    # What is said of several names together when fewer than narrow_min_rows
+    # activities are about all of them (WP-D25): their count, then these facts, in
+    # plain counts and amounts. Written like a topic's facts. When the question's
+    # topic is about something else, code adds that topic's first fact.
+    small_line: [count, stage, planned, spending]
 
     blank_say:
       No sanction record: have no sanction record

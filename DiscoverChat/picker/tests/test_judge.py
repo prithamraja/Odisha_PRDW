@@ -12,6 +12,7 @@ from DiscoverChat.picker.fetch import Group
 from DiscoverChat.picker.patterns import WHOLE, Patterns, build_store
 from . import made_up
 from .test_calls import model
+from .test_matches import run as share_out, shelf
 from .test_patterns import finding, line
 
 EAST, WEST, CARDIO = ("division", "East"), ("division", "West"), ("specialty", "Cardio")
@@ -22,7 +23,7 @@ def said(names, fs, ls, figures=True):
     """The insight lines of some names, from a store of these findings."""
     p = made_up.picker(figures=figures)
     P = Patterns(build_store(fs, ls, {f["fid"]: 1 - f["fid"] / 100 for f in fs}, {}), p.st, p.t)
-    return P.lines([(Group([n for n in names if n != WHOLE]), [P.merged(names)], None)],
+    return P.lines([(Group([n for n in names if n != WHOLE]), [P.merged(names)], False, None)],
                    set(), set(), False, p.facts)
 
 
@@ -343,6 +344,35 @@ def test_the_judge_and_the_writer_have_a_switch_each():
     assert all(plain[i] == full[i] for i in plain if i not in own)       # facts always have theirs
     assert seen_and_given(False, True)[:2] == (plain, full)              # line by line, the same numbers
     assert seen_and_given(True, False)[:2] == (full, plain)
+
+
+def test_figures_change_neither_the_share_nor_the_order_of_the_matches():
+    """The room is shared by the plain sentences, and each line knows its match."""
+    def lists(**figures):
+        p = shelf(max_insights=12)
+        for k, v in figures.items():
+            setattr(p.st, k, v)
+        return [ln for ln in share_out(p, [CARDIO, EAST]).lines if ln.heading == "Insights"]
+    off, on = lists(), lists(writer_figures=True)
+    assert [(ln.group, ln.text, ln.about) for ln in off] == [(ln.group, ln.judge_text, ln.about) for ln in on]
+    assert all(a.text != b.text and " of " in b.text and b.figures for a, b in zip(off, on))
+    assert {ln.group: ln.about for ln in on} == {"Cardio in East division": {CARDIO, EAST}, "East division": {EAST},
+                                                "Cardio, all divisions": {CARDIO}}
+
+
+@pytest.mark.parametrize("judge_figures", [False, True])
+@pytest.mark.parametrize("writer_figures", [False, True])
+def test_an_insight_that_becomes_a_note_on_a_fact_is_said_as_the_writer_gets_it(judge_figures, writer_figures):
+    df = made_up.frame()
+    df.loc[(df.division == "East") & (df.year == "2022"), "amount_approved"] *= 9
+    p = made_up.picker(df, dict(made_up.with_topics(), judge_figures=judge_figures, writer_figures=writer_figures))
+    f = finding(1, "year", "amount_approved", "specialty", ["2022"], base=[EAST])
+    p.patterns = Patterns(build_store([f], {EAST: [line("inside", "year", "specialty", ["2022"], [1])]}, {1: .9}, {}),
+                          p.st, p.t)
+    r = share_out(p, [EAST])
+    notes = [d["text"] for ln in r.lines if ln.heading == "Facts" for d in ln.details if "in East division: in " in d["text"]]
+    assert len(notes) == 1 and ("in most specialties" not in notes[0]) == ("$" in notes[0]) == writer_figures
+    assert not any(ln.heading == "Insights" for ln in r.lines)
 
 
 def test_without_a_word_in_the_settings_only_the_writer_gets_figures():

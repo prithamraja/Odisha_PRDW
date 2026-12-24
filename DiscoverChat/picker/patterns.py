@@ -1,14 +1,17 @@
 """Insight lines for the list: what the mining found.
 
 Reads a store of mined findings already grouped into lines per name (built once
-per data refresh; see ``build_store``). At question time: fetch the names'
-lines, merge copies, drop the empty ones, rank by the engine's own score, and
-say each in one plain sentence.
+per data refresh; see ``build_store``). At question time: fetch the lines of
+each match, merge copies, drop the empty ones, order them by the engine's own
+score or by score and closeness in meaning, share the room between the matches,
+and say each line in one plain sentence.
 """
 from __future__ import annotations
 
 import gzip
+import hashlib
 import json
+from bisect import bisect_left
 
 from . import words as w
 from .facts import Line
@@ -58,9 +61,38 @@ def save_store(store, path):
         json.dump(store, fh, ensure_ascii=False, separators=(",", ":"))
 
 
+def share(have: list, room: int) -> list:
+    """How many lines each match gives, the closest match first. That one gives
+    all it has. The others split the room left by counting down: of five
+    matches the second scores 4, the next 3, then 2 and 1, and a match gets its
+    score over the sum of the scores. What a match cannot fill goes to those
+    that still have some, in the same ratio."""
+    n = len(have)
+    out = [min(have[0], room)] + [0] * (n - 1)
+    while (left := room - sum(out)) and (some := [i for i in range(1, n) if out[i] < have[i]]):
+        total = sum(n - i for i in some)
+        part = {i: left * (n - i) // total for i in some}
+        over = left - sum(part.values())      # to the largest remainders, the closer match on a tie
+        for i in sorted(some, key=lambda i: (-(left * (n - i) % total), i))[:over]:
+            part[i] += 1
+        for i in some:
+            out[i] = min(out[i] + part[i], have[i])
+    return out
+
+
+def scaled(values: list) -> list:
+    """The place of each value among them all, from 1 for the highest to 0 for
+    the lowest. Equal values share a place."""
+    up = sorted(-v for v in values)
+    return [1 - bisect_left(up, -v) / max(len(up) - 1, 1) for v in values]
+
+
 class Patterns:
-    def __init__(self, store: dict, st: Settings, table):
+    def __init__(self, store: dict, st: Settings, table, key: str = "", vectors=None):
+        """``key``: the store's fingerprint. ``vectors``: one for each line of
+        this very store, see closeness.py; without them score alone decides."""
         self.st, self.t, self.c = st, table, st.counts
+        self.key, self.vectors = key, vectors
         self.f = {int(k): v for k, v in store["findings"].items()}
         self.by_name = {}
         for x in store["lines"]:
@@ -68,8 +100,9 @@ class Patterns:
 
     @classmethod
     def load(cls, path, st, table):
-        with gzip.open(path, "rt", encoding="utf-8") as fh:
-            return cls(json.load(fh), st, table)
+        with gzip.open(path, "rb") as fh:
+            raw = fh.read()
+        return cls(json.loads(raw), st, table, hashlib.sha256(raw).hexdigest())
 
     # -- choosing -----------------------------------------------------------
     def _empty(self, x) -> bool:
@@ -152,6 +185,11 @@ class Patterns:
             m = self.t.where([asked, *[s for s in broad["s"] if s[0] in self.t.codes]])
             if m.sum() < self.c["insight_min_rows"]:
                 return None
+        return self._teller(x, topic_measures, topic_columns, all_on)
+
+    def _teller(self, x, topic_measures, topic_columns, all_on) -> dict:
+        """The line with the finding that says it."""
+        asked, fids = x["asked"], x.get("said_by") or x["fids"]
         on = [i for i in fids if self.f[i]["m"] in topic_measures]
         pool = on or list(fids)
         score = max(self.f[i]["score"] for i in pool)
@@ -162,15 +200,29 @@ class Patterns:
                     fid=max(pool, key=lambda i: (self.f[i]["m"] != "(varies)", self.f[i]["rows"],
                                                  self.f[i]["score"], -i)))
 
+    def _weigh(self, pools: list, subject):
+        """What the lines of one match are ordered by: the engine's score; or,
+        with the vector of a subject that the match does not hold, the line's
+        place by score and its place by closeness to the subject, together."""
+        xs = [x for pool in pools for x in pool]
+        if subject is None:
+            weights = [x["score"] for x in xs]
+        else:                                 # a line merged from copies: its closest copy
+            part = self.c["closeness_weight"]
+            near = scaled([self.vectors.closeness(x["ids"], subject) for x in xs])
+            weights = [round((1 - part) * a + part * b, 9) for a, b in zip(scaled([x["score"] for x in xs]), near)]
+        for x, v in zip(xs, weights):
+            x["weight"] = v
+
     def _ranked(self, pools: list, on: bool) -> list:
-        """Best score first. With several names side by side: lines that rest on
-        all of them first, then the names take turns."""
-        pools = [sorted((x for x in pool if x["on"] == on), key=lambda x: (-x["score"], x["ids"][0]))
-                 for pool in pools]
+        """The heaviest first. With several names side by side: lines that rest
+        on all of them first, then the names take turns."""
+        pools = [sorted((x for x in pool if x["on"] == on),
+                        key=lambda x: (-x["weight"], -x["score"], x["ids"][0])) for pool in pools]
         if len(pools) == 1:
             return pools[0]
         cross = [x for pool in pools for x in pool if x.get("said_by")]
-        out = sorted(cross, key=lambda x: -x["score"])
+        out = sorted(cross, key=lambda x: -x["weight"])
         alone = [[x for x in pool if not x.get("said_by")] for pool in pools]
         for i in range(max(map(len, alone))):
             out += [x for pool in alone for x in pool[i:i + 1]]
@@ -335,36 +387,58 @@ class Patterns:
                                 list(z) for z in ([nm] if nm else []) + base])))
         return out
 
-    def lines(self, stages: list, topic_measures: set, topic_columns: set, all_on: bool,
-              facts, fact_lines=()) -> list:
-        """stages: (group, one pool of lines per name side by side, which: on
-        topic, the others, or None for both). At most ``max_insights`` lines,
-        filled stage by stage."""
-        out, said = [], set()
-        for g, pools, which in stages:
-            pools = [[dict(y, about=g.about(g.names[i:i + 1])) for x in pool
-                      if (y := self._ready(x, topic_measures, topic_columns, all_on))]
-                     for i, pool in enumerate(self._side_by_side(pools))]
-            for on in (True, False) if which is None else (which,):
-                for x in self._ranked(pools, on):
-                    if len(out) == self.c["max_insights"]:
-                        return out
-                    plain, figs = self.sentence(x), []
-                    if plain in said:         # figures left out: they never make two lines of one
-                        continue
-                    said.add(plain)
-                    text = judge_text = plain
-                    if self.st.writer_figures or self.st.judge_figures:
-                        beside, figs = self.with_figures(x, facts)
-                        full = self.sentence(x, beside)
-                        text = full if self.st.writer_figures else plain
-                        judge_text = full if self.st.judge_figures else plain
-                    same = self._repeats(x, fact_lines)
-                    if same:                  # one line for one piece of news
-                        same.details.append(dict(text=text, shows=self._shows(x)))
-                        continue
-                    out.append(self._line(x, text, g.label, facts, figs, judge_text))
+    def alone(self, topic_measures: set, topic_columns: set) -> list:
+        """(id, sentence) of each line of the store as it stands, on its own:
+        what the vectors are made from."""
+        out = []
+        for lines in self.by_name.values():
+            for x in lines:
+                name = tuple(x["name"])
+                y = dict(x, fids=set(x["fids"]), ids=[x["id"]], names=[name], asked=name)
+                out.append((x["id"], self.sentence(self._teller(y, topic_measures, topic_columns, True))))
         return out
+
+    def lines(self, matches: list, topic_measures: set, topic_columns: set, all_on: bool,
+              facts, fact_lines=()) -> list:
+        """matches: (group, one pool of lines per name side by side, only those
+        on topic?, the subject's vector or None), the closest match first. At
+        most ``max_insights`` lines. The room is shared between the matches; a
+        sentence counts once, in the closest match that holds it."""
+        said, queues = set(), []
+        for g, pools, only_on, subject in matches:
+            pools = [[dict(y, about=g.about(g.names[i:i + 1])) for x in pool
+                      if (y := self._ready(x, topic_measures, topic_columns, all_on)) and (y["on"] or not only_on)]
+                     for i, pool in enumerate(self._side_by_side(pools))]
+            self._weigh(pools, subject)
+            queue = []
+            for x in (x for on in (True, False) for x in self._ranked(pools, on)):
+                plain = self.sentence(x)      # figures left out: they never make two lines of one
+                if plain not in said:
+                    said.add(plain)
+                    queue.append((x, plain, self._repeats(x, fact_lines)))
+            queues.append(queue)
+        gives = share([sum(same is None for _, _, same in q) for q in queues], self.c["max_insights"])
+        out = []
+        for (g, *_), queue, n in zip(matches, queues, gives):
+            for x, plain, same in queue:
+                if not same and not n:
+                    break
+                text, judge_text, figs = self._texts(x, plain, facts)
+                if same:                      # one line for one piece of news
+                    same.details.append(dict(text=text, shows=self._shows(x)))
+                else:
+                    out.append(self._line(x, text, g.label, facts, figs, judge_text))
+                    n -= 1
+        return out
+
+    def _texts(self, x, plain, facts) -> tuple:
+        """(the writer's sentence, the judge's, the figures in numbers), each
+        with or without its figures, as the settings say."""
+        if not (self.st.writer_figures or self.st.judge_figures):
+            return plain, plain, []
+        beside, figs = self.with_figures(x, facts)
+        full = self.sentence(x, beside)
+        return full if self.st.writer_figures else plain, full if self.st.judge_figures else plain, figs
 
     def _repeats(self, x, fact_lines):
         """The fact line that says the same already, or None: about the same

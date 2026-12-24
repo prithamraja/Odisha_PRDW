@@ -1,5 +1,6 @@
 """Fill the prompt templates. A template holds slots only: a sentence whose
-slot has nothing to say (no name in the question) is left out."""
+slot has nothing to say (no name in the question) is left out. What stands
+between << and >> is about the question's subject, and goes when it is not asked."""
 from __future__ import annotations
 
 import re
@@ -7,37 +8,64 @@ from pathlib import Path
 
 from . import words as w
 from .listing import Topics, number
-from .settings import Settings
+from .names import Names
+from .settings import TOPIC_NUMBER, Settings
 
 HERE = Path(__file__).parent / "prompts"
 
 
-def fill(name: str, folder=None, **slots) -> str:
+def fill(name: str, folder=None, subject=False, **slots) -> str:
     text = (Path(folder or HERE) / f"{name}.txt").read_text(encoding="utf-8")
+    text = re.sub("<<(.*?)>>", r"\1" if subject else "", text, flags=re.S)
     known = set(re.findall(r"\{([a-z_0-9]+)\}", text))
     missing = known - set(slots)
     if missing:
         raise ValueError(f"template {name} has slots nobody filled: {sorted(missing)}")
-    # one pass, so a question that contains braces is never filled in turn
-    return re.sub(r"\{([a-z_0-9]+)\}", lambda m: str(slots[m.group(1)]), text).strip()
+    return fill_in(text, **slots).strip()
 
 
-def read(st: Settings, topics: Topics, short_lists: str, question: str, folder=None,
+def fill_in(text: str, **slots) -> str:
+    """One pass, so a question that contains braces is never filled in turn. A
+    slot that nobody fills stays as it is."""
+    return re.sub(r"\{([a-z_0-9]+)\}", lambda m: str(slots.get(m.group(1), m.group(0))), text)
+
+
+def asks_subject(st: Settings, names: Names) -> bool:
+    """Whether the one call asks first what the question is about: the settings
+    say how to ask, and there are hints to say what a subject is filed under."""
+    return bool(st.subject_ask and names.explained_kinds())
+
+
+def read(st: Settings, topics: Topics, names: Names, question: str, folder=None,
          template="read_question") -> str:
     """The reading step: one template asks for names and topics together, two
     others ask for one each. All three draw on the same slots. A slot the
-    settings leave empty takes its line, or its place in the line, with it."""
+    settings leave empty takes its line, or its place in the line, with it;
+    with no hints, the whole sentence about them goes."""
+    ask = asks_subject(st, names)
     kinds = [st.kinds[c] for c in st.match_order]
     hidden = [k.many for k in kinds if not k.listed]
-    text = fill(template, folder, question=question, short_lists=short_lists,
+    general = topics.items[topics.general - 1][1]
+    at = {key: str(i) for i, (key, _) in enumerate(topics.items, 1)}
+
+    def said(text):                           # the settings' own words, with their slots
+        text = text.replace("{max_topics}", str(st.counts["max_topics"])).replace("{general_name}", general)
+        return re.sub(TOPIC_NUMBER, lambda m: at[m.group(1)], text)
+    last = fill_in(st.topic_last, records_about=st.records_about, counting_note=st.counting_note or "\0",
+                   topic_note=st.topic_note)
+    text = fill(template, folder, ask, question=question, subject_ask=st.subject_ask,
+                step_names=1 + ask, step_topics=2 + ask, short_lists=names.short_lists(),
+                explained_lists=names.short_lists(explained=True),
+                explained_kind=w.either(names.explained_kinds()) or "\1",
                 unlisted_sentence=f"The names of {w.join(hidden)} are not listed." if hidden else "\0",
                 name_kinds=w.either([k.one for k in kinds]),
                 max_topics=st.counts["max_topics"], numbered_topics=topics.numbered(),
                 explained_topics=topics.numbered(explained=True),
                 background=st.background or "\0", counting_note=st.counting_note or "\0",
                 records_about=st.records_about,
-                topic_names=w.join([n for _, n in topics.items]),
-                general_name=topics.items[topics.general - 1][1])
+                topic_ask=said(st.topic_ask), topic_zero=said(st.topic_zero), topic_last=said(last),
+                topic_names=w.join([n for _, n in topics.items]), general_name=general)
+    text = re.sub("[^\n]*\1[^\n]*\n", "", text)
     return text.replace("\0\n", "").replace("\0 ", "").strip()
 
 

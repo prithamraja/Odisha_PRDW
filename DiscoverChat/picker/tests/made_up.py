@@ -55,6 +55,7 @@ subjects:
   - {key: missing, name: Missing records, kind: blanks}
   - {key: paid, name: Claims paid, kind: yes_no, measures: [is_paid]}
   - {key: stay, name: Length of stay, kind: amount, measures: [stay_days]}
+small_line: [count, step, claimed]
 """
 
 

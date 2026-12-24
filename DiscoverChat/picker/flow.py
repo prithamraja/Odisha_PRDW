@@ -2,19 +2,22 @@
 
 ``ask(call, prompt, schema)`` returns the model's reply as text. Pass None to
 run code only (arm A): the first lines of the list in list order.
+``embed(text)`` returns the vector of the question's subject. Pass None to have
+the insights in the order of the engine's score alone.
 """
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
-from . import judge, prompts, replies
+from . import closeness, judge, prompts, replies
+from . import words as w
 from .facts import Facts
 from .fetch import Fetch
 from .listing import Topics
 from .names import Names
 from .patterns import Patterns
-from .settings import Settings
+from .settings import Settings, norm
 from .table import Table
 
 
@@ -23,7 +26,11 @@ class Result:
     question: str
     names: list = field(default_factory=list)      # who the answer is about, side by side
     narrow: list = field(default_factory=list)     # names of other kinds that narrow it
+    stages: list = field(default_factory=list)     # stages with few rows, counted on their own
     topics: list = field(default_factory=list)
+    subject: str = ""                              # what it is about, in the question's words
+    placed: bool | None = None                     # the subject is one of the names; None: no subject
+    about: list = field(default_factory=list)      # the names that the subject was read as
     stopped: bool = False
     lines: list = field(default_factory=list)
     points: list = field(default_factory=list)     # the judge's choice: line numbers, best first
@@ -49,7 +56,6 @@ class Picker:
         self.patterns = patterns
         self.topics = Topics(st)
         self.templates = templates
-        self.short_lists = self.names.short_lists()
 
     # -- one call with its repair ---------------------------------------------
     def _call(self, r: Result, ask, call, prompt, schema, repair):
@@ -66,7 +72,7 @@ class Picker:
 
     # -- reading the question --------------------------------------------------
     def read_prompt(self, r: Result, template="read_question") -> str:
-        return prompts.read(self.st, self.topics, self.short_lists, r.question,
+        return prompts.read(self.st, self.topics, self.names, r.question,
                             self.templates, template)
 
     def read_question(self, r: Result, ask):
@@ -85,10 +91,18 @@ class Picker:
             a, b = a.result(), b.result()
             items, r.topics = a[0] if a else [], b[0] if b else [self.topics.general]
         else:
-            got = call("read", "read_question", ("names", "topics"),
-                       lambda d: replies.repair_read(d, n, most))
+            ask_subject = prompts.asks_subject(self.st, self.names)
+
+            def repair(d):
+                got = replies.repair_read(d, n, most)
+                if got and ask_subject:
+                    r.subject, notes = replies.repair_subject(d)
+                    got = (*got[:2], got[2] + notes)
+                return got
+            got = call("read", "read_question", ("subject",) * ask_subject + ("names", "topics"), repair)
             items, r.topics = (got[0], got[1]) if got else ([], [self.topics.general])
         self.set_names(r, items)
+        self.place_subject(r)
         r.stopped = r.topics == [0]
 
     def set_names(self, r: Result, items: list):
@@ -101,10 +115,39 @@ class Picker:
             r.log.append(f"names: {x['words']!r} could be {x['could_be']}; "
                          f"the live service would ask the user")
 
+    def place_subject(self, r: Result):
+        """Whether the subject reached a name of ours, and which: a word of it was read as one."""
+        if r.subject:
+            said, read = set(norm(r.subject).split()), set(map(tuple, r.read))
+            r.about = list(dict.fromkeys(tuple(h["read"]) for h in r.how if h["read"] and tuple(h["read"]) in read
+                                         and said & set(norm(h["words"]).split())))
+            r.placed = bool(r.about)
+            if not r.placed:
+                r.log.append(f"subject not placed: {r.subject!r}")
+
     # -- the list ----------------------------------------------------------------
-    def build_list(self, r: Result):
-        r.lines = Fetch(self.st, self.facts, self.names, self.topics, self.patterns).build(
-            r.names, r.narrow, r.topics)
+    def subject_vector(self, r: Result, matches: list, embed):
+        """One call for the subject, where some match does not hold it. None
+        when there is no subject or no name, and when the call fails."""
+        if not (embed and r.subject and r.names and self.patterns and self.patterns.vectors):
+            return None
+        if all(m.holds(r.about) for m in matches):
+            return None
+        as_ = w.join(self.st.say(*n) for n in r.about)
+        v, why = closeness.in_time(embed, f"{r.subject} ({as_})" if as_ else r.subject,
+                                   self.patterns.vectors.size, self.st.counts["closeness_seconds"])
+        if v is None:
+            r.log.append(f"insights: in the order of the score alone, no vector for the subject: {why}")
+        return v
+
+    def build_list(self, r: Result, embed=None):
+        f = Fetch(self.st, self.facts, self.names, self.topics, self.patterns)
+        r.names, r.narrow, r.stages = f.without_small_stage(r.names, r.narrow)
+        for s in r.stages:
+            r.log.append(f"names: few {self.st.rows.many} are {self.st.say(*s)!r}: counted on a line of its own")
+        matches = f.matches(r.names, r.narrow)
+        facts = f.fact_lines(f.groups(r.names, r.narrow, r.stages), r.topics)
+        r.lines = facts + f.insight_lines(matches, r.topics, facts, r.about, self.subject_vector(r, matches, embed))
         return r.lines
 
     # -- the judge ---------------------------------------------------------------
@@ -223,17 +266,21 @@ class Picker:
         r.opened.append(dict(item, why=why, lines=self.facts.about(r.names, [part, *r.narrow])))
 
     # -- all of it -----------------------------------------------------------------
-    def run(self, question: str, ask=None, given=None) -> Result:
-        """``given``: {names: [(column, value)], topics: [numbers]} skips the reading."""
+    def run(self, question: str, ask=None, given=None, embed=None) -> Result:
+        """``given``: {names: [(column, value)], topics: [numbers]} skips the
+        reading. A saved reading may also give its subject and how each word
+        was read: {subject, how}."""
         r = Result(question)
         if given is not None:
             r.names, r.narrow = self.names.split_roles([tuple(n) for n in given["names"]])
-            r.topics = list(given["topics"])
+            r.topics, r.read = list(given["topics"]), [tuple(n) for n in given["names"]]
+            r.subject, r.how = given.get("subject") or "", list(given.get("how") or [])
+            self.place_subject(r)
         else:
             self.read_question(r, ask)
         if r.stopped:
             return r
-        self.build_list(r)
+        self.build_list(r, embed)
         (self.judge if self.st.judge["step"] == "score" else self.pick)(r, ask)
         self.open_parts(r, ask)
         return r

@@ -34,7 +34,7 @@ def got():
     store = build_store(fs, ls, {1: .9, 2: .8, 3: .7, 4: .6}, {}, dirty=[("specialty", "Kardio")])
     p.patterns = Patterns(store, p.st, p.t)
     P = p.patterns
-    say = lambda names: [ln.text for ln in P.lines([(Group([]), [P.merged(names)], None)],
+    say = lambda names: [ln.text for ln in P.lines([(Group([]), [P.merged(names)], False, None)],
                                                    set(), set(), False, p.facts)]
     return say([("division", "West")]), say([WHOLE, ("measure", "stay_days")])
 

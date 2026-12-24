@@ -105,6 +105,8 @@ def test_a_deployment_with_less(base):
     for t in conf.get("topics") or []:
         t["facts"] = [f for f in t["facts"] if (f if isinstance(f, str) else next(iter(f))) in left]
     conf["topics"] = [t for t in conf.get("topics") or [] if t["facts"]]
+    conf["small_line"] = [f for f in conf.get("small_line") or []
+                          if (f if isinstance(f, str) else next(iter(f))) in left]
     roles = copy.deepcopy(st.roles)
     roles.stages = type(roles.stages)()
     roles.groupings = [c for c in roles.groupings if c not in stage]
