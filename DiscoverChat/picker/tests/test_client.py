@@ -96,6 +96,6 @@ def test_the_benchs_set_ups_do_not_leak_into_each_other():
         assert shown(judge_bench.set_up(p, "S3x")) == ("", True, True, 1, 7, False, 0, judge_bench.THINKS["id"])
         assert shown(judge_bench.set_up(p, "G")) == (*new, True, 0, "maker/model")
         assert shown(judge_bench.set_up(p, "D")) == (*new, False, 0, judge_bench.THINKS["id"])
-        assert shown(judge_bench.set_up(p, "N")) == (*new, True, None, "anthropic/claude-sonnet-5.6")
-        assert shown(judge_bench.set_up(p, "O")) == (*new, True, None, "anthropic/claude-opus-5.6")
+        assert shown(judge_bench.set_up(p, "N")) == (*new, False, None, "anthropic/claude-sonnet-5.6")
+        assert shown(judge_bench.set_up(p, "O")) == (*new, False, None, "anthropic/claude-opus-5.6")
         assert shown(judge_bench.set_up(p, "S1n")) == ("", False, False, 1, None, True, 0, "maker/model")

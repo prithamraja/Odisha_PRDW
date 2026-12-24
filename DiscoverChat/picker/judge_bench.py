@@ -25,6 +25,7 @@ from .score import Scorer
 
 THINKS = dict(id="deepseek/deepseek-v4.1-flash-1017", reasoning=dict(effort="low"),
               timeout=600, max_output_tokens=16000)
+# Billed to the account's own key. The host does not take the shape that pins the rows.
 CLAUDE = dict(reasoning=dict(effort="low"), temperature=None, timeout=600, max_output_tokens=16000,
               provider=dict(order=["anthropic"], allow_fallbacks=False))
 
@@ -54,8 +55,8 @@ SETUPS = {                                    # model settings, judge settings, 
     "S3n": (THINKS, *first(False, calls=1, fixed_rows=False)),
     "G": ({}, *now()),
     "D": (THINKS, *now(fixed_rows=False)),
-    "N": (dict(CLAUDE, id="anthropic/claude-sonnet-5.6"), *now()),
-    "O": (dict(CLAUDE, id="anthropic/claude-opus-5.6"), *now()),
+    "N": (dict(CLAUDE, id="anthropic/claude-sonnet-5.6"), *now(fixed_rows=False)),
+    "O": (dict(CLAUDE, id="anthropic/claude-opus-5.6"), *now(fixed_rows=False)),
 }
 SUMS = {"as decided": {}, "plain sum": dict(weight_answers=1, weight_unusual=0), "answers once": dict(weight_answers=1)}
 
