@@ -544,6 +544,34 @@ def decompose_stamp() -> dict | None:
     return stamp
 
 
+# ── Which flow answers a question ────────────────────────────────────────────
+# "findings" (the default): retrieve, judge and consolidate, everything above.
+# "picker": the new flow (WP-D22 to WP-D33) end to end -- a model reads the
+# question, code builds the facts and patterns, a model scores them, a model
+# writes the answer. Reversion, no code change: unset DISCOVERCHAT_FLOW.
+FLOW = os.getenv("DISCOVERCHAT_FLOW", "findings")
+if FLOW not in ("findings", "picker"):
+    raise ValueError(f"DISCOVERCHAT_FLOW is {FLOW!r}: 'findings' or 'picker'")
+# What the new flow reads. The folder holds build outputs that are not in git.
+_PICKER_DATA = Path(os.getenv("DISCOVERCHAT_PICKER_DATA", REPO / "local_only"))
+PICKER = dict(
+    pack=REPO / "Insights" / "domain_pack_prdw", view="view1",
+    views_dir=_PICKER_DATA / "views_clean",
+    patterns=_PICKER_DATA / "patterns_d22.json.gz",
+    vectors=_PICKER_DATA / "vectors_d31.npz",
+    log=_PICKER_DATA / "logs" / "chat.jsonl",
+    # USD over the whole log; then questions are refused until it is raised.
+    stop_at_usd=float(os.getenv("DISCOVERCHAT_PICKER_STOP_USD", "5")),
+    # A file for each answer: what its figures were taken from, for /record.
+    # After these hours the links of the answer open nothing and it is deleted.
+    records=_PICKER_DATA / "logs" / "records",
+    record_hours=float(os.getenv("DISCOVERCHAT_RECORD_HOURS", "48")),
+    # The graphs have the limits of the first report. No cards, no warning box.
+    graphs=dict(most=LAYOUT_MAX_PANELS, few=LAYOUT_MAX_PANELS_SMALL, enough=LAYOUT_CARDS_MIN_FINDINGS,
+                bars=LAYOUT_MAX_BARS, time_bars=LAYOUT_MAX_TIME_BARS, rows=LAYOUT_MAX_COMPARE_ROWS) if LAYOUT else None,
+)
+
+
 def run_stamp_line() -> str:
     """'as of <run date>' — on every answer, by D42's presentation rule."""
     stamp = load_stamp()
@@ -594,4 +622,5 @@ def knobs() -> dict:
         "number_words": NUMBER_WORDS,
         "loose_places": LOOSE_PLACES,
         "loose_min_letters": LOOSE_MIN_LETTERS,
+        "flow": FLOW,
     }

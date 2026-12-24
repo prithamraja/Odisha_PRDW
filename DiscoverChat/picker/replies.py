@@ -46,6 +46,20 @@ def schema2(n_lines: int, n_first: int, n_support: int):
     return _obj(p)
 
 
+def schema_scores(n_lines: int, fixed_rows=True):
+    """One row for each line: [line, three scores, the earlier line it repeats or 0].
+    ``fixed_rows`` pins each row's line number: a small model may otherwise leave it
+    out. A long shape, which some hosts add to the prompt."""
+    if not fixed_rows:
+        row = dict(_numbers(max(n_lines, 10), low=0), minItems=5, maxItems=5)
+        return _obj({"scores": {"type": "array", "items": row, "minItems": n_lines, "maxItems": n_lines}})
+    whole = lambda low, high: {"type": "integer", "minimum": low, "maximum": high}
+    row = lambda i: {"type": "array", "items": False, "minItems": 5, "maxItems": 5,
+                     "prefixItems": [{"type": "integer", "const": i}, *[whole(1, 10)] * 3, whole(0, i - 1)]}
+    return _obj({"scores": {"type": "array", "items": False, "minItems": n_lines, "maxItems": n_lines,
+                            "prefixItems": [row(i) for i in range(1, n_lines + 1)]}})
+
+
 def schema3(n_menu: int, max_parts: int):
     return _obj({"open": _numbers(n_menu, at_most=max_parts)})
 
@@ -148,6 +162,28 @@ def repair2(d, n_lines: int, n_first: int, n_support: int):
                 out[key].append(x)
                 notes.append(f"{key}: gap filled in list order: {x}")
     return out["first"], out["support"], notes
+
+
+def repair_scores(d, n_lines: int, may_miss: float):
+    """({line: (answers, matters, unusual, the earlier line it repeats or 0)}, notes).
+    None when more lines than ``may_miss`` have no row that can be used."""
+    if d is None or not isinstance(d.get("scores"), list):
+        return None
+    notes, rows = [], {}
+    for raw in d["scores"]:
+        x = _ints(raw)
+        if len(x) != 5 or None in x or not 1 <= x[0] <= n_lines or not all(1 <= v <= 10 for v in x[1:4]):
+            notes.append(f"row out of range ignored: {raw}")
+        elif x[0] in rows:
+            notes.append(f"second row for a line ignored: {raw}")
+        else:
+            if not 0 <= x[4] < x[0]:
+                notes.append(f"same as a line that is not an earlier one, ignored: {raw}")
+                x[4] = 0
+            rows[x[0]] = tuple(x[1:])
+    if n_lines - len(rows) > may_miss * n_lines:
+        return None
+    return rows, notes
 
 
 def repair3(d, n_menu: int, max_parts: int):

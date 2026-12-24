@@ -220,6 +220,49 @@ const UNDERLINE =
   "border-0 border-b border-dotted border-report-ink/50 " +
   "[@media(hover:hover)]:border-transparent " +
   "hover:border-report-ink focus-visible:border-report-ink aria-expanded:border-report-ink";
+const LIVE = `box-decoration-clone ${UNDERLINE} focus:outline-none focus-visible:ring-2 focus-visible:ring-report-cyan/60 rounded-[2px]`;
+
+/**
+ * One figure of an answer in sections: a plain link to the record it was taken
+ * from. Pointing at it or reaching it by keyboard shows the same card as
+ * below; following it opens the record, also from the PDF.
+ */
+export function SourceLink({
+  citation,
+  children,
+}: {
+  citation: DiscoverCitation;
+  children: ReactNode;
+}) {
+  const ctx = useContext(CitationContext);
+  const ref = useRef<HTMLAnchorElement>(null);
+  const isOpen = !!ctx?.open && ctx.open.element === ref.current;
+  if (!citation.url) return <>{children}</>;
+
+  const open = () => {
+    if (ref.current) ctx?.show(citation, ref.current, false);
+  };
+  return (
+    <a
+      ref={ref}
+      href={recordHref(citation.url)}
+      target="_blank"
+      rel="noreferrer"
+      data-finding-id={citation.id}
+      aria-expanded={isOpen}
+      aria-describedby={isOpen ? "discover-citation-card" : undefined}
+      onMouseEnter={open}
+      onMouseLeave={ctx?.releaseAfterDelay}
+      onFocus={open}
+      onBlur={ctx?.releaseAfterDelay}
+      onClick={ctx?.hide}
+      className={LIVE}
+    >
+      {children}
+    </a>
+  );
+}
+
 export function CitationSpan({
   citation,
   children,
@@ -267,7 +310,7 @@ export function CitationSpan({
           activate();
         }
       }}
-      className={`cursor-help box-decoration-clone ${UNDERLINE} focus:outline-none focus-visible:ring-2 focus-visible:ring-report-cyan/60 rounded-[2px]`}
+      className={`cursor-help ${LIVE}`}
     >
       {children}
     </span>

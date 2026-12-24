@@ -82,6 +82,12 @@ export interface DiscoverChatResponse {
   // every path that shows no findings sends `{}`. Anything but `version: 1`
   // renders the report exactly as before.
   layout?: DiscoverLayout | Record<string, never>;
+
+  /** "sections": `answer` has headings, tables and bullets (the new flow), and
+   *  `answer_tagged` is the same text with each figure as a link to its source,
+   *  "[39%](#1-4-2)", where "1-4-2" is its key in `citations`.
+   *  Absent or "": plain paragraphs, as before. */
+  answer_format?: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -148,7 +154,12 @@ export interface LayoutCompareRow {
   parts: LayoutBar[];
 }
 
-export interface LayoutComparePanel {
+/** For an answer in sections: the line of its text that the graph stands under. */
+interface LayoutPlace {
+  row?: number;
+}
+
+export interface LayoutComparePanel extends LayoutPlace {
   kind: "compare";
   ids: string[];
   by: string;
@@ -157,7 +168,7 @@ export interface LayoutComparePanel {
   rows: LayoutCompareRow[];
 }
 
-export interface LayoutBarsPanel {
+export interface LayoutBarsPanel extends LayoutPlace {
   kind: "ranked" | "time";
   id: string;
   ids: string[];

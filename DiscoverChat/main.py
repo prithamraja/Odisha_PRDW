@@ -59,6 +59,12 @@ async def lifespan(app: FastAPI):
     STATE["assembler"] = assemble.Assembler(retriever, sheets=sheets)
     STATE["sessions"] = SessionStore()
     STATE["stamp"] = stamp
+    # The new flow, when it is switched on. Fail-loud like the rest: without
+    # its files or its key the service does not start. The findings stay open
+    # beside it, for /finding and /record.
+    if config.FLOW == "picker":
+        from .picker.service import Service
+        STATE["picker"] = Service.open(**config.PICKER)
     _log.info("DiscoverChat up: %d findings, candidate set %s",
               len(retriever.corpus), stamp.get("candidate_set_id"))
     yield
@@ -120,6 +126,9 @@ class AskResponse(BaseModel):
     # first used (`lines_used` -- what WP-D16 will highlight). {} when no
     # sheet was used.
     place: dict = {}
+    # How `answer` is written: "" is plain paragraphs; "sections" has headings
+    # ("### "), tables and bullets (the new flow, DISCOVERCHAT_FLOW=picker).
+    answer_format: str = ""
 
 
 @app.get("/health")
@@ -142,6 +151,8 @@ def chat(request: AskRequest) -> AskResponse:
     session_id = request.session_id or uuid.uuid4().hex
     session = sessions.get(session_id)
     turn_id = uuid.uuid4().hex[:12]
+    if STATE.get("picker"):
+        return _picker_answer(request.message, session, turn_id)
 
     answer = STATE["assembler"].answer(
         request.message, history=session.history_lines(), turn_id=turn_id,
@@ -161,6 +172,32 @@ def chat(request: AskRequest) -> AskResponse:
         answer_html=_answer_html(answer),
         layout=answer.layout,
         place=answer.place,
+    )
+
+
+def _picker_answer(message: str, session, turn_id: str) -> AskResponse:
+    """One question through the new flow. Each question stands on its own: what
+    was asked before is recorded, and not used."""
+    from .picker.service import Unavailable
+    try:
+        got = STATE["picker"].reply(message, turn_id)
+    except Unavailable as e:
+        _log.error("no answer to %r: %s", message[:200], e)
+        raise HTTPException(status_code=503, detail="No answer could be made just now.") from e
+    move, stamp = "outside" if got["outside"] else "report", config.run_stamp_line()
+    session.record(message, move, [])
+    citations = {k: dict(c, view="", is_decomposition=False, stamp=stamp, url=config.record_url(c["id"]))
+                 for k, c in got["cards"].items()}
+    linked = {c["id"] for c in citations.values()}
+    for panel in got["panels"]:                   # the graph, or each row of one that compares
+        for item in panel.get("rows", [panel]):
+            item["url"] = config.record_url(item["id"]) if item["id"] in linked else ""
+    return AskResponse(
+        answer=f"{got['text']}\n\n({stamp})", move=move, session_id=session.session_id,
+        turn_id=turn_id, findings=[], routing={"flow": "picker"}, retrieval=got["about"],
+        prose=got["spent"], stamp=stamp, answer_tagged=got["linked"], citations=citations,
+        layout=dict(version=1, cards=[], warnings=[], panels=got["panels"]) if got["panels"] else {},
+        answer_format="" if got["outside"] else "sections",
     )
 
 
@@ -346,6 +383,13 @@ def record(finding_id: str, format: str = "json"):
     calls it changes.
     """
     found = STATE["retriever"].corpus.get(finding_id)
+    if found is None and STATE.get("picker") and STATE["picker"].records:
+        # A figure of an answer of the new flow (`a-...`): kept with the answer.
+        kept = STATE["picker"].records.get(finding_id)
+        if kept is not None:
+            return HTMLResponse(_figure_html(kept)) if format == "html" else kept
+    if found is None and finding_id.startswith("a-") and format == "html":
+        return HTMLResponse(_expired_html(), status_code=404)
     if found is None:
         # WP-D15 T5.2: a place fact (`p-...`) resolves through the sheet store.
         place_payload = _place_record_payload(finding_id)
@@ -415,4 +459,57 @@ def _place_record_html(payload: dict) -> str:
         "is stored. Nothing on this page is computed at request time.</p>"
         f"<table>{rows}</table>"
         "</body></html>"
+    )
+
+
+# ── The new flow: where a figure of an answer comes from ─────────────────────
+def _figure_html(kept: dict) -> str:
+    """The reader view: the line that a figure was taken from, the figures behind
+    that line in full, and the rest of what the writer had on the same point."""
+    e = html.escape
+
+    def table(t):
+        head = "".join(f"<th>{e(x)}</th>" for x in t["head"])
+        rows = "".join(f"<tr{' class=on' if r[0] in t['marked'] else ''}>" + "".join(f"<td>{e(x)}</td>" for x in r) + "</tr>"
+                       for r in t["rows"])
+        return (f"<h2>{e(t['title'])}</h2><p class=note>{e(t['note'])}</p><div class=wide><table><thead><tr>{head}</tr></thead>"
+                f"<tbody>{rows}</tbody></table></div>")
+
+    def listed(lines):
+        return "<ul>" + "".join(f"<li>{e(x)}</li>" for x in lines) + "</ul>"
+    blocks = [
+        f"<p class=says>{e(kept['says'])}</p>",
+        f"<p class=note>From an answer to: “{e(kept['question'])}”</p>",
+        "<h2>The whole line</h2>" + (f"<p class=note>{e(kept['point'])}</p>" if kept["point"] else "") + f"<p>{e(kept['line'])}</p>",
+        *(table(t) for t in kept["tables"]),
+        "<h2>What the answer covers</h2>" + listed(kept["covers"]),
+        (f"<details><summary>Everything else the answer had on this point ({len(kept['rest'])})</summary>{listed(kept['rest'])}"
+         "</details>") if kept["rest"] else "",
+        f"<p class=note>Worked out from the cleaned records when the answer was written, on {e(kept['made'])}. "
+        f"This page is kept for {config.PICKER['record_hours']:g} hours after that.</p>",
+    ]
+    return _figure_page("Where this figure comes from", "".join(blocks))
+
+
+def _expired_html() -> str:
+    """What a link of an answer opens after its time."""
+    return _figure_page("This link has expired", (
+        f"<p>Links from a figure to its source work for {config.PICKER['record_hours']:g} hours after the answer is written.</p>"
+        "<p>To see the source again, ask the same question again. The new answer has new links.</p>"))
+
+
+def _figure_page(title: str, body: str) -> str:
+    return (
+        "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+        f"<title>{title}</title><style>"
+        "body{font-family:system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#222}"
+        "h1{font-size:1.4rem}h2{font-size:1.05rem;margin:2rem 0 .25rem}"
+        ".says{font-size:1.1rem;border-left:3px solid #0891b2;padding:.25rem 0 .25rem .9rem;margin:1rem 0}"
+        ".note{color:#666;font-size:.9rem;margin:.25rem 0}.wide{overflow-x:auto}"
+        "table{border-collapse:collapse;width:100%;font-size:.95rem}"
+        "th,td{text-align:right;padding:.35rem .6rem;border-bottom:1px solid #eee;vertical-align:top}"
+        "th{color:#444}th:first-child,td:first-child{text-align:left}tr.on td{background:#e6f6fa;font-weight:600}"
+        "details{margin-top:2rem}summary{cursor:pointer;color:#0e7490}"
+        f"</style></head><body><h1>{title}</h1>{body}</body></html>"
     )

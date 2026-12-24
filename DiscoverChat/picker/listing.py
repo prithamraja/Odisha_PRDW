@@ -1,5 +1,6 @@
-"""The list: facts, then insights, numbered 1 to N under their headings. The
-model sees the numbers; code keeps the table from number to line."""
+"""The list the judge reads: facts, then insights, numbered 1 to N under their
+headings. The model sees the numbers; code keeps the table from number to line,
+so the writer's text of a line has the same number."""
 from __future__ import annotations
 
 from . import words as w
@@ -13,7 +14,7 @@ def number(lines: list) -> str:
         if h != head:
             head = h
             out.append(("" if i == 1 else "\n") + head)
-        out.append(f"{i}. {ln.text}")
+        out.append(f"{i}. {ln.judge_text or ln.text}")
     return "\n".join(out)
 
 

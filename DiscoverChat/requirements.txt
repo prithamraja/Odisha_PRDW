@@ -11,6 +11,9 @@ rapidfuzz
 pandas
 pyarrow
 tiktoken
+# The new flow (DiscoverChat/picker).
+httpx
+pyyaml
 
 # scipy is NOT optional and NOT directly imported here. DiscoverChat/glossary.py
 # imports phase4a_engine from Insights/src, which does `from scipy import stats`

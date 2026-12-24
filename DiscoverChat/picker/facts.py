@@ -29,12 +29,15 @@ class Line:
     measures: list = field(default_factory=list)
     shows: list = field(default_factory=list)      # addresses visible in the text
     details: list = field(default_factory=list)    # {text, shows}
+    pieces: list = field(default_factory=list)     # a split's line: {text, shows}, a sentence for each thing it shows
     figures: list = field(default_factory=list)    # for the check against the table
     parts: list = field(default_factory=list)      # (column, value) named on the line
     opens: bool = False               # said before a group's facts: few rows, or few at a stage
     order: float = 0.0
     score: float = 0.0
     id: str = ""
+    about: frozenset = frozenset()    # every name the line is about; empty: the whole table
+    judge_text: str = ""              # what the judge reads, where it is not the writer's text
 
 
 @dataclass
@@ -720,6 +723,8 @@ class Facts:
                               row_share=d["row_share"]) for d in top]
                 + [dict(what="rate", subject=s.key, measure=m, value=r,
                         where=self._where(sc, (col, v))) for v, r in lo + hi],
+                pieces=[dict(text=f"Also {self.st.say(col, d['member'])}, {w.pct(d['share'])} of the total.",
+                             shows=[self._addr(sc, s.key, m, col, d["member"], what="share")]) for d in top if d["share"]],
                 parts=[(col, v) for v in shown], order=-spread))
         return out
 
@@ -741,10 +746,12 @@ class Facts:
             cs = Subject(key=s.key, name=s.name, kind="count")
             p = self.standout(inside, cs, self.t.count, [])
             if p:
-                ln.text += " " + self._part_text(inside, cs, p)
+                more = self._part_text(inside, cs, p)
+                ln.text += " " + more
                 ln.parts.append((p["col"], p["member"]))
                 a = self._addr(sc, s.key, None, p["col"], p["member"], d["stage"])
                 ln.shows.append(a)
+                ln.pieces.append(dict(text=more, shows=[a]))
                 ln.figures.append(dict(what="part", measure=self.t.count,
                                        where=self._where(inside), count=True,
                                        part=[p["col"], p["member"]], value=p["share"],

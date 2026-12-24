@@ -65,6 +65,38 @@ python -m uvicorn DiscoverChat.main:app --host 127.0.0.1 --port 8100
 `GET /health`, `POST /chat`, `GET /finding/{id}`, `GET /record/{id}`,
 `GET /ask-route`.
 
+## The new flow, behind a switch
+
+`DISCOVERCHAT_FLOW=picker` answers every question with the new flow in
+`DiscoverChat/picker/`: a model reads the question, code builds the facts and
+patterns, a model scores them, a model writes the answer. Unset it to go back.
+Nothing else in this file changes when it is off, which is the default.
+
+- **It needs** `OPENROUTER_API_KEY` and a folder of build outputs that are not in
+  git: `views_clean/`, `patterns_d22.json.gz` and `vectors_d31.npz`. The folder is
+  `local_only/`, or the one `DISCOVERCHAT_PICKER_DATA` names. Without them the
+  service does not start.
+- **Money limit:** `DISCOVERCHAT_PICKER_STOP_USD` (default 5) over the whole log
+  `logs/chat*.jsonl` in that folder. After it, `/chat` returns 503.
+- **`/chat` differs:** `answer_format` is `"sections"` (headings, tables,
+  bullets), `move` is `report` or `outside`, and `findings` is empty.
+- **Every figure is a link to its source.** `answer_tagged` is the same text with
+  each figure written `[39%](#1-4-2)`: point 1, its line 4, part 2 of that line.
+  That key gives its card in `citations`. Code finds the source (no model): the
+  same figure, in the line whose words fit the sentence best (`picker/sources.py`).
+  A link shows where a number came from, not that the sentence is right.
+- **`GET /record/a-...`** opens the line behind a figure, with the figures behind
+  that line in full. It is kept in `logs/records/` in the folder above, one file
+  for each answer, for 48 hours (`DISCOVERCHAT_RECORD_HOURS`). Then the link opens
+  a page that says it has expired. The file is deleted when the next answer is
+  written or the service starts. A server that empties its disk at a restart
+  ends the links sooner.
+- **Graphs, no cards and no warning box.** `layout.panels` has up to 3, drawn by
+  the rules of WP-D12 from what the sentences give figures of
+  (`picker/charts.py`). `row` is the line of the text that a graph stands under.
+  `DISCOVERCHAT_LAYOUT=off` drops them.
+- **Each question stands on its own.** Earlier questions are not used.
+
 ## Fast answers: the consolidating writer, provenance, and the audit (WP-D7)
 
 Three changes, all reachable through config so any one can be reverted without a

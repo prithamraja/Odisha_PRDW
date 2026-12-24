@@ -1,6 +1,7 @@
-"""One question from start to hand-over: small calls with code between.
+"""One question from start to answer: small calls with code between.
 
-``ask(call, prompt, schema)`` returns the model's reply as text. Pass None to
+``ask(call, prompt, schema)`` returns the model's reply as text; a call with no
+schema wants plain text. Pass None to
 run code only (arm A): the first lines of the list in list order.
 ``embed(text)`` returns the vector of the question's subject. Pass None to have
 the insights in the order of the engine's score alone.
@@ -10,7 +11,7 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
-from . import closeness, prompts, replies
+from . import closeness, judge, prompts, replies, writer
 from . import words as w
 from .facts import Facts
 from .fetch import Fetch
@@ -33,6 +34,10 @@ class Result:
     about: list = field(default_factory=list)      # the names that the subject was read as
     stopped: bool = False
     lines: list = field(default_factory=list)
+    points: list = field(default_factory=list)     # the judge's choice: line numbers, best first
+    joined: dict = field(default_factory=dict)     # point -> the splits of it that were chosen too
+    scores: dict = field(default_factory=dict)     # line -> (answers, matters, unusual, same as)
+    choice: object = None                          # judge.Choice: what was dropped, and why
     first: list = field(default_factory=list)      # line numbers, from 1
     support: list = field(default_factory=list)
     added: list = field(default_factory=list)      # main lines code added to support
@@ -41,6 +46,7 @@ class Result:
     read: list = field(default_factory=list)       # every name the words were read as
     how: list = field(default_factory=list)        # how each word was read; never shown to the user
     missed: list = field(default_factory=list)     # words that are no name of ours
+    answer: str = ""                               # what the officer reads
     log: list = field(default_factory=list)
     prompts: dict = field(default_factory=dict)
 
@@ -147,7 +153,53 @@ class Picker:
         r.lines = facts + f.insight_lines(matches, r.topics, facts, r.about, self.subject_vector(r, matches, embed))
         return r.lines
 
-    # -- Call 2 ----------------------------------------------------------------
+    # -- the judge ---------------------------------------------------------------
+    def judge(self, r: Result, ask):
+        """The points for the writer, best first: by the model's scores, or in
+        list order where there is no model or its reply cannot be used."""
+        if ask is None:
+            r.prompts["judge"] = prompts.score(self.st, r.question, r.lines, self.templates)
+        elif r.lines:
+            r.scores = judge.ask_scores(self, r, ask) or {}
+            if r.scores:
+                r.choice = judge.choose(r.lines, r.scores, self.st.judge)
+                r.points, r.joined = r.choice.points, r.choice.joined
+                if not r.points:
+                    r.log.append("judge: every line was dropped: fell back to list order")
+        if not r.points:
+            r.points, r.joined = judge.fill(range(1, len(r.lines) + 1), r.lines, self.st.judge)
+        self.keep_main_lines(r)
+
+    def keep_main_lines(self, r: Result):
+        """A chosen topic's main line is never lost: it joins a split of its own
+        that was chosen, or else takes the last place. Joining two of them frees
+        a place, which goes to the judge's next line."""
+        own, c = self.main_lines(r), self.st.judge
+        r.points, r.joined = judge.fill((), r.lines, c, r.points, r.joined)      # a copy: the choice stays as it was
+        for i in [i for i in own if i not in r.points]:
+            ln = r.lines[i - 1]
+            r.added.append(i)
+            if c["join"] and any(judge.told_by(ln, r.lines[j - 1]) for j in r.points):
+                judge.add(r.points, r.joined, i, r.lines)
+                r.log.append(f"judge: main line of topic '{ln.subject}' joined its split: {i}")
+                continue
+            if len(r.points) >= c["max_lines"]:
+                out = next(j for j in reversed(r.points) if j not in own)
+                r.points.remove(out)
+                r.joined.pop(out, None)
+            r.points.append(i)
+            r.log.append(f"judge: main line of topic '{ln.subject}' put last: {i}")
+        if r.choice:
+            r.points, r.joined = judge.fill(r.choice.order, r.lines, c, r.points, r.joined)
+
+    def main_lines(self, r: Result) -> list:
+        """The main line of each chosen topic: that of its first fact."""
+        own = [t.facts[0][0] for t in self.topics.chosen(r.topics) if not t.general]
+        at = (next((i for i, ln in enumerate(r.lines, 1) if ln.subject == key and ln.main), None)
+              for key in dict.fromkeys(own))
+        return [i for i in at if i]
+
+    # -- Call 2: the older way, picking ------------------------------------------
     def pick(self, r: Result, ask):
         n = len(r.lines)
         nf, ns = prompts.sizes(self.st, n)
@@ -171,21 +223,20 @@ class Picker:
                 r.support = [i for i in in_order if i not in r.first]
         # a topic's own main line (its first fact) is never lost
         have = set(r.first) | set(r.support)
-        own = [t.facts[0][0] for t in self.topics.chosen(r.topics) if not t.general]
-        for key in dict.fromkeys(own):
-            i = next((i for i, ln in enumerate(r.lines, 1) if ln.subject == key and ln.main), None)
-            if i and i not in have:
+        for i in self.main_lines(r):
+            if i not in have:
                 r.support.append(i)
                 r.added.append(i)
-                r.log.append(f"pick: main line of topic '{key}' added to support: {i}")
+                r.log.append(f"pick: main line of topic '{r.lines[i - 1].subject}' added to support: {i}")
+        r.points = r.first + r.support
 
     # -- Call 3 ----------------------------------------------------------------
     def make_menu(self, r: Result) -> list:
         """The parts named on the first lines that hold enough rows."""
         names = r.names or [None]
         seen, menu = set(), []
-        for i in r.first:
-            for p in r.lines[i - 1].parts:
+        for i in r.first or r.points[:self.st.counts["n_first"]]:
+            for p in [p for j in (i, *r.joined.get(i, ())) for p in r.lines[j - 1].parts]:
                 p = tuple(p)
                 if p in seen or p[0] not in self.t.codes or p in r.names or p in r.narrow:
                     continue
@@ -212,7 +263,7 @@ class Picker:
 
     def open_parts(self, r: Result, ask):
         c = self.st.counts
-        r.menu = self.make_menu(r)
+        r.menu = self.make_menu(r) if c["max_parts"] else []
         if not r.menu:
             return
         if ask is None:
@@ -230,10 +281,11 @@ class Picker:
         r.opened.append(dict(item, why=why, lines=self.facts.about(r.names, [part, *r.narrow])))
 
     # -- all of it -----------------------------------------------------------------
-    def run(self, question: str, ask=None, given=None, embed=None) -> Result:
+    def run(self, question: str, ask=None, given=None, embed=None, write=False) -> Result:
         """``given``: {names: [(column, value)], topics: [numbers]} skips the
         reading. A saved reading may also give its subject and how each word
-        was read: {subject, how}."""
+        was read: {subject, how}. ``write``: go on to the answer; without it
+        the run ends with the points."""
         r = Result(question)
         if given is not None:
             r.names, r.narrow = self.names.split_roles([tuple(n) for n in given["names"]])
@@ -245,6 +297,8 @@ class Picker:
         if r.stopped:
             return r
         self.build_list(r, embed)
-        self.pick(r, ask)
+        (self.judge if self.st.judge["step"] == "score" else self.pick)(r, ask)
         self.open_parts(r, ask)
+        if write:
+            writer.write(self, r, ask)
         return r

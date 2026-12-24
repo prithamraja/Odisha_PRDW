@@ -1,0 +1,44 @@
+{background}
+
+{whole_note}
+
+What some words mean:
+{terms}
+
+The officer asked: {question}
+{read_as}
+
+What the answer covers:
+{covers}
+
+Here are the points to use, most important first. The lines with a dash give more detail on the point above them.
+
+{points}
+
+Write the officer a clear, well-organised answer from these points. Write for someone who has not seen the figures before. Write {length} in all, counting the tables.
+
+Sort the points into 3 to 6 sections that fit the question. Put points about the same thing together, even if they are far apart in the list. Put the most important section first.
+
+Write the sections first, one after the other. In each section, explain in full sentences first. Say what was found, how it compares with other places, and what that tells the officer about the place. Let each sentence lead to the next. Use short sentences and everyday words, and no more than two or three figures in a sentence. The first time you use a word from the list above, explain it in a few words.
+
+After the sentences, add a table or bullets if they make the section easier to follow:
+- A table, when several points give the same kind of figure, such as amounts with their ranks, or two places side by side. Use at most 4 columns. The sentences say what the table shows, and need not repeat every figure in it.
+- Bullets, for separate facts. Write each one as a full sentence.
+
+Use most of the points. You may leave out a few that repeat another point or add little. Add a detail from the dashed lines where it helps to explain a point, and leave the other details out. Do not go through every part of a breakdown. Name the one or two parts that matter.
+
+Say what each figure is a share of. Copy figures and names as they are given, and do not work out new figures. When a main point ends by naming one part{part_example}, that part stands out, but it may not be the largest. Check the dashed lines before you call it the largest. Say "most" only for more than half. When you say that one place has more or fewer than another, say whether you mean the number or the share. A place can have a smaller number and still have a larger share.
+
+Say only what the points say. Give no reasons why something happened, no effects that the points do not give, and no advice on what to do next. Do not judge: leave out words such as "effective", "poor", "serious" and "major issue". Give the figure and how it compares, and let the officer judge.
+
+End each section with the numbers of the points it uses, on a line of their own, like this: [1, 4]
+
+Under those numbers, write the heading of the section you have just written, on a line that starts with HEADING: . It is short and says what was found{heading_example}. Say nothing in it that the section does not say.
+
+When all the sections are done, write the overview, after a line that says OVERVIEW: . It is two short paragraphs. The first says what the answer covers: {covers_what}. The second answers the question and names the two or three things that matter most. Take them from the sections you have just written, and say nothing that they do not say. The overview will be put at the top, so an officer who reads only that should have the whole picture.
+
+If the officer asked for a speech, a letter or something else, write that instead, from the same points.
+
+{example}
+
+Now write the answer to the officer's question: {question}

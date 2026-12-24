@@ -47,10 +47,11 @@ def everything(p, names):
     for ns, ts in [([], [money]), ([names[0]], [g]), (names[:2], [g]), ([what, names[0]], [money]),
                    ([what], [money]), ([*names[:2], what], [g])]:
         r = p.run("How is it going?", None, dict(names=ns, topics=ts))
-        assert r.lines and r.first
+        assert r.lines and r.points
         assert sum(ln.heading == "Facts" for ln in r.lines) <= p.st.counts["max_facts"]
         p.read_prompt(r)
         prompts.call2(p.st, r.question, r.lines, r.names)
+        assert "{" not in prompts.score(p.st, r.question, r.lines).rsplit("Reply with JSON", 1)[0]
         out.append(r)
     return out
 

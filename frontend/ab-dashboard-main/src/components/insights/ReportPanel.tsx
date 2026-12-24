@@ -35,7 +35,7 @@ export function ReportPanelGroup({ panels }: { panels: LayoutPanel[] }) {
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" data-report-part="panels">
       {panels.map((panel, i) => (
         <div
-          key={panel.ids.join(" ")}
+          key={i}
           className={
             "min-w-0 " +
             (panels.length % 2 === 1 && i === panels.length - 1

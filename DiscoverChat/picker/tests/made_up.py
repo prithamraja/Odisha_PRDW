@@ -90,8 +90,14 @@ def with_topics() -> dict:
     return dict(yaml.safe_load(PICKER), topics=yaml.safe_load(TOPICS))
 
 
-def picker(df=None, conf=None) -> Picker:
+def picker(df=None, conf=None, figures=False) -> Picker:
+    """``figures``: insight lines with their counts and amounts, for the judge and
+    the writer, where ``conf`` does not say. Off here, so that a test of which
+    lines are fetched reads as short sentences."""
     roles = dv.config_from_settings(
         yaml.safe_load(ROLES), ["division", "district", "specialty", "year"], CLEANING)
-    st = settings.build(conf or yaml.safe_load(PICKER), roles, "claims.parquet", "claims")
+    conf = dict(conf or yaml.safe_load(PICKER))
+    conf = {"writer_figures": figures, "judge_figures": figures, **conf}
+    conf.setdefault("judge", dict(step="pick"))              # the older way, unless a test asks
+    st = settings.build(conf, roles, "claims.parquet", "claims")
     return Picker(Table(frame() if df is None else df, st.roles, st.groupings), st, None)

@@ -26,21 +26,27 @@ ORDINARY = {
     "missing records",
     # what the general topic means, said in the reading prompt's own words
     "how a place or thing is doing overall, or what was found about it",
+    "extremum_ratio",                               # a setting of the mining, the same for any data
 }
 
 
 def said(b: dict) -> set:
-    """What the settings' texts for the reading prompt hold (WP-D24): each
+    """What the settings' texts for the prompts hold (WP-D24, WP-D26): each
     sentence, each quoted example, and each proper name inside a sentence."""
     out = {t["meaning"] for t in b.get("topics") or [] if t.get("meaning")} | set((b.get("meanings") or {}).values())
     for k in (b.get("kinds") or {}).values():             # each hint, and each thing it names (WP-D25)
         for h in (k.get("hints") or {}).values():
             out |= {h, *(x.strip() for x in h.split(","))}
-    for text in (b.get(k) or "" for k in ("background", "counting_note", "subject_ask", "topic_ask", "topic_note",
-                                              "topic_zero", "topic_last")):
+    texts = [b.get(k) or "" for k in ("background", "counting_note", "subject_ask", "topic_ask", "topic_note",
+                                      "topic_zero", "topic_last", "officer_needs", "judge_opening")]
+    c = b.get("writer") or {}                             # and the writer's, but for the marks of its reply
+    texts += [re.sub(r"\b[A-Z ]{4,}:", "", c.get(k) or "") for k in ("background", "whole_note", "example")]
+    out |= {*(c.get("terms") or {}), *(v.rstrip(".") for v in (c.get("terms") or {}).values()),
+            *(c.get("heading_example") or []), *([c["part_example"]] if c.get("part_example") else [])}
+    for text in texts:
         out |= {s.strip(" -").rstrip(".?") for s in re.split(r"\n|(?<=[.?]) ", text)}
         out |= {s.rstrip(".?") for s in re.findall(r'"([^"]*)"', text) if s}
-        out |= set(re.findall(r"(?<=[a-z,(] )[A-Z][A-Za-z]+(?: (?:and )?[A-Z][a-z]+)*", text))
+        out |= set(re.findall(r"(?<=[a-z,(] )[A-Z][A-Za-z]+(?: (?:and |& )?[A-Z][a-z]+)*", text))
     return out
 
 
@@ -118,6 +124,12 @@ def test_the_scan_covers_the_texts_of_the_reading_prompt():
             "broken arms", "casts", "What is it about", "How are casts", "plaster",
             "Which would help", "Give few", "Never say more", "who limps",
             "Not about ships", "If in doubt, sail", "How many sails"} <= said(b)
+    b["writer"] = dict(background="You write for the harbour", whole_note="All means both piers", terms=dict(Knot="a speed."),
+                       example="EXAMPLE QUESTION: Where is Bluebell?\nHEADING: She is late", part_example="Sails: 26% of it",
+                       heading_example=["Half are late", "Lateness"])
+    got = said(b)
+    assert {"You write for the harbour", "All means both piers", "Knot", "a speed", "Where is Bluebell", "She is late",
+            "Sails: 26% of it", "Half are late", "Lateness"} <= got and not any("HEADING" in x for x in got)
 
 
 @pytest.mark.parametrize("f", FILES, ids=lambda f: str(f.relative_to(HERE)))
