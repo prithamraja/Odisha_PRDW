@@ -187,6 +187,44 @@ def test_in_our_own_settings_v3_is_v2_with_one_line_changed():
         pytest.skip("no such settings here")
 
 
+LAST = dict(topic_zero="Nothing to do with claims",
+            topic_last='Give the closest, or {topic:overall}. "How far?" is {topic:steps}. In doubt, not 0.')
+
+
+def test_the_settings_may_say_what_0_is_for_and_what_stands_under_the_topics():
+    """WP-D30: the 0 line and the paragraph under it, and nothing else."""
+    conf = dict(versions(), **NEW, counting_note="We count claims.")
+    old, new = text(conf), text(dict(conf, **LAST))
+    start, end = old.index("0. None of these\n"), old.index("Reply with JSON only")
+    assert "We count claims." in old[start:end] and NOTE.split("{")[0] in old[start:end]
+    assert new == old[:start] + "0. Nothing to do with claims\n\n" \
+        'Give the closest, or 3. "How far?" is 2. In doubt, not 0.\n\n' + old[end:]
+    # the numbers follow the list of topics
+    moved = dict(conf, **LAST, topics=conf["topics"][::-1])
+    assert 'Give the closest, or 1. "How far?" is 2.' in text(moved)
+    assert "closest, or 2. " in text(dict(moved, topics=[moved["topics"][1], moved["topics"][0], moved["topics"][2]]))
+    # words in a question that look like a slot stay as they are
+    assert "Question: What is {topic:steps} in {topic_note}?" in text(dict(conf, **LAST), "What is {topic:steps} in {topic_note}?")
+    with pytest.raises(ValueError, match="number of a topic that is not there"):
+        text(dict(conf, topic_last="Give {topic:teeth}."))
+
+
+def test_in_our_own_settings_v4_is_v3_with_0_and_what_stands_under_it_changed():
+    found = 0
+    for f in ROOT.glob("Insights/domain_pack_*/picker.yaml"):
+        for conf in yaml.safe_load(f.read_text(encoding="utf-8"))["views"].values():
+            if "v4" not in conf.get("versions", {}):
+                continue
+            found += 1
+            v3, v4 = (settings.version(conf, v) for v in ("v3", "v4"))
+            new = {k: v4.pop(k) for k in ("topic_zero", "topic_last")}
+            assert v3 == v4 and all(new.values())
+            for v in (settings.BASE, "v1", "v2", "v3"):                   # the older ones keep the usual words
+                assert not set(new) & set(settings.version(conf, v))
+    if not found:
+        pytest.skip("no such settings here")
+
+
 def test_a_meaning_for_a_topic_that_is_not_there_is_refused():
     with pytest.raises(ValueError, match="not there"):
         text(dict(versions(), meanings=dict(teeth="x")))

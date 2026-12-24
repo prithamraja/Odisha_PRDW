@@ -17,8 +17,8 @@ The words after a {explained_kind} are examples of what is filed under it. Use t
 
 {step_topics}. {topic_ask}
 {explained_topics}
-0. None of these
+0. {topic_zero}
 
-Our records are about {records_about}. They hold only what the topics name. If the question asks for some other fact, the answer is 0, even when it names a place or thing in our records. {counting_note} {topic_note}
+{topic_last}
 
 Reply with JSON only: {<<"subject": "...", >>"names": [{"words": "...", "kind": "...", "name": "..."}], "topics": [1]}

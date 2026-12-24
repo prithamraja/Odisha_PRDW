@@ -36,7 +36,8 @@ def said(b: dict) -> set:
     for k in (b.get("kinds") or {}).values():             # each hint, and each thing it names (WP-D25)
         for h in (k.get("hints") or {}).values():
             out |= {h, *(x.strip() for x in h.split(","))}
-    for text in (b.get(k) or "" for k in ("background", "counting_note", "subject_ask", "topic_ask", "topic_note")):
+    for text in (b.get(k) or "" for k in ("background", "counting_note", "subject_ask", "topic_ask", "topic_note",
+                                              "topic_zero", "topic_last")):
         out |= {s.strip(" -").rstrip(".?") for s in re.split(r"\n|(?<=[.?]) ", text)}
         out |= {s.rstrip(".?") for s in re.findall(r'"([^"]*)"', text) if s}
         out |= set(re.findall(r"(?<=[a-z,(] )[A-Z][A-Za-z]+(?: (?:and )?[A-Z][a-z]+)*", text))
@@ -111,10 +112,12 @@ def test_the_scan_covers_the_texts_of_the_reading_prompt():
              background="You help the Board of Trade in Atlantis, Oz.\n\nA row says:\n- Who and when")
     b["kinds"] = dict(x=dict(hints=dict(Bones="broken arms, casts")))
     b["subject_ask"] = 'What is it about? If nothing, give "". In "How are casts?" it is "plaster".'
-    b.update(topic_ask="Which would help? Give few", topic_note="Never say more", meanings=dict(x="who limps"))
+    b.update(topic_ask="Which would help? Give few", topic_note="Never say more", meanings=dict(x="who limps"),
+             topic_zero="Not about ships", topic_last='If in doubt, sail. "How many sails?" is {topic:x}.')
     assert {"how far it got", "We count A", "How many", "Atlantis", "Oz", "Who and when", "Board",
             "broken arms", "casts", "What is it about", "How are casts", "plaster",
-            "Which would help", "Give few", "Never say more", "who limps"} <= said(b)
+            "Which would help", "Give few", "Never say more", "who limps",
+            "Not about ships", "If in doubt, sail", "How many sails"} <= said(b)
 
 
 @pytest.mark.parametrize("f", FILES, ids=lambda f: str(f.relative_to(HERE)))

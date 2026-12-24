@@ -50,6 +50,12 @@ COUNTS = dict(
 TOPIC_ASK = "Choose up to {max_topics} topics that the question is about, by number:"
 TOPIC_NOTE = ('"{general_name}" is only for a question about how a place or thing is doing overall, '
               'or what was found about it.')
+# What topic 0 is, and the paragraph under the topics.
+TOPIC_ZERO = "None of these"
+TOPIC_LAST = ("Our records are about {records_about}. They hold only what the topics name. If the question asks for "
+              "some other fact, the answer is 0, even when it names a place or thing in our records. "
+              "{counting_note} {topic_note}")
+TOPIC_NUMBER = r"\{topic:(\w+)\}"      # in these two: a topic's number in the list, by its key
 
 
 @dataclass
@@ -136,6 +142,8 @@ class Settings:
     subject_ask: str = ""             # how that prompt asks what the question is about
     topic_ask: str = TOPIC_ASK        # how it asks for the topics
     topic_note: str = TOPIC_NOTE      # what it says last about choosing them
+    topic_zero: str = TOPIC_ZERO      # what the number 0 is for
+    topic_last: str = TOPIC_LAST      # the paragraph under the topics; the two notes have their place in it
     place_cutoff: float = 0           # how alike a place name must be; 0: places are not looked up on their own
     small_line: list = field(default_factory=list)   # facts said of a few rows, after their count
     code_pattern: str = ""            # values that are only a code
@@ -318,10 +326,14 @@ def build(conf: dict, roles, file: str, view: str, relabel=None, pack="",
     if unknown:
         raise ValueError(f"unknown counts in the settings: {sorted(unknown)}")
     counts.update(conf.get("counts") or {})
+    tops = topics(conf, subs)
+    said = re.findall(TOPIC_NUMBER, " ".join(conf.get(k) or "" for k in ("topic_zero", "topic_last")))
+    if set(said) - {t.key for t in tops}:
+        raise ValueError(f"the number of a topic that is not there: {sorted(set(said) - {t.key for t in tops})}")
     r = conf["rows"]
     return Settings(
         view=view, file=file, roles=roles, kinds=kinds, subjects=subs,
-        topics=topics(conf, subs),
+        topics=tops,
         measure_words=dict(conf.get("measure_words") or {}),
         rows=Kind(column="", one=r["one"], many=r["many"]),
         whole=conf.get("whole", "the whole table"),
@@ -341,6 +353,8 @@ def build(conf: dict, roles, file: str, view: str, relabel=None, pack="",
         subject_ask=(conf.get("subject_ask") or "").strip(),
         topic_ask=(conf.get("topic_ask") or TOPIC_ASK).strip(),
         topic_note=(conf.get("topic_note") or TOPIC_NOTE).strip(),
+        topic_zero=conf.get("topic_zero") or TOPIC_ZERO,
+        topic_last=(conf.get("topic_last") or TOPIC_LAST).strip(),
         place_cutoff=conf.get("place_cutoff") or 0,
         small_line=fact_list(conf.get("small_line") or [], subs, "small_line"),
         code_pattern=code_pattern)

@@ -294,11 +294,17 @@ views:
           behind: "who or what is late, slow or doing badly"
           general: "an open question with no single topic: how a place or a kind of work is doing, what stands out, what needs attention, or a comparison of two places. Do not add it to another topic."
       # v2, and Grants and schemes explained in other words (WP-D29).
-      v3:
+      v3: &v3
         <<: *v2
         meanings:
           <<: *v2_meanings
           grants: "tied and untied grants and named schemes: how much, and how they were used"
+      # v3, and 0 kept for what has nothing to do with the department (WP-D30). Code
+      # puts in the topics' numbers.
+      v4:
+        <<: *v3
+        topic_zero: "Nothing to do with GPs, their work or the services in villages, such as the weather or bus times"
+        topic_last: 'If the question asks for something our records do not hold, do not give 0. Give the topic that comes closest, or {topic:general}. "How many wells are there?" is {topic:count}: we can show the works planned on wells. "Write a speech about libraries" is {topic:general}. If in doubt, do not give 0.'
 
     # What is said of several names together when fewer than narrow_min_rows
     # activities are about all of them (WP-D25): their count, then these facts, in
