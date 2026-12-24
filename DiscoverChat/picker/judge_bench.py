@@ -30,6 +30,13 @@ CLAUDE = dict(reasoning=dict(effort="low"), temperature=None, timeout=600, max_o
               provider=dict(order=["anthropic"], allow_fallbacks=False))
 
 
+def pinned(model, host, **more):
+    """A model that thinks whatever is asked, on one host and no other. The
+    thinking is paid as output, so there is plenty of room for it."""
+    return dict(id=model, reasoning=dict(effort="low"), timeout=600, max_output_tokens=32000,
+                provider=dict(order=[host], allow_fallbacks=False), **more)
+
+
 def first(shown=True, **conf):
     """WP-D26's: its weights, the background's own opening, and the figures for
     both the judge and the writer or for neither."""
@@ -57,6 +64,9 @@ SETUPS = {                                    # model settings, judge settings, 
     "D": (THINKS, *now(fixed_rows=False)),
     "N": (dict(CLAUDE, id="anthropic/claude-sonnet-5.6"), *now(fixed_rows=False)),
     "O": (dict(CLAUDE, id="anthropic/claude-opus-5.6"), *now(fixed_rows=False)),
+    "M": (pinned("meta/muse-glimmer-1.5", "inworld/us"), *now()),
+    "E": (pinned("amazon/ergo-1.0", "amazon-bedrock/global", temperature=None), *now()),
+    "K": (pinned("meta/muse-spark-open", "together"), *now()),
 }
 SUMS = {"as decided": {}, "plain sum": dict(weight_answers=1, weight_unusual=0), "answers once": dict(weight_answers=1)}
 
