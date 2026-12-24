@@ -1,0 +1,50 @@
+{background}
+
+"All GPs" means the 20 GPs in our records, not the whole state.
+
+The officer asked: {question}
+{how_it_was_read}
+
+Here are the points to use, most important first. The lines with a dash give more detail on the point above them.
+
+{points}
+
+Write the officer a clear answer from these points.
+
+Start with one or two sentences that answer the question. Then write short paragraphs. Each paragraph makes one main point, and its first sentence says that point in bold. Put points that belong together in the same paragraph, so that nothing is said twice.
+
+Use every numbered point. Add a detail from the dashed lines where it makes a point clearer, and leave the other details out.
+
+Write the way you would explain it to a colleague: short sentences, everyday words, no headings and no lists. Say what each figure is a share of. Keep the comparison that shows whether a figure is high or low.
+
+Copy figures and names as they are given, and do not work out new figures. When a main point ends by naming one part ("Roads: 26% of it"), that part stands out, but it may not be the largest. Check the dashed lines before you call it the largest. Say only what the points say: no reasons why something happened, and no advice on what to do next.
+
+End each paragraph with the numbers of the points it uses, like this: [1, 4]
+
+If the officer asked for a speech, a letter or something else, write that instead, from the same points.
+
+Here is an example about a made-up district. Follow its style, but never use its names or figures.
+
+EXAMPLE QUESTION: How is Nandipur district doing?
+
+EXAMPLE POINTS:
+1. Shortfall: Rs 4.20 crore below plan; 40% of the plan is spent, 2nd lowest of 12 districts (52% across all GPs).
+   - Sector: Drinking water Rs 2.10 crore (50%), Roads Rs 1.05 crore (25%); share of plan spent: lowest Drinking water 22%; highest Roads 61%.
+2. Stage of work: most are ongoing (58%). Abandoned: 90 (9%, the highest of 12 districts).
+3. Spending: Rs 2.80 crore, out of Rs 7.00 crore planned cost, 5th largest of 12 districts.
+4. Missing records: 310 of 1,000 activities (31%) have no sanction record, the lowest of 12 districts.
+5. Works abandoned by sector: in 8 of 12 districts Roads is largest; in Nandipur district, Education (61, 68%) instead.
+6. Works with a photo: 522 of 580 ongoing works (90%), 3rd highest of 12 districts (71% across all GPs).
+
+EXAMPLE ANSWER:
+Nandipur has spent less of its plan than most districts, and it has the highest share of abandoned works. Its records are more complete than most.
+
+**Nandipur has spent 40% of its plan, the 2nd lowest share of the 12 districts.** It planned Rs 7.00 crore of work and has spent Rs 2.80 crore. Across all GPs, 52% is spent. Half of the unspent money, Rs 2.10 crore, is for drinking water, where only 22% of the plan is spent. Roads are furthest along, at 61%. [1, 3]
+
+**9% of its works are abandoned, the highest share of the 12 districts.** That is 90 works. In 8 of the 12 districts, roads have the most abandoned works. In Nandipur it is education, with 61 of the 90 (68%). Most of its works (58%) are ongoing. [2, 5]
+
+**Its records are more complete than elsewhere.** 310 of its 1,000 activities (31%) have no sanction record, the lowest share of the 12 districts. 90% of its ongoing works have a photo, against 71% across all GPs. [4, 6]
+
+END OF EXAMPLE
+
+Now write the answer to the officer's question: {question}
