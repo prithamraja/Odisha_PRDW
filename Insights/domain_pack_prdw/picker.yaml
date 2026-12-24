@@ -259,9 +259,11 @@ views:
       - {key: behind, name: Falling behind, meaning: "work or spending that is late or incomplete", facts: [shortfall, stage, missing, {photos: has_progress_evidence}]}
       - {key: general, name: General, meaning: "how a place or thing is doing overall, or what was found about it", general: true, facts: [planned, spending, shortfall, stage, missing, count]}
 
-    # Versions of the reading step under test (WP-D28). A version holds only what
-    # differs from the settings above, which are version `base`. `version` says
-    # which one is on; a test may choose another (bench --version).
+    # Versions of the reading step (WP-D28). A version holds only what differs from
+    # the settings above, which are version `base`. `version` says which one is on;
+    # a test may choose another (bench --version).
+    # v1 and v2 are OFF: in their test both missed targets about questions on people
+    # trained, and v2 one on topics (handoffs/WPD28_REPORT.md).
     version: base
     versions:
       # Places are matched by spelling in code, so districts are not listed either;
