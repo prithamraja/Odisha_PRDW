@@ -14,6 +14,7 @@ import { ReportFooter } from "./ReportFooter";
 import { ReportPanelGroup } from "./ReportPanel";
 import { ReportWarnings } from "./ReportWarnings";
 import { RichText } from "./RichText";
+import { WrittenAnswer } from "./WrittenAnswer";
 
 export interface ReportState {
   question: string;
@@ -43,6 +44,7 @@ const MOVE_CAPTIONS: Record<string, string> = {
   decompose: "A breakdown of the recorded totals",
   lookup: "This one is for Ask",
   why: "Scope note",
+  report: "Written from the department records and the patterns found in them",
 };
 
 /**
@@ -110,6 +112,10 @@ export function InsightReport({
   const layout = response ? usableLayout(response.layout) : null;
   const placement =
     layout && parsed ? placePanels(parsed.blocks, layout.panels) : null;
+  const inSections = response?.answer_format === "sections";
+  const hasSources = inSections
+    ? Object.keys(response.citations ?? {}).length > 0
+    : parsed?.hasCitations;
 
   return (
     <CitationProvider>
@@ -132,7 +138,7 @@ export function InsightReport({
                 {/* The dotted underline shows only on hover or focus where a
                     pointer can hover, so the report has to say the figures
                     are live. Two wordings, one shown per device by CSS. */}
-                {status === "done" && parsed?.hasCitations && (
+                {status === "done" && hasSources && (
                   <span data-report-chrome="" data-print-hide="">
                     {" · "}
                     <span className="hidden [@media(hover:hover)]:inline">point at</span>
@@ -195,15 +201,23 @@ export function InsightReport({
                 </div>
               )}
 
-              <div className="space-y-4" data-report-part="prose">
-                {parsed.blocks.map((block, i) => (
-                  <Fragment key={i}>
-                    <Block block={block} />
-                    {placement && <ReportPanelGroup panels={placement.byBlock[i]} />}
-                  </Fragment>
-                ))}
-                {placement && <ReportPanelGroup panels={placement.trailing} />}
-              </div>
+              {inSections ? (
+                <WrittenAnswer
+                  answer={response.answer_tagged || response.answer}
+                  citations={response.citations}
+                  panels={layout?.panels}
+                />
+              ) : (
+                <div className="space-y-4" data-report-part="prose">
+                  {parsed.blocks.map((block, i) => (
+                    <Fragment key={i}>
+                      <Block block={block} />
+                      {placement && <ReportPanelGroup panels={placement.byBlock[i]} />}
+                    </Fragment>
+                  ))}
+                  {placement && <ReportPanelGroup panels={placement.trailing} />}
+                </div>
+              )}
 
               {layout && layout.warnings.length > 0 && (
                 <div className="mt-6">

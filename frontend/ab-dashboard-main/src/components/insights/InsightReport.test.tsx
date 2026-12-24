@@ -220,3 +220,72 @@ describe("InsightReport fallback-selection notice", () => {
     expect(screen.queryByText(NOTICE)).toBeNull();
   });
 });
+
+describe("InsightReport with an answer in sections", () => {
+  const written = done({
+    answer:
+      "Our records cover 3 GPs.\n\n### Most works have not started\nMost are **approved**.\n\n" +
+      `| Stage | Number |\n|---|---:|\n| Ongoing | 353 |\n\n- One.\n\n(${STAMP})`,
+    move: "report",
+    answer_format: "sections",
+    answer_html: "",
+    citations: {},
+  });
+
+  it("shows headings, tables and bullets, and no marks", () => {
+    const { container } = render(<InsightReport state={written} onDismiss={() => {}} />);
+    expect(screen.getByRole("heading", { level: 3 }).textContent).toBe("Most works have not started");
+    expect(within(screen.getByRole("table")).getAllByRole("cell").map((c) => c.textContent)).toEqual(["Ongoing", "353"]);
+    expect(screen.getAllByRole("listitem").map((x) => x.textContent)).toEqual(["One."]);
+    expect(container.textContent).not.toMatch(/###|\*\*|\|/);
+    // The stamp stands in the footer, once.
+    expect(container.textContent!.split(STAMP)).toHaveLength(2);
+  });
+
+  const source = (id: string, says: string) => ({ ...CITATIONS["1-02147"], id, display_sentence: says, url: `/record/${id}` });
+  const linked = done({
+    ...written.response,
+    answer: `### 71% wait\nMost (**71%**) wait, 12 do not.\n\n| Stage | Number |\n|---|---:|\n| Ongoing | 353 |\n\n(${STAMP})`,
+    answer_tagged:
+      "### [71%](#4-0-0) wait\nMost (**[71%](#4-0-0)**) wait, [12](#9-9-9) do not.\n\n" +
+      "| Stage | Number |\n|---|---:|\n| Ongoing | [353](#4-1-0) |",
+    citations: { "4-0-0": source("a-1-4-0-0", "Approved: 71%"), "4-1-0": source("a-1-4-1-0", "Ongoing: 353") },
+    layout: {
+      version: 1, cards: [], warnings: [],
+      panels: [{
+        kind: "ranked", id: "a-1-4-0-0", ids: ["a-1-4-0-0"], url: "/record/a-1-4-0-0", row: 1, label: "Number of activities",
+        by: "stage", scope: "All GPs", total: "100", direction: null, shown: 1, of: 1,
+        bars: [{ member: "Approved", fraction: 0.71, share: "71%", value: "71", role: "member" }],
+      }],
+    },
+  });
+
+  it("makes each figure with a source a link to its record, in text, bold, heading and table", () => {
+    const { container } = render(<InsightReport state={linked} onDismiss={() => {}} />);
+    const links = [...container.querySelectorAll<HTMLAnchorElement>("a[data-finding-id]")];
+    expect(links.map((a) => a.textContent)).toEqual(["71%", "71%", "353"]);
+    expect(links[2].getAttribute("href")).toMatch(/\/record\/a-1-4-1-0\?format=html$/);
+    expect(links[2].target).toBe("_blank");
+    expect(container.textContent).toContain("Most (71%) wait, 12 do not."); // no source: plain text
+    expect(container.textContent).not.toMatch(/\(#|\*\*/);
+    expect(container.textContent).toMatch(/any number to see its source/);
+  });
+
+  it("shows the source's own words when a figure is pointed at", () => {
+    render(<InsightReport state={linked} onDismiss={() => {}} />);
+    fireEvent.mouseEnter(screen.getByRole("link", { name: "353" }));
+    expect(screen.getByRole("tooltip").textContent).toContain("Ongoing: 353");
+  });
+
+  it("draws a graph under the text that gives its figures, and no cards", () => {
+    const { container } = render(<InsightReport state={linked} onDismiss={() => {}} />);
+    const prose = container.querySelector('[data-report-part="prose"]')!;
+    expect([...prose.children].map((x) => x.getAttribute("data-report-part") ?? x.tagName)).toEqual(["heading", "P", "panels", "table"]);
+    expect(container.querySelector('[data-report-part="cards"], [data-report-part="warnings"]')).toBeNull();
+  });
+
+  it("leaves an answer without the mark as it was", () => {
+    const { container } = render(<InsightReport state={done()} onDismiss={() => {}} />);
+    expect(container.querySelector("table, h3")).toBeNull();
+  });
+});
