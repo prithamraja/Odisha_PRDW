@@ -4,6 +4,8 @@ detail, the support lines as one line each. Built and measured here; no writer
 runs."""
 from __future__ import annotations
 
+from . import judge
+
 
 def count_tokens(text: str) -> int:
     try:
@@ -18,16 +20,18 @@ def text(r, limit: int | None = None) -> str:
 
 
 def points(r, limit: int | None = None) -> tuple[str, list]:
-    """(the text, the lines that got their detail). Every point has its one line.
-    Then its detail, whole or not at all, from the top down until the text would
-    pass ``limit`` tokens. Where the list is about several names or groups of
-    names, a point says which one it is about."""
+    """(the text, the lines that got their detail). Every point has its one line,
+    and under it the splits of it that were chosen too. Then its other detail,
+    whole or not at all, from the top down until the text would pass ``limit``
+    tokens. Where the list is about several names or groups of names, a point
+    says which one it is about."""
     several = len({ln.group for ln in r.lines}) > 1
     heads, details = [], []
     for k, i in enumerate(r.points, 1):
         ln = r.lines[i - 1]
-        heads.append(f"{k}. " + (f"[{ln.group}] " if several and ln.group else "") + ln.text)
-        details.append([f"   - {d['text']}" for d in ln.details])
+        chosen, rest = splits(ln, [r.lines[j - 1] for j in r.joined.get(i, ())])
+        heads.append("\n   - ".join([f"{k}. " + (f"[{ln.group}] " if several and ln.group else "") + ln.text, *chosen]))
+        details.append([f"   - {t}" for t in rest])
 
     def write(n):                             # with the detail of the first n points
         body = [x for k, h in enumerate(heads) for x in [h, *(details[k] if k < n else [])]]
@@ -44,7 +48,22 @@ def points(r, limit: int | None = None) -> tuple[str, list]:
             n += 1
         while n and count_tokens(write(n)) > limit:       # counted piece by piece: make sure
             n -= 1
-    return write(n), [i for i, d in list(zip(r.points, details))[:n] if d]
+    return write(n), [j for i in r.points[:n] for j in (i, *r.joined.get(i, ())) if r.lines[j - 1].details]
+
+
+def splits(fact, chosen: list) -> tuple[list, list]:
+    """(what a fact's chosen splits say, the fact's other detail). A split is told
+    once, by the fact's own detail, which has the amounts too; what only the
+    split's line shows is added to it. Notes on a split go with the other detail."""
+    out, told, notes = [], [], []
+    for ln in chosen:
+        own = [d for d in judge.told_by(fact, ln) if d not in told]
+        shown = [*fact.shows, *(s for d in own for s in d["shows"])]
+        out += [d["text"] for d in own]
+        out[-1] = " ".join([out[-1], *(x["text"] for x in ln.pieces if not all(s in shown for s in x["shows"]))])
+        told += own
+        notes += [d["text"] for d in ln.details]
+    return out, notes + [d["text"] for d in fact.details if d not in told]
 
 
 def picked(r) -> str:

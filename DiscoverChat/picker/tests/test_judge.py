@@ -166,6 +166,137 @@ def test_lines_about_different_names_never_repeat_each_other():
     assert choose([(5, 5, 5), (7, 5, 5, 1)], [insight([EAST]), insight([EAST, CARDIO])]).points == [2, 1]
 
 
+# ---- a fact and a split of its own are one point --------------------------------------
+def total(m="paid", by=("a", "b"), name=EAST):
+    """A fact with its total on the line and a detail for each split."""
+    at = dict(name=list(name), subject="money", measure=m)
+    return Line(text=f"{m} in all", subject="money", main=m == "paid", shows=[at], about=frozenset([name]),
+                details=[dict(text=f"{m} by {g} with amounts", shows=[dict(at, grouping=g, member=v, what="share")
+                                                                     for v in "xy"]) for g in by])
+
+
+def split(g="a", m="paid", members="xy", name=EAST):
+    at = dict(name=list(name), subject="money", measure=m, grouping=g)
+    return Line(text=f"{m}, by {g}", subject="money", main=False, about=frozenset([name]),
+                shows=[dict(at, member=v, what="share") for v in members],
+                pieces=[dict(text=f"Also {v}.", shows=[dict(at, member=v, what="share")]) for v in members])
+
+
+def test_a_fact_and_its_splits_take_the_better_place_and_the_next_line_moves_up():
+    lines = [total(), split("a"), split("b"), insight(), insight(), insight()]
+    rows = [(6, 5, 5), (9, 9, 9), (5, 5, 5), (8, 8, 8), (4, 4, 4), (3, 3, 3)]
+    c = choose(rows, lines, max_lines=3)
+    assert c.points == [1, 4, 5] and c.joined == {1: [2, 3]}
+    assert choose(rows, lines, max_lines=3, join=False).points == [2, 4, 1]
+    # the fact first, its split later: the split takes no place
+    c = choose([(9, 9, 9), *rows[1:2], *rows[2:]], lines, max_lines=3)
+    assert c.points == [1, 4, 5] and c.joined == {1: [2, 3]}
+    # nothing left to fill the places with: fewer points
+    assert choose(rows[:3], lines[:3]).points == [1]
+
+
+def test_only_a_split_of_that_very_fact_joins_it():
+    for other in (split("a", m="planned"), split("c"), split("a", name=WEST), insight(), total("planned")):
+        c = choose([(9, 9, 9), (8, 8, 8)], [total(), other])
+        assert c.points == [1, 2] and not c.joined
+    # a fact below the cut is not brought in: its split stands alone
+    c = choose([(3, 3, 1), (9, 9, 9), (8, 8, 8)], [total(), split("a"), insight()], max_lines=2)
+    assert c.points == [2, 3] and not c.joined
+    c = choose([(1, 1, 1), (9, 9, 9), (8, 8, 8)], [total(), split("a"), insight()])
+    assert c.points == [2, 3] and c.dropped == {1: "answers"}
+
+
+def test_two_splits_of_one_fact_free_both_their_places():
+    lines = [split("a"), split("b"), total(), insight()]
+    c = choose([(9, 9, 9), (8, 8, 8), (7, 7, 7), (6, 6, 6)], lines, max_lines=3)
+    assert c.points == [3, 4] and c.joined == {3: [1, 2]}
+
+
+def test_a_joined_split_is_said_once_and_nothing_of_it_is_lost():
+    a, b = "paid by a with amounts", "paid by b with amounts"
+    assert handover.splits(total(), []) == ([], [a, b])
+    assert handover.splits(total(), [split("b")]) == ([b], [a])
+    assert handover.splits(total(), [split("b"), split("a")]) == ([b, a], [])            # the better one first
+    # a part that the fact's own detail leaves out is added to it
+    assert handover.splits(total(), [split("b", members="xz")]) == ([b + " Also z."], [a])
+    # a note on the split stays, and does not keep it from joining
+    noted = split("b")
+    noted.details = [dict(text="largest in every year", shows=[dict(pattern="b", measure="paid", name=list(EAST))])]
+    assert choose([(9, 9, 9), (8, 8, 8)], [total(), noted]).joined == {1: [2]}
+    assert handover.splits(total(), [noted]) == ([b], ["largest in every year", a])
+
+
+def by_topic(**conf):
+    """A question with no place in it: each fact's splits are lines of their own."""
+    p = scorer(**conf)
+    topic = next(i for i, (k, _) in enumerate(p.topics.items, 1) if k == "paid")
+    given = dict(names=[CARDIO], topics=[topic])
+    return p, given, p.run("x", None, dict(given))
+
+
+def value_of(ln, show):
+    """The share a line gives a part; what is nought is not worth a word."""
+    return next((f["value"] for f in ln.figures if f["what"] == "part" and f["part"] == [
+        show.get("grouping"), show.get("member")]), 1)
+
+
+def pairs(r):
+    return {(i, j) for i, a in enumerate(r.lines, 1) for j, b in enumerate(r.lines, 1) if judge.told_by(a, b)}
+
+
+def test_a_whole_run_gives_the_writer_each_split_once():
+    p, given, old = by_topic(join=False)
+    assert pairs(old) and old.points == list(range(1, len(old.lines) + 1)) and not old.joined
+    p, given, r = by_topic()
+    own = {j for _, j in pairs(r)}
+    assert [ln.text for ln in r.lines] == [ln.text for ln in old.lines]              # the judge sees the same list
+    assert own and not own & set(r.points) and {j for js in r.joined.values() for j in js} == own
+    assert set(r.points) | own == set(range(1, len(r.lines) + 1))                    # in list order too, with no model
+    for limit in (None, 1):                                 # with no room for detail the chosen splits still go in
+        text = handover.points(r, limit)[0]
+        for fact, ln in ((r.lines[i - 1], r.lines[j - 1]) for i, js in r.joined.items() for j in js):
+            told = judge.told_by(fact, ln)
+            assert all(text.count(d["text"]) == 1 for d in told) and ln.text not in text
+            held = [*fact.shows, *(s for d in told for s in d["shows"]),
+                    *(s for x in ln.pieces if x["text"] in text for s in x["shows"])]
+            assert all(s in held or not value_of(ln, s) for s in ln.shows)
+
+
+def test_a_topics_main_line_joins_its_split_where_that_was_chosen():
+    p, given, r = by_topic()
+    main = p.main_lines(r)[0]
+    j = next(j for i, j in sorted(pairs(r)) if i == main)
+    got = p.run("x", model(judge=[reply(len(r.lines), **{f"l{main}": (1, 1, 1), f"l{j}": (9, 9, 9)})]), given)
+    assert got.choice.dropped == {main: "answers"} and got.points[0] == main and j in got.joined[main]
+    assert got.added == [main] and j not in got.points and any("joined its split" in x for x in got.log)
+
+
+def test_a_place_that_the_main_line_frees_goes_to_the_judges_next_line():
+    p, given, r = by_topic()
+    main = p.main_lines(r)[0]
+    a, b = [j for i, j in sorted(pairs(r)) if i == main][:2]
+    rest = [i for i in r.points if i != main][:3]
+    n = len(r.lines)
+    low = {f"l{i}": (1, 1, 1) for i in range(1, n + 1)}
+    rows = {**low, f"l{a}": (9, 9, 9), f"l{b}": (8, 8, 8), **{f"l{i}": (7 - k, 5, 5) for k, i in enumerate(rest)}}
+    p, given, _ = by_topic(max_lines=3)
+    got = p.run("x", model(judge=[reply(n, **rows)]), given)
+    assert got.choice.points == [a, b, rest[0]] and got.points == [main, rest[0], rest[1]]
+    assert got.joined == {main: [a, b]} and rest[2] not in got.points
+    # a line the judge dropped never fills a place
+    low.update({f"l{a}": (9, 9, 9), f"l{b}": (8, 8, 8)})
+    assert p.run("x", model(judge=[reply(n, **low)]), given).points == [main]
+
+
+def test_a_key_finds_a_joined_split_at_the_place_of_its_fact():
+    from DiscoverChat.picker.score import Scorer
+    p, given, r = by_topic()
+    i, js = next(iter(r.joined.items()))
+    key = dict(id="q", names=[CARDIO], must=[dict(say="the split", facts=[
+        {k: v for k, v in r.lines[js[0] - 1].shows[0].items() if k not in ("name", "part")}])])
+    assert Scorer(p).places(r, key, r.points, set())["must"][0]["at"] == r.points.index(i) + 1
+
+
 def test_no_more_than_the_limit_and_no_filling_up():
     assert len(choose([(5, 5, 5)] * 40).points) == 25
     assert len(choose([(5, 5, 5)] * 10 + [(1, 5, 5)] * 30).points) == 10

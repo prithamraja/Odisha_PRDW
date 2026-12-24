@@ -73,6 +73,7 @@ JUDGE = dict(
     min_answers=3, min_matters=3,     # a line below either is dropped …
     stays_at=9,                       # … but not for MATTERS, with this on one of the other two
     weight_answers=2, weight_matters=1, weight_unusual=1,
+    join=True,                        # a fact and a split of its own, both chosen, are one point
     max_lines=25,                     # points for the writer
     handover_tokens=13000,            # the writer's text: detail is added until here
     shuffle=None,                     # tests only: a seed, to show the lines in a random order

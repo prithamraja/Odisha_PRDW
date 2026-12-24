@@ -161,6 +161,7 @@ class Scorer:
         and what only an opened part would show, is left out; as in score(), a
         must-have counts on its facts, and on its patterns where it has no fact."""
         place, out = {i: k for k, i in enumerate(points, 1)}, dict(must=[], unusual=[])
+        place.update({j: place[i] for i, js in r.joined.items() if i in place for j in js})    # they stand under it
         for kind in out:
             for item in key.get(kind) or []:
                 it = self.item(r, item, key["names"])

@@ -3,10 +3,11 @@
 The model gives each line three scores (does it answer the question, does it
 matter for what the reader does next, does it set the place apart) and says
 which earlier line makes the same point. Code drops the weak lines, takes out
-repeats, adds up, sorts and cuts.
+repeats, adds up, sorts, makes one point of a fact and its own split, and cuts.
 """
 from __future__ import annotations
 
+import json
 import random
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
@@ -17,10 +18,12 @@ from . import prompts, replies
 @dataclass
 class Choice:
     points: list = field(default_factory=list)     # line numbers, best first
+    order: list = field(default_factory=list)      # every line that may be a point, best first
     dropped: dict = field(default_factory=dict)    # line -> the score it was dropped for
     spared: list = field(default_factory=list)     # low on MATTERS, but kept for another score
     repeats: dict = field(default_factory=dict)    # line -> the line kept instead of it
     links: list = field(default_factory=list)      # (line, earlier line, "" or why it was ignored)
+    joined: dict = field(default_factory=dict)     # point -> its own splits that were chosen too
 
 
 def ask_scores(picker, r, ask) -> dict | None:
@@ -63,8 +66,60 @@ def cannot_repeat(a, b) -> str:
     return "" if a.about == b.about else "about different names"
 
 
+def split_of(address: dict) -> str | None:
+    """The split an address belongs to, whichever part of it the address names.
+    None for a total, and for what a pattern shows."""
+    if "grouping" not in address and "stage" not in address:
+        return None
+    return json.dumps({k: v for k, v in address.items() if k not in ("member", "what")}, sort_keys=True)
+
+
+def told_by(fact, line) -> list:
+    """The details of ``fact`` that tell the split ``line`` is about: the model
+    sees the two as different lines, but the fact brings its splits with it.
+    Empty where ``line`` is no split of this fact."""
+    if not (fact.heading == line.heading == "Facts" and line.shows and not line.main):
+        return []
+    own = split_of(line.shows[0])
+    return [d for d in fact.details if own and any(split_of(s) == own for s in d["shows"])]
+
+
+def add(points: list, joined: dict, i: int, lines: list):
+    """One more line. A fact and a split of its own are one point: the fact, at
+    the better of the two places, with the split under it."""
+    fact = next((j for j in points if told_by(lines[j - 1], lines[i - 1])), None)
+    if fact:
+        joined.setdefault(fact, []).append(i)
+        return
+    splits = [j for j in points if told_by(lines[i - 1], lines[j - 1])]
+    if splits:
+        points[points.index(splits[0])] = i
+        points[:] = [j for j in points if j not in splits]
+        joined[i] = splits
+    else:
+        points.append(i)
+
+
+def fill(order, lines: list, c: dict, points=(), joined=()) -> tuple[list, dict]:
+    """(the points, {point: its splits}), from the top of an order until every
+    place is taken, after the points there are. A place that a split leaves goes
+    to the next line."""
+    points, joined = list(points), {i: list(js) for i, js in dict(joined).items()}
+    have = {*points, *(j for js in joined.values() for j in js)}
+    for i in order:
+        if len(points) >= c["max_lines"]:
+            break
+        if i in have:
+            continue
+        if c["join"]:
+            add(points, joined, i, lines)
+        else:
+            points.append(i)
+    return points, joined
+
+
 def choose(lines: list, rows: dict, c: dict) -> Choice:
-    """From the scores to the points: drop, take out repeats, add up, sort, cut."""
+    """From the scores to the points: drop, take out repeats, add up, sort, join, cut."""
     out = Choice()
     rank = lambda i: (-total(c, rows[i]), *(-x for x in rows[i][:3]), i)
     for i, (answers, matters, unusual, _) in rows.items():
@@ -91,5 +146,6 @@ def choose(lines: list, rows: dict, c: dict) -> Choice:
             out.repeats[i] = best
         else:
             kept.append(i)
-    out.points = kept[:c["max_lines"]]
+    out.order = kept
+    out.points, out.joined = fill(kept, lines, c)
     return out

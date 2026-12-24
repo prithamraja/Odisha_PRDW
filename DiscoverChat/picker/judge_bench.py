@@ -91,7 +91,7 @@ def result(p, sc, q, r) -> dict:
     return dict(id=q["id"], question=q["question"], tune=bool(q.get("tune")), n=len(r.lines),
                 facts=sum(ln.heading == "Facts" for ln in r.lines), lines=[ln.text for ln in r.lines],
                 judge_lines=[ln.judge_text or ln.text for ln in r.lines],
-                points=r.points, scores=r.scores, added=r.added, log=r.log,
+                points=r.points, joined=r.joined, scores=r.scores, added=r.added, log=r.log,
                 places=sc.places(r, q, r.points), given=sc.places(r, q, r.points, set(detailed)),
                 handover=handover.count_tokens(text), full_handover=full, detailed=len(detailed))
 
@@ -164,7 +164,7 @@ def re_choose(p, sc, qs, lists, rows, conf) -> list:
             continue
         x = lists[r["id"]]
         c = judge.choose(x.lines, r["scores"], dict(p.st.judge, **conf))
-        x.points = c.points[:]
+        x.points, x.joined, x.choice = c.points, c.joined, c
         p.keep_main_lines(x)
         out.append(dict(r, points=x.points, places=sc.places(x, qs[r["id"]], x.points),
                         given=dict(must=[], unusual=[])))

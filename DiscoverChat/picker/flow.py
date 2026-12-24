@@ -34,6 +34,7 @@ class Result:
     stopped: bool = False
     lines: list = field(default_factory=list)
     points: list = field(default_factory=list)     # the judge's choice: line numbers, best first
+    joined: dict = field(default_factory=dict)     # point -> the splits of it that were chosen too
     scores: dict = field(default_factory=dict)     # line -> (answers, matters, unusual, same as)
     choice: object = None                          # judge.Choice: what was dropped, and why
     first: list = field(default_factory=list)      # line numbers, from 1
@@ -154,28 +155,40 @@ class Picker:
     def judge(self, r: Result, ask):
         """The points for the writer, best first: by the model's scores, or in
         list order where there is no model or its reply cannot be used."""
-        most = self.st.judge["max_lines"]
         if ask is None:
             r.prompts["judge"] = prompts.score(self.st, r.question, r.lines, self.templates)
         elif r.lines:
             r.scores = judge.ask_scores(self, r, ask) or {}
             if r.scores:
                 r.choice = judge.choose(r.lines, r.scores, self.st.judge)
-                r.points = r.choice.points
+                r.points, r.joined = r.choice.points, r.choice.joined
                 if not r.points:
                     r.log.append("judge: every line was dropped: fell back to list order")
-        r.points = list(r.points or range(1, len(r.lines) + 1))[:most]
+        if not r.points:
+            r.points, r.joined = judge.fill(range(1, len(r.lines) + 1), r.lines, self.st.judge)
         self.keep_main_lines(r)
 
     def keep_main_lines(self, r: Result):
-        """A chosen topic's main line is never lost: it takes the last place."""
-        own = self.main_lines(r)
+        """A chosen topic's main line is never lost: it joins a split of its own
+        that was chosen, or else takes the last place. Joining two of them frees
+        a place, which goes to the judge's next line."""
+        own, c = self.main_lines(r), self.st.judge
+        r.points, r.joined = judge.fill((), r.lines, c, r.points, r.joined)      # a copy: the choice stays as it was
         for i in [i for i in own if i not in r.points]:
-            if len(r.points) >= self.st.judge["max_lines"]:
-                r.points.remove(next(j for j in reversed(r.points) if j not in own))
-            r.points.append(i)
+            ln = r.lines[i - 1]
             r.added.append(i)
-            r.log.append(f"judge: main line of topic '{r.lines[i - 1].subject}' put last: {i}")
+            if c["join"] and any(judge.told_by(ln, r.lines[j - 1]) for j in r.points):
+                judge.add(r.points, r.joined, i, r.lines)
+                r.log.append(f"judge: main line of topic '{ln.subject}' joined its split: {i}")
+                continue
+            if len(r.points) >= c["max_lines"]:
+                out = next(j for j in reversed(r.points) if j not in own)
+                r.points.remove(out)
+                r.joined.pop(out, None)
+            r.points.append(i)
+            r.log.append(f"judge: main line of topic '{ln.subject}' put last: {i}")
+        if r.choice:
+            r.points, r.joined = judge.fill(r.choice.order, r.lines, c, r.points, r.joined)
 
     def main_lines(self, r: Result) -> list:
         """The main line of each chosen topic: that of its first fact."""
@@ -221,7 +234,7 @@ class Picker:
         names = r.names or [None]
         seen, menu = set(), []
         for i in r.first or r.points[:self.st.counts["n_first"]]:
-            for p in r.lines[i - 1].parts:
+            for p in [p for j in (i, *r.joined.get(i, ())) for p in r.lines[j - 1].parts]:
                 p = tuple(p)
                 if p in seen or p[0] not in self.t.codes or p in r.names or p in r.narrow:
                     continue
