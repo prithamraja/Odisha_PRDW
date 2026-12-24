@@ -67,6 +67,7 @@ SETUPS = {                                    # model settings, judge settings, 
     "M": (pinned("meta/muse-glimmer-1.5", "inworld/us"), *now()),
     "E": (pinned("amazon/ergo-1.0", "amazon-bedrock/global", temperature=None), *now()),
     "K": (pinned("meta/muse-spark-open", "together"), *now()),
+    "F": (pinned("mistralai/mistral-5-flash", "mistral/zdr", temperature=None), *now()),    # the host that keeps nothing
 }
 SUMS = {"as decided": {}, "plain sum": dict(weight_answers=1, weight_unusual=0), "answers once": dict(weight_answers=1)}
 
