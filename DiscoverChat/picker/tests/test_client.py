@@ -6,7 +6,7 @@ import httpx
 import pytest
 
 from DiscoverChat.picker import bench
-from DiscoverChat.picker.client import Client
+from DiscoverChat.picker.client import Client, paid
 from . import made_up
 
 SPEC = dict(id="maker/model", base_url="https://example.test", key_env="NO_KEY", max_output_tokens=400,
@@ -49,6 +49,24 @@ def test_a_reply_that_stopped_for_its_shape_or_was_declined_is_not_used(tmp_path
     assert c.ask("read", "Q", SHAPE) == (text if used else "")
     rec = json.loads(c.log.read_text(encoding="utf-8"))            # logged and paid for all the same
     assert rec["reply"] == text and rec["finish_said"] == said and c.spent == 0.01
+
+
+def test_money_billed_to_the_accounts_own_key_counts_towards_the_limit(tmp_path, monkeypatch):
+    said = dict(upstream_inference_cost=0.6)
+    assert paid(dict(cost=0, is_byok=True, cost_details=said)) == 0.6
+    assert paid(dict(cost=0.03, is_byok=True, cost_details=said)) == pytest.approx(0.63)
+    assert paid(dict(cost=0.6, is_byok=False, cost_details=said)) == 0.6          # not counted twice
+    assert paid(dict(cost=0.6)) == 0.6 and paid({}) == 0
+    reply = dict(choices=[dict(message=dict(content="{}"), finish_reason="stop")],
+                 usage=dict(cost=0, is_byok=True, cost_details=said))
+    monkeypatch.setattr(httpx, "post", lambda *a, **k: httpx.Response(
+        200, json=reply, request=httpx.Request("POST", "https://example.test")))
+    c = client(tmp_path)
+    c.ask("read", "Q", SHAPE), c.ask("read", "Q", SHAPE)
+    with pytest.raises(SystemExit, match="the limit is"):
+        c.ask("read", "Q", SHAPE)
+    with pytest.raises(SystemExit, match="the limit is"):                         # and a later run reads the log
+        client(tmp_path).ask("read", "Q", SHAPE)
 
 
 def test_the_bench_can_leave_the_temperature_out(tmp_path, monkeypatch):

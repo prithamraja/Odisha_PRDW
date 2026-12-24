@@ -16,6 +16,13 @@ import httpx
 NO_REPLY = {"content_filter", "refusal", "schema_enforcement_failed"}
 
 
+def paid(usage: dict) -> float:
+    """What a reply cost. When the account has its own key with the host, the
+    host bills that key and ``cost`` holds only the go-between's fee, often 0."""
+    own = (usage.get("cost_details") or {}).get("upstream_inference_cost") if usage.get("is_byok") else 0
+    return (usage.get("cost") or 0) + (own or 0)
+
+
 class Client:
     def __init__(self, spec: dict, log_path, stop_at_usd: float, key: str | None = None):
         self.spec, self.log = spec, Path(log_path)
@@ -93,8 +100,8 @@ class Client:
             rec.update(host=d.get("provider"), reply=out, finish=why[0], finish_said=why[1],
                        tokens_in=u.get("prompt_tokens"), tokens_out=u.get("completion_tokens"),
                        tokens_thinking=(u.get("completion_tokens_details") or {}).get("reasoning_tokens"),
-                       usd=u.get("cost"))
-            self.spent += u.get("cost") or 0
+                       usd=paid(u), own_key=bool(u.get("is_byok")))
+            self.spent += paid(u)
             if NO_REPLY & set(why):
                 out = ""
         with open(self.log, "a", encoding="utf-8") as fh:
