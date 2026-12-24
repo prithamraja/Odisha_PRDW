@@ -1,6 +1,6 @@
-"""The model behind the picker, from the settings' ``model`` part. Every call
-is logged in full to a local file. No retry on a paid reply: only a transport
-error is tried again."""
+"""The models behind the picker: the one of the settings' ``model`` part, and the
+judge's own where the ``judge`` part names one. Every call is logged in full to a
+local file. No retry on a paid reply: only a transport error is tried again."""
 from __future__ import annotations
 
 import json
@@ -24,13 +24,16 @@ def paid(usage: dict) -> float:
 
 
 class Client:
-    def __init__(self, spec: dict, log_path, stop_at_usd: float, key: str | None = None, limits=None):
-        """``limits``: {call: its own reply limit}, where a call needs more room."""
-        self.spec, self.log, self.limits = spec, Path(log_path), limits or {}
+    def __init__(self, spec: dict, log_path, stop_at_usd: float, key: str | None = None, limits=None, own=None):
+        """``limits``: {call: its own reply limit}, where a call needs more room.
+        ``own``: {call: its own model}; every other call goes to ``spec``. One
+        log, one count of the money and one limit hold for all of them."""
+        self.spec, self.log, self.limits, self.own = spec, Path(log_path), limits or {}, own or {}
         self.stop_at = stop_at_usd
-        self.key = key or os.environ.get(spec["key_env"])
-        if not self.key:
-            raise SystemExit(f"STOP: {spec['key_env']} is not set")
+        self.keys = {s["key_env"]: key or os.environ.get(s["key_env"]) for s in (spec, *self.own.values())}
+        for name, k in self.keys.items():
+            if not k:
+                raise SystemExit(f"STOP: {name} is not set")
         self.log.parent.mkdir(parents=True, exist_ok=True)
         # One file per process: two writing to one file garble it. The limit
         # covers every earlier run, so all the files beside this one are read,
@@ -42,11 +45,25 @@ class Client:
         self.log = self.log.with_name(f"{self.log.stem}_{time.strftime('%H%M%S')}_{os.getpid()}.jsonl")
         self.tag = {}
 
-    def _headers(self):
-        return {"Authorization": f"Bearer {self.key}"}
+    @classmethod
+    def of(cls, st, log_path, stop_at_usd: float, key: str | None = None) -> "Client":
+        """The client that the settings ask for, with the judge's own model."""
+        own = dict(judge=st.judge_model) if st.judge["step"] == "score" else {}
+        return cls(st.model, log_path, stop_at_usd, key, dict(judge=st.judge["max_output_tokens"]), own)
+
+    @staticmethod
+    def _for(call: str, table: dict, other):
+        """What a table by call says of this one: "judge_2" is a "judge" call."""
+        return table.get(call.partition("_")[0], other)
+
+    def model_of(self, call: str) -> dict:
+        return self._for(call, self.own, self.spec)
+
+    def _headers(self, spec: dict):
+        return {"Authorization": f"Bearer {self.keys[spec['key_env']]}"}
 
     def balance(self) -> dict:
-        r = httpx.get(self.spec["base_url"] + "/credits", headers=self._headers(), timeout=30)
+        r = httpx.get(self.spec["base_url"] + "/credits", headers=self._headers(self.spec), timeout=30)
         r.raise_for_status()
         d = r.json()["data"]
         return dict(total=d["total_credits"], used=d["total_usage"],
@@ -55,10 +72,10 @@ class Client:
     def body(self, call: str, prompt: str, schema: dict) -> dict:
         """The request. ``temperature: null`` in the settings leaves the field
         out, for a model that does not take one; without the setting it is 0."""
-        s = self.spec
+        s = self.model_of(call)
         body = dict(model=s["id"], messages=[dict(role="user", content=prompt)],
                     temperature=s.get("temperature", 0),
-                    max_tokens=max(s["max_output_tokens"], self.limits.get(call.partition("_")[0], 0)),
+                    max_tokens=max(s["max_output_tokens"], self._for(call, self.limits, 0)),
                     response_format=dict(type="json_schema", json_schema=dict(
                         name=call, strict=True, schema=schema)),
                     usage=dict(include=True))
@@ -74,12 +91,12 @@ class Client:
         gets the call's figures (seconds, tokens, cost)."""
         if self.spent >= self.stop_at:
             raise SystemExit(f"STOP: USD {self.spent:.3f} spent, the limit is {self.stop_at}")
-        s, body = self.spec, self.body(call, prompt, schema)
+        s, body = self.model_of(call), self.body(call, prompt, schema)
         t0, d, err = time.time(), None, None
         for attempt in range(4):
             try:
                 resp = httpx.post(s["base_url"] + "/chat/completions", json=body,
-                                  headers=self._headers(), timeout=s.get("timeout", 120))
+                                  headers=self._headers(s), timeout=s.get("timeout", 120))
                 if resp.status_code in (408, 429, 500, 502, 503, 504):
                     err = f"http {resp.status_code}: {resp.text[:200]}"
                     time.sleep(2 ** attempt * 2)

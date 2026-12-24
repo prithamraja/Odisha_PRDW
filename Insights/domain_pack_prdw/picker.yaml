@@ -179,6 +179,16 @@ views:
     # takes the value in settings.py.
     judge:
       step: score                      # or pick: the model picks 8 lines and 17 more (WP-D22)
+      # The model that scores (24 December 2026, the operator's choice after WP-D32).
+      # What is left out here comes from `model`, below. Its thinking cannot be
+      # switched off, and the host does not state the model's precision.
+      model:
+        id: meta/muse-glimmer-1.5
+        temperature: 0
+        reasoning: {effort: low}
+        provider: {order: [inworld/us], allow_fallbacks: false}
+        max_output_tokens: 32000       # the thinking counts as output
+        timeout: 600                   # seconds
       calls: 1                         # deal the lines out over this many calls at the same time
       min_answers: 3                   # below this: dropped
       min_matters: 3                   # below this: dropped, unless …

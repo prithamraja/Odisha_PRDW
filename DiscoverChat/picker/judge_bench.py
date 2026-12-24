@@ -72,12 +72,13 @@ SUMS = {"as decided": {}, "plain sum": dict(weight_answers=1, weight_unusual=0),
 
 
 def set_up(p, name):
-    """One set-up, whatever the picker was set to before."""
+    """One set-up, whatever the picker was set to before. It names its own model:
+    the judge's model in the settings has no say here."""
     p.as_loaded = st = getattr(p, "as_loaded", None) or copy.copy(p.st)
     model, conf, other = SETUPS[name]
     for k in ("judge_opening", "judge_figures", "writer_figures"):
         setattr(p.st, k, other.get(k, getattr(st, k)))
-    p.st.model, p.st.judge = dict(st.model, **model), dict(st.judge, **conf)
+    p.st.model, p.st.judge = dict(st.model, **model), dict(st.judge, model={}, **conf)
     p.st.counts["max_parts"] = 0
     return p
 
@@ -97,7 +98,7 @@ def result(p, sc, q, r) -> dict:
 
 def run(p, a, qs) -> list:
     from .client import Client
-    cl = Client(p.st.model, a.log, a.stop, limits=dict(judge=p.st.judge["max_output_tokens"]))
+    cl = Client.of(p.st, a.log, a.stop)
     sc, before, t0 = Scorer(p), cl.spent, time.time()
 
     def one(job):
@@ -297,7 +298,7 @@ def main(argv=None) -> int:
         look(set_up(p, a.arm), a, k)
     else:
         from .client import Client
-        print(Client(p.st.model, a.log, a.stop).balance())
+        print(Client.of(p.st, a.log, a.stop).balance())
     return 0
 
 

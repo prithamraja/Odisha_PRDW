@@ -94,6 +94,99 @@ def test_a_request_the_host_refuses_stops_with_its_words(tmp_path, monkeypatch):
         client(tmp_path).ask("judge", "Q", SHAPE)
 
 
+# ---- a model of the judge's own ------------------------------------------------------------
+OWN = dict(id="maker/judge", base_url="https://other.test", key_env="OTHER_KEY", max_output_tokens=9000, timeout=600,
+           temperature=0.5, reasoning=dict(effort="low"), provider=dict(order=["elsewhere"], allow_fallbacks=False))
+
+
+def with_judge(tmp_path, key="k", **judge):
+    """The settings as they are read from a file, and the client they ask for."""
+    conf = dict(made_up.yaml.safe_load(made_up.PICKER), model=SPEC, judge=judge)
+    st = made_up.picker(conf=conf).st
+    return st, Client.of(st, tmp_path / "calls.jsonl", 1.0, key=key)
+
+
+def test_without_a_judge_model_every_call_goes_to_the_general_one(tmp_path):
+    before = Client(SPEC, tmp_path / "calls.jsonl", 1.0, key="k", limits=dict(judge=2400))
+    for judge in (dict(), dict(model=None), dict(model={}), dict(step="score")):
+        st, c = with_judge(tmp_path, **judge)
+        assert st.judge_model == SPEC
+        for call in ("read", "read_names", "judge", "judge_2", "call2", "call3"):
+            assert c.model_of(call) == SPEC
+            assert json.dumps(c.body(call, "Q", SHAPE)) == json.dumps(before.body(call, "Q", SHAPE))
+
+
+def test_the_judges_own_model_scores_and_does_nothing_else(tmp_path):
+    st, c = with_judge(tmp_path, model=OWN)
+    general, own = Client(SPEC, tmp_path / "calls.jsonl", 1.0, key="k"), Client(OWN, tmp_path / "calls.jsonl", 1.0, key="k")
+    for call in ("judge", "judge_1", "judge_2"):
+        assert json.dumps(c.body(call, "Q", SHAPE)) == json.dumps(own.body(call, "Q", SHAPE))
+    for call in ("read", "read_names", "read_topics", "call2", "call3"):
+        assert json.dumps(c.body(call, "Q", SHAPE)) == json.dumps(general.body(call, "Q", SHAPE))
+    assert st.model == SPEC
+
+
+def test_what_the_judges_model_leaves_out_comes_from_the_general_one(tmp_path):
+    st, c = with_judge(tmp_path, model=dict(id="maker/judge", timeout=600))
+    assert st.judge_model == dict(SPEC, id="maker/judge", timeout=600)
+    body = c.body("judge", "Q", SHAPE)
+    assert body == dict(c.body("read", "Q", SHAPE), model="maker/judge", max_tokens=2400,
+                        response_format=body["response_format"])
+    # a part inside it is taken whole: the hosts of one model are not those of another
+    st, _ = with_judge(tmp_path, model=dict(provider=dict(order=["elsewhere"])))
+    assert st.judge_model == dict(SPEC, provider=dict(order=["elsewhere"]))
+
+
+def test_the_older_way_and_opening_a_part_keep_the_general_model(tmp_path):
+    _, c = with_judge(tmp_path, step="pick", model=OWN)
+    assert not c.own and {c.model_of(x)["id"] for x in ("read", "judge", "call2", "call3")} == {"maker/model"}
+
+
+def test_one_limit_one_count_and_one_log_for_both_models(tmp_path, monkeypatch):
+    monkeypatch.setenv("NO_KEY", "general key"), monkeypatch.setenv("OTHER_KEY", "judge key")
+    sent = []
+
+    def post(url, json, headers, timeout):
+        sent.append((url, json["model"], headers["Authorization"], timeout))
+        return httpx.Response(200, request=httpx.Request("POST", url), json=dict(
+            choices=[dict(message=dict(content="{}"), finish_reason="stop")], usage=dict(cost=0.4)))
+    monkeypatch.setattr(httpx, "post", post)
+    _, c = with_judge(tmp_path, key=None, model=OWN)
+    for call in ("read", "judge", "call3"):                        # 0.4, 0.8, 1.2: over the limit of 1
+        c.ask(call, "Q", SHAPE)
+    general = ("https://example.test/chat/completions", "maker/model", "Bearer general key", 120)
+    judge = ("https://other.test/chat/completions", "maker/judge", "Bearer judge key", 600)
+    assert sent == [general, judge, general] and c.spent == pytest.approx(1.2)
+    rows = [json.loads(x) for x in c.log.read_text(encoding="utf-8").splitlines()]
+    assert [(x["call"], x["model"]) for x in rows] == [
+        ("read", "maker/model"), ("judge", "maker/judge"), ("call3", "maker/model")]
+    assert not {"general key", "judge key"} & {str(v) for x in rows for v in x.values()}
+    for call in ("read", "judge"):                                 # neither model may go on, now or in a later run
+        for again in (c, with_judge(tmp_path, key=None, model=OWN)[1]):
+            with pytest.raises(SystemExit, match="the limit is"):
+                again.ask(call, "Q", SHAPE)
+    assert len(sent) == 3
+
+
+def test_a_judges_model_without_its_key_stops_before_any_call(tmp_path, monkeypatch):
+    monkeypatch.setenv("NO_KEY", "general key"), monkeypatch.delenv("OTHER_KEY", raising=False)
+    with pytest.raises(SystemExit, match="OTHER_KEY is not set"):
+        with_judge(tmp_path, key=None, model=OWN)
+    with_judge(tmp_path, key=None, model=dict(OWN, key_env="NO_KEY"))
+
+
+def test_a_set_up_of_the_bench_names_its_own_model_over_the_settings(tmp_path):
+    conf = dict(made_up.yaml.safe_load(made_up.PICKER), model=SPEC, judge=dict(step="score"))
+    plain, own = made_up.picker(conf=conf), made_up.picker(conf=dict(conf, judge=dict(step="score", model=OWN)))
+    for name in judge_bench.SETUPS:
+        got = []
+        for p in (plain, own):
+            judge_bench.set_up(p, name)
+            c = Client.of(p.st, tmp_path / "calls.jsonl", 1.0, key="k")
+            got.append([(c.model_of(x), c.body(x, "Q", SHAPE)) for x in ("read", "judge", "call2")])
+        assert got[0] == got[1], name
+
+
 def test_the_benchs_set_ups_do_not_leak_into_each_other():
     """The first test's set-ups stay as they ran; the new ones take the settings'
     own opening, weights and figures, whichever set-up came before."""

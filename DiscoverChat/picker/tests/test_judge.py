@@ -314,7 +314,7 @@ def test_the_weights_come_from_the_settings_and_may_be_fractions():
 
 
 def test_the_settings_of_the_judge_are_checked():
-    for bad in (dict(step="guess"), dict(weight=2)):
+    for bad in (dict(step="guess"), dict(weight=2), dict(model="maker/judge")):
         with pytest.raises(ValueError):
             made_up.picker(conf=dict(yaml.safe_load(made_up.PICKER), judge=bad))
 

@@ -140,7 +140,7 @@ def save(path, obj):
 def model_run(p, a, qs, full_call1=True):
     """Runs questions side by side; each keeps its own calls in order."""
     from .client import Client
-    cl = Client(p.st.model, a.log, a.stop)
+    cl = Client.of(p.st, a.log, a.stop)
     sc, embed, t0 = Scorer(p), embedder(a), time.time()
 
     def one(job):
@@ -214,7 +214,7 @@ def read_run(p, a, k) -> list:
         qs = [q for q in qs if q["id"] in a.ids.split(",")]
     if a.sets:
         qs = [q for q in qs if q["set"] in a.sets.split(",")]
-    cl = Client(p.st.model, a.log, a.stop)
+    cl = Client.of(p.st, a.log, a.stop)
 
     def one(job):
         q, run = job
@@ -352,7 +352,7 @@ def main(argv=None) -> int:
     ap.add_argument("--leave-out", help="blank these texts of the reading prompt: background,meanings,counting_note,hints,subject_ask")
     ap.add_argument("--arm", default="B")
     ap.add_argument("--runs", type=int, default=3)
-    ap.add_argument("--model")
+    ap.add_argument("--model", help="the general model; a judge with a model of its own keeps it")
     ap.add_argument("--reasoning", choices=["low", "medium", "high"])
     ap.add_argument("--host", help="ask only this host for the model")
     ap.add_argument("--no-temperature", action="store_true", help="for a model that does not take one")
@@ -395,7 +395,7 @@ def main(argv=None) -> int:
         rows = lists(p, a, k, qs)
     elif a.what == "balance":
         from .client import Client
-        print(Client(p.st.model, a.log, a.stop).balance())
+        print(Client.of(p.st, a.log, a.stop).balance())
     if a.out and rows is not None:
         save(a.out, rows)
     return 0

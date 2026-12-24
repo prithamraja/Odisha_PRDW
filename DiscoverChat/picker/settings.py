@@ -64,6 +64,7 @@ TOPIC_NUMBER = r"\{topic:(\w+)\}"      # in these two: a topic's number in the l
 # them in the ``judge`` part of picker.yaml.
 JUDGE = dict(
     step="score",                     # score: the model scores every line; pick: it picks 8 and 17
+    model={},                         # the model that scores, where it is not the general one
     calls=1,                          # deal the lines out over this many calls at the same time
     max_output_tokens=2400,           # room for a row for each of 80 lines
     fixed_rows=True,                  # the reply's shape pins each row's line number
@@ -172,6 +173,12 @@ class Settings:
     judge_opening: str = ""           # takes the place of the background's first sentence in the judge's prompt
     officer_needs: str = ""           # what the reader decides, for the judge's prompt
     judge: dict = field(default_factory=lambda: dict(JUDGE))
+
+    @property
+    def judge_model(self) -> dict:
+        """The model that scores the lines. What the judge's part does not say
+        comes from the general ``model`` part."""
+        return {**self.model, **self.judge["model"]}
 
     def subject(self, key) -> Subject:
         return next(s for s in self.subjects if s.key == key)
@@ -352,7 +359,8 @@ def build(conf: dict, roles, file: str, view: str, relabel=None, pack="",
         raise ValueError(f"unknown counts in the settings: {sorted(unknown)}")
     counts.update(conf.get("counts") or {})
     judge = {**JUDGE, **(conf.get("judge") or {})}
-    if set(judge) - set(JUDGE) or judge["step"] not in ("score", "pick"):
+    judge["model"] = judge["model"] or {}
+    if set(judge) - set(JUDGE) or judge["step"] not in ("score", "pick") or not isinstance(judge["model"], dict):
         raise ValueError(f"the judge part of the settings is wrong: {conf['judge']}")
     tops = topics(conf, subs)
     said = re.findall(TOPIC_NUMBER, " ".join(conf.get(k) or "" for k in ("topic_zero", "topic_last")))
