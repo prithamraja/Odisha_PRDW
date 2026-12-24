@@ -32,6 +32,9 @@ COUNTS = dict(
     max_facts=20, max_insights=60,    # the list for the judge
     narrow_min_rows=30,               # fewer rows about several names together: one plain line
     insight_min_rows=30,
+    max_matches=5,                    # sets of the question's names that insights are taken from
+    closeness_weight=0.5,             # closeness in meaning against the engine's score, in their order
+    closeness_seconds=2,              # longer than this, and the score alone decides
     part_min_share=0.10,              # a stand-out part holds at least this much
     part_min_lead=0.05,               # and is this far above its share of rows
     near_same_rows=0.90,              # two parts covering the same rows

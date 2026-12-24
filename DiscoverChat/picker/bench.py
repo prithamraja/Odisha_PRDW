@@ -23,7 +23,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-from . import handover, settings
+from . import closeness, handover, settings
 from .flow import Picker, Result
 from .listing import number
 from .patterns import Patterns
@@ -50,7 +50,14 @@ def load(a):
     df = pd.read_parquet(os.path.join(a.views_dir, st.file))
     t = Table(df, st.roles, st.groupings)
     pats = Patterns.load(a.patterns, st, t) if a.patterns else None
+    if pats and getattr(a, "vectors", None):
+        pats.vectors = closeness.Vectors.load(a.vectors, pats.key, closeness.pin().semantic_pin())
     return Picker(t, st, pats, a.templates)
+
+
+def embedder(a):
+    """The service for the subject of a question, where there are vectors to compare it with."""
+    return closeness.Service().question if a.vectors else None
 
 
 def leave_out(st, parts):
@@ -134,12 +141,12 @@ def model_run(p, a, qs, full_call1=True):
     """Runs questions side by side; each keeps its own calls in order."""
     from .client import Client
     cl = Client(p.st.model, a.log, a.stop)
-    sc, t0 = Scorer(p), time.time()
+    sc, embed, t0 = Scorer(p), embedder(a), time.time()
 
     def one(job):
         q, run = job
         ask = lambda call, prompt, schema: cl.ask(call, prompt, schema)
-        r = p.run(q["question"], ask, None if full_call1 else given(p, q))
+        r = p.run(q["question"], ask, None if full_call1 else given(p, q), embed)
         return dict(summary(p, q, r, sc), run=run, arm=a.arm)
     jobs = [(q, k) for k in range(1, a.runs + 1) for q in qs]
     with ThreadPoolExecutor(a.workers) as ex:
@@ -264,19 +271,21 @@ def lists(p, a, k, qs) -> list:
     if a.reading:
         for x in json.load(open(a.reading, encoding="utf-8")):
             if x["run"] == a.run:
-                read[x["question"]] = dict(names=x["names"], topics=[pos[t] for t in x["topics"]] or [0])
+                read[x["question"]] = dict(names=x["names"], topics=[pos[t] for t in x["topics"]] or [0],
+                                           subject=x.get("subject"), how=x.get("how"))
     ref = {x["id"]: {m["say"]: m["gaps"] for m in x["score"]["rows"] if m["kind"] != "gap"}
            for x in json.load(open(a.reference, encoding="utf-8"))} if a.reference else {}
-    c, sc, rows, tot = p.st.counts, Scorer(p), [], Counter()
+    c, sc, rows, tot, embed = p.st.counts, Scorer(p), [], Counter(), embedder(a)
     asked = [dict(q, names=q["names"][0]) for part in ASKED.values() for q in k.get(part) or []
              if not q.get("decline")]
     for q in [*qs, *asked]:
         g = read.get(q["question"]) or given(p, dict(q, topics=q["topics"] if "must" in q else q["topics"][:1]))
-        r = p.run(q["question"], None, g)
+        r = p.run(q["question"], None, g, embed)
         n = Counter(ln.heading for ln in r.lines)
         row = dict(id=q["id"], question=q["question"], names=g["names"],
                    topics=[t.key for t in p.topics.chosen(g["topics"])],
                    facts=n["Facts"], insights=n["Insights"],
+                   matches=Counter(ln.group for ln in r.lines if ln.heading == "Insights"),
                    too_long=n["Facts"] > c["max_facts"] or n["Insights"] > c["max_insights"])
         if q["id"] in ref:
             row["must"] = sc.must_haves(r, q, ref[q["id"]])
@@ -327,6 +336,8 @@ def main(argv=None) -> int:
     ap.add_argument("--view", required=True)
     ap.add_argument("--views-dir", required=True)
     ap.add_argument("--patterns")
+    ap.add_argument("--vectors", help="made from these patterns by closeness.py; the subject of a question is then "
+                                      "sent to the embedding service")
     ap.add_argument("--keys")
     ap.add_argument("--templates")
     ap.add_argument("--ids")

@@ -1,5 +1,6 @@
-"""Fetch the material for a question: facts and insights about all its names
-together, then about the leading name, then about the others everywhere.
+"""Fetch the material for a question. Facts: about all its names together, then
+about the leading name, then about the others everywhere. Insights: from every
+match, which is a set of the question's names, the closest match first.
 
 "Heart care in Easton" opens with heart care in Easton, widens to Easton, then
 to heart care in all towns. Each group has its own heading, so that a reader
@@ -8,6 +9,7 @@ never takes one for another.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from itertools import combinations, islice
 
 from .facts import Facts
 from .listing import Topics
@@ -24,6 +26,13 @@ class Group:
     label: str = ""
     thin: bool = False                # few rows: one plain line, in counts and amounts
     stages: list = field(default_factory=list)     # stages with few rows, counted before the rest
+
+    def all_names(self) -> list:
+        """Every name, one by one: (column, value)."""
+        return Fetch._every(self.names, self.narrow)
+
+    def holds(self, names: list) -> bool:
+        return bool(names) and set(names) <= set(self.all_names())
 
 
 class Fetch:
@@ -131,40 +140,45 @@ class Fetch:
         return [row[i] for i in range(max(map(len, rows), default=0)) for row in rows if i < len(row)], off
 
     # -- insights -------------------------------------------------------------------
-    def insight_lines(self, groups: list, topics: list, facts: list) -> list:
-        """At most ``max_insights``, in this order: about all the names; the
-        leading name's, on topic, then its others; the rest's, on topic."""
+    def matches(self, names: list, narrow: list) -> list:
+        """The sets of the question's names, the closest first: all of them,
+        then those with more names, and among equals by the order of kinds in
+        the settings. Names side by side count as one. All the names together
+        always come first; another set that cannot exist is left out."""
+        every = self._every(names, narrow)
+        by = {c: ns for c in self.st.match_order if (ns := [n for n in every if n[0] == c])}
+        sets = ([n for c in cols for n in by[c]]
+                for size in range(len(by), 0, -1) for cols in combinations(by, size))
+        ok = (ns for i, ns in enumerate(sets) if i == 0 or not self._apart(ns))
+        split = [self.names.split_roles(ns) for ns in islice(ok, self.st.counts["max_matches"])]
+        return [Group(*s, "match", self.st.say_group(*s)) for s in split] or [Group([], label=self.st.whole)]
+
+    def insight_lines(self, matches: list, topics: list, facts: list, about: list = (), subject=None) -> list:
+        """At most ``max_insights``. ``about``: the names that the subject of
+        the question was read as. A match that holds them is in the order of
+        the engine's score; in the others the subject's vector has a say, when
+        there is one. A finding told by a match is not told again by a part of it."""
         if not self.patterns:
             return []
         p, twins = self.patterns, self.names.twins
         ms, cs = self.topics.measures(topics), self.topics.columns(topics)
-        everything = self.topics.is_general(topics)
-        role = {g.role: g for g in groups}
-        stages, used = [], set()
-        if "both" in role:
-            g = role["both"]
-            pools = [p.about_all(twins(n), [self._values(x) for x in g.narrow]) for n in g.names]
-            stages += [(g, pools, None)]
-            used = set().union(*[x["fids"] for pool in pools for x in pool])
-        g = role["lead"]
-        if g.names:
-            pools = [p.without(p.merged(twins(n)), used) for n in g.names]
-        else:                                 # the whole table, and the topic's measures
-            pools = [p.merged([WHOLE] + [("measure", m) for m in sorted(ms)])]
-        stages += [(g, pools, True), (g, pools, False)]
-        if "rest" in role:
-            g = role["rest"]
-            pools = [p.about_all(twins(n), [self._values(x) for x in g.narrow]) for n in g.names]
-            stages += [(g, [p.without(x, used) for x in pools], True)]
-        return p.lines(stages, ms, cs, everything, self.facts, facts)
+        order = self.st.match_order.index
+        lead = min((c for c, _ in matches[0].all_names()), key=order, default=None)
+        out, told = [], []
+        for g in matches:
+            mine = set(g.all_names())
+            used = set().union(*[fids for names, fids in told if mine < names])
+            if g.names:
+                values = [self._values(x) for x in g.narrow]
+                pools = [p.without(p.about_all(twins(n), values), used) for n in g.names]
+            else:                             # the whole table, and the topic's measures
+                pools = [p.merged([WHOLE] + [("measure", m) for m in sorted(ms)])]
+            told.append((mine, set().union(*[x["fids"] for pool in pools for x in pool])))
+            only_on = lead is not None and lead not in {c for c, _ in mine}
+            out.append((g, pools, only_on, None if g.holds(about) else subject))
+        return p.lines(out, ms, cs, self.topics.is_general(topics), self.facts, facts)
 
     def _values(self, name) -> list:
         """The twins of each value of a narrowing name."""
         c, v = name
         return [self.names.twins((c, x)) for x in (v if isinstance(v, tuple) else (v,))]
-
-    # -- the list ---------------------------------------------------------------------
-    def build(self, names: list, narrow: list, topics: list, stages: list = ()) -> list:
-        groups = self.groups(names, narrow, stages)
-        facts = self.fact_lines(groups, topics)
-        return facts + self.insight_lines(groups, topics, facts)
