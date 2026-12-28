@@ -552,7 +552,7 @@ def decompose_stamp() -> dict | None:
 FLOW = os.getenv("DISCOVERCHAT_FLOW", "findings")
 if FLOW not in ("findings", "picker"):
     raise ValueError(f"DISCOVERCHAT_FLOW is {FLOW!r}: 'findings' or 'picker'")
-# What the new flow reads. The folder holds build outputs that are not in git.
+# What the new flow reads. Its six data files are in git; the logs beside them are not.
 _PICKER_DATA = Path(os.getenv("DISCOVERCHAT_PICKER_DATA", REPO / "local_only"))
 PICKER = dict(
     pack=REPO / "Insights" / "domain_pack_prdw", view="view1",

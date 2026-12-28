@@ -72,10 +72,11 @@ python -m uvicorn DiscoverChat.main:app --host 127.0.0.1 --port 8100
 patterns, a model scores them, a model writes the answer. Unset it to go back.
 Nothing else in this file changes when it is off, which is the default.
 
-- **It needs** `OPENROUTER_API_KEY` and a folder of build outputs that are not in
-  git: `views_clean/`, `patterns_d22.json.gz` and `vectors_d31.npz`. The folder is
-  `local_only/`, or the one `DISCOVERCHAT_PICKER_DATA` names. Without them the
-  service does not start.
+- **It needs** `OPENROUTER_API_KEY` and a folder of build outputs:
+  `views_clean/`, `patterns_d22.json.gz` and `vectors_d31.npz`. The folder is
+  `local_only/`, or the one `DISCOVERCHAT_PICKER_DATA` names. These files are in
+  git since 2026-12-28; everything else in `local_only/`, such as the logs, is
+  not. Without them the service does not start.
 - **Money limit:** `DISCOVERCHAT_PICKER_STOP_USD` (default 5) over the whole log
   `logs/chat*.jsonl` in that folder. After it, `/chat` returns 503.
 - **`/chat` differs:** `answer_format` is `"sections"` (headings, tables,

@@ -80,3 +80,13 @@ Insights/reports_prdw/*_run/**/calls_*.jsonl
 # The resumable partial embedding cache phase5f writes while it runs, and
 # removes when the build completes. Present only after a killed build.
 Insights/metainsights/decompose_corpus.partial.npz
+
+# The new Discover flow's data (operator's decision, 2026-12-28): these six files
+# are committed. Everything else in the folder stays local, above all the chat
+# logs and records that the service writes there.
+local_only/*
+!local_only/patterns_d22.json.gz
+!local_only/vectors_d31.npz
+!local_only/views_clean/
+local_only/views_clean/*
+!local_only/views_clean/*.parquet
