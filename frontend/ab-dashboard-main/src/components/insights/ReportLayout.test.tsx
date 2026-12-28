@@ -10,7 +10,7 @@ import { resolve } from "node:path";
 /** The app's stylesheet as written (the test runner blanks CSS imports). */
 const INDEX_CSS = readFileSync(resolve(__dirname, "../../index.css"), "utf8");
 import type {
-  DiscoverChatResponse,
+  ResearchResponse,
   DiscoverLayout,
   LayoutPanel,
 } from "@/services/discover-api";
@@ -24,7 +24,7 @@ import type {
 
 interface Entry {
   question: string;
-  response: DiscoverChatResponse;
+  response: ResearchResponse;
 }
 
 const ENTRIES = Object.entries(
@@ -34,7 +34,7 @@ const BASE = (BASELINE as { text: Record<string, string> }).text;
 const entry = (name: string) =>
   (FIXTURES.answers as unknown as Record<string, Entry>)[name];
 
-function show(question: string, response: DiscoverChatResponse) {
+function show(question: string, response: ResearchResponse) {
   return render(
     <InsightReport
       state={{ question, status: "done", response }}
@@ -271,7 +271,7 @@ describe("5. Download PDF (WP-D13 Fix 10)", () => {
   const closePrintBox = () => window.dispatchEvent(new Event("afterprint"));
 
   it("is on every finished report: with a layout, with {}, on a fall-back and on the decline", () => {
-    const cases: Array<[string, DiscoverChatResponse]> = [
+    const cases: Array<[string, ResearchResponse]> = [
       ["cuttack", entry("cuttack").response],
       ["cuttack, layout {}", { ...entry("cuttack").response, layout: {} }],
       ["kalimela (fall-back)", entry("kalimela").response],

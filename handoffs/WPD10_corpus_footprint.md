@@ -70,14 +70,14 @@ every stored `embed_text_sha256` equals sha256 of the regenerated embed text
 
 ## D10.1 — the readers
 
-`DiscoverChat/corpus.py` reads `.json.gz` and fp16 `.npy` (upcast to fp32
+`Research/corpus.py` reads `.json.gz` and fp16 `.npy` (upcast to fp32
 at load); the three `members` readers adapt to columnar —
 `checks.py` (numeral traceability over decompose members), `main.py`'s
 `/record/{id}` JSON and HTML views. The embedding-pin fingerprint gains a
 `storage_dtype` field so an old-format file can never be served by a
 new-format loader (or vice versa) silently.
 
-**Gate D10.1:** `python DiscoverChat/gates.py` 32/32 and `--live` green,
+**Gate D10.1:** `python Research/gates.py` 32/32 and `--live` green,
 unchanged check list; **retrieval equivalence:** for 1,000 corpus vectors
 as pseudo-queries, the top-100 pool from the fp16-loaded matrix equals the
 pool from the previous fp32 file **100%** (the WP-D10 pre-measurement gave
@@ -91,7 +91,7 @@ returns the same member values for 50 sampled ids before and after;
 phase5d equivalent) regenerates a record's embed text from its stored fields
 and prints it with `MATCH` / `MISMATCH` against the stored hash. This is what
 replaces the stored text for audit purposes (ruling 3). Document it in
-`DiscoverChat/README.md` next to the ruling-7 note.
+`Research/README.md` next to the ruling-7 note.
 
 **Gate D10.2:** `MATCH` on 100 randomly sampled ids from each corpus; a
 deliberately altered record reports `MISMATCH`.
@@ -110,8 +110,8 @@ Insights/src/phase5d_retrieval_corpus.py     writer + cache reader + --embed-tex
 Insights/src/phase5f_decompose.py            writer + cache reader + --embed-text
 Insights/metainsights/retrieval_corpus.*     rebuilt outputs (+ stamp)
 Insights/metainsights/decompose_corpus.*     rebuilt outputs (+ stamp)
-DiscoverChat/corpus.py, checks.py, main.py, config.py, gates.py, README.md
-DiscoverChat/tests/**
+Research/corpus.py, checks.py, main.py, config.py, gates.py, README.md
+Research/tests/**
 .gitignore                                   D10.3 only
 handoffs/WPD10_REPORT.md                     your report
 ```
@@ -138,8 +138,8 @@ fix. No git operation beyond read-only `status`/`log`/`rev-parse`.
 |---|---|
 | `Insights/src/phase5d_retrieval_corpus.py` (`load_vector_cache`, `write_outputs`, the pin) | The cache contract this WP must preserve, and the pin it extends |
 | `Insights/src/phase5f_decompose.py` (`build_embed_text`, its cache twin) | Same for the decompose sidecar; `build_embed_text` is what D10.2 calls |
-| `DiscoverChat/corpus.py` | The loader; the refuse-to-combine check |
-| `DiscoverChat/checks.py:113`, `main.py:226,276` | The three `members` readers |
+| `Research/corpus.py` | The loader; the refuse-to-combine check |
+| `Research/checks.py:113`, `main.py:226,276` | The three `members` readers |
 | `handoffs/WPD6_REPORT.md` §5, `WPD7_REPORT.md` §6 | The gitignore recommendation; the SHAs you start from |
 
 ## Report

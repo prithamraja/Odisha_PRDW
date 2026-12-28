@@ -133,7 +133,7 @@ class Session:
         return s
 
     def operand(self, op: dict):
-        from DiscoverChat import checks
+        from Research import checks
         rid = str(op.get("record_id", "")).strip().strip("[]")
         fig = re.sub(r"\s+", " ", str(op.get("figure", "")).strip())
         if rid not in self.records:
@@ -261,7 +261,7 @@ def install_check() -> None:
     global _installed
     if _installed:
         return
-    from DiscoverChat import checks
+    from Research import checks
     real = checks.check_citations
 
     def wrapped(prose, findings, **kw):

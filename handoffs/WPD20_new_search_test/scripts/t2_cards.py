@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """WP-D20 T2: make the cards (code only). Loose grouping, one line per slice.
 
-    python DiscoverChat/experiments/wpd20/t2_cards.py [--input clean|clean_gap]
+    python Research/experiments/wpd20/t2_cards.py [--input clean|clean_gap]
 
 A story = same split, same compared group, same family of measures, same
 direction (top / bottom / even) and same leading value. One card per story.

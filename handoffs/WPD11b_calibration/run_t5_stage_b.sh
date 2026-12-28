@@ -43,9 +43,9 @@ step decompose_corpus python Insights/src/phase5f_decompose.py        || exit 1
 step check_editions   python Insights/reports_prdw/check_editions_prdw.py --base Insights
 step check_feed       python Insights/reports_prdw/check_feed_contract.py --base Insights
 step check_prose      python Insights/reports_prdw/check_insight_prose.py --rebuild-roster
-step chat_gates       python DiscoverChat/gates.py
-step chat_tests       python -m unittest discover -s DiscoverChat/tests -v
-step chat_gates_live  python DiscoverChat/gates.py --live
+step chat_gates       python Research/gates.py
+step chat_tests       python -m unittest discover -s Research/tests -v
+step chat_gates_live  python Research/gates.py --live
 
 echo ""
 echo "=============================================================="

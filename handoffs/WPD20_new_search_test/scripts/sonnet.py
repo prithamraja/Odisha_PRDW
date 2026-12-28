@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""WP-D20: a test-only stand-in for DiscoverChat.llm.call that runs every
+"""WP-D20: a test-only stand-in for Research.llm.call that runs every
 model call on Claude Sonnet 5.5 (operator, 2026-12-09).
 
 The live service calls OpenAI only and is not changed. A run that wants
@@ -56,7 +56,7 @@ def usd(inp: int, out: int) -> float:
 
 def ask(prompt: str, max_tokens: int, purpose: str, *, turn_id=None,
         attempt=None) -> dict:
-    """One Sonnet 5.5 call; returns the record shape of DiscoverChat.llm.call."""
+    """One Sonnet 5.5 call; returns the record shape of Research.llm.call."""
     started = time.time()
     resp = client().messages.create(
         model=MODEL, max_tokens=max_tokens,
@@ -92,10 +92,10 @@ def ask(prompt: str, max_tokens: int, purpose: str, *, turn_id=None,
 
 
 def install(prompt_cap: int = 32000) -> None:
-    """Route DiscoverChat's model calls to Sonnet 5.5 for this process.
+    """Route Research's model calls to Sonnet 5.5 for this process.
     Keeps the service's own prompt-size guard, with the operator's limit."""
-    from DiscoverChat import config, llm
-    from DiscoverChat.experiments import held_picks
+    from Research import config, llm
+    from Research.experiments import held_picks
     config.MAX_PROMPT_TOKENS = prompt_cap
     config.WRITER_MODEL = MODEL
     held_picks.PRICES[MODEL] = PRICE

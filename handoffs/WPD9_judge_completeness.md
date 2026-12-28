@@ -36,7 +36,7 @@ only if the numbers hold. **Authored:** PM, 2026-09-03. Not yet registered in
 lib/discover-answer.test.ts, components/insights/**, pages/Index.test.tsx}` and
 `handoffs/WPD8_REPORT.md`; expect those paths dirty in `git status`, touch none
 of them, list them in your self-audit as not-yours. It forbids itself
-`DiscoverChat/**`, so the two sets are disjoint by construction. Also WP-D4b's
+`Research/**`, so the two sets are disjoint by construction. Also WP-D4b's
 set per the WP-D6 brief's list — touch none of it. **Must start from a
 committed baseline including the WP-D7 work** (WPD7_REPORT §5 file set). Not
 committed → STOP.
@@ -65,7 +65,7 @@ requalification — the workflow the binding is for.
 ## D9.1 — the completeness instruction, measured
 
 Config: `ANSWER_CAP=20`; judge prompt per Appendix A (the current prompt
-kept reachable as the reversion, e.g. `DISCOVERCHAT_JUDGE_PROMPT=minimal`).
+kept reachable as the reversion, e.g. `RESEARCH_JUDGE_PROMPT=minimal`).
 
 **The matrix — every run on the same question sets WP-D5/D7 used, so the
 baselines are the published ones:**
@@ -119,7 +119,7 @@ pair) and the matrix passes as in D9.1.
 ## Files in scope (writable) — nothing else
 
 ```
-DiscoverChat/**                  judge prompt, config, gates, evidence files, tests, README
+Research/**                  judge prompt, config, gates, evidence files, tests, README
 handoffs/WPD9_REPORT.md          your report
 ```
 
@@ -149,10 +149,10 @@ found: log, don't fix. No git operation beyond read-only
 |---|---|
 | `handoffs/WPD5_REPORT.md` §2.4a | Arm D: why the judge exists, how selectivity was tuned (74 → 6), and the baseline table you are measured against |
 | `handoffs/WPD7_REPORT.md` §4 | The writer that now consumes the judge's set; its 13.3% fallback rate and 27.6 s p50 are your (c) baselines |
-| `DiscoverChat/judge.py` | The prompt (lines ~82–83 are the instruction you replace) and the id-only containment you must not weaken |
-| `DiscoverChat/gates.py` | `judge-model-evidenced` — the pattern D9.0 mirrors |
-| `DiscoverChat/experiments/run_judge_arm.py`, `run_decompose_oos.py`, `run_answer_compare.py` | The matrix; extend outputs, don't fork scripts |
-| `DiscoverChat/config.py` | `ANSWER_CAP`, env conventions, where the prompt selector lives |
+| `Research/judge.py` | The prompt (lines ~82–83 are the instruction you replace) and the id-only containment you must not weaken |
+| `Research/gates.py` | `judge-model-evidenced` — the pattern D9.0 mirrors |
+| `Research/experiments/run_judge_arm.py`, `run_decompose_oos.py`, `run_answer_compare.py` | The matrix; extend outputs, don't fork scripts |
+| `Research/config.py` | `ANSWER_CAP`, env conventions, where the prompt selector lives |
 
 ## Report
 

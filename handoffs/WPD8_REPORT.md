@@ -3,7 +3,7 @@
 **Status: built, gate green.** Every figure in a Discover answer is now the
 hover target for the finding it came from, with a link to the raw record. The
 fallback-selection notice (D8.3) is in. **Executed:** 2026-09-04, against the
-WP-D7 DiscoverChat running from the `C:\dev\odisha-d7` mirror on port 8100.
+WP-D7 Research running from the `C:\dev\odisha-d7` mirror on port 8100.
 
 ---
 
@@ -11,7 +11,7 @@ WP-D7 DiscoverChat running from the `C:\dev\odisha-d7` mirror on port 8100.
 
 | # | Check | Result |
 |---|---|---|
-| 1 | DiscoverChat serving the WP-D7 payload | **Pass.** `/chat` on 8100 returns `answer_tagged` (672 chars), `citations` (2 entries) and `answer_html` (8,340 chars) for "What should I know about Kalimela?". The service died partway through fixture recording and was restarted from `C:\dev\odisha-d7` (`python -m uvicorn DiscoverChat.main:app --port 8100`); all figures below are from the restarted process. |
+| 1 | Research serving the WP-D7 payload | **Pass.** `/chat` on 8100 returns `answer_tagged` (672 chars), `citations` (2 entries) and `answer_html` (8,340 chars) for "What should I know about Kalimela?". The service died partway through fixture recording and was restarted from `C:\dev\odisha-d7` (`python -m uvicorn Research.main:app --port 8100`); all figures below are from the restarted process. |
 | 2 | Fresh local mirror | **Pass.** `C:\dev\ab-dashboard-odisha` re-mirrored from `frontend/ab-dashboard-main` (`src/` already byte-identical; all config files recopied). `npm install` clean, `npm run dev` on **8080**. |
 | 3 | Baseline green before changing anything | **Test and build pass; lint was already red.** See §2. |
 | 4 | Tree state | Clean apart from paths listed in §8. |
@@ -31,7 +31,7 @@ say 8100.
 | `npm run build` | pass, built in 22.6s | pass, built in 24.1s |
 
 A **flake worth knowing about, not caused by this WP**: with the vite dev
-server and DiscoverChat both running, two `src/pages/Index.test.tsx` cases
+server and Research both running, two `src/pages/Index.test.tsx` cases
 (Ask tab) cross vitest's 5,000 ms per-test timeout. They take 3.6 s and 1.7 s on
 an otherwise idle machine, so the margin is thin. Run in isolation, or with the
 dev server stopped, all three pass. `Index.test.tsx` is unmodified in this WP
@@ -95,8 +95,8 @@ untouched.
 
 ## 5. The `record_url` shape, and how it was prefixed
 
-`DiscoverChat/config.record_url()` returns **a bare path** — `/record/{id}` —
-unless the deployment sets `DISCOVERCHAT_RECORD_URL_BASE`. Confirmed against
+`Research/config.record_url()` returns **a bare path** — `/record/{id}` —
+unless the deployment sets `RESEARCH_RECORD_URL_BASE`. Confirmed against
 the running service: `citations["1-02147"].url == "/record/1-02147"`.
 
 `recordHref` in `discover-api.ts` therefore:
@@ -113,7 +113,7 @@ the record page opened from a live hover card is in
 ## 6. Fixtures
 
 **The brief's stated fixture source does not contain what it says it does.**
-`DiscoverChat/experiments/answer_compare.json` is described as "15 real answers
+`Research/experiments/answer_compare.json` is described as "15 real answers
 with `tagged_text`, `citations` and rendered HTML". In fact: the `old` arm has
 `tagged_text` empty in all 15; the `new` arm has it in 13 of 15; `findings` is a
 list of **id strings only**; and there is **no citations map and no rendered
@@ -216,7 +216,7 @@ assets — flagging rather than assuming:**
   was the alternative.
 - `handoffs/WPD8_shots/` — the 10 screenshots and `shots.json` the report cites.
 
-**Not touched, as instructed:** `DiscoverChat/**`, `Insights/**`, `Ask/**`,
+**Not touched, as instructed:** `Research/**`, `Insights/**`, `Ask/**`,
 `deploy/**`, `PROJECT_PLAN.md`, `LABEL_SHEET.md`, every `.env` in the repo, the
 Ask tab's components and services. `src/pages/Index.test.tsx` needed no change
 — the new response fields are optional — so it was left alone. The unchecked-prose
@@ -226,8 +226,8 @@ No git operation beyond `status` / `log` / `rev-parse`.
 **Dirty in the tree but not mine** (concurrent WPs — left alone):
 
 ```
- M DiscoverChat/context_brief.py
-?? DiscoverChat/experiments/logs/
+ M Research/context_brief.py
+?? Research/experiments/logs/
 ?? handoffs/WPD8_hover_to_source.md      (this WP's brief)
 ?? handoffs/WPD9_judge_completeness.md
 ```

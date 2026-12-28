@@ -240,7 +240,7 @@ def render(groups_of_names: list) -> str:
 
 def place_groups(groups_of_names: list) -> list:
     """Groups the service's writer path can carry (place.Group of PlaceFact)."""
-    from DiscoverChat import place
+    from Research import place
     out = []
     for names in groups_of_names:
         head, lines = lines_for(names)

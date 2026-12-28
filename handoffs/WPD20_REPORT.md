@@ -736,7 +736,7 @@ At the next review, it would be useful to reconcile the planned tied-grant figur
 
 ## How it was run
 
-- **Service code was not touched.** Test-only files in `DiscoverChat/experiments/wpd20/`:
+- **Service code was not touched.** Test-only files in `Research/experiments/wpd20/`:
   - `haiku.py`: the Haiku 5.5 stand-in for the model call, effort "medium", its own call log `llm_log_r5.jsonl`;
   - `calc.py`: the calculator and the wrapped number check (this process only);
   - `run_arm_r5.py`: the writer runs, through `run_writer_trial.py --sheets` and its own `--prompt-file`; for arm B, the insight limit at 25 and the whole sheet;

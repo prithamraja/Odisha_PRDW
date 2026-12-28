@@ -25,7 +25,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 import logging                                                     # noqa: E402
 logging.basicConfig(level=logging.ERROR)
-from DiscoverChat import corpus as corpus_mod                      # noqa: E402
+from Research import corpus as corpus_mod                      # noqa: E402
 
 MIN_RECORDS = 10
 MIN_SUBJECTS = 5
@@ -49,7 +49,7 @@ def main():
                        and len(v["subjects"]) >= MIN_SUBJECTS),
                       key=lambda x: -x[1])
     import phase5g_profile_sheets as p5g
-    from DiscoverChat import profile_store
+    from Research import profile_store
     sheet_check = p5g.check_sentences(profile_store.default_store())
     out = {
         "mined_insights": {

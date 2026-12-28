@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from DiscoverChat.picker import bench  # noqa: E402
+from Research.picker import bench  # noqa: E402
 
 args = argparse.Namespace(
     pack=str(ROOT / "Insights/domain_pack_prdw"), view="view1", keys=None, ids=None, tune=False,

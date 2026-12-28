@@ -6,7 +6,7 @@ made-up-table proof (check 4) is Insights/tests/test_describe_view.py.
 
   1  reference figures from the brief, checked on the activities table
   2  the same figures as today's place sheets, for all 45 places and the
-     whole, read through DiscoverChat/profile_store.py
+     whole, read through Research/profile_store.py
   3  every make-up fact adds up to the name's total
   +  every gap equals the stored gap column (brief 3.2)
   5  sizes
@@ -178,7 +178,7 @@ def read_fact(F: Facts, col, val, how):
 
 def sheet_checks(F: Facts, names_csv: str) -> dict:
     sys.path.insert(0, ROOT)
-    from DiscoverChat import profile_store as ps
+    from Research import profile_store as ps
     level_of = {"gp_name": "gp", "block_name": "block", "district_name": "district"}
     places = []
     with open(names_csv, encoding="utf-8") as fh:

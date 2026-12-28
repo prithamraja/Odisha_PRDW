@@ -28,10 +28,10 @@
 |---|---|---|
 | Builder | `Insights/src/phase5g_profile_sheets.py` | Reads view1, view3, view4. Builds one sheet per Gram Panchayat, block, district and the whole. Writes every sentence and id. Holds the seven checks behind `--check`. |
 | Store | `Insights/metainsights/profile_sheets_index.json.gz`, `profile_sheets.part0.bin`, `profile_sheets_stamp.json` | 46 sheets, 2,871 sentences, 0.2 MB in all |
-| Reader | `DiscoverChat/profile_store.py` | `available()`, `stamp()`, `get()`, `sentences()`, `sentence()`. Nothing in the service imports it (a test asserts this). |
-| Paths | `DiscoverChat/config.py` | Three path constants, nothing else |
-| Gate | `DiscoverChat/gates.py` | Six new checks: stamp, add-up, shares, insights, formatter parity, reference |
-| Tests | `DiscoverChat/tests/test_profile_sheets.py` | 47 tests (plus 45 subtests, one per Appendix A example) |
+| Reader | `Research/profile_store.py` | `available()`, `stamp()`, `get()`, `sentences()`, `sentence()`. Nothing in the service imports it (a test asserts this). |
+| Paths | `Research/config.py` | Three path constants, nothing else |
+| Gate | `Research/gates.py` | Six new checks: stamp, add-up, shares, insights, formatter parity, reference |
+| Tests | `Research/tests/test_profile_sheets.py` | 47 tests (plus 45 subtests, one per Appendix A example) |
 | Scale test | `handoffs/WPD14_scale/run_scale.py`, `measurements.json` | Script and measurements; no data |
 
 **Commands** (from the mirror's repo root):
@@ -39,8 +39,8 @@
 ```
 python Insights/src/phase5g_profile_sheets.py            # build: 0.5 s inside the script, ~6 s with Python start-up
 python Insights/src/phase5g_profile_sheets.py --check    # the seven checks + the stamp check: ~10 s
-python -m DiscoverChat.gates                             # 40/42, ~2 min
-python -m pytest DiscoverChat/tests -q                   # 235 passed, ~1-2 min
+python -m Research.gates                             # 40/42, ~2 min
+python -m pytest Research/tests -q                   # 235 passed, ~1-2 min
 python handoffs/WPD14_scale/run_scale.py                 # T7: ~5 min (most of it is 1,000 fresh processes)
 ```
 
@@ -431,7 +431,7 @@ The six new lines as the gate prints them:
 
 | | Baseline | Final |
 |---|---|---|
-| `python -m pytest DiscoverChat/tests -q` | 188 passed, 63 subtests | **235 passed, 108 subtests, 0 failed** |
+| `python -m pytest Research/tests -q` | 188 passed, 63 subtests | **235 passed, 108 subtests, 0 failed** |
 
 (My first baseline run showed one failure, `test_direction.py::RecordedTrialTests::test_every_recorded_attempt_passes_step_5`. It was my mirror missing `handoffs/WPD13b_headline_trial/trial_results.json`; with `handoffs/` copied in, the baseline is 188 passed, 0 failed.)
 
@@ -560,28 +560,28 @@ The stamp holds no build time for this reason. One caveat: the stamp is plain JS
 | `Insights/metainsights/profile_sheets_index.json.gz` | new — the index |
 | `Insights/metainsights/profile_sheets.part0.bin` | new — the sheets |
 | `Insights/metainsights/profile_sheets_stamp.json` | new — the stamp |
-| `DiscoverChat/profile_store.py` | new — the reader |
-| `DiscoverChat/config.py` | +6 lines: the three path constants and a comment |
-| `DiscoverChat/gates.py` | +49 lines: six checks and one helper, nothing else changed |
-| `DiscoverChat/tests/test_profile_sheets.py` | new — 47 tests |
+| `Research/profile_store.py` | new — the reader |
+| `Research/config.py` | +6 lines: the three path constants and a comment |
+| `Research/gates.py` | +49 lines: six checks and one helper, nothing else changed |
+| `Research/tests/test_profile_sheets.py` | new — 47 tests |
 | `handoffs/WPD14_scale/run_scale.py`, `measurements.json` | new — the scale test and its numbers, no data |
 | `handoffs/WPD14_REPORT.md` | new — this report |
 
 (`Insights/metainsights/profile_sheets_index.json` was committed in T5 as plain JSON and removed in the T5 follow-up.)
 
-**Not touched:** `Data/**` (not read), `Insights/domain_pack_prdw/**`, `build_views.py`, every other file in `Insights/src/`, `DiscoverChat/main.py`, `assemble.py`, `writer.py`, `judge.py`, `checks.py`, `layout.py`, `render.py`, `classifier.py`, `retrieval.py`, `corpus.py`, `glossary.py`, `context_brief.py`, `Ask/**`, `frontend/**`, `deploy/**`, every `.env`, `handoffs/PROJECT_PLAN.md`, `handoffs/PROFILE_SHEET_SPEC.md`, `Insights/DISCOVER_VIEW_MAPPING.md`. No model call, no embedding call, no API key.
+**Not touched:** `Data/**` (not read), `Insights/domain_pack_prdw/**`, `build_views.py`, every other file in `Insights/src/`, `Research/main.py`, `assemble.py`, `writer.py`, `judge.py`, `checks.py`, `layout.py`, `render.py`, `classifier.py`, `retrieval.py`, `corpus.py`, `glossary.py`, `context_brief.py`, `Ask/**`, `frontend/**`, `deploy/**`, every `.env`, `handoffs/PROJECT_PLAN.md`, `handoffs/PROFILE_SHEET_SPEC.md`, `Insights/DISCOVER_VIEW_MAPPING.md`. No model call, no embedding call, no API key.
 
 **Every existing file in `Insights/metainsights/` unchanged.** SHA-256 of all 23 files taken before any change (`C:\dev\odisha-d14-metainsights-before.txt`) and re-checked at the end: 23 of 23 OK in the mirror, 23 of 23 OK in the Drive repo.
 
-**Not mine, left alone:** the uncommitted `handoffs/PROJECT_PLAN.md` change, `DiscoverChat/experiments/**` (the operator's writer tests), `handoffs/Kalimela insights.pdf`, `handoffs/PROFILE_SHEET_SPEC.md`, `handoffs/WPD14_profile_build.md` (the PM's, still uncommitted).
+**Not mine, left alone:** the uncommitted `handoffs/PROJECT_PLAN.md` change, `Research/experiments/**` (the operator's writer tests), `handoffs/Kalimela insights.pdf`, `handoffs/PROFILE_SHEET_SPEC.md`, `handoffs/WPD14_profile_build.md` (the PM's, still uncommitted).
 
 **What the PM should replay** (in a fresh mirror with the four view parquets from `C:\dev\odisha-d11b\Insights\views_prdw\`):
 
 ```
 python Insights/src/phase5g_profile_sheets.py           # rebuild; compare the part and index hashes with §6
 python Insights/src/phase5g_profile_sheets.py --check   # 8 of 8 green
-python -m DiscoverChat.gates                            # 40/42, only the two D69 reds
-python -m pytest DiscoverChat/tests -q                  # 235 passed
+python -m Research.gates                            # 40/42, only the two D69 reds
+python -m pytest Research/tests -q                  # 235 passed
 ```
 
 Then show the operator §3.

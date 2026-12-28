@@ -180,7 +180,7 @@ and the numbers below stand on their own:
 
 The other three kinds — **vague** (6), **open** (3), **why** (3) — have no
 mechanical right answer, and the brief is explicit that the operator labels the
-full relevant set. `DiscoverChat/experiments/LABEL_SHEET.md` emits those 12
+full relevant set. `Research/experiments/LABEL_SHEET.md` emits those 12
 questions with candidates **pooled across all three arms and sorted by finding
 id**, so the labelling is arm-blind; a sheet ordered by the hybrid arm's ranking
 would collect labels that agree with the hybrid arm.
@@ -343,15 +343,15 @@ track?" it collapses **493** near-duplicates.
 
 ## §3 D5.2 — the chatbot service  ·  GATE GREEN (13/13 offline + 4 live), TESTS 43/43
 
-`DiscoverChat/` — FastAPI, Ask's conventions, tests runnable by module name.
+`Research/` — FastAPI, Ask's conventions, tests runnable by module name.
 
 ### 3.1 The gate, as one command
 
 ```
-python DiscoverChat/gates.py          ->  13/13 checks green
-python DiscoverChat/gates.py --live   ->  13/13 + 4 live checks green
-python -m unittest DiscoverChat.tests.test_retrieval \
-                  DiscoverChat.tests.test_behaviour  ->  Ran 43 tests  OK
+python Research/gates.py          ->  13/13 checks green
+python Research/gates.py --live   ->  13/13 + 4 live checks green
+python -m unittest Research.tests.test_retrieval \
+                  Research.tests.test_behaviour  ->  Ran 43 tests  OK
 ```
 
 | check | what it proves |
@@ -388,7 +388,7 @@ statements of limits are not.
 
 ### 3.2 The causal-verb ban (D41)
 
-Written in `DiscoverChat/causal_gate.py`, **not** in `Insights/src/prose_gate.py`,
+Written in `Research/causal_gate.py`, **not** in `Insights/src/prose_gate.py`,
 which this WP may import but not edit. A negation guard lets an honest limit
 through — "the analysis cannot say what causes this" is a statement of a limit,
 not a claim — because a ban that fires on hedging would push the writer away
@@ -406,7 +406,7 @@ from stating exactly the limits D41 wants stated.
 
 ### 3.3 The writer under the net — measured, not asserted
 
-`DiscoverChat/experiments/measure_prose.py`, 8 turns, 5 of which reach the
+`Research/experiments/measure_prose.py`, 8 turns, 5 of which reach the
 writer:
 
 | | |
@@ -493,15 +493,15 @@ Per the brief, these are reported and left alone.
 2. **Two different titles for the same view, in two files.** `phase5c_global_feed.VIEW_TITLES`
    says `Geo-Month Cash Cube` and `GP Performance`; `phase5b_report.VIEW_DESCRIPTIONS`
    says `Monthly Money Flows by Gram Panchayat` and `Gram Panchayat Report Card
-   by Year`. DiscoverChat uses the descriptive titles for retrieval (an officer
+   by Year`. Research uses the descriptive titles for retrieval (an officer
    may type "monthly money flows"; nobody will type "Geo-Month Cash Cube") and
    carries the feed's short title unchanged on the record. Worth reconciling
    before either surfaces to an officer.
 
 3. **`prose_gate.py`'s entry point does not carry the causal-verb ban**, so the
-   executive and gamma **reports are not covered by D41** — only DiscoverChat
+   executive and gamma **reports are not covered by D41** — only Research
    is. `Insights/src/prose_gate.py` is outside this WP's writable set; folding
-   `DiscoverChat/causal_gate.py`'s vocabulary into it is a one-function change
+   `Research/causal_gate.py`'s vocabulary into it is a one-function change
    for whoever owns that file next. **This is the one item here with a live
    consequence** and it is a PM decision, not an implementation one.
 
@@ -553,7 +553,7 @@ Per the brief, these are reported and left alone.
 
 ### 5.3 What D5.3 needs from the operator
 
-- **`DiscoverChat/experiments/LABEL_SHEET.md`** — 12 questions, pooled
+- **`Research/experiments/LABEL_SHEET.md`** — 12 questions, pooled
   candidates, arm-blind. Mark every finding that belongs in a good answer, not
   just the best one; a question that should return nothing is a real and useful
   label.
@@ -570,7 +570,7 @@ Per the brief, these are reported and left alone.
 ```
 Insights/src/phase5d_retrieval_corpus.py
 Insights/metainsights/retrieval_corpus.json  .npy  _stamp.json
-DiscoverChat/**            (20 modules incl. judge.py, 2 data files,
+Research/**            (20 modules incl. judge.py, 2 data files,
                             2 test modules, 6 experiment scripts + outputs,
                             README, requirements.txt, .env.example, .gitignore)
 handoffs/WPD5_REPORT.md
@@ -618,15 +618,15 @@ From a local mirror, at the repo root:
 
 ```bash
 python Insights/src/phase5d_retrieval_corpus.py     # D5.0, ~8 min cold, ~1 s cached
-python DiscoverChat/gates.py                        # D5.2, 13/13, no model calls
-python -m unittest DiscoverChat.tests.test_retrieval DiscoverChat.tests.test_behaviour
-python DiscoverChat/experiments/run_arms.py         # D5.1 three arms
-python DiscoverChat/experiments/sweep_boost.py      # D5.1 boost weight
-python DiscoverChat/experiments/run_judge_arm.py    # D5.1b arm D, the judged path
-python DiscoverChat/experiments/label_sheet.py      # the operator's sheet
-python DiscoverChat/experiments/measure_prose.py    # writer/verifier behaviour
-python -m uvicorn DiscoverChat.main:app --port 8100
+python Research/gates.py                        # D5.2, 13/13, no model calls
+python -m unittest Research.tests.test_retrieval Research.tests.test_behaviour
+python Research/experiments/run_arms.py         # D5.1 three arms
+python Research/experiments/sweep_boost.py      # D5.1 boost weight
+python Research/experiments/run_judge_arm.py    # D5.1b arm D, the judged path
+python Research/experiments/label_sheet.py      # the operator's sheet
+python Research/experiments/measure_prose.py    # writer/verifier behaviour
+python -m uvicorn Research.main:app --port 8100
 ```
 
 Call log for every model call made during this work:
-`DiscoverChat/experiments/logs/calls.jsonl`.
+`Research/experiments/logs/calls.jsonl`.

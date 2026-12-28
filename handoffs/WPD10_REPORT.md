@@ -54,7 +54,7 @@ The brief predicted 1.9 s → 1.3 s. Measured on this machine it is 1.77 → 1.1
 ## §2 Preconditions
 
 1. **Tree committed** at `aff8828` except two untracked paths, neither mine:
-   `DiscoverChat/experiments/logs/` and the brief itself.
+   `Research/experiments/logs/` and the brief itself.
 2. **Mirror sweep done first**, as WP-D6's report insists. Nine `C:\dev\odisha-*`
    directories searched for `.json.gz`, `float16`, `fp16` and `storage_dtype`.
    **No prior WP-D10 work exists anywhere.** The one hit — `storage_dtype` in
@@ -84,7 +84,7 @@ check list unchanged.
 
 Both builders emit the new format. The storage layer is written once, in
 `phase5d_retrieval_corpus.py`, and imported by `phase5f_decompose.py` and by
-`DiscoverChat/config.py` — one format and one loader, as ruling 5 asks:
+`Research/config.py` — one format and one loader, as ruling 5 asks:
 `write_corpus_json` / `read_corpus_json`, `save_vectors` / `load_vectors`,
 `members_columnar` / `members_expand`.
 
@@ -147,7 +147,7 @@ null flags.
 
 ## §4 D10.1 — the readers
 
-`DiscoverChat/corpus.py` reads both formats through the builder's own functions
+`Research/corpus.py` reads both formats through the builder's own functions
 and upcasts to fp32 at `_read`, so the matrix, the cosines, the boosts and the
 floor are fp32 exactly as before. The three `members` readers —
 `checks.supplied_text`, the `/record/{id}` JSON and its HTML view — go through
@@ -158,8 +158,8 @@ and passes a pre-D10 list through unchanged.
 
 | | result |
 |---|---|
-| `python DiscoverChat/gates.py` | **33/33 green**, check list unchanged |
-| `python DiscoverChat/gates.py --live` | **33/33 green**, out-of-scope false-answer rate 0.0% over 10 runs |
+| `python Research/gates.py` | **33/33 green**, check list unchanged |
+| `python Research/gates.py --live` | **33/33 green**, out-of-scope false-answer rate 0.0% over 10 runs |
 | `test_retrieval` / `test_behaviour` / `test_citations` | **93 tests, OK** |
 | `/record/{id}` member values, 50 sampled ids | **50/50 identical** before and after |
 
@@ -292,7 +292,7 @@ into a candidate, not two.
   `sentence` on `d1-00000` each produced `MISMATCH` and exit 1, while their
   untouched neighbours `1-00001` and `d1-00001` reported `MATCH` and exit 0.
 
-Documented in `DiscoverChat/README.md` under a new section, next to the
+Documented in `Research/README.md` under a new section, next to the
 amendment of WP-D5 ruling 7.
 
 ---
@@ -302,7 +302,7 @@ amendment of WP-D5 ruling 7.
 **1. `bare_text` stays.** The brief drops `embed_text` and names no other field.
 My first build dropped `bare_text` with it — it is byte-identical to the stored
 `sentence` and looked like the same kind of dead weight. It is not:
-`DiscoverChat/experiments/run_arms.py:100` reads it as arm A of the D5.1
+`Research/experiments/run_arms.py:100` reads it as arm A of the D5.1
 experiment. **Restored, and everything in §3 and §4 was re-measured afterwards.**
 The findings record file is 512,406 bytes with it and 490,658 without — 21 KB,
 which is not worth breaking an experiment for. Flagged as an available further
@@ -357,7 +357,7 @@ in the WP.**
 
 ### But read this before running it — it would take the live service down
 
-`deploy/RAILWAY.md` §"DiscoverChat (`discover-api`)" says the service is rooted
+`deploy/RAILWAY.md` §"Research (`discover-api`)" says the service is rooted
 at the repo root and "reads the corpus out of `Insights/metainsights/`". It has
 no volume and no other data path. **The only reason the deployed Discover
 service has a findings corpus at all is that `retrieval_corpus.json` and `.npy`
@@ -432,11 +432,11 @@ Exactly WPD7 §6 and WPD6 §6.
 ```
 EDIT  Insights/src/phase5d_retrieval_corpus.py   storage format, pin split, cache, --embed-text
 EDIT  Insights/src/phase5f_decompose.py          same, plus columnar members
-EDIT  DiscoverChat/config.py                     paths, re-exported format functions
-EDIT  DiscoverChat/corpus.py                     both-format loader, fp32 upcast, members_of
-EDIT  DiscoverChat/checks.py                     members reader (and one import reordered, below)
-EDIT  DiscoverChat/main.py                       /record members reader
-EDIT  DiscoverChat/README.md                     the format, the audit command, ruling 7's amendment
+EDIT  Research/config.py                     paths, re-exported format functions
+EDIT  Research/corpus.py                     both-format loader, fp32 upcast, members_of
+EDIT  Research/checks.py                     members reader (and one import reordered, below)
+EDIT  Research/main.py                       /record members reader
+EDIT  Research/README.md                     the format, the audit command, ruling 7's amendment
 EDIT  .gitignore                                 D10.3
 BUILD Insights/metainsights/retrieval_corpus.json.gz   (replaces .json)
 BUILD Insights/metainsights/retrieval_corpus.npy
@@ -450,7 +450,7 @@ NEW   handoffs/WPD10_REPORT.md                   this file
 One line in `checks.py` beyond the members reader: its `corpus` import is placed
 before `causal_gate`, because `corpus` imports `config`, and that is what puts
 `Insights/src` on the path for `causal_gate`'s import of `prose_gate`. Without
-it, `import DiscoverChat.checks` on its own fails. Every existing entry point
+it, `import Research.checks` on its own fails. Every existing entry point
 imports `config` first, so nothing was broken before and nothing changes now.
 
 **Not touched, verified at close:** `Ask/**`, `frontend/**`,
@@ -459,7 +459,7 @@ imports `config` first, so nothing was broken before and nothing changes now.
 file-by-file comparison of the mirror against every tracked file in the Drive
 repo returns exactly the paths listed above and nothing else.
 
-**Not mine:** `DiscoverChat/experiments/logs/` was already untracked at dispatch
+**Not mine:** `Research/experiments/logs/` was already untracked at dispatch
 and is untouched.
 
 **No git operation was performed** beyond `status`, `ls-files`, `check-ignore`
@@ -507,11 +507,11 @@ python Insights/src/phase5d_retrieval_corpus.py --embed-text ALL
 python Insights/src/phase5f_decompose.py --embed-text ALL
 
 # gate D10.1
-python DiscoverChat/gates.py
-python DiscoverChat/gates.py --live
-python -m unittest DiscoverChat.tests.test_retrieval \
-                   DiscoverChat.tests.test_behaviour \
-                   DiscoverChat.tests.test_citations
+python Research/gates.py
+python Research/gates.py --live
+python -m unittest Research.tests.test_retrieval \
+                   Research.tests.test_behaviour \
+                   Research.tests.test_citations
 ```
 
 The §4.2 equivalence measurements need a pre-D10 corpus to compare against;

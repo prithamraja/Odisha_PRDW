@@ -73,15 +73,15 @@ disagree, the brief wins.
 
 | Fact | Where |
 |---|---|
-| An answer's findings are the judge's picks **in retrieval-score order**, capped at `ANSWER_CAP` (20) | `DiscoverChat/assemble.py` `_retrieve`, `answer` |
-| The consolidated prose carries `[id]` tags; `checks.cited_ids` lists them; `checks.bind_numerals` binds each numeral to a record | `DiscoverChat/checks.py` |
-| `/chat` returns `answer`, `answer_tagged`, `citations`, `answer_html`; the last three are empty when the narrative fell back to bare sentences | `DiscoverChat/main.py`, `assemble.py` |
+| An answer's findings are the judge's picks **in retrieval-score order**, capped at `ANSWER_CAP` (20) | `Research/assemble.py` `_retrieve`, `answer` |
+| The consolidated prose carries `[id]` tags; `checks.cited_ids` lists them; `checks.bind_numerals` binds each numeral to a record | `Research/checks.py` |
+| `/chat` returns `answer`, `answer_tagged`, `citations`, `answer_html`; the last three are empty when the narrative fell back to bare sentences | `Research/main.py`, `assemble.py` |
 | A decomposition record stores `measure`, `measure_phrase`, `measure_kind`, `dimension`, `dimension_phrase`, `dimension_is_temporal`, `subspace`, `subspace_phrase`, `total`, `total_display`, `signs`, `shape`, `attribution_member`, `n_members`, `has_null_member`, and columnar `members` {`member`, `value`, `rows`, `share`, `null_index`} — read members through `corpus.members_of` | `Insights/metainsights/decompose_corpus.json.gz` |
 | Corpus shape: 66,779 decompositions. `n_members` 2 → 21,614; 3–9 → 35,652; up to 72. `signs`: all_positive 61,078 / all_negative 5,420 / mixed 281. Temporal dimension 2,395 (`fiscal_year`, `month`, `quarter`). `has_null_member` 9,745; the null member's share is bimodal — median 0.006, 3,794 at ≥ 0.30 | measured |
 | Members are stored **by size, not in time order** (a `fiscal_year` record lists 2020-2021, 2021-2022, 2025-2026, …) | measured |
 | The only signed measures are `overspend_vs_plan` and `overspend_vs_sanction`; their direction words live in `_SIGNED_DIRECTION` | `Insights/src/phase5f_decompose.py` |
 | Member values are stored raw (`164.0`, share `0.796117`). The sentence formats them with `format_measure(view, measure, value)` and `f"{share*100:.1f}%"` | `Insights/src/phase5b_report.py:288`, `phase5f_decompose.py` `_fmt`, `_pct` |
-| `DiscoverChat/glossary.py` already imports from `phase5f_decompose` and `phase5b_report`, so importing the formatter into the service is the established pattern | `DiscoverChat/glossary.py` |
+| `Research/glossary.py` already imports from `phase5f_decompose` and `phase5b_report`, so importing the formatter into the service is the established pattern | `Research/glossary.py` |
 | A pattern record (4,404 of them) has `sentence`, `measure`, `subspace_phrase`, `pattern_type` and no member values to draw | `Insights/metainsights/retrieval_corpus.json.gz` |
 | The report is rendered by `InsightReport.tsx`, hosted in `AnomaliesView.tsx`; the hover card is `CitationSpan.tsx`, portalled to `document.body` | frontend |
 
@@ -93,8 +93,8 @@ disagree, the brief wins.
       `C:\dev\odisha-d12`, the frontend to `C:\dev\ab-dashboard-odisha`
       (re-mirror first — mirrors drift; npm breaks on Drive). Copy results
       back to the Drive repo at the end of each task.
-- [ ] Service baseline, before any change: `python -m DiscoverChat.gates`
-      and `python -m pytest DiscoverChat/tests -q`. Record the counts.
+- [ ] Service baseline, before any change: `python -m Research.gates`
+      and `python -m pytest Research/tests -q`. Record the counts.
 - [ ] Frontend baseline: `npm test`, `npm run lint`, `npm run build`. Record
       the counts. A pre-existing red is logged, not fixed.
 - [ ] The tree has unrelated dirty paths under `Ask/bench/` and two
@@ -103,7 +103,7 @@ disagree, the brief wins.
 
 ## T1 — service: the `layout` field
 
-New module `DiscoverChat/layout.py`, pure functions, **no model call, no
+New module `Research/layout.py`, pure functions, **no model call, no
 network, no file write**. Entry point:
 
 ```python
@@ -122,7 +122,7 @@ exactly when the officer most needs the cards and charts). On the fallback
 `citations`, `answer_html`, `findings` and `stamp` are byte-identical. The
 field is additive.
 
-Reversion switch: `DISCOVERCHAT_LAYOUT` (default on) in `config.py`, beside
+Reversion switch: `RESEARCH_LAYOUT` (default on) in `config.py`, beside
 `CONSOLIDATE`; off returns `{}`. Add the constants below to `config.py` and
 to its settings dump.
 
@@ -221,7 +221,7 @@ officer reads is formatted by the service.
 
 ### T1.3 — tests and gate
 
-New `DiscoverChat/tests/test_layout.py`, offline and deterministic:
+New `Research/tests/test_layout.py`, offline and deterministic:
 
 1. **Formatter parity over the whole corpus.** For every decomposition
    record: the card value's digits equal the digits of `total_display`; and
@@ -245,12 +245,12 @@ New `DiscoverChat/tests/test_layout.py`, offline and deterministic:
    does not emit today — citation step 4 rejects it — tested as a
    pure-function case).
 
-Fixtures need real tagged prose. `DiscoverChat/experiments/answer_compare.json`
+Fixtures need real tagged prose. `Research/experiments/answer_compare.json`
 holds 15 recorded answers, but the corpus was rebuilt in WP-D11b — check that
 their ids still resolve. If they do not, record fresh ones (below) and say so.
 
 Add one line to `gates.py` that runs the parity check (1) so it sits in the
-single gate command. `python -m DiscoverChat.gates` and the pytest suite stay
+single gate command. `python -m Research.gates` and the pytest suite stay
 green.
 
 **Live, five turns, payloads saved for T2** (`--live` or direct `/chat`):
@@ -266,7 +266,7 @@ the layout build time per answer (expect well under 20 ms).
 
 ### T2.1 — type and fallback
 
-Add an optional `layout` to `DiscoverChatResponse` in
+Add an optional `layout` to `ResearchResponse` in
 `src/services/discover-api.ts`. **If `layout` is absent, empty, or its
 `version` is not 1, render exactly as today** (new colours aside). An
 unknown panel `kind` skips that panel. Never blank the report.
@@ -395,12 +395,12 @@ Do not push.
 ## Files in scope (you may write ONLY these)
 
 ```
-DiscoverChat/layout.py                                   new
-DiscoverChat/assemble.py                                 the Answer field and the one call
-DiscoverChat/main.py                                     the AskResponse field
-DiscoverChat/config.py                                   the switch and the constants
-DiscoverChat/gates.py                                    one parity check line
-DiscoverChat/tests/test_layout.py                        new
+Research/layout.py                                   new
+Research/assemble.py                                 the Answer field and the one call
+Research/main.py                                     the AskResponse field
+Research/config.py                                   the switch and the constants
+Research/gates.py                                    one parity check line
+Research/tests/test_layout.py                        new
 frontend/ab-dashboard-main/tailwind.config.ts            ADD the report-* colours only
 frontend/ab-dashboard-main/src/services/discover-api.ts  the type
 frontend/ab-dashboard-main/src/lib/discover-answer*.ts   only if placement needs a helper
@@ -411,7 +411,7 @@ frontend/ab-dashboard-main/src/components/insights/Report*.tsx       new compone
 handoffs/WPD12_REPORT.md, handoffs/WPD12_shots/**
 ```
 
-**DO NOT TOUCH:** `DiscoverChat/writer.py`, `judge.py`, `verifier.py`,
+**DO NOT TOUCH:** `Research/writer.py`, `judge.py`, `verifier.py`,
 `context_brief.py`, `checks.py`, `render.py`, `classifier.py`,
 `retrieval.py` (import from them; change nothing); `Insights/**` (import the
 formatter and `_SIGNED_DIRECTION`; no edit, **no corpus rebuild**);
@@ -424,17 +424,17 @@ colour value; `Ask/**`; `deploy/**`; every `.env`; `handoffs/PROJECT_PLAN.md`;
 | File | Why |
 |---|---|
 | `handoffs/WPD12_mockup/proposed.dc.html` | The visual spec: spacing, sizes, colours, bar construction |
-| `DiscoverChat/assemble.py` (`answer`, from "findings = …") | Where the consolidated path sets `tagged_text` — the one place `layout.build` is called |
-| `DiscoverChat/checks.py` (`cited_ids`, `bind_numerals`, `supplied_text`) | Cited and Weight come from here; do not re-derive them |
-| `DiscoverChat/corpus.py` (`Finding`, `members_of`) | The record accessors |
+| `Research/assemble.py` (`answer`, from "findings = …") | Where the consolidated path sets `tagged_text` — the one place `layout.build` is called |
+| `Research/checks.py` (`cited_ids`, `bind_numerals`, `supplied_text`) | Cited and Weight come from here; do not re-derive them |
+| `Research/corpus.py` (`Finding`, `members_of`) | The record accessors |
 | `Insights/src/phase5f_decompose.py` (`build_sentence`, `_fmt`, `_pct`, `_SIGNED_DIRECTION`) | How the corpus formats what you will display |
 | `frontend/…/insights/InsightReport.tsx`, `CitationSpan.tsx`, `lib/discover-answer.ts` | The card you extend and the per-paragraph citations you place panels with |
 | `handoffs/WPD8_hover_to_source.md` and `WPD8_REPORT.md` | How the hover layer was added without disturbing the old render — the same discipline applies |
 
 ## Gate — green as one set
 
-- `python -m DiscoverChat.gates` green, with the parity check added.
-- `python -m pytest DiscoverChat/tests -q` green, including `test_layout.py`.
+- `python -m Research.gates` green, with the parity check added.
+- `python -m pytest Research/tests -q` green, including `test_layout.py`.
 - `npm test`, `npm run lint`, `npm run build` green.
 - Additivity holds: layout off → the service and the tab behave as before
   this package.

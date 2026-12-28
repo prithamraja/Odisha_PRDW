@@ -53,7 +53,7 @@ def scan(label, text):
 
 
 def chat_answer():
-    from DiscoverChat import checks, config, corpus as corpus_mod, writer
+    from Research import checks, config, corpus as corpus_mod, writer
     corpus = corpus_mod.load()
     picks = sorted((f for f in corpus.all()
                     if not f.is_decomposition and BARE.search(f.sentence)),

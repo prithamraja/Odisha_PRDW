@@ -33,7 +33,7 @@ Example: "toilets in Cuttak" becomes Sanitation + Cuttack district. The list ope
 
 ## Rules for the package
 
-1. **Nothing live changes.** Work only in `DiscoverChat/picker/`, its settings (`Insights/domain_pack_prdw/picker.yaml`, `picker_keys.yaml`) and `handoffs/WPD23_before_the_judge/`.
+1. **Nothing live changes.** Work only in `Research/picker/`, its settings (`Insights/domain_pack_prdw/picker.yaml`, `picker_keys.yaml`) and `handoffs/WPD23_before_the_judge/`.
 2. **Work in a local clone,** never in the Drive folder: `C:\dev\odisha-d23`, cloned from the Drive repository, branch `report_tests`, with `core.autocrlf=false`.
 3. **Read only:** `C:\dev\odisha-d19`, `C:\dev\odisha-d21`, `C:\dev\odisha-d22`.
 4. **Data stays local.** The findings, the pattern store, the cleaned table, the plain-fact file and raw model logs live in `C:\dev\odisha-d23\local_only\`. They are never committed. Check with `git status` and `git diff --cached --stat` before every commit.
@@ -52,7 +52,7 @@ The picker code exists only in `C:\dev\odisha-d22`, with no backup.
 1. Make the clone. Copy in the files that WP-D22 added: `git diff --name-status 2ed631e HEAD` in `odisha-d22` lists 45 files, all additions. **Leave out `handoffs/WPD22_REPORT.md`,** which is untracked in the Drive folder and would clash.
 2. Check that no copied file holds the findings list, model logs or a key.
 3. Copy the local-only inputs, and any other git-ignored files the tests need, from `odisha-d22`.
-4. Record the baseline: `python -m DiscoverChat.gates` (WP-D22 had 52 of 54, with two known reds), `python -m pytest DiscoverChat/tests -q` (341) and the picker's own tests.
+4. Record the baseline: `python -m Research.gates` (WP-D22 had 52 of 54, with two known reds), `python -m pytest Research/tests -q` (341) and the picker's own tests.
 5. Reproduce WP-D22's code-only score with perfect topics: 57 in the first 8 and 64 in the 25. If it differs, stop.
 6. Commit, and bring the commit to the Drive repository's `report_tests`.
 

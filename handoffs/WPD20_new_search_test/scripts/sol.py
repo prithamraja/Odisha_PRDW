@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """WP-D20, revision 4 on today's model (operator, 2026-12-09: "use today's
 LLMs (sol)"): gpt-6.2-sol as round-1 picker and writer, on the OpenAI key,
-exactly as the service calls it (DiscoverChat.llm.client(); chat
+exactly as the service calls it (Research.llm.client(); chat
 completions; max_completion_tokens; no reasoning setting, as the service).
 
 Differences from the service's own llm.call, all test-only:
@@ -56,7 +56,7 @@ def ask_tools(prompt: str, max_tokens: int, purpose: str, *, turn_id=None,
     reasoning_effort to 'none'"), so these turns go through the Responses
     endpoint, reasoning left at the model's default as the service leaves
     it. Same record shape as `ask`."""
-    from DiscoverChat import llm
+    from Research import llm
     started = time.time()
     items = [{"role": "user", "content": prompt}]
     spec = [{"type": "function", "name": t["name"],
@@ -117,7 +117,7 @@ def ask(prompt: str, max_tokens: int, purpose: str, *, turn_id=None,
     if tools:
         return ask_tools(prompt, max_tokens, purpose, turn_id=turn_id,
                          attempt=attempt, tools=tools, on_tool=on_tool)
-    from DiscoverChat import llm
+    from Research import llm
     started = time.time()
     messages = [{"role": "user", "content": prompt}]
     inp = out = 0
@@ -188,11 +188,11 @@ def logged(turn_id: str, prompt: str):
 
 
 def install(prompt_cap: int = 32000, calculator: bool = False) -> None:
-    """Route DiscoverChat's model calls through `ask` (sol, logged) for this
+    """Route Research's model calls through `ask` (sol, logged) for this
     process; the service's prompt-size guard stays, at the operator's
     32,000-token test limit."""
-    from DiscoverChat import config, llm
-    from DiscoverChat.experiments import held_picks
+    from Research import config, llm
+    from Research.experiments import held_picks
     config.MAX_PROMPT_TOKENS = prompt_cap
     config.WRITER_MODEL = MODEL
     # load the OpenAI client's lazy parts once, before any worker thread

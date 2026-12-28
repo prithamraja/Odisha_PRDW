@@ -12,7 +12,7 @@ import { ReportRecordLink } from "./ReportRecordLink";
  * The small charts under the paragraphs that cite them (WP-D12).
  *
  * Plain elements, no chart library, as in the mock-up. Every string is the
- * service's (`DiscoverChat/layout.py`); `fraction` is used for geometry and
+ * service's (`Research/layout.py`); `fraction` is used for geometry and
  * never printed. Each panel is a <figure> with a <figcaption>, and every bar
  * or part carries an accessible name with its member, value and share.
  */

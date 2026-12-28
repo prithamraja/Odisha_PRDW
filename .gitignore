@@ -51,7 +51,7 @@ deploy/.railway-token
 # under 95 MB rather than shrink it. The committed files are now:
 #   retrieval_corpus.json.gz / .part<N>.npy / _stamp.json
 #   decompose_corpus.json.gz / .part<N>.npy / _stamp.json
-# The stamps list every part with its SHA-256, and DiscoverChat's gate
+# The stamps list every part with its SHA-256, and Research's gate
 # `vector-parts-under-limit` fails on a part over 100 MB or a stale file.
 # Each mining rebuild re-commits ~150 MB; if mining becomes frequent, move the
 # sidecars to a fetched artifact instead.
@@ -74,7 +74,7 @@ Insights/metainsights/decompose_corpus.npy
 # repo 2026-09-14. The reports carry the numbers. Logs tracked before that
 # date are unaffected: an ignore line does not untrack a file.
 *.log
-DiscoverChat/experiments/logs/
+Research/experiments/logs/
 Insights/reports_prdw/*_run/**/calls_*.jsonl
 
 # The resumable partial embedding cache phase5f writes while it runs, and

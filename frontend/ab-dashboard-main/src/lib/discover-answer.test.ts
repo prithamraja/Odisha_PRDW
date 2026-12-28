@@ -9,7 +9,7 @@ import {
 import type { DiscoverCitation } from "@/services/discover-api";
 import FIXTURES from "./discover-answers.fixtures.json";
 
-// The fixtures below are the shapes DiscoverChat/assemble.py actually emits:
+// The fixtures below are the shapes Research/assemble.py actually emits:
 // `render_finding` (bulleted and bare), `_stamped`, and the why-reframe.
 const STAMP = "mined from the 2026-08-30 analysis run, candidate set cs-7";
 
@@ -100,7 +100,7 @@ describe("parseAnswer", () => {
   });
 });
 
-// Recorded from a live turn against DiscoverChat on 2026-09-01 (candidate set
+// Recorded from a live turn against Research on 2026-09-01 (candidate set
 // a7f991c1df3771f9). Hand-written fixtures agree with whatever the parser does;
 // this one does not, and it carries the case that broke a naive parse — a
 // finding SENTENCE with parentheses of its own, on the line above the coverage.
@@ -174,9 +174,9 @@ describe("a recorded live turn after WP-D6", () => {
 // ---------------------------------------------------------------------------
 
 /**
- * Recorded from the running WP-D7 DiscoverChat on 2026-09-04 (candidate set
+ * Recorded from the running WP-D7 Research on 2026-09-04 (candidate set
  * a7f991c1df3771f9) over the 15 questions of
- * `DiscoverChat/experiments/answer_compare.json`, plus the brief's two manual
+ * `Research/experiments/answer_compare.json`, plus the brief's two manual
  * cases. Real turns, not hand-written: a hand-written fixture would agree with
  * whatever the parser does, and the point of these is to disagree when the
  * parser and the service's own render disagree.

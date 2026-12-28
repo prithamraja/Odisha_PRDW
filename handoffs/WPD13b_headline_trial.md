@@ -8,7 +8,7 @@ operator-controlled coding agent — the same one running WP-D13 Fix 1.
 > ON HOLD.** The operator is going to try other writer models, and the
 > headlines depend on the model. `REVIEW_SHEET.md` holds `gpt-5.6-sol`
 > output and is not to be marked. Once the writer model is chosen, re-run
-> `DiscoverChat/experiments/run_headline_trial.py` on that model (the first
+> `Research/experiments/run_headline_trial.py` on that model (the first
 > run cost $2.08 for 52 calls) and mark the new sheet. Nothing here goes
 > live before that.
 
@@ -117,7 +117,7 @@ One rule in this trial, as a pure function over the cited records:
 ## 5. The review sheet and the pass marks
 
 Fifteen questions — the ones recorded in
-`DiscoverChat/experiments/answer_compare.json`. For each, retrieval and the
+`Research/experiments/answer_compare.json`. For each, retrieval and the
 judge once, then two writer arms on the same findings: today's task
 (baseline) and the added wording. In parallel. Cap: 90 model calls in total.
 
@@ -149,7 +149,7 @@ sheet.
 
 ## 6. Files, done-when, report
 
-**In scope:** `DiscoverChat/experiments/run_headline_trial.py` (new),
+**In scope:** `Research/experiments/run_headline_trial.py` (new),
 `handoffs/WPD13b_headline_trial/**` (new), `handoffs/WPD13b_REPORT.md`.
 
 **Do not touch:** anything the live service imports — `context_brief.py`,

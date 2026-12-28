@@ -10,7 +10,7 @@
 2. **Step 3 works.** It writes 22,520 plain facts for 183 sheets (182 names plus the whole table). All 12 reference figures in the brief come out right.
 3. **Same figures as today's place sheets.** 414 figure pairs were compared over 45 places and the whole table. 412 match exactly. The other 2 differ in a way that can be explained: Chikilli GP and Khallikote block have no sanction record at all. The old sheet writes "0 sanctioned"; the plain facts write "no figure".
 4. **Not tied to Odisha.** Both steps ran on made-up tables with other column names and no code edit (17 tests, all green).
-5. **Live system untouched.** All 26 files under `Insights/metainsights/` have the same hashes as at the start. DiscoverChat gate and tests are the same as at the start (see "Checks at the end").
+5. **Live system untouched.** All 26 files under `Insights/metainsights/` have the same hashes as at the start. Research gate and tests are the same as at the start (see "Checks at the end").
 
 ## Where things are
 
@@ -170,8 +170,8 @@ Facts by type: make-up 10,065; gap members 5,915; share 4,004; blanks 1,022; ove
 
 ## Checks at the end
 
-- `python -m DiscoverChat.gates`: 52/54 at the end, the same as at the start. The two reds are the known model-evidence pair (`judge-model-evidenced`, `classifier-model-evidenced`).
-- `python -m pytest DiscoverChat/tests -q`: 341 passed at the end, the same as at the start.
+- `python -m Research.gates`: 52/54 at the end, the same as at the start. The two reds are the known model-evidence pair (`judge-model-evidenced`, `classifier-model-evidenced`).
+- `python -m pytest Research/tests -q`: 341 passed at the end, the same as at the start.
 - `python -m pytest Insights/tests -q`: 17 passed.
 - Hashes of the 26 files under `Insights/metainsights/`: the same at the end as at the start.
 - `git status` in the mirror: clean after the commits; nothing from `local_only/`, no `_d21` file tracked.

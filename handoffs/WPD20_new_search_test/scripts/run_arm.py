@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """WP-D20 T5: run one arm through the service's own writer test, on Sonnet 5.5.
 
-    python DiscoverChat/experiments/wpd20/run_arm.py A --label wpd20_A_pilot --only L06 TWO-01 OPN-03
-    python DiscoverChat/experiments/wpd20/run_arm.py B --label wpd20_B_pilot --only L06 TWO-01 OPN-03
+    python Research/experiments/wpd20/run_arm.py A --label wpd20_A_pilot --only L06 TWO-01 OPN-03
+    python Research/experiments/wpd20/run_arm.py B --label wpd20_B_pilot --only L06 TWO-01 OPN-03
 
 Both arms: `run_writer_trial.py --sheets` (the service's Assembler.answer, the
 live writer prompt, the live checks and fall-back), with every model call on
@@ -68,9 +68,9 @@ def main(argv=None) -> int:
                               "total_tokens": 0, "reasoning_tokens": None}}
         sonnet.ask = fake
 
-    from DiscoverChat import config
-    from DiscoverChat.corpus import Finding
-    from DiscoverChat.experiments import held_picks, run_writer_trial
+    from Research import config
+    from Research.corpus import Finding
+    from Research.experiments import held_picks, run_writer_trial
 
     if args.arm == "B":
         config.PROFILE_INSIGHT_CAP = 20

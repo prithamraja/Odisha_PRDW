@@ -324,7 +324,7 @@ Insights/reports_prdw/wpd4c_run/
 handoffs/WPD4c_REPORT.md                       this file
 ```
 
-**Not mine, present in `git status`, untouched** — WP-D5's `DiscoverChat/`,
+**Not mine, present in `git status`, untouched** — WP-D5's `Research/`,
 `Insights/src/phase5d_retrieval_corpus.py`,
 `Insights/metainsights/retrieval_corpus.{json,npy}`,
 `retrieval_corpus_stamp.json`, `handoffs/WPD5_retrieval_chatbot.md`,

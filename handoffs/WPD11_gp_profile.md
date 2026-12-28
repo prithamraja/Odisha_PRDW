@@ -16,7 +16,7 @@ claimed in the D30 governance row). Not yet registered as a row in
 title / glossary / description tables in `Insights/src/phase4b_engine.py`,
 `phase5_ranking.py`, `phase5b_report.py`, `phase5c_global_feed.py`,
 `phase5e_insight_prose.py`, `phase5d_retrieval_corpus.py`,
-`phase5f_decompose.py`, and `DiscoverChat/glossary.py` (each: the place a
+`phase5f_decompose.py`, and `Research/glossary.py` (each: the place a
 fourth view is enumerated, nothing else), `Insights/metainsights/**`,
 `Insights/reports_prdw/**`, `handoffs/WPD11_REPORT.md`,
 `handoffs/WPD11_calibration/**` (new).
@@ -26,7 +26,7 @@ fourth view is enumerated, nothing else), `Insights/metainsights/**`,
 (signed spec — propose amendments in your report), `handoffs/PROJECT_PLAN.md`,
 `Ask/**`, `frontend/**`, `deploy/**`, `.env`, any `.duckdb`, engine
 *algorithms* (pattern evaluators, ranking, caches — config only), the
-`CONSOLIDATING_WRITER_PROMPT` and judge prompts in `DiscoverChat/`.
+`CONSOLIDATING_WRITER_PROMPT` and judge prompts in `Research/`.
 
 **Preconditions — verify all; if any fail, STOP and flag in your report:**
 
@@ -36,11 +36,11 @@ fourth view is enumerated, nothing else), `Insights/metainsights/**`,
       approved/ruled. The two files the PM edited on 2026-09-07 (the mapping
       doc and `PROJECT_PLAN.md`) may still be uncommitted — that is expected
       and not a blocker; any OTHER uncommitted change in `Insights/`,
-      `DiscoverChat/` or `handoffs/` is: ask the operator.
+      `Research/` or `handoffs/` is: ask the operator.
 - [ ] **Sweep `C:\dev\odisha-*` first.** Earlier WPs found finished work
       living only in un-copied-back mirrors (WP-D6 lesson). Confirm nothing
       profile-related already exists there before writing a line.
-- [ ] Local mirror of `Insights/`, `Data/`, `DiscoverChat/` outside the
+- [ ] Local mirror of `Insights/`, `Data/`, `Research/` outside the
       Drive mount; DuckDB and the engine never run from the Drive path.
 - [ ] `Insights/.env` carries a live `OPENAI_API_KEY` and `NOVITA_API_KEY`
       (both were found dead once; probe with one call before the prose step).
@@ -253,7 +253,7 @@ the one new candidate set. Nothing is committed and nothing is pushed.
      `VIEWS` + `VIEW_TITLES` (`"GP Profile"`), `phase5b_report.py`
      `VIEW_DESCRIPTIONS` (title, description, audience context, column
      glossary — PM-form as in WP-D2 Appendix A; **write the description
-     from §12.4, no invented facts**), `DiscoverChat/glossary.py` `_CONFIGS`,
+     from §12.4, no invented facts**), `Research/glossary.py` `_CONFIGS`,
      and `phase5d` / `phase5e` / `phase5f` if they hold a view list.
      Glossary entries for all seven dimensions go into every view's glossary
      that carries them, and the ~60 view4 measures into view4's.
@@ -280,12 +280,12 @@ the one new candidate set. Nothing is committed and nothing is pushed.
   **everything** from the new candidate set: global feed, all five gamma
   editions, `insight_prose.json` + `insight_feed.md` (reading notes OFF, per
   D48-1), executive report + PDF, both retrieval sidecars in WP-D10
-  spellings. Run `DiscoverChat/gates.py` (offline, then `--live`) and the
+  spellings. Run `Research/gates.py` (offline, then `--live`) and the
   unittest modules.
 - **Done when:** every regenerated artefact carries the same candidate-set
-  hash in its stamp/header; prose checker green; DiscoverChat gates green;
+  hash in its stamp/header; prose checker green; Research gates green;
   API call and token counts recorded against the caps.
-- **Trap:** `numerals-traceable` in the DiscoverChat gate is noisy
+- **Trap:** `numerals-traceable` in the Research gate is noisy
   (±15 across identical trees, WP-D10) — do not chase it.
 
 ### T8 — Report
@@ -325,7 +325,7 @@ current one. Never regenerate a subset of editions.
    single-process on view2; regression gate 0 re-entries; view1 cost
    measured and reported against the 92-minute baseline.
 5. Every published artefact regenerated from one candidate set; prose
-   checker and DiscoverChat gates green; calibration package delivered.
+   checker and Research gates green; calibration package delivered.
 6. **Operator calibration session on the new top-15s** (labels real /
    already-known / spurious). Closes the WP. Thin bands on
    `social_composition` producing few or no findings in the sample is
@@ -350,7 +350,7 @@ gate 6.
   findings that use a profile dimension; regression-gate output.
 - **§6 Editions** — candidate-set hash, every regenerated file with its
   stamp, prose first-pass / regenerated / fallback counts, API calls and
-  tokens against caps, DiscoverChat gate results.
+  tokens against caps, Research gate results.
 - **§7 Decision journal.**
 - **§8 Data oddities** — anything in `gp_profile` beyond §12.6.
 - **§9 Proposed amendments** to the mapping doc, if the build taught

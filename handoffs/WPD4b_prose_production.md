@@ -10,7 +10,7 @@ replayable, on every feed build. **Authored:** PM, 2026-09-01 (D43).
 **Runs CONCURRENTLY with WP-D5** (`handoffs/WPD5_retrieval_chatbot.md`).
 The two writable sets are disjoint — verified by the PM:
 WP-D5 owns `Insights/src/phase5d_retrieval_corpus.py`,
-`Insights/metainsights/retrieval_corpus.*`, `DiscoverChat/**`,
+`Insights/metainsights/retrieval_corpus.*`, `Research/**`,
 `handoffs/WPD5_REPORT.md`; none of those is yours, and nothing of yours is
 theirs. Expect WP-D5's files to appear in `git status` while you run: list
 them in your self-audit as not-yours, touch none of them.

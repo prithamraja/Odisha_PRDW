@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { AnomaliesView } from "./AnomaliesView";
 import * as discoverApi from "@/services/discover-api";
-import type { DiscoverChatResponse } from "@/services/discover-api";
+import type { ResearchResponse } from "@/services/discover-api";
 
 vi.mock("@/services/discover-api", async () => {
   const actual = await vi.importActual<typeof import("@/services/discover-api")>(
@@ -14,7 +14,7 @@ vi.mock("@/services/discover-api", async () => {
 const PLACEHOLDER = "Ask a question to generate an insight report";
 const STAMP = "mined from the 2026-08-30 analysis run";
 
-function response(overrides: Partial<DiscoverChatResponse> = {}): DiscoverChatResponse {
+function response(overrides: Partial<ResearchResponse> = {}): ResearchResponse {
   return {
     answer: `A finding sentence.\n   (12 GPs, 2024-25)\n\n(${STAMP})`,
     move: "retrieve",
@@ -141,9 +141,9 @@ describe("AnomaliesView question box", { timeout: 20000 }, () => {
 
   // Dismissing during a slow turn must not let the answer reopen the card.
   it("does not reopen a dismissed report when its answer lands", async () => {
-    let resolve!: (r: DiscoverChatResponse) => void;
+    let resolve!: (r: ResearchResponse) => void;
     vi.mocked(discoverApi.askDiscover).mockReturnValueOnce(
-      new Promise<DiscoverChatResponse>((r) => {
+      new Promise<ResearchResponse>((r) => {
         resolve = r;
       })
     );

@@ -7,7 +7,7 @@ import {
   type CitedBlock,
 } from "@/lib/discover-answer";
 import { placePanels, usableLayout } from "@/lib/discover-answer-layout";
-import type { DiscoverChatResponse } from "@/services/discover-api";
+import type { ResearchResponse } from "@/services/discover-api";
 import { CitationProvider, CitationSpan } from "./CitationSpan";
 import { ReportCards } from "./ReportCards";
 import { ReportFooter } from "./ReportFooter";
@@ -19,7 +19,7 @@ import { WrittenAnswer } from "./WrittenAnswer";
 export interface ReportState {
   question: string;
   status: "loading" | "done" | "error";
-  response?: DiscoverChatResponse;
+  response?: ResearchResponse;
   error?: string;
 }
 

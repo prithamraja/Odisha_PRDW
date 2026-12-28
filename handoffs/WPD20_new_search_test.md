@@ -84,8 +84,8 @@ The operator's main concern is **not losing nuance**. Nuance is kept by grouping
 
 1. **Work only in the mirror** `C:\dev\odisha-d19` (a git working copy of `cc69020`, local only, no remote). Never in the Drive folder.
 2. **The full list stays local.** Its findings, and anything built from them (cards, the index, the new arm's inputs and answers), go only in `C:\dev\odisha-d19\local_only\wpd20\`. `.git/info/exclude` already holds `local_only/` and `*_full_*`. What may come back to the Drive repo is listed under "What to hand back".
-3. **Every model call in this test uses Claude Sonnet 5.5** (`claude-sonnet-5-5`; operator, 2026-12-09, "let's use sonnet for now"): the round-1 picker and the writer, on **both** arms. The key is `ANTHROPIC_API_KEY` in the Drive folder's `Insights\.env` (added by the operator). Read it from there into the process; never copy the key into the mirror or any other file. The service calls OpenAI only, so add a **test-only** stand-in for its model call inside `DiscoverChat/experiments/wpd20/`, used by this test's runs only; the live service code stays unchanged. Price used for the cost limit: USD 2 per million input tokens, USD 10 per million output tokens.
-4. **No change to service code.** New scripts go in `DiscoverChat/experiments/wpd20/` in the mirror. If `run_writer_trial.py` needs a new switch (for example, to read findings from a file instead of `judge_picks.json`), add it there and say so in the report.
+3. **Every model call in this test uses Claude Sonnet 5.5** (`claude-sonnet-5-5`; operator, 2026-12-09, "let's use sonnet for now"): the round-1 picker and the writer, on **both** arms. The key is `ANTHROPIC_API_KEY` in the Drive folder's `Insights\.env` (added by the operator). Read it from there into the process; never copy the key into the mirror or any other file. The service calls OpenAI only, so add a **test-only** stand-in for its model call inside `Research/experiments/wpd20/`, used by this test's runs only; the live service code stays unchanged. Price used for the cost limit: USD 2 per million input tokens, USD 10 per million output tokens.
+4. **No change to service code.** New scripts go in `Research/experiments/wpd20/` in the mirror. If `run_writer_trial.py` needs a new switch (for example, to read findings from a file instead of `judge_picks.json`), add it there and say so in the report.
 5. **Pilot first.** Run 3 questions on each arm, report the tokens and cost, then run the rest. Stop if the whole test heads past **USD 3** (operator's limit). If the pilot shows the full run cannot fit in USD 3, stop and report the estimate instead of trimming questions on your own.
 
 ## Inputs (all already in the mirror)
@@ -94,9 +94,9 @@ The operator's main concern is **not losing nuance**. Nuance is kept by grouping
 |---|---|
 | The full list of findings (116,662) | `local_only/view1_full_candidates.json` |
 | The activities table | `Insights/views_prdw/view1_activity_lifecycle.parquet` |
-| Held questions and today's picks | `DiscoverChat/experiments/judge_picks.json` (53 entries) |
-| The writer test | `DiscoverChat/experiments/run_writer_trial.py` (calls the live `writer.consolidate`; `--sheets` goes through the service's own `Assembler.answer`) |
-| Place sheets | `Insights/metainsights/profile_sheets*` (read through `DiscoverChat/profile_store.py`) |
+| Held questions and today's picks | `Research/experiments/judge_picks.json` (53 entries) |
+| The writer test | `Research/experiments/run_writer_trial.py` (calls the live `writer.consolidate`; `--sheets` goes through the service's own `Assembler.answer`) |
+| Place sheets | `Insights/metainsights/profile_sheets*` (read through `Research/profile_store.py`) |
 | Rough prototypes by the PM | `local_only/wpd20_reference/`: `build_index.py` (the name index), `card_demo.py` (one card), `q.py` (helpers). Scratch code with hard-coded temp paths, to read, not to run as is. |
 
 ## T1. Clean the findings (code only)

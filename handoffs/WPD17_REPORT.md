@@ -39,10 +39,10 @@
 |---|---|---|
 | `Insights/src/phase5f_decompose.py` | `_MEASURE_CAVEAT` and its use removed. New `build_sentence_marked`: every value a sentence interpolates (formatted figures, counts, members' and places' names, the scope phrase) goes through `_v()`, which wraps it in two control characters. `build_sentence` returns the marked text stripped, so the two can never differ. `own_numbers_check(record_id, marked)` stops the build, naming the record, if any digit stands outside a marked value. The size and ratio clauses and the remainder line are marked the same way. `build_records` builds, checks and strips each sentence. No other line, order, format or word changed (the T3 comparison proves it) | T1, T2 |
 | `Insights/metainsights/decompose_corpus.json.gz`, `.part0.npy`, `.part1.npy`, `_stamp.json` | Rebuilt: 11,268 sentences lose their caution; 11,268 vectors new, 55,511 unchanged | T3 |
-| `DiscoverChat/gates.py` | New line `breakdowns-own-numbers` (§4) | T2 |
-| `DiscoverChat/tests/test_breakdown_own_numbers.py` (new) | 7 tests: the table is gone; sentences of every shape pass and strip to the plain sentence; signed and offsetting measures pass; data names with digits ("Theme 4", "5TH STATE FINANCE COMMISSION", a fiscal year) pass; the old digit cautions fail, naming the record; one typed-in figure fails; putting a caution back through the builder's own function fails | T2 |
-| `DiscoverChat/experiments/build_judge_picks.py` | `--refresh`: a held sentence takes the store's only when the old one is the new one plus one removed caution (or they are equal). Anything else is listed for `--redo`. The file records when, why and how many. `--redo` now accepts a stale store when every stale question is being redone | T4 |
-| `DiscoverChat/experiments/judge_picks.json` | Refreshed (56 sentences); a `refreshed` record added | T4 |
+| `Research/gates.py` | New line `breakdowns-own-numbers` (§4) | T2 |
+| `Research/tests/test_breakdown_own_numbers.py` (new) | 7 tests: the table is gone; sentences of every shape pass and strip to the plain sentence; signed and offsetting measures pass; data names with digits ("Theme 4", "5TH STATE FINANCE COMMISSION", a fiscal year) pass; the old digit cautions fail, naming the record; one typed-in figure fails; putting a caution back through the builder's own function fails | T2 |
+| `Research/experiments/build_judge_picks.py` | `--refresh`: a held sentence takes the store's only when the old one is the new one plus one removed caution (or they are equal). Anything else is listed for `--redo`. The file records when, why and how many. `--redo` now accepts a stale store when every stale question is being redone | T4 |
+| `Research/experiments/judge_picks.json` | Refreshed (56 sentences); a `refreshed` record added | T4 |
 | `handoffs/WPD15_trial/offline_baseline_answers.json.gz` | Re-made from `f0c5efb` on the new store; the answers are identical, and `what_this_is` says it was re-made | T4 |
 | `handoffs/WPD17_cautions/` | `compare_stores.py` (T0 and T3), `t0_rebuild_proof.json`, `t3_comparison.json`, `pools.py` + `t3_search.json` + `query_vectors_held.pkl` (the 53 held questions' query vectors, embedded once), `remake_baseline.py`, `audit_other_stores.py/.json`, `live_analyse.py`, `live/` (the runner's JSON and markdown, `tables.md`, `answers_before_after.md`) | T0–T5 |
 
@@ -134,9 +134,9 @@ with no digit in its fixed text; 58,056 size and 4,368 ratio clauses checked for
 - The file now carries `"refreshed": [{"at": "2026-11-24T22:01:33", "why": "WP-D17 (R28, D83): …", "sentences_refreshed": 56, "not_refreshed_questions": [], …}]`.
 - `--check`: 53 held, 50 reach the writer, 0 problems.
 
-**Baseline.** `remake_baseline.py` on a tree assembled from `git archive f0c5efb DiscoverChat Insights/src` (the code before WP-D15: no `place.py`; the script asserts both). It ran with today's `Ask/`, the view parquets and the **new** breakdown store, using WP-D15's own 76 questions and stored query vectors. Result: **76 of 76 answers identical** to the previous baseline. None of the 76 offline answers showed a breakdown that carried a caution; I checked the previous file's answers and their citations for all four texts and found none. Only the file's description changed, to say it was re-made. `place-switch-off-identical` stays green and keeps its meaning.
+**Baseline.** `remake_baseline.py` on a tree assembled from `git archive f0c5efb Research Insights/src` (the code before WP-D15: no `place.py`; the script asserts both). It ran with today's `Ask/`, the view parquets and the **new** breakdown store, using WP-D15's own 76 questions and stored query vectors. Result: **76 of 76 answers identical** to the previous baseline. None of the 76 offline answers showed a breakdown that carried a caution; I checked the previous file's answers and their citations for all four texts and found none. Only the file's description changed, to say it was re-made. `place-switch-off-identical` stays green and keeps its meaning.
 
-**Fixtures and tests quoting a caution:** none read by a test or the gate. The caution texts survive only in the result files of earlier experiments under `DiscoverChat/experiments/` (`answer_compare*.json`, `*_trial_results.json`, `writer_trials/*.json`): records of past runs, which no test or gate line reads, so I left them. They also survive in `Insights/src/phase5b_report.py`, the report's reading notes, which are outside this package.
+**Fixtures and tests quoting a caution:** none read by a test or the gate. The caution texts survive only in the result files of earlier experiments under `Research/experiments/` (`answer_compare*.json`, `*_trial_results.json`, `writer_trials/*.json`): records of past runs, which no test or gate line reads, so I left them. They also survive in `Insights/src/phase5b_report.py`, the report's reading notes, which are outside this package.
 
 ---
 
@@ -260,8 +260,8 @@ So 10 of the 11 "before" sentences carried a whole-sample figure from a caution 
 
 | | Baseline (T0) | Final |
 |---|---|---|
-| `python -m DiscoverChat.gates` | 50/52; red: `judge-model-evidenced`, `classifier-model-evidenced` (D69) | **51/53**; red: the same two |
-| `python -m pytest DiscoverChat/tests -q` | 318 passed | **325 passed** (7 new), 0 failed |
+| `python -m Research.gates` | 50/52; red: `judge-model-evidenced`, `classifier-model-evidenced` (D69) | **51/53**; red: the same two |
+| `python -m pytest Research/tests -q` | 318 passed | **325 passed** (7 new), 0 failed |
 | `python Insights/src/phase5g_profile_sheets.py --check` | 9 of 9 | **9 of 9** (on the untouched sheet store, with the new breakdown store) |
 
 Lines a rebuild could move, all green after it: `corpus-pin`, `vector-parts-under-limit`, `corpus-deterministic-text`, `decompose-reconciles`, `decompose-evenness-honest`, `decompose-signed-not-a-magnitude`, `no-match-honest`, `numerals-traceable`, `findings-verbatim`, `profile-sheets-stamp`, `profile-sheets-insights`, `place-switch-off-identical` (76 of 76 against the re-made baseline), and the new `breakdowns-own-numbers`.
@@ -280,7 +280,7 @@ Files beside the mirror: `C:\dev\odisha-d17-baseline-{gates,pytest,check}.txt`, 
 | Live check (T5) | `gpt-6.2-sol` | **55** | 146,154 in / 27,381 out | price not set |
 | Judge calls | — | **0** | — | — |
 
-No price is on file for `gpt-6.2-sol`, so no cost is guessed. Every chat-model call is also in the mirror's `DiscoverChat/logs/calls.jsonl`.
+No price is on file for `gpt-6.2-sol`, so no cost is guessed. Every chat-model call is also in the mirror's `Research/logs/calls.jsonl`.
 
 ---
 
@@ -291,7 +291,7 @@ No price is on file for `gpt-6.2-sol`, so no cost is guessed. Every chat-model c
 3. **The digit rule cannot see a number in words** ("about one in six"). That is why the gate line also tests for the four texts. Banning number words from the template is not possible ("The one remaining").
 4. **The audit's threshold:** a digit-bearing sentence part on at least 10 records about at least 5 different subjects (subject = subspace phrase plus measures). A figure computed for one subject cannot repeat word for word across five subjects unless it is fixed text, a whole-sample figure or a data name. The 17 parts found are all data names or per-record coverage counts.
 5. **The refresh mode** accepts an exact match or "old = new + one space + one caution", nothing looser. That covered all 56; nothing was re-judged.
-6. **The baseline tree** took `DiscoverChat/` and `Insights/src/` from `f0c5efb` (the old builder with its caution table is in it, but nothing at answer time calls the builder), and today's `Ask/`, parquets and new breakdown store. The script asserts it imports the old code.
+6. **The baseline tree** took `Research/` and `Insights/src/` from `f0c5efb` (the old builder with its caution table is in it, but nothing at answer time calls the builder), and today's `Ask/`, parquets and new breakdown store. The script asserts it imports the old code.
 7. **The search report's query vectors** for the held questions were embedded once, during the old-store run, and replayed for the new-store run (`query_vectors_held.pkl`). So the two runs differ only by the store.
 8. **`--redo` with a stale store:** the old guard refused any `--redo` while any held sentence differed from the store. It now refuses only when a stale question is not among those being redone, so a question the refresh could not cover can be redone alone. It was not needed this time.
 
@@ -305,4 +305,4 @@ No price is on file for `gpt-6.2-sol`, so no cost is guessed. Every chat-model c
 4. **What the gate line can prove** is stated in §4: everything except the size clause's volume figures and the ratio clause's figure, which only the builder proves.
 5. **The live check's "before" holds one properly sourced sentence:** L06's "13 of the 17 works marked completed" cites sheet line E2, which states it. The pass mark concerns "after", which has none.
 6. **Held insights leaving their pools** (15 across 10 questions) does not touch the held picks, which stay the judge's. It does mean a fresh judge run today could pick differently for those 10 questions. Reported, nothing done.
-7. **Not done, as the brief says:** the insight report's reading notes (`phase5b_report.py`) still hold "about one in six" and the 2.7% to 53.2% note; the earlier experiment result files under `DiscoverChat/experiments/` still quote the cautions in their recorded answers (history, not read by any test).
+7. **Not done, as the brief says:** the insight report's reading notes (`phase5b_report.py`) still hold "about one in six" and the 2.7% to 53.2% note; the earlier experiment result files under `Research/experiments/` still quote the cautions in their recorded answers (history, not read by any test).

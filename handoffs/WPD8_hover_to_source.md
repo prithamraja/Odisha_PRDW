@@ -1,7 +1,7 @@
 # WP-D8 brief — frontend: hover-to-source on the Discover answer
 
 **Workstream:** Discover (frontend leg). **Nature: BUILD, gated.** The
-DiscoverChat service already returns, for every consolidated answer, the
+Research service already returns, for every consolidated answer, the
 citation data that binds each figure to the finding it came from (WP-D7
 §3–§4). The Discover tab discards it and renders plain text. This WP makes
 the number itself the hover target, with a link to the raw record — the
@@ -20,7 +20,7 @@ user's validation mechanism, as ruled in WP-D7 (ruling 4). **Authored:** PM,
 
 The binding (which numeral belongs to which finding) is computed **server
 side** by the same function the blocking citation check uses
-(`DiscoverChat/checks.bind_numerals`), so the frontend verifies nothing —
+(`Research/checks.bind_numerals`), so the frontend verifies nothing —
 it only displays. Do not re-derive bindings in the frontend.
 
 ---
@@ -38,13 +38,13 @@ bound, and your render must bind the same ones.
 
 ## D8.0 — the payload
 
-- Extend `DiscoverChatResponse` in
+- Extend `ResearchResponse` in
   `frontend/ab-dashboard-main/src/services/discover-api.ts` (line ~34) with
   `answer_tagged`, `citations`, `answer_html`, all **optional** — an older
   service, or a turn that fell back to bare sentences, sends them empty or
   absent, and the tab must render exactly as today in that case.
 - The `citations[id].url` may be a path or an absolute URL — check what
-  `DiscoverChat/config.record_url()` produces against the running service
+  `Research/config.record_url()` produces against the running service
   and, if it is a path, prefix `VITE_DISCOVER_API_BASE_URL` (the same base
   `askDiscover` already uses). Link to the readable view:
   `…/record/{id}?format=html`.
@@ -104,7 +104,7 @@ frontend/ab-dashboard-main/src/pages/Index.test.tsx            only if the page 
 handoffs/WPD8_REPORT.md                                        your report
 ```
 
-**DO NOT TOUCH:** `DiscoverChat/**` (the service is correct; if you believe
+**DO NOT TOUCH:** `Research/**` (the service is correct; if you believe
 the payload is wrong, log it — the test oracle is `answer_html`),
 `Insights/**`, `Ask/**`, `deploy/**`, `PROJECT_PLAN.md`, `LABEL_SHEET.md`,
 every `.env`, the Ask tab's components and services. The unchecked-prose
@@ -114,11 +114,11 @@ read-only `status`/`log`/`rev-parse`.
 
 ## Preconditions — verify, then STOP on failure
 
-1. **A DiscoverChat serving the WP-D7 payload is reachable** at the base
+1. **A Research serving the WP-D7 payload is reachable** at the base
    URL you will point the tab at: `curl` one `/chat` turn and confirm
    `answer_tagged` and `citations` are present and non-empty for
    "What should I know about Kalimela?". The `C:\dev\odisha-d7` mirror runs
-   it (`python -m uvicorn DiscoverChat.main:app --port 8100`, from the
+   it (`python -m uvicorn Research.main:app --port 8100`, from the
    mirror's repo root, with working keys in its `Insights/.env`). If the
    service you reach lacks the fields, STOP — it is running pre-D7 code.
 2. **Frontend runs from a fresh local mirror** (`C:\dev\ab-dashboard-odisha`,
@@ -129,7 +129,7 @@ read-only `status`/`log`/`rev-parse`.
    change anything — record the baseline counts. A pre-existing red is
    logged, not fixed, and not yours.
 4. Tree committed, or every dirty path outside your writable set listed in
-   your report as not-yours (concurrent WPs: DiscoverChat/Insights sets may
+   your report as not-yours (concurrent WPs: Research/Insights sets may
    be uncommitted — leave them).
 
 ## Read first (with why)
@@ -139,8 +139,8 @@ read-only `status`/`log`/`rev-parse`.
 | `frontend/ab-dashboard-main/src/components/insights/InsightReport.tsx` | The card you extend; its move captions, the `overflow-hidden` wrapper, the "as of" footer |
 | `frontend/ab-dashboard-main/src/lib/discover-answer.ts` + `.test.ts` | The block parser and its existing tests — your tag-aware path must keep every one green |
 | `frontend/ab-dashboard-main/src/services/discover-api.ts` | The client, the base-URL convention, the type |
-| `DiscoverChat/render.py` | The reference render: what a bound span is, what the hover text contains, the `↗` link — your oracle |
-| `DiscoverChat/experiments/answer_compare.json` | 15 real answers with `tagged_text`, `citations` and rendered HTML — build your fixtures from these, not from hand-written samples |
+| `Research/render.py` | The reference render: what a bound span is, what the hover text contains, the `↗` link — your oracle |
+| `Research/experiments/answer_compare.json` | 15 real answers with `tagged_text`, `citations` and rendered HTML — build your fixtures from these, not from hand-written samples |
 | `handoffs/WPD7_REPORT.md` §3–§4 | What the payload means and why the binding is server-side |
 
 ## Gate — green as one command set

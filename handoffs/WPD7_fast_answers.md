@@ -1,7 +1,7 @@
 # WP-D7 brief — fast answers: latency, provenance, and the consolidating writer
 
 **Workstream:** Discover. **Nature: BUILD, staged and gated.** Three changes
-to DiscoverChat: a cheaper classifier, the inline verifier replaced by
+to Research: a cheaper classifier, the inline verifier replaced by
 checkable provenance plus an offline audit, and a writer that turns the
 judge's selections into one consolidated narrative — every figure and claim
 in it citing the finding it came from, every citation mechanically verified.
@@ -16,7 +16,7 @@ operator.
    repeated gate, because of the F1 lesson (a small model once returned
    all-null structured output on ~25% of calls, silently).
 2. **The inline verifier is dropped.** REVISES the WP-D4 pattern as applied to
-   DiscoverChat turns (needs its own D-number). Per-turn prose is guarded by
+   Research turns (needs its own D-number). Per-turn prose is guarded by
    mechanical checks only — and those checks grow (ruling 3). The verifier
    moves offline as a sampled audit with a reported drift rate.
 3. **The writer consolidates; it no longer only introduces.** REVISES D42
@@ -148,7 +148,7 @@ p50/p90 time-to-complete, against today's ~60 s baseline; target p50 ≤ 30 s.
 ## Files in scope (writable) — nothing else
 
 ```
-DiscoverChat/**                  the three changes, their tests, README
+Research/**                  the three changes, their tests, README
 handoffs/WPD7_REPORT.md          your report
 ```
 
@@ -175,11 +175,11 @@ Bugs found: log, don't fix. No git operation beyond read-only
 | File | Why |
 |---|---|
 | `handoffs/WPD6_REPORT.md` | Current state: the re-aimed tests you extend, the gate list you grow, §0's lesson |
-| `DiscoverChat/assemble.py`, `writer.py`, `checks.py`, `glossary.py`, `gates.py` | The layers D7.3 replaces and extends; the checks that must stay green |
-| `DiscoverChat/context_brief.py` | The context brief that precedes the writer prompt (ruling 8) |
-| `DiscoverChat/experiments/logs/calls.jsonl` | The measured baseline (verify median 41.3 s; judge 6.4 s; write 12.0 s) and D7.1's audit input |
+| `Research/assemble.py`, `writer.py`, `checks.py`, `glossary.py`, `gates.py` | The layers D7.3 replaces and extends; the checks that must stay green |
+| `Research/context_brief.py` | The context brief that precedes the writer prompt (ruling 8) |
+| `Research/experiments/logs/calls.jsonl` | The measured baseline (verify median 41.3 s; judge 6.4 s; write 12.0 s) and D7.1's audit input |
 | `handoffs/WPD4_REPORT.md` | What the verifier caught (3 qualitative drifts in 15 packets) — the class of error the audit must keep measuring now that nothing catches it inline |
-| `DiscoverChat/config.py` | Where every new constant and default lives; env-override conventions |
+| `Research/config.py` | Where every new constant and default lives; env-override conventions |
 
 ## Report
 

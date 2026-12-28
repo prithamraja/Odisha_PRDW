@@ -152,7 +152,7 @@ def phrase(col: str) -> str:
     """The service's own plain word for a column or measure (glossary)."""
     global _GLOSS
     if _GLOSS is None:
-        from DiscoverChat import glossary
+        from Research import glossary
         _GLOSS = glossary
     p = _GLOSS._phrase("view1", col)
     return p or col.replace("_", " ")

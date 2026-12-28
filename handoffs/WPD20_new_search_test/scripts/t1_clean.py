@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """WP-D20 T1: clean the full list of findings (code only).
 
-    python DiscoverChat/experiments/wpd20/t1_clean.py [--measure-gap]
+    python Research/experiments/wpd20/t1_clean.py [--measure-gap]
 
 Steps, in order, each counted:
   1. drop every finding ON overspend_vs_plan / overspend_vs_sanction;

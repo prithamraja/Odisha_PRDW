@@ -1,6 +1,6 @@
 # WP-D22 brief — the picker for a small model (offline build and test)
 
-**Workstream:** DiscoverChat, question time. **Nature: BUILD plus an OFFLINE TEST.** Nothing live changes.
+**Workstream:** Research, question time. **Nature: BUILD plus an OFFLINE TEST.** Nothing live changes.
 **Authored:** 2026-12-22 by the PM, from the design session with the operator that day.
 **For:** the operator-controlled implementation agent.
 **Comes after:** WP-D20 (new search test) and WP-D21 (cleaning and plain facts, on branch `report_tests`).
@@ -46,7 +46,7 @@ Operator's instruction, 2026-12-22: *"Treat this like sample data, not productio
 
 ## Rules for the package
 
-1. **The live system does not change.** No edit to the live question path in `DiscoverChat/`, to `Ask/`, `Insights/metainsights/` or the front end. New code goes in a new folder, `DiscoverChat/picker/`, which nothing live imports.
+1. **The live system does not change.** No edit to the live question path in `Research/`, to `Ask/`, `Insights/metainsights/` or the front end. New code goes in a new folder, `Research/picker/`, which nothing live imports.
 2. **Run from a mirror,** `C:\dev\odisha-d22`, exported from `report_tests`. Never run from the Drive folder.
 3. **Local only:** the findings list, pattern lines, cleaned view, plain-fact file and raw model logs stay in `C:\dev\odisha-d22\local_only\`. Never commit them. The report may quote at most 40 pattern lines.
 4. **Read only:** `C:\dev\odisha-d19` and `C:\dev\odisha-d21`.
@@ -57,7 +57,7 @@ Operator's instruction, 2026-12-22: *"Treat this like sample data, not productio
 ## T0 — set up and baseline
 
 1. Export the mirror. Copy in the cleaned view and the plain-fact file from `odisha-d21\local_only\`, and the pattern lines from `odisha-d19\local_only\wpd20\`.
-2. Record `python -m DiscoverChat.gates` and `python -m pytest DiscoverChat/tests -q`. Both must be the same at the end.
+2. Record `python -m Research.gates` and `python -m pytest Research/tests -q`. Both must be the same at the end.
 
 ---
 
@@ -278,7 +278,7 @@ Run the 24 WP-D20 questions through Call 1 as well: none of them should stop.
 ## Part 7 — Proof that it is not Odisha-only
 
 1. **A made-up table.** Use WP-D21's made-up test table (different column names, no Odisha words). Write its settings block and build merged facts, the list and all three filled prompts, with no code edit.
-2. **No sample words in templates or code.** A test reads every template and every file in `DiscoverChat/picker/` and fails on any column name, place, sector, theme or scheme from the Odisha settings and data.
+2. **No sample words in templates or code.** A test reads every template and every file in `Research/picker/` and fails on any column name, place, sector, theme or scheme from the Odisha settings and data.
 3. **The data changes.** On a scratch copy of the cleaned view: remove two GPs, rename one sector, add a new sector and a new year, and multiply one GP's amounts by 3. Rebuild with the same settings. Nothing may fail; ranks, shares and stand-out parts must follow the new data. Print which key facts moved and which no longer exist. A key fact that no longer exists is reported, never an error.
 4. **A deployment with less.** Take the stages and one link of the money chain out of the settings. The build still runs, with fewer subjects.
 

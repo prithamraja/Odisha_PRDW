@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""WP-D20 revision 5: a test-only stand-in for DiscoverChat.llm.call that runs
+"""WP-D20 revision 5: a test-only stand-in for Research.llm.call that runs
 every model call on Claude Haiku 5.5 (operator, 2026-12-09: "do it for
 haiku", then "let's use haiku in both places").
 
@@ -74,7 +74,7 @@ def _usage_in(u) -> int:
 def ask(prompt: str, max_tokens: int, purpose: str, *, turn_id=None,
         attempt=None, effort: str | None = None, tools=None,
         on_tool=None) -> dict:
-    """One Haiku 5.5 exchange; returns the record shape of DiscoverChat.llm.call.
+    """One Haiku 5.5 exchange; returns the record shape of Research.llm.call.
 
     With `tools` and `on_tool(name, input) -> (text, is_error)`, runs the
     manual tool loop until the model stops asking; usage is summed over the
@@ -134,14 +134,14 @@ def ask(prompt: str, max_tokens: int, purpose: str, *, turn_id=None,
 
 def install(prompt_cap: int = 32000, effort: str | None = None,
             calculator: bool = False) -> None:
-    """Route DiscoverChat's model calls to Haiku 5.5 for this process. Keeps
+    """Route Research's model calls to Haiku 5.5 for this process. Keeps
     the service's own prompt-size guard, with the operator's limit. With
     `calculator`, the writer on CALC_QUESTIONS turns gets the calculator."""
     global EFFORT
     if effort:
         EFFORT = effort
-    from DiscoverChat import config, llm
-    from DiscoverChat.experiments import held_picks
+    from Research import config, llm
+    from Research.experiments import held_picks
     config.MAX_PROMPT_TOKENS = prompt_cap
     config.WRITER_MODEL = MODEL
     held_picks.PRICES[MODEL] = PRICE

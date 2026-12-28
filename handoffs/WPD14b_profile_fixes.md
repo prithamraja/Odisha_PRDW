@@ -58,8 +58,8 @@ state" (accepted); check 4 matches a block or a district by level and name
 | The G3 sentence is written whenever G2 is not zero, so a G3 of zero prints "0.0% of the payments…". E5 prints its money sentence whenever the planned cost is not zero, so nothing spent prints "Rs 0 of their … (0.0%)". H2 always prints "planned cost is {money}". | lines 434–445, 472–490 |
 | `ranked()` writes "The middle value is {median}." for every ranked row but A1, which writes "for these {n}". `standing_phrase()` adds the second group ("and in the … quarter of the 6,800 in {whole}") when the first group is not the whole and the whole has more than 50 peers. | lines 295–367 |
 | The index (`profile_sheets_index.json.gz`) holds `sheets: level -> code -> [part, offset, length]` and no names. | measured |
-| The chat resolves a Gram Panchayat to its code but a block or a district to its **name** (`DiscoverChat/slots.py`, `SlotExtractor.geography`). For all 16 blocks and 9 districts of the sample the name it returns is exactly the sheet's name. | measured |
-| The test `test_appendix_a_examples_are_the_brief_text` reads `handoffs/WPD14_profile_build.md`. | `DiscoverChat/tests/test_profile_sheets.py:395` |
+| The chat resolves a Gram Panchayat to its code but a block or a district to its **name** (`Research/slots.py`, `SlotExtractor.geography`). For all 16 blocks and 9 districts of the sample the name it returns is exactly the sheet's name. | measured |
+| The test `test_appendix_a_examples_are_the_brief_text` reads `handoffs/WPD14_profile_build.md`. | `Research/tests/test_profile_sheets.py:395` |
 
 ---
 
@@ -75,7 +75,7 @@ state" (accepted); check 4 matches a block or a district by level and name
       from `C:\dev\odisha-d11b\Insights\views_prdw\`). Their SHA-256 must equal
       the `view_parquets` values in `decompose_corpus_stamp.json`. If not, STOP.
 - [ ] Uncommitted files you may meet and must leave alone:
-      `DiscoverChat/experiments/**`, `handoffs/Kalimela insights.pdf`.
+      `Research/experiments/**`, `handoffs/Kalimela insights.pdf`.
 - [ ] Baselines, kept as files beside the mirror: `--check`, the gate and the
       suite before any change. Expected: 8 of 8, 40/42, 235 passed.
 - [ ] Keep a copy of every sentence of the committed store (id and text) before
@@ -256,9 +256,9 @@ find(level, name) -> list           the codes at that level whose name equals `n
 ```
 Insights/src/phase5g_profile_sheets.py       T1, T2, T3, T4
 Insights/metainsights/profile_sheets*        the rebuilt store and its stamp
-DiscoverChat/profile_store.py                T3 — the two calls and the format refusal
-DiscoverChat/gates.py                        the one new check line only
-DiscoverChat/tests/test_profile_sheets.py    T4
+Research/profile_store.py                T3 — the two calls and the format refusal
+Research/gates.py                        the one new check line only
+Research/tests/test_profile_sheets.py    T4
 handoffs/WPD14_scale/run_scale.py            T5 — the two new timings
 handoffs/WPD14_scale/measurements.json       T5 — the new numbers
 handoffs/WPD14b_REPORT.md                    new
@@ -266,10 +266,10 @@ handoffs/WPD14b_REPORT.md                    new
 
 **DO NOT TOUCH:** `Data/**` (and do not read it); `Insights/domain_pack_prdw/**`
 and `build_views.py`; every other file in `Insights/metainsights/`; every other
-file in `Insights/src/`; `DiscoverChat/main.py`, `assemble.py`, `writer.py`,
+file in `Insights/src/`; `Research/main.py`, `assemble.py`, `writer.py`,
 `judge.py`, `checks.py`, `layout.py`, `render.py`, `classifier.py`,
 `retrieval.py`, `slots.py`, `corpus.py`, `glossary.py`, `context_brief.py`,
-`config.py`; `DiscoverChat/experiments/**`; `Ask/**`; `frontend/**`;
+`config.py`; `Research/experiments/**`; `Ask/**`; `frontend/**`;
 `deploy/**`; every `.env`; `handoffs/PROJECT_PLAN.md`;
 `handoffs/PROFILE_SHEET_SPEC.md`; the WP-D14 brief and report.
 
@@ -280,8 +280,8 @@ file in `Insights/src/`; `DiscoverChat/main.py`, `assemble.py`, `writer.py`,
 | `handoffs/PROFILE_SHEET_SPEC.md` §4, §5 (row E3), §11 (R10–R15), §13, Appendix A | The amended definitions and every sentence pattern |
 | `handoffs/WPD14_REPORT.md` §3 (shapes not in the first appendix), §7, §8, §9 | What the first build decided and found |
 | `Insights/src/phase5g_profile_sheets.py` (`standing_phrase`, `main_sentences`, `write_store`, the `check_*` functions, `REFERENCE`, `APPENDIX_A`) | Where every change lands |
-| `DiscoverChat/profile_store.py` | The reader you extend |
-| `DiscoverChat/slots.py` (`SlotExtractor.geography`) | Why names are needed: read it, do not change it |
+| `Research/profile_store.py` | The reader you extend |
+| `Research/slots.py` (`SlotExtractor.geography`) | Why names are needed: read it, do not change it |
 
 ## Escalation
 
@@ -304,8 +304,8 @@ file in `Insights/src/`; `DiscoverChat/main.py`, `assemble.py`, `writer.py`,
 3. The T5.2 comparison shows only the expected changes.
 4. `--check` green on every check, with the E3 proof in check 1 and the new
    places check.
-5. `python -m DiscoverChat.gates`: 41/43, the two D69 reds unchanged, nothing
-   that was green now red. `python -m pytest DiscoverChat/tests -q` green.
+5. `python -m Research.gates`: 41/43, the two D69 reds unchanged, nothing
+   that was green now red. `python -m pytest Research/tests -q` green.
 6. Two builds byte-identical; the other 23 files of `Insights/metainsights/`
    unchanged.
 7. The scale table filled in, every target met.

@@ -26,13 +26,13 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 sys.path.insert(0, str(REPO))
-sys.path.insert(0, str(REPO / "DiscoverChat" / "experiments"))
+sys.path.insert(0, str(REPO / "Research" / "experiments"))
 
 import logging                                                   # noqa: E402
 logging.basicConfig(level=logging.ERROR)
 
-from DiscoverChat import config, gates                          # noqa: E402
-from DiscoverChat.retrieval import Retriever                    # noqa: E402
+from Research import config, gates                          # noqa: E402
+from Research.retrieval import Retriever                    # noqa: E402
 import run_arms                                                  # noqa: E402
 
 ARMS = ("A", "B", "C")
@@ -87,11 +87,11 @@ def main(arms_dir, out_path):
     for t, v in held_vecs.items():
         cache.setdefault(t, v)
     r._query_cache = cache
-    held = json.loads((REPO / "DiscoverChat" / "experiments" / "judge_picks.json")
+    held = json.loads((REPO / "Research" / "experiments" / "judge_picks.json")
                       .read_text(encoding="utf-8"))["entries"]
 
     # ---- 1. run_arms metrics -------------------------------------------
-    questions = json.load(open(REPO / "DiscoverChat" / "experiments" / "questions.json",
+    questions = json.load(open(REPO / "Research" / "experiments" / "questions.json",
                                encoding="utf-8"))["questions"]
     qz = np.load(HERE / "query_vectors_run_arms.npz")
     ra_rows = []

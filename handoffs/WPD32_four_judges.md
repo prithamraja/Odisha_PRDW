@@ -31,7 +31,7 @@ Proposed by the PM and approved with this package: **the judge does not see the 
 1. **Opening.** The first sentence of the judge's prompt becomes: "You are helping an officer of the Panchayati Raj and Drinking Water Department in Odisha, India." The rest of the prompt stays word for word. The reading step uses the same background text and must not change: check that its prompt is the same, byte for byte, before and after.
 2. **Weights:** 2, 1.5 and 1 in the settings.
 3. **Two switches instead of one for the figures:** one for the lines the judge sees (off), one for the lines the writer gets (on). Line numbers must match between the two.
-4. **The client.** Take over three things from the Drive repository's `DiscoverChat/picker/client.py` (commits `6c2375d` and `0998c9c`): a request without a temperature, the cost of calls billed to the account's own key, and the reply that is not used after a refusal. Without the second one the stop limit does not see Claude's cost.
+4. **The client.** Take over three things from the Drive repository's `Research/picker/client.py` (commits `6c2375d` and `0998c9c`): a request without a temperature, the cost of calls billed to the account's own key, and the reply that is not used after a refusal. Without the second one the stop limit does not see Claude's cost.
 5. All existing tests pass. Add tests for 1 to 4.
 
 ## Part 2: the scoring runs (paid)

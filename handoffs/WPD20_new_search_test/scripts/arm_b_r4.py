@@ -3,8 +3,8 @@
 of the 60 lines from r4_select.py; code checks the picks; code pulls each
 picked line's detail and rupee figures (arm_b.Detail, unchanged).
 
-    python DiscoverChat/experiments/wpd20/arm_b_r4.py pick    --only L06 TWO-01 OPN-03
-    python DiscoverChat/experiments/wpd20/arm_b_r4.py records --only L06 TWO-01 OPN-03
+    python Research/experiments/wpd20/arm_b_r4.py pick    --only L06 TWO-01 OPN-03
+    python Research/experiments/wpd20/arm_b_r4.py records --only L06 TWO-01 OPN-03
 
 Round 1 prompt: revision 3's, with "20" changed to "25" (arm_b.PICK_PROMPT,
 n=25), and the whole place sheet(s). Haiku 5.5, effort "medium".

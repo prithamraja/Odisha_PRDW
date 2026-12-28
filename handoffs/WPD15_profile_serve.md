@@ -52,11 +52,11 @@ without it, so the operator can rule on it separately.
 
 | Fact | Where |
 |---|---|
-| One turn: classify → search → judge → writer → number check → one retry → bare sentences → layout. All of it is `Assembler.answer`. | `DiscoverChat/assemble.py:247` |
-| Places are read by `SlotExtractor.geography(text)`: Gram Panchayats as **codes** (`gp_lgd_codes`, with `gp_names`), blocks and districts as **names** (`blocks`, `districts`). It returns no positions in the text. | `DiscoverChat/slots.py:143` |
+| One turn: classify → search → judge → writer → number check → one retry → bare sentences → layout. All of it is `Assembler.answer`. | `Research/assemble.py:247` |
+| Places are read by `SlotExtractor.geography(text)`: Gram Panchayats as **codes** (`gp_lgd_codes`, with `gp_names`), blocks and districts as **names** (`blocks`, `districts`). It returns no positions in the text. | `Research/slots.py:143` |
 | One typed word can come back as both: `"What should I know about Kalimela"` → Gram Panchayat `119936` **and** block `Kalimela`. Adding "GP" changes nothing today: `"…Kalimela GP"` gives the same two. Four names are both (Bheden, Boipariguda, Kalimela, Laxmipur). A fifth pair comes through an alias: `"Kalyansinghpur"` → Gram Panchayat `121162` and block `Kalyansingpur`. | measured |
 | For all 20 Gram Panchayats, 16 blocks and 9 districts, the name the chat returns is exactly the sheet's name. | measured |
-| After WP-D14b the reader gives `place(level, code)` and `find(level, name)` from the index alone, besides `available()`, `stamp()`, `get()`, `sentences()`, `sentence(id)`. `sentences()` returns `{"id", "row", "sentence", "note"}` in the hand-over order. | `DiscoverChat/profile_store.py` |
+| After WP-D14b the reader gives `place(level, code)` and `find(level, name)` from the index alone, besides `available()`, `stamp()`, `get()`, `sentences()`, `sentence(id)`. `sentences()` returns `{"id", "row", "sentence", "note"}` in the hand-over order. | `Research/profile_store.py` |
 | The writer is handed `[id] sentence` lines under the word `FINDINGS`, after the background brief, the operator's prompt, the run date and the question. A breakdown carries one indented bracket line with its scope note. | `writer.py:227-278` |
 | The number check is `checks.check_citations(prose, findings, …)`: step 1 ids known, 2 every numeral in a stored sentence cited in the same sentence, 3 causal words (log), 4 every finding cited, 5 direction words (block). It reads `finding.id`, `.sentence`, `.display_sentence()`, `.is_decomposition`, `.data`. | `checks.py:437` |
 | Numerals are read with `\d{4}-\d{2,4}\|\d+(?:[.,]\d+)*`. So "2nd" is read as `2` and a rank is already checked. A year written `2023–24` (short dash, short form) does not match the stored `2023-2024` and fails an honest answer. | `checks.py:49`, D74 |
@@ -64,10 +64,10 @@ without it, so the operator can rule on it separately.
 | `citations` (id → sentence, display sentence, scope, standing, view, stamp, url) is what the page's hovers are built from; `/record/{id}` serves one record. | `render.py:35`, `main.py:306` |
 | `layout.build` draws cards and charts from the mined findings the prose cited. A tag it does not know is ignored. | `layout.py:303` |
 | The writer's prompt is pinned by a gate check that lists its ratified additions. | `gates.py:981` (`_prompt_is_appendix_a`) |
-| Held questions for writer tests: 50, of which 47 reach the writer; **18 name a place**, all of them exactly one: 5 a Gram Panchayat only, 3 a name that is both a Gram Panchayat and a block (L06 Kalimela, GEO-07 Boipariguda, GEO-18 Laxmipur), 4 a block, 6 a district. Under R4 that is 5 Gram Panchayat sheets, 7 block sheets and 6 district sheets. None names two places. The list is in T6. | `DiscoverChat/experiments/judge_picks.json` |
-| `run_writer_trial.py` runs `writer.consolidate` on the held picks: writer calls only, with `--model`, `--only`, `--workers`, `--allow-unused-findings`, `--compare`. | `DiscoverChat/experiments/` |
+| Held questions for writer tests: 50, of which 47 reach the writer; **18 name a place**, all of them exactly one: 5 a Gram Panchayat only, 3 a name that is both a Gram Panchayat and a block (L06 Kalimela, GEO-07 Boipariguda, GEO-18 Laxmipur), 4 a block, 6 a district. Under R4 that is 5 Gram Panchayat sheets, 7 block sheets and 6 district sheets. None names two places. The list is in T6. | `Research/experiments/judge_picks.json` |
+| `run_writer_trial.py` runs `writer.consolidate` on the held picks: writer calls only, with `--model`, `--only`, `--workers`, `--allow-unused-findings`, `--compare`. | `Research/experiments/` |
 | For L06 ("What should I know about Kalimela?") the judge kept 18 records, all breakdowns scoped to Kalimela Gram Panchayat. Only 2 of the 18 repeat a sheet list exactly (planned cost by focus area; planned cost by plan year). | measured |
-| The writer and judge model is `gpt-6.2-sol`; the classifier's is the smaller `gpt-6-luna` (D69). The gate is `python -m DiscoverChat.gates`, the suite `python -m pytest DiscoverChat/tests -q`. | config, D69 |
+| The writer and judge model is `gpt-6.2-sol`; the classifier's is the smaller `gpt-6-luna` (D69). The gate is `python -m Research.gates`, the suite `python -m pytest Research/tests -q`. | config, D69 |
 
 ---
 
@@ -76,7 +76,7 @@ without it, so the operator can rule on it separately.
 - [ ] WP-D14b is committed: `python Insights/src/phase5g_profile_sheets.py
       --check` is green and `profile_store.find("block", "Kalimela")` returns
       `["3843"]`.
-- [ ] `DiscoverChat/experiments/` is committed (`judge_picks.json`,
+- [ ] `Research/experiments/` is committed (`judge_picks.json`,
       `held_picks.py`, `run_writer_trial.py`, `build_judge_picks.py`,
       `writer_trial_questions.json`). If it is not in your mirror, STOP and ask
       the operator.
@@ -94,7 +94,7 @@ without it, so the operator can rule on it separately.
 
 ## T1 — from the question to the places
 
-A new module (suggested `DiscoverChat/place.py`). Pure code: no model call.
+A new module (suggested `Research/place.py`). Pure code: no model call.
 
 **Input:** the text that is searched for this turn, and what
 `SlotExtractor.geography` found in it. **Output:** the places to answer for
@@ -184,7 +184,7 @@ FINDINGS
      indented bracket line, as a breakdown carries its scope note.
    - No scores, no marks, no ordering of your own (R5).
 2. **The prompt paragraph (R18).** Add this paragraph to
-   `DiscoverChat/context_brief.py`, character for character, as its own
+   `Research/context_brief.py`, character for character, as its own
    constant, and put it into the writer's prompt **only on a turn that hands
    place facts**, directly before the prompt's last line ("Return only the
    finished prose."):
@@ -319,11 +319,11 @@ is…" is never shown without its place.
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `DISCOVERCHAT_PROFILE_SHEETS` | see the gate | `0` restores today's service, byte for byte |
-| `DISCOVERCHAT_PROFILE_INSIGHT_CAP` | `8` | insights handed with a sheet |
-| `DISCOVERCHAT_PROFILE_MAX_PLACES` | `3` | more places than this: no sheet |
-| `DISCOVERCHAT_STANDING_CHECK` | `block` | step 6: `block`, `log`, `off` |
-| `DISCOVERCHAT_NUMBER_WORDS` | `log` | step 7: `log`, `off` |
+| `RESEARCH_PROFILE_SHEETS` | see the gate | `0` restores today's service, byte for byte |
+| `RESEARCH_PROFILE_INSIGHT_CAP` | `8` | insights handed with a sheet |
+| `RESEARCH_PROFILE_MAX_PLACES` | `3` | more places than this: no sheet |
+| `RESEARCH_STANDING_CHECK` | `block` | step 6: `block`, `log`, `off` |
+| `RESEARCH_NUMBER_WORDS` | `log` | step 7: `log`, `off` |
 
 ---
 
@@ -387,7 +387,7 @@ model's answer of 2026-11-24.
 1. Wrong numbers shown: **0**, in every arm.
 2. The `sheet` arm loses no larger a share of its answers than the `current`
    arm does on the same 18 questions, plus one answer in 18 of slack.
-3. With `DISCOVERCHAT_PROFILE_SHEETS=0`, the offline behaviour suite's answers
+3. With `RESEARCH_PROFILE_SHEETS=0`, the offline behaviour suite's answers
    are byte-identical to the baseline.
 4. Step 6 made **no false alarm**. If it made one, set its default to `log`,
    say so, and that is a finding for the PM, not a failure of the package.
@@ -396,7 +396,7 @@ model's answer of 2026-11-24.
    and length against `sheet` (this is the evidence for R17's fallback plan);
    `sheet_choose` against `sheet` (the evidence for the every-insight rule).
 
-**If marks 1–3 hold, ship `DISCOVERCHAT_PROFILE_SHEETS` default on. If any
+**If marks 1–3 hold, ship `RESEARCH_PROFILE_SHEETS` default on. If any
 fails, ship it default off, and STOP for the PM.** Either way, do not push and
 do not deploy.
 
@@ -407,7 +407,7 @@ markdown), and the tables in the report.
 
 ## T7 — tests, gate lines, report
 
-**Tests** (`DiscoverChat/tests/test_place_answers.py`, offline, no model):
+**Tests** (`Research/tests/test_place_answers.py`, offline, no model):
 the T1 table; the T2 payload for a `full` and a `main` turn; the prompt
 paragraph present only with place facts, and a no-place prompt byte-identical
 to today's; a sheet-only answer when the judge kept nothing; each row of the T3
@@ -436,28 +436,28 @@ or silent.
 ## Files in scope (you may write ONLY these)
 
 ```
-DiscoverChat/place.py                          new — T1, and building the place-fact lines
-DiscoverChat/assemble.py                       T1, T2, T4, T5
-DiscoverChat/writer.py                         T2, T4
-DiscoverChat/checks.py                         T3
-DiscoverChat/render.py                         T5
-DiscoverChat/main.py                           T5
-DiscoverChat/config.py                         T5 — the five settings
-DiscoverChat/slots.py                          T1 — matched positions as a new field, nothing else
-DiscoverChat/context_brief.py                  T2 — the one approved paragraph, nothing else
-DiscoverChat/gates.py                          the new lines; the ratified addition
-DiscoverChat/tests/test_place_answers.py       new
+Research/place.py                          new — T1, and building the place-fact lines
+Research/assemble.py                       T1, T2, T4, T5
+Research/writer.py                         T2, T4
+Research/checks.py                         T3
+Research/render.py                         T5
+Research/main.py                           T5
+Research/config.py                         T5 — the five settings
+Research/slots.py                          T1 — matched positions as a new field, nothing else
+Research/context_brief.py                  T2 — the one approved paragraph, nothing else
+Research/gates.py                          the new lines; the ratified addition
+Research/tests/test_place_answers.py       new
 the step 7 word list                           new, as data beside the other trigger lists
-DiscoverChat/experiments/run_writer_trial.py   T6 — the place-facts arms
-DiscoverChat/experiments/writer_trial_questions.json, judge_picks.json   T6 — the three new questions appended
+Research/experiments/run_writer_trial.py   T6 — the place-facts arms
+Research/experiments/writer_trial_questions.json, judge_picks.json   T6 — the three new questions appended
 handoffs/WPD15_REPORT.md, handoffs/WPD15_trial/**                        new
 ```
 
 **DO NOT TOUCH:** `Insights/**` (the builder and the store are done — if the
-reader or the store needs a change, STOP); `DiscoverChat/profile_store.py`,
+reader or the store needs a change, STOP); `Research/profile_store.py`,
 `judge.py`, `classifier.py`, `retrieval.py`, `corpus.py`, `layout.py`,
 `glossary.py`, `navigate.py`, `session.py`; every other file in
-`DiscoverChat/experiments/`; `Ask/**`; `frontend/**`; `deploy/**`; `Data/**`;
+`Research/experiments/`; `Ask/**`; `frontend/**`; `deploy/**`; `Data/**`;
 every `.env` (read it, never write or commit it); `handoffs/PROJECT_PLAN.md`;
 `handoffs/PROFILE_SHEET_SPEC.md`.
 
@@ -467,12 +467,12 @@ every `.env` (read it, never write or commit it); `handoffs/PROJECT_PLAN.md`;
 |---|---|
 | `handoffs/PROFILE_SHEET_SPEC.md` §3, §7, §11, Appendix A | What a sheet is, the rulings, what the lines look like |
 | `handoffs/WPD14_REPORT.md` §3 and `handoffs/WPD14b_REPORT.md` | The real sheets, line by line |
-| `DiscoverChat/assemble.py` (`Assembler.answer`) | The one place a turn is put together |
-| `DiscoverChat/writer.py` (`consolidate`, `build_consolidation_prompt`) | The request, the retry, the fall-back |
-| `DiscoverChat/checks.py` (`check_citations`, `bind_numerals`, `check_direction`, the causal log) | The steps you extend, and the form a `log` step takes |
+| `Research/assemble.py` (`Assembler.answer`) | The one place a turn is put together |
+| `Research/writer.py` (`consolidate`, `build_consolidation_prompt`) | The request, the retry, the fall-back |
+| `Research/checks.py` (`check_citations`, `bind_numerals`, `check_direction`, the causal log) | The steps you extend, and the form a `log` step takes |
 | `handoffs/WPD13_report_fixes.md` (Fix 1b, Fix 6) and `handoffs/WPD13b_REPORT.md` | How a new check was shipped as a word list, and what a false alarm cost last time |
-| `DiscoverChat/render.py`, `main.py` | Hovers and `/record` |
-| `DiscoverChat/experiments/run_writer_trial.py`, `held_picks.py` | The trial tool you extend |
+| `Research/render.py`, `main.py` | Hovers and `/record` |
+| `Research/experiments/run_writer_trial.py`, `held_picks.py` | The trial tool you extend |
 
 ## Escalation
 
@@ -494,9 +494,9 @@ every `.env` (read it, never write or commit it); `handoffs/PROJECT_PLAN.md`;
 1. The T1 table reproduced by tests and by the `place-resolution` gate line.
 2. A no-place turn is untouched: prompt byte-identical, answers identical with
    the switch off (pass mark 3).
-3. `python -m DiscoverChat.gates`: the baseline plus the five new lines green,
+3. `python -m Research.gates`: the baseline plus the five new lines green,
    the two D69 reds unchanged, nothing that was green now red.
-   `python -m pytest DiscoverChat/tests -q` green.
+   `python -m pytest Research/tests -q` green.
 4. Trial pass marks 1 and 2 hold; mark 4 is reported with every step 6
    refusal judged.
 5. The report holds the trial tables, the L06 answers in full and the cost of

@@ -12,11 +12,11 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from DiscoverChat.picker import bench  # noqa: E402
-from DiscoverChat.picker.facts import Facts  # noqa: E402
-from DiscoverChat.picker.flow import Picker  # noqa: E402
-from DiscoverChat.picker.score import NOWHERE, Scorer  # noqa: E402
-from DiscoverChat.picker.table import Table  # noqa: E402
+from Research.picker import bench  # noqa: E402
+from Research.picker.facts import Facts  # noqa: E402
+from Research.picker.flow import Picker  # noqa: E402
+from Research.picker.score import NOWHERE, Scorer  # noqa: E402
+from Research.picker.table import Table  # noqa: E402
 
 args = argparse.Namespace(
     pack=str(ROOT / "Insights/domain_pack_prdw"), view="view1", keys=None, ids=None, tune=False,

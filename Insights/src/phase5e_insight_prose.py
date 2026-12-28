@@ -466,7 +466,7 @@ def _display(text):
     """A size-band label with its unit, from the ONE map (WP-D11b T3).
 
     `phase5b_report.BAND_DISPLAY` is the definition; the packets, the fallback
-    sentence, the report prompts and DiscoverChat's glossary all read it, so the
+    sentence, the report prompts and Research's glossary all read it, so the
     three prose surfaces cannot disagree about what a band is called. Imported
     lazily: `--emit-feed-md` renders from the sidecar alone and must not pull in
     the enrichment stack. Non-strings pass through untouched.

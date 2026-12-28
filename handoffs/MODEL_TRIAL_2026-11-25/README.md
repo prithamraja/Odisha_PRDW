@@ -19,8 +19,8 @@ the tree at commit `cf40941`.
 
 | Job | Test | Questions |
 |---|---|---|
-| Picking the relevant findings (the judge) | `DiscoverChat/experiments/run_judge_arm.py` | 61 |
-| Writing the answer | `DiscoverChat/experiments/run_writer_trial.py --sheets`, on the held judge picks | 50 |
+| Picking the relevant findings (the judge) | `Research/experiments/run_judge_arm.py` | 61 |
+| Writing the answer | `Research/experiments/run_writer_trial.py --sheets`, on the held judge picks | 50 |
 
 One run per model. The main results are in `tables.txt` and in the report.
 

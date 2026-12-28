@@ -3,7 +3,7 @@
 **Workstream:** Discover. **Nature: BUILD, staged and gated.** The deliverable
 is the "where does the gap sit" capability: deterministic decompositions of a
 measure's gap or total along one dimension, precomputed at build time,
-retrieved and rendered by DiscoverChat like any other finding. Plus two
+retrieved and rendered by Research like any other finding. Plus two
 punch-list items inherited from WP-D5 (§D6.2). **Authored:** PM, 2026-09-01.
 Not yet registered in `PROJECT_PLAN.md`; not yet dispatched; D-numbers for the
 rulings below to be assigned by the operator (next free after D43; check for
@@ -24,7 +24,7 @@ D5.3.
 1. **Decompose is precomputed, not live.** The chatbot stays a
    retrieval-only service: it computes nothing at question time, so nothing
    it says can be arithmetically wrong at runtime. A new build step
-   enumerates every valid decomposition and stores the results; DiscoverChat
+   enumerates every valid decomposition and stores the results; Research
    retrieves them exactly as it retrieves findings.
 2. **Decompose is arithmetic, never inference.** Each decomposition is an
    accounting identity: member contributions sum to the total (or gap) they
@@ -89,7 +89,7 @@ unchanged; (d) record counts per view reported.
   finding sentences currently render in engine vocabulary
   (`fund_untied_total`, `gp_name`, `is_completed`) — acceptable in a
   labelling sheet, not in an officer-facing answer. Add a deterministic
-  render-time translation in DiscoverChat that maps column names to officer
+  render-time translation in Research that maps column names to officer
   phrases, reusing the same `column_glossary` dicts the corpus builder's
   enriched text already uses (read from `Insights/src/phase5b_report.py`;
   do not fork the dicts — import or load them from the one source). No LLM
@@ -118,14 +118,14 @@ checks and 43/43 tests stay green.
    stored decompose sentences.
 2. **Judge-model binding.** Record the model id the WP-D5 four-run
    out-of-scope stability evidence was measured on (see WPD5_REPORT §2.4a and
-   `DiscoverChat/config.py`). The offline gate asserts the configured
+   `Research/config.py`). The offline gate asserts the configured
    `JUDGE_MODEL` equals the evidenced id; a mismatch fails the gate with a
    message naming the requalification step — re-run the four-run
    out-of-scope battery (`run_judge_arm.py`'s repeat mode) and update the
    evidenced id with the new run's log reference. Document the step in
-   `DiscoverChat/README.md`.
+   `Research/README.md`.
 
-**Gate D6.2:** gate red with a swapped `DISCOVERCHAT_JUDGE_MODEL` env var,
+**Gate D6.2:** gate red with a swapped `RESEARCH_JUDGE_MODEL` env var,
 green with the evidenced one; prose-gate scan green over suite outputs and
 decompose sentences.
 
@@ -137,7 +137,7 @@ decompose sentences.
 Insights/src/phase5f_decompose.py          NEW — decomposition builder
 Insights/src/prose_gate.py                 EDIT — D6.2 item 1 ONLY (additive: the ban list)
 Insights/metainsights/decompose_corpus.*   NEW — build outputs
-DiscoverChat/**                            EDIT — intent, retrieval wiring, gates, README, tests
+Research/**                            EDIT — intent, retrieval wiring, gates, README, tests
 handoffs/WPD6_REPORT.md                    your report
 ```
 
@@ -154,7 +154,7 @@ existing code: log, don't fix. No git operation beyond read-only
 1. **Committed tree except concurrent sets:** clean `git status` apart from
    WP-D4b's listed paths and PM-edited handoffs. Any other dirty path → STOP.
    (If the WP-D5 work is still uncommitted at dispatch time, STOP — this WP
-   edits `DiscoverChat/**` and must start from a committed baseline of it.)
+   edits `Research/**` and must start from a committed baseline of it.)
 2. **Local-mirror execution only** (D6-the-decision): never run Python against
    the Drive path.
 3. **Pinned candidate set intact** per WPD3b §4, plus `retrieval_corpus.*`
@@ -167,7 +167,7 @@ existing code: log, don't fix. No git operation beyond read-only
 |---|---|
 | `handoffs/WPD5_retrieval_chatbot.md` | The design rulings this WP extends (esp. rulings 6–8) |
 | `handoffs/WPD5_REPORT.md` | §2.4a (the judge path and its containment), §4 (deferred items), close-out file lists |
-| `DiscoverChat/README.md`, `config.py`, `assemble.py`, `judge.py`, `gates.py` | The service this WP extends; the gate you must keep green |
+| `Research/README.md`, `config.py`, `assemble.py`, `judge.py`, `gates.py` | The service this WP extends; the gate you must keep green |
 | `Insights/src/phase5d_retrieval_corpus.py` | The corpus-builder pattern to mirror (enriched text, embeddings, stamping, determinism) |
 | `Insights/src/phase5b_report.py` | `column_glossary` dicts for sentence vocabulary |
 | `Insights/src/prose_gate.py` | The gate D6.2 extends — additive change only |

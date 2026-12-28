@@ -3,7 +3,7 @@
 fact lines, score them with the engine's own score, choose 60, and attach
 the whole place sheet of every named place.
 
-    python DiscoverChat/experiments/wpd20/r4_select.py
+    python Research/experiments/wpd20/r4_select.py
 
 Step 1, clean (per asked name, with its same-row twins):
   merge copies   lines that say the same fact become one, whichever twin or
@@ -183,7 +183,7 @@ def name_rows(sl, ln, name):
 
 
 def full_sheet(question, service):
-    from DiscoverChat import place
+    from Research import place
     geo = service["extractor"].geography(question)
     plan = place.resolve(question, geo["mentions"], service["store"])
     if not plan.places:
@@ -206,11 +206,11 @@ def main(argv=None) -> int:
     sl = Slices(load_table())
     sc = Scorer()
 
-    from DiscoverChat import llm, place
-    from DiscoverChat.slots import SlotExtractor
+    from Research import llm, place
+    from Research.slots import SlotExtractor
     store, why = place.open_store()
     service = {"extractor": SlotExtractor(), "store": store}
-    held = json.load(open(OUT.parent.parent / "DiscoverChat" / "experiments"
+    held = json.load(open(OUT.parent.parent / "Research" / "experiments"
                           / "judge_picks.json", encoding="utf-8"))
     question = {e["id"]: e["question"] for e in held["entries"]}
     old = pickle.load(open(OUT / "fact_lines_by_q.pkl", "rb"))

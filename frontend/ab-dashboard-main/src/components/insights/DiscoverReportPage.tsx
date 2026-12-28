@@ -4,7 +4,7 @@
  * for questions about the records. The Discover tab holds only the findings.
  *
  * Same behaviour as the current page's question box (AnomaliesView): the same
- * DiscoverChat call with the same session and the same examples, and the same
+ * Research call with the same session and the same examples, and the same
  * InsightReport card.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -25,8 +25,8 @@ const EXAMPLES = [
   "What is unusual about water supply works?",
 ];
 
-// Same key as AnomaliesView, so a DiscoverChat session carries across pages.
-const DISCOVER_SESSION_KEY = "discoverchat-session-id";
+// Same key as AnomaliesView, so a Research session carries across pages.
+const DISCOVER_SESSION_KEY = "research-session-id";
 
 function getOrCreateDiscoverSessionId() {
   const existing = sessionStorage.getItem(DISCOVER_SESSION_KEY);
@@ -95,7 +95,7 @@ export function DiscoverReportPage() {
   const chat = useAskChat(REPORT_ASK_SESSION_KEY);
   const { handleSend: sendToChat } = chat;
 
-  // DiscoverChat declines a records question rather than answering it; the
+  // Research declines a records question rather than answering it; the
   // decline's button sends the question, unchanged, to the chat below.
   const handleRouteToAsk = useCallback(
     (question: string) => void sendToChat(question),

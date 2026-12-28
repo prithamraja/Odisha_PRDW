@@ -22,9 +22,9 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from DiscoverChat.picker import settings  # noqa: E402
-from DiscoverChat.picker.facts import Facts  # noqa: E402
-from DiscoverChat.picker.table import Table  # noqa: E402
+from Research.picker import settings  # noqa: E402
+from Research.picker.facts import Facts  # noqa: E402
+from Research.picker.table import Table  # noqa: E402
 
 PACK, VIEWS = ROOT / "Insights/domain_pack_prdw", ROOT / "local_only/views_clean"
 

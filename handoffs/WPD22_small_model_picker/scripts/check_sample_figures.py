@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from DiscoverChat.picker import bench  # noqa: E402
+from Research.picker import bench  # noqa: E402
 
 SANC = "brief counts spending on works with no sanction record too (rate_rows: all)"
 CHECKS = [

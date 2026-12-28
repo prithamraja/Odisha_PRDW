@@ -1,11 +1,11 @@
 # The picker's settings for the Odisha PR&DW activities table (WP-D22).
 #
-# Read by DiscoverChat/picker/settings.py, with describe.yaml (column roles)
+# Read by Research/picker/settings.py, with describe.yaml (column roles)
 # and cleaning.yaml ("not recorded" labels). The code and the prompt templates
 # hold no name, word or figure of this deployment: they are all here.
 #
 # `subjects` and `standout_off` were DRAFTED BY CODE
-# (python -m DiscoverChat.picker.draft_settings; the draft is in
+# (python -m Research.picker.draft_settings; the draft is in
 # handoffs/WPD22_small_model_picker/drafted_settings_view1.yaml), then renamed
 # and regrouped by hand. THE OPERATOR HAS NOT CHECKED THEM YET.
 

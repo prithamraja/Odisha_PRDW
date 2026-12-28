@@ -60,26 +60,26 @@ for a loose reading exactly as for an exact one.
 
 | Fact | Where |
 |---|---|
-| `SlotExtractor.geography(text)` tries every registry name and every alias as a whole-word pattern in the text. Longest name first. Nothing else. | `DiscoverChat/slots.py:120-178` |
+| `SlotExtractor.geography(text)` tries every registry name and every alias as a whole-word pattern in the text. Longest name first. Nothing else. | `Research/slots.py:120-178` |
 | It resolves through Ask's validator: `self._validator.validate(surface, etype)`, read from Ask's database at start-up, so the statewide extract needs no edit here. | same |
 | Ask's matcher is `EntityValidator` in `Ask/query_router/entity_validator.py`: exact → alias → fuzzy (`rapidfuzz`, `fuzz.WRatio`). The fuzzy cut-off for `district`, `block` and `gp` is **85**, in `REGISTRY_CONFIG`. An exact match never reaches the fuzzy step. With several names over the cut-off Ask raises `ClarificationNeeded`; with none it raises `EntityNotFound` and offers its three nearest. | lines 400–414, 1096–1179 |
 | The alias lists are Ask's: 10 district entries, 3 block entries, none for Gram Panchayats. `"kalyansinghpur"` → block `Kalyansingpur` is one of them. | lines 146–171 |
 | Handed the misspelt word directly, Ask's matcher reads nine of the PM's ten misspelt words right: Kalimella → Kalimela (as a block and as a Gram Panchayat), Malkangri → Malkangiri, Barpalli → Barpali, Bhubaneshwar → Bhubaneswar, Chikili → Chikilli, Mendrajpur → Mendarajpur, Atabira → Attabira, Kandhmal → Kandhamal, Koraputt → Koraput. It does not find "Laxmipoor" (it offers Laxmipur). | measured |
 | 63 ordinary words of officers' questions ("spending", "block", "abandoned", "sanction", …), tried at all three levels: no match. | measured |
 | Every word of 5 letters or more and every pair of neighbouring words in the 50 held questions (421 tries): no ordinary word matched a place. The only two loose hits were real near-names: the Gram Panchayat "Sharagada" loosely matches the block "Sheragada", and the reverse. | measured |
-| Real question sets in the repo: the 50 held questions (`DiscoverChat/experiments/judge_picks.json`) and 245 rows in `test_questions_query_mapping.csv`. | repo |
+| Real question sets in the repo: the 50 held questions (`Research/experiments/judge_picks.json`) and 245 rows in `test_questions_query_mapping.csv`. | repo |
 | The sample holds 20 Gram Panchayats, 16 blocks and 9 districts. The state has about 6,800, 314 and 30. | spec §3 |
 
 ## What WP-D15 built that you build on (PM-verified 2026-11-24, in `C:\dev\odisha-d15-pm`, tree `a3b81f5`)
 
 | Fact | Where |
 |---|---|
-| `geography()` now also returns `mentions`: every occurrence of every accepted name, with its level, code (Gram Panchayats), name and start and end position. The four older fields are computed as before and never read it. `Slots.mentions` is not in `as_dict()`, so the logged retrieval payload did not change. | `DiscoverChat/slots.py` |
-| `place.resolve(text, mentions, store, max_places=)` returns a `Plan`: `places`, `mode` (`full` / `main` / empty), `alternatives`, `note`, `dropped`, `why_no_sheet`. The level words of R4 are read by `_says()`; the R4 note is built by `note_for()`. A loose reading should reach `resolve` as a mention like any other, with how it was read carried beside it. | `DiscoverChat/place.py` |
+| `geography()` now also returns `mentions`: every occurrence of every accepted name, with its level, code (Gram Panchayats), name and start and end position. The four older fields are computed as before and never read it. `Slots.mentions` is not in `as_dict()`, so the logged retrieval payload did not change. | `Research/slots.py` |
+| `place.resolve(text, mentions, store, max_places=)` returns a `Plan`: `places`, `mode` (`full` / `main` / empty), `alternatives`, `note`, `dropped`, `why_no_sheet`. The level words of R4 are read by `_says()`; the R4 note is built by `note_for()`. A loose reading should reach `resolve` as a mention like any other, with how it was read carried beside it. | `Research/place.py` |
 | The first line of an answer is `Answer.lead`. `render.to_html(..., lead=)` puts it at the start of the one narrative paragraph, not in a paragraph of its own: the page lines its hovers up against the answer text from the first character, and a separate paragraph switches every hover off. Set `lead`; do not add a paragraph. The lead is not passed through the number check. | `assemble.py`, `render.py` (report §7 item 10) |
 | The response's `place` field is built by `place.payload()`. It is `{}` on a turn with no sheet. `retrieval["place"]` is written to the call log whenever a name was found, sheet or no sheet. | `place.py`, `main.py` |
 | The gate line `place-switch-off-identical` replays 76 offline questions against a stored baseline, with the sheets off and on. None of the 76 holds a misspelt place, so it must stay green with the loose pass on, untouched. | `gates.py`, `handoffs/WPD15_trial/` |
-| The held questions are now **53** (the 50, plus TWO-01, TWO-02 and TWO-03). | `DiscoverChat/experiments/judge_picks.json` |
+| The held questions are now **53** (the 50, plus TWO-01, TWO-02 and TWO-03). | `Research/experiments/judge_picks.json` |
 | Baselines to expect: gate 46 of 48 (red: `judge-model-evidenced`, `classifier-model-evidenced`, by D69), suite 285 passed. | D81 |
 | The R4 note: WP-D15 printed it whenever a name exists at two levels. The operator ruled (R27, D82) that it is not printed when the officer's own words named the level, and WP-D15c builds that before you start. Follow the code you find, and read `handoffs/WPD15c_REPORT.md` if it exists. | report §2; `handoffs/WPD15c_review_fixes.md` T3 |
 
@@ -136,7 +136,7 @@ and the profile sheets both gain from it.
    stored, every existing field is exactly what it is today.**
 7. **Aliases stay silent.** "Khurda" for Khordha is a known other name, not a
    correction, and gets no line.
-8. **A switch**: `DISCOVERCHAT_LOOSE_PLACES`, `1` or `0`; `0` restores today's
+8. **A switch**: `RESEARCH_LOOSE_PLACES`, `1` or `0`; `0` restores today's
    reading byte for byte. A setting for the shortest single word tried
    (default 5).
 9. **A level word beats an exact match at another level.** "Sharagada" is a
@@ -289,7 +289,7 @@ the report exactly how to run it.
 
 ## T5 — tests, gate lines, report
 
-**Tests** (`DiscoverChat/tests/test_place_spelling.py`, offline): the T2 table;
+**Tests** (`Research/tests/test_place_spelling.py`, offline): the T2 table;
 the T3 cases; an exact name is never re-read loosely (the Sharagada case); the
 tie rule; R4 on a loose reading; aliases silent; the switch off; a made-up
 registry in which one misspelling is close to three names (R22), so the
@@ -315,22 +315,22 @@ this brief that was wrong or silent.
 ## Files in scope (you may write ONLY these)
 
 ```
-DiscoverChat/slots.py                          T1 — the loose pass, the new field
-DiscoverChat/place.py                          T2, T3 — the lines, the `place` facts (as WP-D15 shipped it)
-DiscoverChat/assemble.py                       T2, T3 — the first line; the "could not find" turn
-DiscoverChat/config.py                         the two settings
-DiscoverChat/gates.py                          the three new lines
-DiscoverChat/tests/test_place_spelling.py      new
+Research/slots.py                          T1 — the loose pass, the new field
+Research/place.py                          T2, T3 — the lines, the `place` facts (as WP-D15 shipped it)
+Research/assemble.py                       T2, T3 — the first line; the "could not find" turn
+Research/config.py                         the two settings
+Research/gates.py                          the three new lines
+Research/tests/test_place_spelling.py      new
 a word list, if your method needs one          new, as data beside the other word lists
 handoffs/WPD15b_spelling/**                    new — the harness, its inputs and results
 handoffs/WPD15b_REPORT.md                      new
 ```
 
 **DO NOT TOUCH:** `Ask/**` (import the matcher and its settings; change
-nothing); `Insights/**`; `DiscoverChat/profile_store.py`, `writer.py`,
+nothing); `Insights/**`; `Research/profile_store.py`, `writer.py`,
 `checks.py`, `judge.py`, `classifier.py`, `retrieval.py`, `corpus.py`,
 `layout.py`, `render.py`, `main.py`, `context_brief.py`, `glossary.py`;
-`DiscoverChat/experiments/**`; `frontend/**`; `deploy/**`; `Data/**`; every
+`Research/experiments/**`; `frontend/**`; `deploy/**`; `Data/**`; every
 `.env`; `handoffs/PROJECT_PLAN.md`; `handoffs/PROFILE_SHEET_SPEC.md`. If the
 line or the `place` field cannot be carried without a change to `main.py` or
 `render.py`, STOP and say what is needed.
@@ -340,9 +340,9 @@ line or the `place` field cannot be carried without a change to `main.py` or
 | File | Why |
 |---|---|
 | `handoffs/WPD15_REPORT.md` and `handoffs/WPD15_profile_serve.md` (T1, T5) | What the place module, the note line and the `place` field really are |
-| `DiscoverChat/slots.py` | The reading you extend |
+| `Research/slots.py` | The reading you extend |
 | `Ask/query_router/entity_validator.py` (`REGISTRY_CONFIG`, `_validate_roster`, the alias tables, `registry_values`) | The matcher, its cut-offs, and why an exact match must never reach the fuzzy step |
-| `DiscoverChat/retrieval.py` (how it uses the slots) | So a loose reading boosts the search like any other place |
+| `Research/retrieval.py` (how it uses the slots) | So a loose reading boosts the search like any other place |
 | `handoffs/WPD14_scale/run_scale.py` | The made-up names for the size test |
 
 ## Escalation
@@ -361,9 +361,9 @@ line or the `place` field cannot be carried without a change to `main.py` or
 ## Gate — green as one set
 
 1. Pass marks 1 to 7.
-2. `python -m DiscoverChat.gates`: the baseline plus the three new lines
+2. `python -m Research.gates`: the baseline plus the three new lines
    green, nothing that was green now red. `python -m pytest
-   DiscoverChat/tests -q` green.
+   Research/tests -q` green.
 3. The report lists every miss and every wrong reading of set B.
 
 Gate holder: the PM replays the harness, the gate and the suite, and shows the

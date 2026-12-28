@@ -6,7 +6,7 @@ picks; no judge call expected). **Authored:** PM, 2026-11-24.
 **Decisions:** D81 (the finding), D82 (the approach), D83 (the operator's
 ruling). **For:** the operator-controlled implementation agent.
 **Comes after:** WP-D15c. **Not at the same time as** WP-D15b: both edit
-`DiscoverChat/gates.py`.
+`Research/gates.py`.
 
 ## The problem
 
@@ -66,9 +66,9 @@ plan, approvals on file, completions out of the sample's total).
 | The mined insights (`retrieval_corpus.*`, 4,404 records) carry none of the four texts. | measured |
 | The builder reads the view parquets, which are not in git. The copies the last builds used are in `C:\dev\odisha-d11b\Insights\views_prdw\`. | D76 |
 | Candidate set of both stores: `610cb3d26dff7bf3`. It comes from the mined candidates, so this rebuild should not change it, and the profile sheet store stays valid. Confirm, do not assume. | stamps |
-| The chat's gate reads the breakdown store in `corpus-pin`, `corpus-deterministic-text`, `decompose-reconciles`, `decompose-evenness-honest`, `decompose-signed-not-a-magnitude`, `no-match-honest`, `numerals-traceable` and others. | `DiscoverChat/gates.py` |
+| The chat's gate reads the breakdown store in `corpus-pin`, `corpus-deterministic-text`, `decompose-reconciles`, `decompose-evenness-honest`, `decompose-signed-not-a-magnitude`, `no-match-honest`, `numerals-traceable` and others. | `Research/gates.py` |
 | `place-switch-off-identical` compares 76 offline answers, byte for byte, with a baseline made on the code before WP-D15, replaying stored query vectors. A changed breakdown sentence changes those answers. | `gates.py:1281-1333`; `handoffs/WPD15_trial/offline_baseline_*`; WP-D15 report §7 item 13 |
-| The held judge picks keep each insight's stored sentence and refuse a store whose sentence differs. Its builder has `--list`, `--check`, `--redo`. | `DiscoverChat/experiments/held_picks.py:70`, `build_judge_picks.py` |
+| The held judge picks keep each insight's stored sentence and refuse a store whose sentence differs. Its builder has `--list`, `--check`, `--redo`. | `Research/experiments/held_picks.py:70`, `build_judge_picks.py` |
 | The sheet builder's check 4 compares sheet figures with breakdown records. It reads numbers, not sentences. | `Insights/src/phase5g_profile_sheets.py` (`check_insights`) |
 | The same two typed-in numbers are in the insight **report's** reading notes. Those are whole-sample notes in another product. Not this package. | `Insights/src/phase5b_report.py:689`, `2048` |
 
@@ -237,11 +237,11 @@ Insights/metainsights/decompose_corpus.json.gz          T3 — rebuilt
 Insights/metainsights/decompose_corpus.part0.npy        T3
 Insights/metainsights/decompose_corpus.part1.npy        T3
 Insights/metainsights/decompose_corpus_stamp.json       T3
-DiscoverChat/gates.py                                   T2 point 3; fixtures that quote a caution
-DiscoverChat/tests/**                                   a new test file; existing tests only where they quote a caution
-DiscoverChat/experiments/build_judge_picks.py           T4 — the refresh mode
-DiscoverChat/experiments/held_picks.py                  T4 — only if the refresh needs it
-DiscoverChat/experiments/judge_picks.json               T4 — refreshed
+Research/gates.py                                   T2 point 3; fixtures that quote a caution
+Research/tests/**                                   a new test file; existing tests only where they quote a caution
+Research/experiments/build_judge_picks.py           T4 — the refresh mode
+Research/experiments/held_picks.py                  T4 — only if the refresh needs it
+Research/experiments/judge_picks.json               T4 — refreshed
 handoffs/WPD15_trial/offline_baseline_answers.json.gz   T4 — re-made
 handoffs/WPD17_cautions/**                              new — scripts, comparison, audit, live check
 handoffs/WPD17_REPORT.md                                new
@@ -267,8 +267,8 @@ under `handoffs/WPD15_trial/` and `handoffs/WPD15c_trial/`; `Ask/**`;
 | `handoffs/WPD10_REPORT.md` | How the store is laid out, and why a rebuild of unchanged text makes no embedding call |
 | `handoffs/WPD15_REPORT.md` §4.8, §7 item 13, §8 item 5 | The finding, and how the switch-off baseline was made |
 | `handoffs/WPD15c_REPORT.md` | The numbers T5 is measured against |
-| `DiscoverChat/experiments/held_picks.py`, `build_judge_picks.py` | T4 |
-| `DiscoverChat/gates.py` (`place-switch-off-identical`, `corpus-deterministic-text`) | The lines a rebuild moves |
+| `Research/experiments/held_picks.py`, `build_judge_picks.py` | T4 |
+| `Research/gates.py` (`place-switch-off-identical`, `corpus-deterministic-text`) | The lines a rebuild moves |
 
 ## Escalation
 
@@ -289,9 +289,9 @@ under `handoffs/WPD15_trial/` and `handoffs/WPD15c_trial/`; `Ask/**`;
 ## Gate — green as one set
 
 1. The T0 rebuild proof; the T3 comparison exact; the T5 pass marks.
-2. `python -m DiscoverChat.gates`: the baseline plus `breakdowns-own-numbers`
+2. `python -m Research.gates`: the baseline plus `breakdowns-own-numbers`
    green, nothing that was green now red. `python -m pytest
-   DiscoverChat/tests -q` green. The sheet checks 9 of 9.
+   Research/tests -q` green. The sheet checks 9 of 9.
 3. The report holds the comparison counts, the audit and the three answers.
 
 Gate holder: the PM rebuilds the store in its own mirror and compares it with

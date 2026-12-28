@@ -4,7 +4,7 @@ inputs; code only, no model call. The facts about the names are revision 3's
 (every finding behind the question's T4 "differs" lines), so the counts are
 comparable with revision 3's table.
 
-    python DiscoverChat/experiments/wpd20/t6_r5.py --a r5_A_pilot r5_A_rest --b r5_B2x --tag r5_2x
+    python Research/experiments/wpd20/t6_r5.py --a r5_A_pilot r5_A_rest --b r5_B2x --tag r5_2x
 
 Item 5 here: of revision 3's 10 broadest "does X instead" lines per
 question, those whose content (any source line) is neither in a picked
@@ -77,7 +77,7 @@ def forms(field, v) -> list:
 
 
 def sentences(text: str) -> list:
-    from DiscoverChat import checks
+    from Research import checks
     return checks._tagged_sentences(text or "")
 
 
@@ -97,7 +97,7 @@ def main(argv=None) -> int:
     ap.add_argument("--match-held", action="store_true", help="arm B handed only the first n picks, n = the judge's kept count")
     args = ap.parse_args(argv)
     R4 = pickle.load(open(OUT / "r4_lines_by_q.pkl", "rb"))
-    held_n = {e["id"]: len(e["findings"]) for e in json.load(open(OUT.parent.parent / "DiscoverChat" / "experiments" / "judge_picks.json", encoding="utf-8"))["entries"]}
+    held_n = {e["id"]: len(e["findings"]) for e in json.load(open(OUT.parent.parent / "Research" / "experiments" / "judge_picks.json", encoding="utf-8"))["entries"]}
     Q = pickle.load(open(OUT / "fact_lines_by_q.pkl", "rb"))
     by_fid = {f["fid"]: f for f in pickle.load(open(OUT / "clean.pkl", "rb"))}
     runs = {}
@@ -111,7 +111,7 @@ def main(argv=None) -> int:
         runs[arm] = {"results": res}
     log = [json.loads(l) for l in open(OUT / ("llm_log_sol.jsonl" if args.model == "sol" else "llm_log_r5.jsonl"), encoding="utf-8")]
     recs_b = json.loads((OUT / (("armb_records_sol_pf.json" if args.plain_facts else "armb_records_sol.json") if args.model == "sol" else "armb_records_r5.json")).read_text(encoding="utf-8"))
-    from DiscoverChat import corpus as corpus_mod
+    from Research import corpus as corpus_mod
     corpus = corpus_mod.load()
     import importlib
     sonnet = importlib.import_module(args.model)  # prices of the model run
@@ -158,7 +158,7 @@ def main(argv=None) -> int:
                         got.add((nm, does, bd, base))
                         got_groups.add((nm, does, bd))
                         break
-            from DiscoverChat import checks
+            from Research import checks
             cited = set(checks.cited_ids(text))
             place_ids = {c for c in cited if c.startswith("p-")}
             # slice check

@@ -7,8 +7,8 @@
  * memory. Keep it that way when either service changes:
  *   - coverage (20 GPs / 16 blocks / 9 districts, FY 2020-21..2025-26): the
  *     sample DB and the profile-sheet index;
- *   - Research's behaviour: DiscoverChat/README.md ("The three moves") and the
- *     fixed replies in DiscoverChat/assemble.py (ASK_ROUTE_MESSAGE,
+ *   - Research's behaviour: Research/README.md ("The three moves") and the
+ *     fixed replies in Research/assemble.py (ASK_ROUTE_MESSAGE,
  *     nothing_found, why_reframe, DECOMPOSE_SCOPE_NOTE), and up to
  *     PROFILE_MAX_PLACES (3) places per question;
  *   - Ask's topics: the brackets of Ask/query_router/template_catalog.py;

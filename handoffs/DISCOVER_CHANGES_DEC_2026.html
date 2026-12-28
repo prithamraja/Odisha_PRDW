@@ -59,7 +59,7 @@ details{border-top:1px solid var(--line);max-width:none}details:last-of-type{bor
 </tbody></table>
 <p>Ten full answers on 24 December took 46 seconds and USD 0.0064 in the middle case. The slowest took 82 seconds. In a test on 9 December the older flow cost about USD 0.047 an answer with gpt-6.2-sol.</p>
 <p><b>Is the new flow better?</b> We have one early sign and no final proof. On 9 December both flows used the same large model on 24 questions. One reader preferred the new material on 10, the older on 2, and found 12 equal. The finished flow with the small models has not been compared with the older one on the same questions.</p>
-<p>The page <code>handoffs/DISCOVERCHAT_EXPLAINED_V2.html</code> follows one real question through every step.</p>
+<p>The page <code>handoffs/RESEARCH_EXPLAINED_V2.html</code> follows one real question through every step.</p>
 </div></div>
 
 <div class="band mist" id="now"><div class="wrap">
@@ -86,7 +86,7 @@ details{border-top:1px solid var(--line);max-width:none}details:last-of-type{bor
 <li>It stops if a column holds a label such as “Unknown” that no rule covers.</li></ul>
 <div class="warn"><p><b>Do not run pattern finding on the cleaned table yet.</b> The engine still adds up blank cells as zero. It would report that “No sanction record has the lowest sanctioned amount”. That repair has to come first. The new flow’s plain facts do read the cleaned table, and that is safe.</p></div>
 <h3 id="flow">The new answer flow</h3>
-<p>All of it is in <code>DiscoverChat/picker/</code>, described in <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/README.md">the README</a>. Nothing about Odisha is in its code or its prompt templates, and <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/picker/tests/test_no_sample_words.py">a test</a> fails if someone puts such a word in. Everything about a deployment is in one settings file, <code>picker.yaml</code>. Another test runs the code on a made-up table of insurance claims.</p>
+<p>All of it is in <code>Research/picker/</code>, described in <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/README.md">the README</a>. Nothing about Odisha is in its code or its prompt templates, and <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/picker/tests/test_no_sample_words.py">a test</a> fails if someone puts such a word in. Everything about a deployment is in one settings file, <code>picker.yaml</code>. Another test runs the code on a made-up table of insurance claims.</p>
 <table class="stack"><thead><tr><th>Part</th><th>Code</th><th>Worth knowing</th></tr></thead><tbody>
 <tr><td>Read and match names</td><td><code>flow.py</code>, <code>names.py</code></td><td>Places are matched by spelling in code and are not listed in the prompt, so the prompt does not grow with the number of places.</td></tr>
 <tr><td>Plain facts</td><td><code>facts.py</code>, <code>table.py</code></td><td>Size, rank, share and stage for any name, worked out from the table. This part needs no pattern finding.</td></tr>
@@ -190,7 +190,7 @@ details{border-top:1px solid var(--line);max-width:none}details:last-of-type{bor
 <li><b>It reads one table.</b> Odisha’s other three views are not used.</li>
 <li><b>The service still needs the older flow’s files to start,</b> and the “as of” date on new answers comes from them.</li>
 <li><b>It cannot start without the insight lines.</b> The code below it can, but <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/picker/service.py#L37">service.py</a> turns “no file” into the word “None” and looks for that file. It is a small fix.</li>
-<li><b><code>DISCOVERCHAT_LAYOUT=off</code> does not switch the graphs off,</b> although the README says so. Use <code>0</code> (<a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/config.py#L407">config.py</a>).</li>
+<li><b><code>RESEARCH_LAYOUT=off</code> does not switch the graphs off,</b> although the README says so. Use <code>0</code> (<a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/config.py#L407">config.py</a>).</li>
 </ol>
 </div></div>
 
@@ -212,7 +212,7 @@ details{border-top:1px solid var(--line);max-width:none}details:last-of-type{bor
 <tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/DISCOVER_DEPLOYMENT_GUIDE.html">Deployment guide, 18 December</a></td><td>Steps 0 to 3: the checks to run first, cleaning, repairs to pattern finding, plain facts</td><td>Parts 4 and 5. The new flow replaced them. The code for Parts 1 and 3 now exists.</td></tr>
 <tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/DISCOVER_CHANGES_FOR_ALL_DEPLOYMENTS.md">Design file, 9 December</a></td><td>The reasons behind each repair, and where the lines are in each engine copy</td><td>Part 5, which describes question time</td></tr>
 <tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/NEW_DEPLOYMENT_DECISIONS.md">List of decisions, 23 December</a></td><td>The 28 decisions of 23 December</td><td>Rows 21 and 24. The set-up guide has the current list.</td></tr>
-<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/DISCOVERCHAT_EXPLAINED.html">First explainer page</a></td><td>How the older flow works, which is still the default</td><td>Its “new search” half was a test. Version 2 of the page replaces it.</td></tr>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/RESEARCH_EXPLAINED.html">First explainer page</a></td><td>How the older flow works, which is still the default</td><td>Its “new search” half was a test. Version 2 of the page replaces it.</td></tr>
 <tr><td>Shared engine’s playbook, <code>PACK_AUTHORING_PLAYBOOK.md</code></td><td>Setting up Ask and the Discover feed on the shared engine</td><td>It does not cover the chat service or anything on this page.</td></tr>
 </tbody></table>
 </div></div>

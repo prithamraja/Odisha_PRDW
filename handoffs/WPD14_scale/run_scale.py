@@ -142,7 +142,7 @@ CHILD = r"""
 import json, os, sys, time, psutil
 sys.path.insert(0, sys.argv[1])
 proc = psutil.Process()
-from DiscoverChat.profile_store import ProfileStore
+from Research.profile_store import ProfileStore
 level, code = sys.argv[3], sys.argv[4]
 rss0 = proc.memory_info().rss
 t0 = time.perf_counter()
@@ -239,7 +239,7 @@ def main() -> int:
 
     # ── lookups, each in a fresh process ────────────────────────────────────
     sys.path.insert(0, str(REPO))
-    from DiscoverChat.profile_store import ProfileStore
+    from Research.profile_store import ProfileStore
     keys = [(lv, c) for lv in ("all", "district", "block", "gp")
             for c in ProfileStore(store_dir, allow_synthetic=True).codes(lv)]
     rng = random.Random(SEED)

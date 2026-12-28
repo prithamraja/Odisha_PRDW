@@ -32,7 +32,7 @@ has already been done"). The sweep I should have run first found:
 | `phase5f_decompose.py` (55.7 KB) | `C:\dev\odisha-chat-live` | complete, 15:59 IST |
 | `decompose_corpus.{json,npy,stamp}` | `C:\dev\odisha-d6b` | complete, built 16:22 IST, 36,218 records |
 | `prose_gate.py` causal ban (D6.2 item 1) | `C:\dev\odisha-chat-live` | complete, 16.3 KB vs the Drive's 6.1 KB |
-| D6.1 | — | **not started** ("decompose" appeared nowhere in that mirror's `DiscoverChat/`) |
+| D6.1 | — | **not started** ("decompose" appeared nowhere in that mirror's `Research/`) |
 | D6.2 item 2 | — | **not started** (`config.py`, `gates.py` byte-identical to Drive) |
 
 On the operator's instruction I **discarded my duplicate** and adopted the
@@ -118,7 +118,7 @@ total.
 ### The decompose intent
 
 A fifth move, `DECOMPOSE`, with its trigger vocabulary authored as data in
-`DiscoverChat/decompose_triggers.json`. It is **not** a fifth kind of answer:
+`Research/decompose_triggers.json`. It is **not** a fifth kind of answer:
 the turn retrieves exactly as a `RETRIEVE` turn does, over one corpus holding
 both kinds. What the move records is intent — and it earns its existence for a
 sharper reason:
@@ -186,7 +186,7 @@ back, a decompose question is answered from findings alone. Degrading to a
 thinner answer is the right failure; degrading to a confident wrong one is not.
 
 **The judged path was re-measured with the sidecar loaded** —
-`DiscoverChat/experiments/run_decompose_oos.py`, four independent runs over the
+`Research/experiments/run_decompose_oos.py`, four independent runs over the
 same five out-of-scope questions WP-D5 used:
 
 | | WP-D5 arm D (findings only) | **WP-D6 (with 36,218 decompositions)** |
@@ -199,7 +199,7 @@ same five out-of-scope questions WP-D5 used:
 **Measured first: 4,239 of 4,239 finding sentences contain a raw engine column
 name.** Not a long tail — the whole corpus.
 
-`DiscoverChat/glossary.py` translates at render time: a dictionary and one
+`Research/glossary.py` translates at render time: a dictionary and one
 regular expression, no model, no digit touched. Nothing is authored there —
 measures come from `phase5f_decompose.measure_phrase`, dimensions from
 `phase5d_retrieval_corpus.display_name`, plurals from `dimension_plural`. After
@@ -269,7 +269,7 @@ floor and flip a check nobody had touched.
 
 The ban list, the association vocabulary and the negation guard now live in
 `Insights/src/prose_gate.py`, which was already done by the earlier session.
-**I finished the other half**: `DiscoverChat/causal_gate.py` was still holding a
+**I finished the other half**: `Research/causal_gate.py` was still holding a
 second copy of the word list, although prose_gate's own header states that
 causal_gate imports it. It is now a nine-line adapter over prose_gate with no
 list of its own — `causal_gate.CAUSAL_PATTERNS is prose_gate.CAUSAL_PATTERNS`.
@@ -312,10 +312,10 @@ down to these 11.
 ### Item 2 — judge-model binding
 
 **Evidenced id: `gpt-5.6-sol`.**
-**Log reference:** `DiscoverChat/experiments/judge_arm_results.json`,
+**Log reference:** `Research/experiments/judge_arm_results.json`,
 generated `2026-09-01T09:06:09Z`, false-answer rate **0.0%** over the 5
 out-of-scope questions (each `kept=0` from pools of 65, 38, 17, 8 and 0).
-Now joined by `DiscoverChat/experiments/decompose_oos_results.json`, 0.0% over
+Now joined by `Research/experiments/decompose_oos_results.json`, 0.0% over
 20 runs with the sidecar loaded.
 
 The gate check `judge-model-evidenced` **reads the evidenced id out of the
@@ -326,17 +326,17 @@ exists to catch.
 **Gate D6.2, demonstrated both ways:**
 
 ```
-DISCOVERCHAT_JUDGE_MODEL=gpt-5.6-terra python DiscoverChat/gates.py   -> exit 1
+RESEARCH_JUDGE_MODEL=gpt-5.6-terra python Research/gates.py   -> exit 1
   FAIL  judge-model-evidenced
         the configured judge is 'gpt-5.6-terra', but the out-of-scope
         evidence was measured on 'gpt-5.6-sol'.
         [names both requalification commands]
 
-python DiscoverChat/gates.py                                          -> exit 0
+python Research/gates.py                                          -> exit 0
   22/22 checks green
 ```
 
-The requalification step is documented in `DiscoverChat/README.md` under
+The requalification step is documented in `Research/README.md` under
 **Requalifying the judge**.
 
 ---
@@ -362,7 +362,7 @@ Insights/metainsights/decompose_corpus.npy
 ```
 
 The alternative — committing them — is yours to take; nothing in the code cares
-which you choose, and `DISCOVERCHAT_USE_DECOMPOSE=0` serves findings alone if the
+which you choose, and `RESEARCH_USE_DECOMPOSE=0` serves findings alone if the
 sidecar is absent.
 
 ---
@@ -374,14 +374,14 @@ sidecar is absent.
 ```
 NEW   Insights/src/phase5f_decompose.py            (adopted; see §0)
 EDIT  Insights/src/prose_gate.py                   (adopted; D6.2 item 1)
-NEW   DiscoverChat/glossary.py
-NEW   DiscoverChat/decompose_triggers.json
-NEW   DiscoverChat/experiments/run_decompose_oos.py
-NEW   DiscoverChat/experiments/decompose_oos_results.json
+NEW   Research/glossary.py
+NEW   Research/decompose_triggers.json
+NEW   Research/experiments/run_decompose_oos.py
+NEW   Research/experiments/decompose_oos_results.json
 NEW   Insights/metainsights/decompose_corpus_stamp.json
-EDIT  DiscoverChat/{config,corpus,retrieval,classifier,assemble,checks,gates,causal_gate}.py
-EDIT  DiscoverChat/README.md
-EDIT  DiscoverChat/tests/{test_retrieval,test_behaviour}.py
+EDIT  Research/{config,corpus,retrieval,classifier,assemble,checks,gates,causal_gate}.py
+EDIT  Research/README.md
+EDIT  Research/tests/{test_retrieval,test_behaviour}.py
 NEW   handoffs/WPD6_REPORT.md
 ```
 
@@ -430,9 +430,9 @@ python Insights/src/build_views.py --pack Insights/domain_pack_prdw \
        --data-dir Data --views-dir Insights/views_prdw \
        --reports-dir Insights/reports_prdw --strict
 python Insights/src/phase5f_decompose.py                     # D6.0, ~16 min cold, ~2.5 min cached
-python DiscoverChat/gates.py                                 # 22/22
-python DiscoverChat/gates.py --live                          # 22/22 + live turns
-python -m unittest DiscoverChat.tests.test_retrieval DiscoverChat.tests.test_behaviour   # 44/44
-python DiscoverChat/experiments/run_decompose_oos.py --repeats 4                          # 0.0%
+python Research/gates.py                                 # 22/22
+python Research/gates.py --live                          # 22/22 + live turns
+python -m unittest Research.tests.test_retrieval Research.tests.test_behaviour   # 44/44
+python Research/experiments/run_decompose_oos.py --repeats 4                          # 0.0%
 python Insights/src/prose_gate.py Insights/reports_prdw/*.md                              # the 11 filed items
 ```

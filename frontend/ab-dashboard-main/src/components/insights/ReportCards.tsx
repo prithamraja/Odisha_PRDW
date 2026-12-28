@@ -11,7 +11,7 @@ import { ReportRecordLink } from "./ReportRecordLink";
 /**
  * The insight cards at the top of the report (WP-D12).
  *
- * Up to three, chosen and formatted by the service (`DiscoverChat/layout.py`):
+ * Up to three, chosen and formatted by the service (`Research/layout.py`):
  * the judge's findings in the service's own order, one card per measure. The
  * FIRST "Needs checking" warning is repeated as a last, tinted card so the
  * biggest records problem is seen before the prose, not only after it.

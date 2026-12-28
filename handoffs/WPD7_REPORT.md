@@ -1,10 +1,10 @@
 # WP-D7 REPORT — fast answers: latency, provenance, and the consolidating writer
 
 **Workstream:** Discover. **Brief:** `handoffs/WPD7_fast_answers.md`.
-**Baseline commit:** `f9a9b26` (deploy config for DiscoverChat, 2026-09-03).
+**Baseline commit:** `f9a9b26` (deploy config for Research, 2026-09-03).
 **Executed:** 2026-09-03. **Mirror:** `C:\dev\odisha-d7`, built from
 `C:\dev\odisha-chat-live` (the WP-D6 mirror) plus a fresh copy of
-`DiscoverChat/` and `Insights/{src,metainsights}` from the Drive tree.
+`Research/` and `Insights/{src,metainsights}` from the Drive tree.
 
 **Status: all three stages executed and gate-green — 32/32 offline, 89/89
 tests, and the live gate (D5.2 + D6.1 + WP-D7) green.** One precondition
@@ -32,7 +32,7 @@ report rather than substitute. Two separate problems surfaced, in order:
    stopped and the operator was asked. The operator supplied a working key
    (saved to `Insights/.env` 2026-09-03 19:26 IST) and confirmed both
    `Ask/.env` and `Insights/.env` carried the same dead key beforehand — only
-   `Insights/.env` was updated, which is the one `DiscoverChat/llm.py` reads.
+   `Insights/.env` was updated, which is the one `Research/llm.py` reads.
 
 2. **With the key fixed, `gpt-5.5-nano` still 404s** — `model_not_found` —
    and does not appear anywhere in this account's 124-model catalogue. The
@@ -51,14 +51,14 @@ unparseable, across four independent runs.
 **This is logged for the record and does not need a further decision** unless
 the operator wants `gpt-5.5-nano` re-probed later (it may simply not exist
 under this account's naming, or may roll out after this date). Reversion for
-either problem is unchanged: `DISCOVERCHAT_CLASSIFIER_MODEL=<id>`, no
+either problem is unchanged: `RESEARCH_CLASSIFIER_MODEL=<id>`, no
 redeploy.
 
 ---
 
 ## §1 D7.0 — the classifier on `gpt-5.4-nano`
 
-**Gate:** `DiscoverChat/experiments/run_classifier_nano.py --repeats 4`, four
+**Gate:** `Research/experiments/run_classifier_nano.py --repeats 4`, four
 independent runs, three passes each (see the script's docstring for why a
 naive "run the 22 questions end to end" gate would call the model zero
 times — all 22 are caught by the rule layer, so the gate has to force the
@@ -112,7 +112,7 @@ retrieve. Zero flips.
 
 **Gate condition:** Pass A green every run, AND zero empty/unparseable
 classifications across every call in B and C combined. Both true. Evidence at
-`DiscoverChat/experiments/classifier_nano_results.json`, and the standing
+`Research/experiments/classifier_nano_results.json`, and the standing
 check `classifier-model-evidenced` (added to `gates.py`) fails red if the
 configured id and this evidence file's id ever diverge — the same pattern
 `judge-model-evidenced` already used for D6.2 item 2.
@@ -126,7 +126,7 @@ pre-D7 `gpt-5.5` baseline of median 3.1s / p90 3.6s (10 calls,
 ## §2 D7.1 — the verifier out of the turn, into the audit
 
 `config.INLINE_VERIFY` defaults to `0`; `verifier.py` is untouched.
-`writer.write` (the legacy connective path, kept for `DISCOVERCHAT_CONSOLIDATE=0`)
+`writer.write` (the legacy connective path, kept for `RESEARCH_CONSOLIDATE=0`)
 now skips the verifier call entirely when the flag is off — confirmed live
 below.
 
@@ -263,7 +263,7 @@ output (below):
 
 On failure: regenerate once, feeding back the specific reason; on second
 failure, fall back to the bare glossary-translated sentences and log the
-failed prose (`DiscoverChat/logs/citation_failures.jsonl`, gitignored, copied
+failed prose (`Research/logs/citation_failures.jsonl`, gitignored, copied
 to this report's evidence set).
 
 ### Gate result — over the D7.3 before/after suite (15 questions) plus the
@@ -304,7 +304,7 @@ more than the citation guarantee it is the cost of.
 
 ### Before/after table — 15 answers
 
-Sent separately as `DiscoverChat/experiments/answer_compare.md` (and the
+Sent separately as `Research/experiments/answer_compare.md` (and the
 JSON with per-answer citation-check detail and rendered HTML at
 `answer_compare.json`). Coverage as specified: ≥3 with decompositions (14 of
 15 carry at least one), 1 evenness case ("How is tied grant planned split
@@ -322,7 +322,7 @@ for. The `[id]` tags are invisible in `answer.text` and present in
 
 ### Hover-to-source, D7.2/D7.3 together
 
-`DiscoverChat/render.py` (new). Binds every checked numeral to its citing
+`Research/render.py` (new). Binds every checked numeral to its citing
 finding using `checks.bind_numerals` — the same function the blocking check
 calls, so the hover a front end shows can never diverge from what the check
 approved. Ships as a reference HTML render (`render.to_html` /
@@ -364,36 +364,36 @@ narrative — more than half of what "~60 s" cost is gone.
 ## §5 Files touched
 
 ```
-EDIT  DiscoverChat/config.py         D7.0 classifier constant + evidence path;
+EDIT  Research/config.py         D7.0 classifier constant + evidence path;
                                       D7.1 INLINE_VERIFY; D7.3 CONSOLIDATE(_MIN);
                                       D7.2 record_url(); knobs() extended
-EDIT  DiscoverChat/classifier.py     Routing.model_empty/model_unparseable (the
+EDIT  Research/classifier.py     Routing.model_empty/model_unparseable (the
                                       F1 signal, named not swallowed); allow_rules
-EDIT  DiscoverChat/context_brief.py  CONSOLIDATING_WRITER_PROMPT (Appendix A
+EDIT  Research/context_brief.py  CONSOLIDATING_WRITER_PROMPT (Appendix A
                                       verbatim); for_consolidating_writer()
-EDIT  DiscoverChat/checks.py         the D7.3 citation check (4 steps),
+EDIT  Research/checks.py         the D7.3 citation check (4 steps),
                                       bind_numerals, strip_tags
-EDIT  DiscoverChat/writer.py         Consolidated dataclass + consolidate();
+EDIT  Research/writer.py         Consolidated dataclass + consolidate();
                                       D7.1 switch on the legacy write() path
-EDIT  DiscoverChat/verifier.py       build_audit_prompt() (D7.1); parameterised
+EDIT  Research/verifier.py       build_audit_prompt() (D7.1); parameterised
                                       prose_description for the two writer shapes
-EDIT  DiscoverChat/assemble.py       wires consolidate() in; CONSOLIDATE=0
+EDIT  Research/assemble.py       wires consolidate() in; CONSOLIDATE=0
                                       restores the exact pre-D7 write() path
                                       (the honest reversion switch, not a stub)
-EDIT  DiscoverChat/main.py           GET /record/{id} (+?format=html); /chat
+EDIT  Research/main.py           GET /record/{id} (+?format=html); /chat
                                       payload carries answer_tagged, citations,
                                       answer_html
-EDIT  DiscoverChat/gates.py          10 new checks (D7.0/1/2/3), 2 live checks
+EDIT  Research/gates.py          10 new checks (D7.0/1/2/3), 2 live checks
                                       (no-verifier-in-turn, citation-check)
-EDIT  DiscoverChat/README.md         "Fast answers" section
-NEW   DiscoverChat/render.py         hover-to-source reference renderer
-NEW   DiscoverChat/tests/test_citations.py            45 tests
-NEW   DiscoverChat/experiments/run_classifier_nano.py D7.0 gate script
-NEW   DiscoverChat/experiments/run_prose_audit.py      D7.1 audit script
-NEW   DiscoverChat/experiments/run_answer_compare.py   D7.3 before/after script
-NEW   DiscoverChat/experiments/classifier_nano_results.json  D7.0 evidence
-NEW   DiscoverChat/experiments/prose_audit_results.json      D7.1 evidence
-NEW   DiscoverChat/experiments/answer_compare.{json,md}      D7.3 evidence
+EDIT  Research/README.md         "Fast answers" section
+NEW   Research/render.py         hover-to-source reference renderer
+NEW   Research/tests/test_citations.py            45 tests
+NEW   Research/experiments/run_classifier_nano.py D7.0 gate script
+NEW   Research/experiments/run_prose_audit.py      D7.1 audit script
+NEW   Research/experiments/run_answer_compare.py   D7.3 before/after script
+NEW   Research/experiments/classifier_nano_results.json  D7.0 evidence
+NEW   Research/experiments/prose_audit_results.json      D7.1 evidence
+NEW   Research/experiments/answer_compare.{json,md}      D7.3 evidence
 NEW   handoffs/WPD7_REPORT.md        this report
 ```
 
@@ -463,21 +463,21 @@ From a local mirror, at the repo root:
 
 ```bash
 # preconditions
-python -c "from DiscoverChat import llm; llm.call('gpt-5.4-nano','ping',50,'probe')"
+python -c "from Research import llm; llm.call('gpt-5.4-nano','ping',50,'probe')"
 
 # D7.0
-python DiscoverChat/experiments/run_classifier_nano.py --repeats 4
+python Research/experiments/run_classifier_nano.py --repeats 4
 
 # D7.1
-python DiscoverChat/experiments/run_prose_audit.py
+python Research/experiments/run_prose_audit.py
 
 # D7.2/D7.3 — offline + live gate
-python DiscoverChat/gates.py
-python DiscoverChat/gates.py --live
+python Research/gates.py
+python Research/gates.py --live
 
 # D7.3 — the before/after table and measured latency
-python DiscoverChat/experiments/run_answer_compare.py
+python Research/experiments/run_answer_compare.py
 
 # the test suite
-python -m unittest DiscoverChat.tests.test_retrieval DiscoverChat.tests.test_behaviour DiscoverChat.tests.test_citations
+python -m unittest Research.tests.test_retrieval Research.tests.test_behaviour Research.tests.test_citations
 ```

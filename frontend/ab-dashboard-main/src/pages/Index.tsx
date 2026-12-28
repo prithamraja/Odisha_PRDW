@@ -129,7 +129,7 @@ const Index = () => {
     [sessionId]
   );
 
-  // DiscoverChat declines a records question rather than proxying it (D42
+  // Research declines a records question rather than proxying it (D42
   // ruling 1). The two products are separate backends, so the handover is the
   // frontend's to make: switch to Ask and send the question the officer typed,
   // unchanged, so they do not have to type it twice.

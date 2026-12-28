@@ -29,7 +29,7 @@ slices. Measured on the committed file `Insights/metainsights/view1_candidates.j
 - **no** finding sits inside a sector, a scheme, a fiscal year, a Gram
   Panchayat, a block or a district.
 
-DiscoverChat now reads the full set of findings, not just the top list, so the
+Research now reads the full set of findings, not just the top list, so the
 cap is no longer harmless. Before anything is changed, the operator wants to
 see what the 156,595 hold. This package gets them back and counts them.
 
@@ -208,7 +208,7 @@ reading the full list.
 2. `tally.py` reproduces the reference figures on the committed 5,000.
 3. `git status` in the mirror shows nothing from `local_only/` and no `_full`
    file, tracked or untracked-and-listed. Nothing is pushed.
-4. No file under `Insights/src`, `DiscoverChat` or `Insights/metainsights` is
+4. No file under `Insights/src`, `Research` or `Insights/metainsights` is
    changed.
 
 ## Report — `handoffs/WPD19_REPORT.md`
@@ -228,6 +228,6 @@ reading the full list.
 - Changing `RANKING_PREFILTER_CAP`, the score, or any engine code.
 - Rebuilding the search store, the breakdowns or the profile sheets; any
   embedding.
-- Any change to DiscoverChat, Ask or the front end.
+- Any change to Research, Ask or the front end.
 - Mining `view2`, `view3` or `view4` again (their runs dropped nothing).
 - Committing, copying to the Drive folder, or pushing the full list.

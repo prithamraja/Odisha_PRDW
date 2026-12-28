@@ -2,9 +2,9 @@
 """WP-D20 revisions 4 + 5: run one arm through the service's own writer test,
 on Claude Haiku 5.5.
 
-    python DiscoverChat/experiments/wpd20/run_arm_r5.py A --label r5_A_t0 --only L01 L06 ...
-    python DiscoverChat/experiments/wpd20/run_arm_r5.py B --label r5_B_pilot --only L06 TWO-01 OPN-03 \
-        --prompt-file DiscoverChat/experiments/wpd20/writer_prompts/haiku_v3.txt --calculator
+    python Research/experiments/wpd20/run_arm_r5.py A --label r5_A_t0 --only L01 L06 ...
+    python Research/experiments/wpd20/run_arm_r5.py B --label r5_B_pilot --only L06 TWO-01 OPN-03 \
+        --prompt-file Research/experiments/wpd20/writer_prompts/haiku_v3.txt --calculator
 
 Both arms: `run_writer_trial.py --sheets` (the service's Assembler.answer, the
 live checks and fall-back), every model call on Haiku 5.5 (haiku.install),
@@ -72,7 +72,7 @@ def main(argv=None) -> int:
         def fake(prompt, max_tokens, purpose, *, turn_id=None, attempt=None,
                  **kw):
             import re
-            from DiscoverChat import llm as _llm
+            from Research import llm as _llm
             print(f"DRYTOKENS {turn_id} {_llm.count_tokens(prompt)} "
                   f"plainfacts={prompt.count('[p-pf-')}")
             ids = re.findall(r"^\[([^\]]+)\]", prompt, re.M)
@@ -84,9 +84,9 @@ def main(argv=None) -> int:
                               "total_tokens": 0, "reasoning_tokens": None}}
         haiku.ask = fake
 
-    from DiscoverChat import config, place
-    from DiscoverChat.corpus import Finding
-    from DiscoverChat.experiments import held_picks, run_writer_trial
+    from Research import config, place
+    from Research.corpus import Finding
+    from Research.experiments import held_picks, run_writer_trial
 
     if args.arm == "B" or args.full_sheet:
         real_resolve = place.resolve

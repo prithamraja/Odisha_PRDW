@@ -59,9 +59,9 @@ details{border-top:1px solid var(--line);max-width:none}details:last-of-type{bor
 <div class="band mist" id="copy"><div class="wrap">
 <h2>Copy as it is</h2>
 <table class="stack"><thead><tr><th>Files</th><th>What they do</th></tr></thead><tbody>
-<tr><td><code>DiscoverChat/picker/*.py</code></td><td>The answer flow: read, match, list, score, choose, write, link, draw</td></tr>
+<tr><td><code>Research/picker/*.py</code></td><td>The answer flow: read, match, list, score, choose, write, link, draw</td></tr>
 <tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/picker/prompts/read_question.txt">read_question.txt</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/picker/prompts/judge_score.txt">judge_score.txt</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/picker/prompts/write_answer.txt">write_answer.txt</a></td><td>The three prompt templates in use. The other four files in that folder are from earlier tests. The templates call the reader “an officer”. Change that word if your readers are not officers.</td></tr>
-<tr><td><code>DiscoverChat/picker/tests/</code></td><td>The tests. They use a made-up table of insurance claims, whose settings are the shortest example to learn from: <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/picker/tests/made_up.py">made_up.py</a>. One test reads your settings and fails if your words turn up in the code.</td></tr>
+<tr><td><code>Research/picker/tests/</code></td><td>The tests. They use a made-up table of insurance claims, whose settings are the shortest example to learn from: <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/picker/tests/made_up.py">made_up.py</a>. One test reads your settings and fails if your words turn up in the code.</td></tr>
 <tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/clean_view.py">clean_view.py</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/describe_view.py">describe_view.py</a></td><td>The cleaning step, and the reader of column roles that the flow needs</td></tr>
 <tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/components/insights/WrittenAnswer.tsx">WrittenAnswer.tsx</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/lib/written-answer.ts">written-answer.ts</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/components/insights/CitationSpan.tsx">CitationSpan.tsx</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/components/insights/InsightReport.tsx">InsightReport.tsx</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/components/insights/ReportPanel.tsx">ReportPanel.tsx</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/services/discover-api.ts">discover-api.ts</a></td><td>The parts of the page that show an answer with its headings, graphs and sources</td></tr>
 </tbody></table>
@@ -77,7 +77,7 @@ details{border-top:1px solid var(--line);max-width:none}details:last-of-type{bor
 <tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/glossary.py#L61-L62">glossary.py, lines 61–76</a></td><td>Odisha’s four views</td><td>Your views</td></tr>
 <tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/phase2_engine.py#L264">phase2_engine.py, line 264</a> and <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/phase2_engine.py#L494">494</a>; <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/phase4a_engine.py#L135">phase4a_engine.py, line 135</a> and <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/phase4a_engine.py#L208">208</a></td><td>The columns, measures and labels of each view</td><td>Your columns. On the shared engine this is <code>view_configs.yaml</code>.</td></tr>
 <tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/clean_view.py#L57">clean_view.py, line 57</a></td><td>The default folders</td><td>Nothing, if you name yours with <code>--pack</code> and <code>--views-dir</code></td></tr>
-<tr><td><code>measure_keywords.json</code>, <code>query_expansion.json</code>, <code>ordinary_words.json</code>, <code>decompose_triggers.json</code> in <code>DiscoverChat/</code></td><td>Word lists for the older flow</td><td>Your words. The new flow does not use them.</td></tr>
+<tr><td><code>measure_keywords.json</code>, <code>query_expansion.json</code>, <code>ordinary_words.json</code>, <code>decompose_triggers.json</code> in <code>Research/</code></td><td>Word lists for the older flow</td><td>Your words. The new flow does not use them.</td></tr>
 </tbody></table>
 <h3>On the page</h3>
 <p>All of these are under <code>frontend/ab-dashboard-main/src/</code>.</p>
@@ -104,7 +104,7 @@ details{border-top:1px solid var(--line);max-width:none}details:last-of-type{bor
 <tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/domain_pack_prdw/known_events.csv">known_events.csv</a></td><td>Dated events, such as lockdowns or elections, that the analytical reports may mention</td><td>No</td></tr>
 </tbody></table>
 <p>For a first draft of <code>picker.yaml</code>, once the table is clean:</p>
-<div class="pre"><button class="copy" type="button">Copy</button><pre tabindex="0">python -m DiscoverChat.picker.draft_settings --pack Insights/domain_pack_&lt;name&gt; \
+<div class="pre"><button class="copy" type="button">Copy</button><pre tabindex="0">python -m Research.picker.draft_settings --pack Insights/domain_pack_&lt;name&gt; \
   --view view1 --views-dir local_only/views_clean --out draft.yaml</pre></div>
 <p>We ran this on Odisha’s table. It finds the right columns and subjects, but the wording needs a person: it wrote “activitie” and “categorys”.</p>
 <p><b>Write one version, not four.</b> Odisha’s file keeps older versions of its reading texts (<code>v1</code> to <code>v4</code>) for comparison. A file with only the texts of <code>v4</code> gives exactly the same settings. We checked every field.</p>
@@ -187,7 +187,7 @@ writer:
 <p>This prints all three. It took 7 seconds on Odisha’s table. Read them as if you had never heard of the ministry.</p>
 <div class="pre"><button class="copy" type="button">Copy</button><pre tabindex="0"># Prints the three prompts as the models will see them. No model is called.
 from types import SimpleNamespace
-from DiscoverChat.picker import answer
+from Research.picker import answer
 
 DATA = &quot;local_only&quot;
 p = answer.load(SimpleNamespace(
@@ -216,7 +216,7 @@ print(p.read_prompt(r), r.prompts[&quot;judge&quot;], r.prompts[&quot;write&quot
 <div class="pre"><button class="copy" type="button">Copy</button><pre tabindex="0">grep -rnoEi &quot;.{0,50}(odisha|panchayat|kalimela|andhra|rtgs|pm-?kisan|ayushman|pm-?jay|uttar pradesh|jeevika|lokos).{0,50}&quot; \
   --include=*.py --include=*.yaml --include=*.txt --include=*.ts --include=*.tsx --include=*.md \
   --exclude-dir=tests --exclude-dir=bench --exclude-dir=experiments --exclude=*.test.* \
-  Ask DiscoverChat Insights/src Insights/domain_pack_&lt;name&gt; frontend/ab-dashboard-main/src</pre></div>
+  Ask Research Insights/src Insights/domain_pack_&lt;name&gt; frontend/ab-dashboard-main/src</pre></div>
 </div></div>
 
 <div class="band" id="rebuild"><div class="wrap">
@@ -228,7 +228,7 @@ print(p.read_prompt(r), r.prompts[&quot;judge&quot;], r.prompts[&quot;write&quot
 <tr><td>3. Find patterns</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/phase4b_engine.py">phase4b_engine.py</a> <code>--views view1 --workers 6 --cache-max-entries 60000 --dedup-max-entries 600000 --top-k 5000000 --suffix _full</code><br>Run it on the table from step 1, not the cleaned one, until the blank repair is built.</td><td><span class="sw">After your changes</span></td><td>2 h 18 min, 4 GB of memory, 116,662 findings</td></tr>
 <tr><td>4. Tidy the patterns</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD20_new_search_test/scripts/t1_clean.py">t1_clean.py</a>, then <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD20_new_search_test/scripts/t3b_facts.py">t3b_facts.py</a></td><td><span class="sw k">Odisha only</span></td><td></td></tr>
 <tr><td>5. Pack the insight lines</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD22_small_model_picker/scripts/build_pattern_store.py">build_pattern_store.py</a></td><td><span class="sw k">Odisha only</span></td><td>24,232 lines, about 3 MB</td></tr>
-<tr><td>6. Vectors for the lines</td><td><code>python -m DiscoverChat.picker.closeness</code> with <code>--first 64</code> to see the cost, then <code>--out … --stop &lt;USD&gt;</code></td><td><span class="sw f">Any ministry</span></td><td>5 min, USD 0.009, about 99 MB. Optional: without it, insights are ordered by score alone.</td></tr>
+<tr><td>6. Vectors for the lines</td><td><code>python -m Research.picker.closeness</code> with <code>--first 64</code> to see the cost, then <code>--out … --stop &lt;USD&gt;</code></td><td><span class="sw f">Any ministry</span></td><td>5 min, USD 0.009, about 99 MB. Optional: without it, insights are ordered by score alone.</td></tr>
 <tr><td>7. The older flow’s store</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/phase5d_retrieval_corpus.py">phase5d_retrieval_corpus.py</a> and the steps before it in the <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/README.md">README</a></td><td><span class="sw">After your changes</span></td><td>4,404 findings. Needed only because the service will not start without it.</td></tr>
 </tbody></table>
 <h3>What makes steps 4 and 5 Odisha-only</h3>
@@ -246,11 +246,11 @@ print(p.read_prompt(r), r.prompts[&quot;judge&quot;], r.prompts[&quot;write&quot
 <table class="stack"><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody>
 <tr><td><code>OPENROUTER_API_KEY</code></td><td>The new flow’s three models, the vectors, and the older flow’s search. <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/deploy/RAILWAY.md">RAILWAY.md</a> still asks for a Novita key. That is out of date.</td></tr>
 <tr><td><code>OPENAI_API_KEY</code></td><td>Ask, the older chat flow, the feed and the reports</td></tr>
-<tr><td><code>DISCOVERCHAT_FLOW=picker</code></td><td>Switches the new flow on. Without it the older flow answers.</td></tr>
-<tr><td><code>DISCOVERCHAT_PICKER_DATA</code></td><td>The folder with <code>views_clean/</code>, the insight lines and the vectors. If you leave it out: <code>local_only/</code> in the repository.</td></tr>
-<tr><td><code>DISCOVERCHAT_PICKER_STOP_USD</code></td><td>Stops answering after this much spending, over the life of the log. If you leave it out: 5, which is about 780 answers at Odisha’s cost. The page then shows an error, so choose it on purpose.</td></tr>
-<tr><td><code>DISCOVERCHAT_RECORD_HOURS</code></td><td>How long the source links work. If you leave it out: 48.</td></tr>
-<tr><td><code>DISCOVERCHAT_LAYOUT=0</code></td><td>No graphs. Use <code>0</code>, not <code>off</code>.</td></tr>
+<tr><td><code>RESEARCH_FLOW=picker</code></td><td>Switches the new flow on. Without it the older flow answers.</td></tr>
+<tr><td><code>RESEARCH_PICKER_DATA</code></td><td>The folder with <code>views_clean/</code>, the insight lines and the vectors. If you leave it out: <code>local_only/</code> in the repository.</td></tr>
+<tr><td><code>RESEARCH_PICKER_STOP_USD</code></td><td>Stops answering after this much spending, over the life of the log. If you leave it out: 5, which is about 780 answers at Odisha’s cost. The page then shows an error, so choose it on purpose.</td></tr>
+<tr><td><code>RESEARCH_RECORD_HOURS</code></td><td>How long the source links work. If you leave it out: 48.</td></tr>
+<tr><td><code>RESEARCH_LAYOUT=0</code></td><td>No graphs. Use <code>0</code>, not <code>off</code>.</td></tr>
 <tr><td><code>VITE_API_BASE_URL</code>, <code>VITE_DISCOVER_API_BASE_URL</code></td><td>Where the page finds the two services. They are fixed when the page is built, so changing one means building again.</td></tr>
 </tbody></table>
 <ul>
@@ -314,9 +314,9 @@ print(p.read_prompt(r), r.prompts[&quot;judge&quot;], r.prompts[&quot;write&quot
 <div class="band" id="checks"><div class="wrap">
 <h2>Checks before going live</h2>
 <ol>
-<li><b>Run the tests:</b> <code>python -m pytest DiscoverChat/picker/tests</code>. Odisha’s copy gives 342 passed and 4 skipped in 20 seconds.</li>
+<li><b>Run the tests:</b> <code>python -m pytest Research/picker/tests</code>. Odisha’s copy gives 342 passed and 4 skipped in 20 seconds.</li>
 <li><b>Run the search for leftovers</b> and read the three finished prompts from top to bottom.</li>
-<li><b>Test the reading step</b> on your own questions: <code>python -m DiscoverChat.picker.bench read …</code>. It costs a few cents. Include misspelt places, everyday words, other languages, questions that the records almost answer, and unrelated ones.</li>
+<li><b>Test the reading step</b> on your own questions: <code>python -m Research.picker.bench read …</code>. It costs a few cents. Include misspelt places, everyday words, other languages, questions that the records almost answer, and unrelated ones.</li>
 <li><b>Read ten full answers against their 25 points.</b> A person has to do this, because nothing in the flow checks the text. Look hardest at the headings and the overview: in our tests 11% of headings were wrong, against 1% of sentences.</li>
 <li><b>Recount ten claims like “largest in 10 of 16 blocks”.</b> In Odisha about a third are too low.</li>
 <li><b>Ask about the latest year</b> in words (“last financial year”), and about a kind of place (“tribal blocks”). Odisha gets both wrong.</li>

@@ -21,11 +21,11 @@ role = sys.argv[1]
 label = sys.argv[2] if role not in ("ping", "pools") else role
 RUN_DIR = OUT / role / label
 RUN_DIR.mkdir(parents=True, exist_ok=True)
-os.environ["DISCOVERCHAT_LOG_DIR"] = str(RUN_DIR / "logs")
+os.environ["RESEARCH_LOG_DIR"] = str(RUN_DIR / "logs")
 sys.path.insert(0, MIRROR)
 os.chdir(MIRROR)
 
-from DiscoverChat import config, llm  # noqa: E402
+from Research import config, llm  # noqa: E402
 
 llm._load_env()
 from openai import OpenAI  # noqa: E402
@@ -113,14 +113,14 @@ llm.client = lambda: _Router()
 
 
 def held_entries():
-    from DiscoverChat.experiments import held_picks
+    from Research.experiments import held_picks
     held = held_picks.load_held()
     return held, {e["id"]: e for e in held["entries"]}
 
 
 def pools():
-    from DiscoverChat.retrieval import Retriever
-    from DiscoverChat import corpus as corpus_mod
+    from Research.retrieval import Retriever
+    from Research import corpus as corpus_mod
     corpus = corpus_mod.load()
     retriever = Retriever()
     _, by_id = held_entries()
@@ -149,7 +149,7 @@ def ping():
 
 def judge_run(model):
     from concurrent.futures import ThreadPoolExecutor
-    from DiscoverChat import corpus as corpus_mod, judge
+    from Research import corpus as corpus_mod, judge
     config.JUDGE_MODEL = model
     corpus = corpus_mod.load()
     frozen = json.load(open(OUT / "pools.json", encoding="utf-8"))
@@ -180,8 +180,8 @@ def judge_run(model):
 
 
 def writer_run(model, own: bool):
-    from DiscoverChat.experiments import held_picks, run_writer_trial
-    from DiscoverChat import corpus as corpus_mod
+    from Research.experiments import held_picks, run_writer_trial
+    from Research import corpus as corpus_mod
     only = list(QUESTIONS)
     if own:
         corpus = corpus_mod.load()

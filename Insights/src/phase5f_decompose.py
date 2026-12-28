@@ -5,7 +5,7 @@
 #
 # This builds a sidecar of deterministic decompositions: for a (measure,
 # dimension, subspace) triple, how the measure's total divides among that
-# dimension's values. DiscoverChat retrieves these exactly as it retrieves
+# dimension's values. Research retrieves these exactly as it retrieves
 # findings; it computes nothing at question time, so nothing it says can be
 # arithmetically wrong at runtime (D6 ruling 1).
 #
@@ -929,7 +929,7 @@ def build_records(views: tuple, validator=None) -> tuple:
                         geography_candidates(dimension, pairs, members))
                     records.append({
                         # `finding_id`, not `decompose_id`, and the name is the
-                        # design. DiscoverChat's `corpus.Finding` reads this key,
+                        # design. Research's `corpus.Finding` reads this key,
                         # and a decomposition that arrives under a different one
                         # would need a parallel record class, a parallel judge
                         # prompt and a parallel numeral check -- three places for

@@ -27,15 +27,15 @@ screenshots are listed in §6 for the PM to overrule if wanted.
 | `40de4b2` | T2: the frontend; plus two service fixes found from the screenshots (§6 items 3 and 4) |
 | T3 commit | T3: this report and the screenshots |
 
-Switch to turn it off, no code change: `DISCOVERCHAT_LAYOUT=0` (the field is
+Switch to turn it off, no code change: `RESEARCH_LAYOUT=0` (the field is
 then `{}` and the tab renders as before).
 
 ## 2. Checks, baseline vs final
 
 | | Baseline (HEAD `05a80ca`) | Final |
 |---|---|---|
-| `python -m DiscoverChat.gates` | 35/35 green | **36/36 green** (new: `layout-formatter-parity`) |
-| `python -m pytest DiscoverChat/tests -q` | 111 passed, 1 failed | **150 passed, 1 failed** (+39 in `test_layout.py`) |
+| `python -m Research.gates` | 35/35 green | **36/36 green** (new: `layout-formatter-parity`) |
+| `python -m pytest Research/tests -q` | 111 passed, 1 failed | **150 passed, 1 failed** (+39 in `test_layout.py`) |
 | `npm test` (vitest) | 110 passed, 8 files | **146 passed, 10 files** (+36) |
 | `npm run lint` | 3 errors, 7 warnings | **3 errors, 7 warnings — the same ones** |
 | `npm run build` | green | **green** |
@@ -291,7 +291,7 @@ answers.
 | `3_mostly_patterns.png` | Mostly-patterns answer: pattern cards, no charts |
 | `4_small_answer_one_finding.png` | One finding (fell back): one ranked chart |
 | `5_no_layout_out_of_scope.png` | An answer with no layout (`{}`, the Ask decline) |
-| `5b_no_layout_cuttack_switch_off.png` | Cuttack with the layout removed — what `DISCOVERCHAT_LAYOUT=0` gives |
+| `5b_no_layout_cuttack_switch_off.png` | Cuttack with the layout removed — what `RESEARCH_LAYOUT=0` gives |
 | `6_hover_card_open.png` | The hover card open on a figure; only the hovered figure is underlined |
 | `7_kalimela_fallback.png` | Kalimela, where the writer fell back: cards, charts after the last block, warning |
 | `8_chikilli_desktop.png` | Chikilli: charts under the paragraphs that cite them, a time chart |
@@ -303,7 +303,7 @@ browser: page overflow 0 px, no element past the right edge).
 ## 11. Files
 
 **Touched (all within the brief's list):**
-`DiscoverChat/layout.py` (new), `assemble.py` (the `Answer.layout` field and
+`Research/layout.py` (new), `assemble.py` (the `Answer.layout` field and
 the one call), `main.py` (the `AskResponse.layout` field), `config.py` (the
 switch, the caps, the settings dump), `gates.py` (the import and one check
 line), `tests/test_layout.py` (new);
@@ -334,7 +334,7 @@ uncommitted edits to `handoffs/PROJECT_PLAN.md` and
 ## 12. To see it running
 
 Nothing was pushed and Railway was not touched. Locally: restart the
-DiscoverChat service so it serves `layout`, and copy the frontend `src/` and
+Research service so it serves `layout`, and copy the frontend `src/` and
 `tailwind.config.ts` into whichever mirror the dev server runs from (the
 operator's `:8080` server runs from `C:\dev\ab-dashboard-main`, which I did not
 update). A Tailwind config change needs the dev server restarted.
@@ -372,8 +372,8 @@ fixed. §6 decision 5 is changed as ruled.
 
 | | Before (HEAD `f7a1f84`, after WP-D13 Fix 6) | After |
 |---|---|---|
-| `python -m DiscoverChat.gates` | 36/36 green | **36/36 green** (`findings-verbatim` and `layout-formatter-parity` included) |
-| `python -m pytest DiscoverChat/tests -q` | 173 passed, 0 failed | **182 passed, 0 failed** |
+| `python -m Research.gates` | 36/36 green | **36/36 green** (`findings-verbatim` and `layout-formatter-parity` included) |
+| `python -m pytest Research/tests -q` | 173 passed, 0 failed | **182 passed, 0 failed** |
 | `npm test` (vitest) | 151 passed | **152 passed** |
 | `npm run lint` | 3 errors, 7 warnings (pre-existing, §2) | **the same 3 errors and 7 warnings** |
 | `npm run build` | green | **green** |
@@ -502,10 +502,10 @@ the `banks` phrase); raw names still translate; the whole-corpus sweep
 
 ## F7.6 Files
 
-**Touched:** `DiscoverChat/glossary.py` (`render`, plus the remembered table
-it now reads), `DiscoverChat/layout.py` (`_warnings`),
-`DiscoverChat/tests/test_display_repairs.py` (new),
-`DiscoverChat/tests/test_layout.py`;
+**Touched:** `Research/glossary.py` (`render`, plus the remembered table
+it now reads), `Research/layout.py` (`_warnings`),
+`Research/tests/test_display_repairs.py` (new),
+`Research/tests/test_layout.py`;
 `frontend/…/insights/CitationSpan.tsx`, `InsightReport.test.tsx`,
 `ReportLayout.test.tsx`, `src/lib/discover-layout.fixtures.json`,
 `discover-layout-baseline.fixtures.json`, `discover-answers.fixtures.json`;
@@ -517,4 +517,4 @@ every colour value, and every component outside `insights/`.
 **Not deployed.** Nothing was pushed, Railway was not touched, and the
 operator's `:8080` mirror was not updated. To see T2 there, copy
 `src/components/insights/CitationSpan.tsx` into it. To see T1 and T3 in
-answers, restart the DiscoverChat service.
+answers, restart the Research service.

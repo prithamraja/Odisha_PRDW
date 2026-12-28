@@ -23,7 +23,7 @@ REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO))
 import logging                                                     # noqa: E402
 logging.basicConfig(level=logging.ERROR)
-from DiscoverChat import checks, corpus as corpus_mod, profile_store  # noqa: E402
+from Research import checks, corpus as corpus_mod, profile_store  # noqa: E402
 
 PATTERNS = [("2.7% / 53.2%", re.compile(r"2\.7%.*53\.2%|53\.2%.*2\.7%")),
             ("about one in six", re.compile(r"one in six", re.I)),

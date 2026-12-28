@@ -26,7 +26,7 @@
 | 4 | Every loose reading in B and C produced its line; every `ask` resolves | **PASS** | Lines missing 0; `ask` texts not resolving 0 (B and C) |
 | 5 | Set C as specified | **PASS — 14 of 14** | §2 |
 | 6 | Size: under 150 ms median and p95; under 50 MB at start-up | **PASS — 65 ms median, 78 ms p95** (max 88); **10.2 MB** | 6,800 + 314 + 30 names, a 27-word question, 200 runs (§4) |
-| 7 | With the switch off, the gate's and the suite's answers are identical to the baseline | **PASS** | `DISCOVERCHAT_LOOSE_PLACES=0`: gate 50/52 (the two D69 reds only), the 297 existing tests pass, `place-switch-off-identical` (76 offline answers against the stored pre-WP-D15 baseline) green. It is also green with the pass on |
+| 7 | With the switch off, the gate's and the suite's answers are identical to the baseline | **PASS** | `RESEARCH_LOOSE_PLACES=0`: gate 50/52 (the two D69 reds only), the 297 existing tests pass, `place-switch-off-identical` (76 offline answers against the stored pre-WP-D15 baseline) green. It is also green with the pass on |
 
 Gate: 47/49 → **50/52** (three new lines green; reds only the two D69 lines). Suite: 297 → **318 passed** (21 new), 0 failed.
 
@@ -36,13 +36,13 @@ Gate: 47/49 → **50/52** (three new lines green; reds only the two D69 lines). 
 
 | File | Change | Task |
 |---|---|---|
-| `DiscoverChat/slots.py` | **The loose pass**, after the exact one, in `read_places()`. It tries single words, pairs and triples of neighbouring words that the exact pass did not use, are not ordinary words, have no digit, and reach 5 letters. Each is scored with Ask's scorer (`rapidfuzz` `fuzz.WRatio` on Ask's comparison form, `entity_validator._collapse_ws`) against the registry values the validator already holds, at Ask's cut-off for that level, imported from `REGISTRY_CONFIG` (85 for all three; not restated). A marked word is tried at the marked level only. Choosing follows R21/R22 with the brief's tie rule. T1 point 9 (a level word beats an exact match at another level). `read_places()` returns the old fields (also filled by loose readings) plus `readings` and `not_found`. **`geography()` returns exactly its old keys** (see §6 item 6). `extract()` fills `Slots.readings` / `Slots.not_found` (not in `as_dict`) | T1, T3 |
-| `DiscoverChat/ordinary_words.json` (new) | 1,045 words, built by `handoffs/WPD15b_spelling/build_ordinary_words.py` from the analysis's own sentences (both corpora, stored and displayed), the profile sheet sentences, and the chat's word lists and prompt texts. Place names are removed at start-up against the registry loaded, not in the file | T1 |
-| `DiscoverChat/config.py` | `DISCOVERCHAT_LOOSE_PLACES` (1), `DISCOVERCHAT_LOOSE_MIN_LETTERS` (5), in `knobs()` | T1 |
-| `DiscoverChat/place.py` | `loose_choices`, `reading_note` (the T2 line), `not_found_message`, `not_found_first_lines` (T3), `spelling_payload` (the facts for the `place` field). `resolve(..., readings=)` leaves a loose place out of its own R4 note, because the reading line says it | T2, T3 |
-| `DiscoverChat/assemble.py` | Before the search: the R23 turn (marked word not found, no place read) ends with the message; nothing is searched. After it: the line leads every searching turn that read a place loosely or did not find a marked word, sheet or no sheet, as `Answer.lead` (the WP-D15 mechanism). A turn with no sheet gets `place` with `mode: "no_sheet"`; the R23 turn gets `mode: "not_found"` | T2, T3 |
-| `DiscoverChat/gates.py` | Three new lines (§5) | T5 |
-| `DiscoverChat/tests/test_place_spelling.py` (new) | 21 tests (§5) | T5 |
+| `Research/slots.py` | **The loose pass**, after the exact one, in `read_places()`. It tries single words, pairs and triples of neighbouring words that the exact pass did not use, are not ordinary words, have no digit, and reach 5 letters. Each is scored with Ask's scorer (`rapidfuzz` `fuzz.WRatio` on Ask's comparison form, `entity_validator._collapse_ws`) against the registry values the validator already holds, at Ask's cut-off for that level, imported from `REGISTRY_CONFIG` (85 for all three; not restated). A marked word is tried at the marked level only. Choosing follows R21/R22 with the brief's tie rule. T1 point 9 (a level word beats an exact match at another level). `read_places()` returns the old fields (also filled by loose readings) plus `readings` and `not_found`. **`geography()` returns exactly its old keys** (see §6 item 6). `extract()` fills `Slots.readings` / `Slots.not_found` (not in `as_dict`) | T1, T3 |
+| `Research/ordinary_words.json` (new) | 1,045 words, built by `handoffs/WPD15b_spelling/build_ordinary_words.py` from the analysis's own sentences (both corpora, stored and displayed), the profile sheet sentences, and the chat's word lists and prompt texts. Place names are removed at start-up against the registry loaded, not in the file | T1 |
+| `Research/config.py` | `RESEARCH_LOOSE_PLACES` (1), `RESEARCH_LOOSE_MIN_LETTERS` (5), in `knobs()` | T1 |
+| `Research/place.py` | `loose_choices`, `reading_note` (the T2 line), `not_found_message`, `not_found_first_lines` (T3), `spelling_payload` (the facts for the `place` field). `resolve(..., readings=)` leaves a loose place out of its own R4 note, because the reading line says it | T2, T3 |
+| `Research/assemble.py` | Before the search: the R23 turn (marked word not found, no place read) ends with the message; nothing is searched. After it: the line leads every searching turn that read a place loosely or did not find a marked word, sheet or no sheet, as `Answer.lead` (the WP-D15 mechanism). A turn with no sheet gets `place` with `mode: "no_sheet"`; the R23 turn gets `mode: "not_found"` | T2, T3 |
+| `Research/gates.py` | Three new lines (§5) | T5 |
+| `Research/tests/test_place_spelling.py` (new) | 21 tests (§5) | T5 |
 | `handoffs/WPD15b_spelling/` | `harness.py`, `record_geography.py` (T0), `t0_geography.json`, `build_ordinary_words.py`, `results.json`, `RESULTS.md` | T0, T4 |
 
 `main.py` and `render.py` were not touched. The line reaches `answer` and `answer_html` through `Answer.lead` and the `place` field, as the brief required.
@@ -164,7 +164,7 @@ The question was read as Kalimela 017 GP (loose) and Block 093 (exact).
 
 ## §5 The gate and the suite, baseline against final
 
-| | Baseline (T0) | Final, pass on | Final, `DISCOVERCHAT_LOOSE_PLACES=0` |
+| | Baseline (T0) | Final, pass on | Final, `RESEARCH_LOOSE_PLACES=0` |
 |---|---|---|---|
 | Gate | 47/49 (red: the two D69 lines) | **50/52** (the same two red) | 50/52 (the same two red) |
 | Suite | 297 passed | **318 passed** | 297 existing passed (the 21 new tests test the pass on) |

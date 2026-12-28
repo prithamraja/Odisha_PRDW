@@ -56,11 +56,11 @@ _TITLE_TO_VIEW = {info["title"]: view for view, info in VIEW_DESCRIPTIONS.items(
 # operator's stated reason is that none of the outcome variables are reliable
 # enough to support causal claims.
 #
-# THIS IS THE CANONICAL COPY. WP-D5 wrote the ban in `DiscoverChat/causal_gate.py`
+# THIS IS THE CANONICAL COPY. WP-D5 wrote the ban in `Research/causal_gate.py`
 # because `prose_gate.py` was outside its writable set, which left the executive
 # and gamma REPORTS uncovered by D41 (WPD5_REPORT §4 item 3 -- "the one item
 # here with a live consequence"). The vocabulary now lives here, next to the
-# other two report checks, and `DiscoverChat/causal_gate.py` IMPORTS it. Two
+# other two report checks, and `Research/causal_gate.py` IMPORTS it. Two
 # copies of a word list drift; one copy in the file that gates the reports does
 # not.
 #

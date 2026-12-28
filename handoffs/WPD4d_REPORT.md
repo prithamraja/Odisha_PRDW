@@ -212,7 +212,7 @@ emitter was made to satisfy the parser as-is; it never needed adjusting.
 ?? Insights/metainsights/insight_feed.md
 ?? Insights/reports_prdw/wpd4d_run/
 ?? frontend/ab-dashboard-main/src/data/insights/insight_feed.md
-?? DiscoverChat/experiments/logs/                  ← WP-D5's, D43, untouched
+?? Research/experiments/logs/                  ← WP-D5's, D43, untouched
 ```
 
 The writable set and nothing else. `insight_prose.json` is not in that list —

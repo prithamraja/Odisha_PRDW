@@ -18,9 +18,9 @@ sys.path.insert(0, str(REPO))
 import logging
 logging.basicConfig(level=logging.ERROR)
 
-from DiscoverChat import checks, place, corpus as corpus_mod     # noqa: E402
-from DiscoverChat.slots import SlotExtractor                     # noqa: E402
-from DiscoverChat.experiments import held_picks                  # noqa: E402
+from Research import checks, place, corpus as corpus_mod     # noqa: E402
+from Research.slots import SlotExtractor                     # noqa: E402
+from Research.experiments import held_picks                  # noqa: E402
 
 TRIAL = REPO / "handoffs" / "WPD15_trial"
 ARMS = ["current", "sheet", "sheet_choose", "sheet_midsize"]

@@ -161,7 +161,7 @@ function ReadingNoteCallout({
   );
 }
 
-const DISCOVER_SESSION_KEY = "discoverchat-session-id";
+const DISCOVER_SESSION_KEY = "research-session-id";
 
 function getOrCreateDiscoverSessionId() {
   const existing = sessionStorage.getItem(DISCOVER_SESSION_KEY);
@@ -172,7 +172,7 @@ function getOrCreateDiscoverSessionId() {
 }
 
 interface AnomaliesViewProps {
-  /** Hand the question to Ask. Offered when DiscoverChat declines a lookup. */
+  /** Hand the question to Ask. Offered when Research declines a lookup. */
   onRouteToAsk?: (question: string) => void;
 }
 
@@ -245,7 +245,7 @@ export function AnomaliesView({ onRouteToAsk }: AnomaliesViewProps = {}) {
       <div className="max-w-[860px] mx-auto px-10 py-10">
         <PageHead />
 
-        {/* The question box. It runs DiscoverChat over the same mined findings
+        {/* The question box. It runs Research over the same mined findings
             the feed below is drawn from, so it sits above the feed's own
             filters rather than in a tab of its own — and it is offered even
             when no report has been dropped in, because the two are separate

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """WP-D20 T3: the name index (code only), four DuckDB tables (C2).
 
-    python DiscoverChat/experiments/wpd20/t3_index.py [--input clean|clean_gap]
+    python Research/experiments/wpd20/t3_index.py [--input clean|clean_gap]
 
   names     one row per name: field (the column it comes from), value, plain
             label, parent block / district, rows, twin group (names whose

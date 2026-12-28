@@ -5,7 +5,7 @@
     python handoffs/WPD18_search_text/remake_baseline.py <old_code_dir> <mirror>
 
 <old_code_dir> holds the chat's code as it was before WP-D15 (commit f0c5efb:
-DiscoverChat/ and Insights/src/ from `git archive f0c5efb`), Ask/, and the NEW
+Research/ and Insights/src/ from `git archive f0c5efb`), Ask/, and the NEW
 findings store under Insights/metainsights/. The questions and the query
 vectors are WP-D15's own (<mirror>/handoffs/WPD15_trial/offline_baseline_*),
 so no query is embedded and the answers differ from the old baseline only
@@ -24,10 +24,10 @@ import logging                                                     # noqa: E402
 logging.basicConfig(level=logging.ERROR)
 import numpy as np                                                 # noqa: E402
 
-from DiscoverChat import assemble, config                          # noqa: E402
-from DiscoverChat.retrieval import Retriever                       # noqa: E402
+from Research import assemble, config                          # noqa: E402
+from Research.retrieval import Retriever                       # noqa: E402
 
-assert not (old_code / "DiscoverChat" / "place.py").exists(), \
+assert not (old_code / "Research" / "place.py").exists(), \
     "this is not the pre-WP-D15 code"
 assert Path(config.__file__).resolve().is_relative_to(old_code.resolve()), \
     f"config imported from {config.__file__}, not the old code"

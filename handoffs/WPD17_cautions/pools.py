@@ -26,14 +26,14 @@ def run(mirror: str, out: str):
     import logging
     logging.basicConfig(level=logging.ERROR)
     import numpy as np
-    from DiscoverChat.retrieval import Retriever
-    from DiscoverChat import gates
+    from Research.retrieval import Retriever
+    from Research import gates
     trial = Path(mirror) / "handoffs" / "WPD15_trial"
     with gzip.open(trial / "offline_baseline_answers.json.gz", "rt", encoding="utf-8") as fh:
         base = json.load(fh)
     vecs = np.load(trial / "offline_baseline_vectors.npy")
     cache = {t: vecs[i] for i, t in enumerate(base["vector_texts"])}
-    held = json.loads((Path(mirror) / "DiscoverChat" / "experiments" / "judge_picks.json")
+    held = json.loads((Path(mirror) / "Research" / "experiments" / "judge_picks.json")
                       .read_text(encoding="utf-8"))["entries"]
     hv_path = HERE / "query_vectors_held.pkl"
     held_vecs = pickle.load(open(hv_path, "rb")) if hv_path.exists() else {}

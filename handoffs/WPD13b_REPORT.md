@@ -9,7 +9,7 @@
 
 Fix 1 shipped **`log`** (see `handoffs/WPD13_REPORT.md` §5: under `block`,
 2 of 12 answers fell back on false alarms, over the limit of 1). The trial ran
-with `DISCOVERCHAT_DIRECTION_CHECK=log`: the direction step is recorded but does
+with `RESEARCH_DIRECTION_CHECK=log`: the direction step is recorded but does
 not cause a retry or a fall-back. The writer was handed the Fix 1 display
 sentences ("Rs 51.96 crore below plan") in both arms.
 

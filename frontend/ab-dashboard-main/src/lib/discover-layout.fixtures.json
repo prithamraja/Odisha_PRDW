@@ -1,6 +1,6 @@
 {
  "generated_at": "2026-11-21T20:25:15",
- "note": "WP-D12 T1: five live /chat turns on the WP-D12 service (mirror C:\\dev\\odisha-d12), saved whole. Real model output; do not edit by hand. The five turns the brief names, plus a sixth ('small_answer', run 2026-11-21T20:26:29) for the one-or-two-findings screenshot. The `layout` field of each was then recomputed offline with the final DiscoverChat/layout.py (a pure function of the recorded findings and answer_tagged; no model call) after two T2 fixes: zero-value members left out of ranked charts, and scope not translated twice.",
+ "note": "WP-D12 T1: five live /chat turns on the WP-D12 service (mirror C:\\dev\\odisha-d12), saved whole. Real model output; do not edit by hand. The five turns the brief names, plus a sixth ('small_answer', run 2026-11-21T20:26:29) for the one-or-two-findings screenshot. The `layout` field of each was then recomputed offline with the final Research/layout.py (a pure function of the recorded findings and answer_tagged; no model call) after two T2 fixes: zero-value members left out of ranked charts, and scope not translated twice.",
  "writer_model": "gpt-5.6-sol",
  "judge_model": "gpt-5.6-sol",
  "answers": {

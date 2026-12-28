@@ -41,7 +41,7 @@ def questions():
 def record(target):
     import logging
     logging.basicConfig(level=logging.ERROR)
-    from DiscoverChat.slots import SlotExtractor
+    from Research.slots import SlotExtractor
     se = SlotExtractor()
     qs = questions()
     rec = {qid: {"question": q, "reading": se.read_places(q)} for qid, q in qs}

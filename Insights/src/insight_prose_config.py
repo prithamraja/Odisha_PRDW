@@ -199,7 +199,7 @@ CONTEXT = (
     "about what the data can and cannot establish — an insight that "
     "overstates certainty could send an official after the wrong problem."
     # WP-D11b (D61 ruling 2): the operator's own sentence, verbatim from the
-    # chat writer's prompt (DiscoverChat/context_brief.py), after the WP-D11
+    # chat writer's prompt (Research/context_brief.py), after the WP-D11
     # feed shipped causal connectives. ONE general sentence and no word list,
     # on the operator's ruling; whether it clears the D41 scan is measured by
     # check_insight_prose.py, not assumed.

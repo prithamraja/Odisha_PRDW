@@ -25,7 +25,7 @@ The judge, the writer, the live service, the mining, vector search, and hiding t
 
 ## Rules for the package
 
-1. **Nothing live changes.** Work only in `DiscoverChat/picker/`, `Insights/domain_pack_prdw/picker.yaml`, `picker_keys.yaml` and `handoffs/WPD28_REPORT.md`.
+1. **Nothing live changes.** Work only in `Research/picker/`, `Insights/domain_pack_prdw/picker.yaml`, `picker_keys.yaml` and `handoffs/WPD28_REPORT.md`.
 2. **Work in the clone** `C:\dev\odisha-d23`, branch `report_tests`, never in the Drive folder. Do not open or change `C:\dev\odisha-d25`.
 3. **Bring the clone up to date first.** The Drive repository has two newer commits of records (now at `db3797c`). They include the four reports that lie untracked in the clone (`WPD23`, `WPD24`, `WPD25`, `WPD27`). Check that each is identical to the committed one, move the untracked copies into `local_only\old_reports\`, then fetch from the Drive repository and merge with `--ff-only`.
 4. **Data and raw model logs stay in** `local_only\`, never committed. Name new run files `d28_...`; overwrite nothing. Check `git status` and `git diff --cached --stat` before every commit.

@@ -18,7 +18,7 @@ Nothing is committed and nothing is pushed. No Railway operation was performed.
 | 2 | T5 reconciliation complete; views 1–3 pre-existing columns byte-identical; view4 ↔ view3 SUM equality | **PASS** | 113 of 113 pre-existing columns identical on every row; 18/18 shared measures equal — 13 bit-exact, 5 equal to the paise and within 2 ULP — §2 |
 | 3 | Seven dimension splits reproduce fact 2 exactly | **PASS** | 2/3/15, 2/9/7/2, 14/6, 10/10, 14/6, 12/8, 18/2 — all seven exact, on all four views — §3 |
 | 4 | Four views mined and ranked; five-worker output identical to single-process on view2; regression gate 0 re-entries; view1 cost measured against the 92-minute baseline | **PASS** | all four drained; view1 1,785,956 scopes in 8,629 s at 207.0/s — *faster* per scope than the 146.0/s baseline; determinism identical; regression gate 0 failures — §4, §5 |
-| 5 | Every published artefact regenerated from one candidate set; prose checker and DiscoverChat gates green; calibration package delivered | **PARTIAL — 1 gate red** | every artefact on candidate set `d619a72e4fe98d5f`; feed contract, `check_insight_prose` (29/29), DiscoverChat offline (33/33) and 93 unit tests all pass; calibration package delivered. **`check_editions_prdw` FAILS: the prose gate is 0/5 on D41 causal connectives, a WP-D11 regression** — §6, §9.A |
+| 5 | Every published artefact regenerated from one candidate set; prose checker and Research gates green; calibration package delivered | **PARTIAL — 1 gate red** | every artefact on candidate set `d619a72e4fe98d5f`; feed contract, `check_insight_prose` (29/29), Research offline (33/33) and 93 unit tests all pass; calibration package delivered. **`check_editions_prdw` FAILS: the prose gate is 0/5 on D41 causal connectives, a WP-D11 regression** — §6, §9.A |
 | 6 | **Operator calibration session on the new top-15s** | **PENDING — operator** | package in `handoffs/WPD11_calibration/`; this gate is not the agent's to close |
 
 ---
@@ -41,7 +41,7 @@ python Insights/src/build_views.py \
 Run from a **local mirror at `C:\dev\odisha-d11`**, never from the Drive mount
 (the pack README's rule; DuckDB spills temp files Drive cannot take). The mirror
 was created fresh from the repo at the start of the WP and holds `Data/`,
-`Insights/`, `DiscoverChat/` and `handoffs/`.
+`Insights/`, `Research/` and `handoffs/`.
 
 | | |
 |---|---|
@@ -470,14 +470,14 @@ See §9 for the durable fix.
 |---|---|
 | `check_feed_contract` | **PASS** — the emitted schema is field-for-field the frozen contract, by both methods |
 | `check_insight_prose` | **PASS** — 29 checks, 0 failed |
-| DiscoverChat `gates.py` (offline) | **PASS** — 33/33 |
-| DiscoverChat unit tests | **PASS** — 93 tests |
-| DiscoverChat `gates.py --live` | **PASS** — 33/33, including 6 live turns; `causal_pass=True` on every one, 0 invented ids, 146 numerals bound, 0 uncited, 0 narratives fell back |
+| Research `gates.py` (offline) | **PASS** — 33/33 |
+| Research unit tests | **PASS** — 93 tests |
+| Research `gates.py --live` | **PASS** — 33/33, including 6 live turns; `causal_pass=True` on every one, 0 invented ids, 146 numerals bound, 0 uncited, 0 narratives fell back |
 | `check_editions_prdw` | **FAIL — 1 failure: "prose gate clean on all editions", 0/5** |
 
 **The chat writer passes its causal check while the editions writer fails D41.**
 Both write about the same profile-dimension findings from the same corpus. They
-are different prompts — `DiscoverChat`'s consolidating writer is Appendix A
+are different prompts — `Research`'s consolidating writer is Appendix A
 verbatim plus two ratified additions, and the gate confirms it carries "no
 writing rules of our own" — so the divergence localises the problem to the
 report writer's prompt rather than to the findings or the glossary. That is

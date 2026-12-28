@@ -1,4 +1,4 @@
-# Discover and DiscoverChat: changes to carry to every deployment
+# Discover and Research: changes to carry to every deployment
 
 **As of:** 2026-12-09.
 **For:** the operator, and whoever applies these changes to another deployment of the same engine.
@@ -77,7 +77,7 @@
 
 | Folder | Engine path | Notes |
 |---|---|---|
-| `Odisha_PRDW` | `Insights/src` | Live. The only data with negative totals today. The only one known to have a chat service (`DiscoverChat`); the older copies were not checked for one. |
+| `Odisha_PRDW` | `Insights/src` | Live. The only data with negative totals today. The only one known to have a chat service (`Research`); the older copies were not checked for one. |
 | `Decision_Aid_Master` | `Engine/discover/src` | The shared engine, with one pack per deployment under `Packs/` (`odisha_prdw`, `ap_rtgs`, `up_pmjay`, `_template`). No chat service was seen in it. |
 | `AB_UP_insights`, `Decision_Aids_Template`, `MoRD_Decision_Aids` | `Metainsights_anomalies/src` | Older standalone copies. |
 | `Hypothsaes/AP_RTGS_Agri` | `Metainsights_anomalies/src` | Older standalone copy. |
@@ -627,19 +627,19 @@ Earlier model trials are in `handoffs/MODEL_TRIAL_2026-11-25/` and `handoffs/MOD
 
 ---
 
-## Part 8 — Around DiscoverChat: the orchestrator
+## Part 8 — Around Research: the orchestrator
 
 **Status:** the operator's design, drawn in `readme_overview_ideal.html`. Not built, and not specified beyond this.
 
 - The officer sees two things: the Discover page, and one chat button.
-- The chat button sends each question to an orchestrator, which directs it to one of three: DiscoverChat for reports, Ask for figures and tables, or a search over policy documents and procedures (a placeholder).
+- The chat button sends each question to an orchestrator, which directs it to one of three: Research for reports, Ask for figures and tables, or a search over policy documents and procedures (a placeholder).
 - The orchestrator's jobs:
   1. see whether a question has more than one part, and break it down;
   2. send each part to the right service;
   3. for a later part, wait for the earlier answer and put it into the question ("there" becomes the block that part 1 found);
   4. own the follow-up logic and the session memory, which sit in Ask today. Every follow-up goes through it.
-- **What changes for DiscoverChat:** its own question-sorting step and its session memory move out. Its rule that sends number questions to Ask becomes a duplicate.
-- **Open:** whether DiscoverChat keeps its own follow-up walk ("show the exception"), since only it knows the findings; which steps are code and which a model; a test set of questions with the right split and route; whether a mid-size model can run it.
+- **What changes for Research:** its own question-sorting step and its session memory move out. Its rule that sends number questions to Ask becomes a duplicate.
+- **Open:** whether Research keeps its own follow-up walk ("show the exception"), since only it knows the findings; which steps are code and which a model; a test set of questions with the right split and route; whether a mid-size model can run it.
 
 ---
 
@@ -762,7 +762,7 @@ The Odisha brief for check 1 is `handoffs/WPD19_full_mine.md`. It applies as wri
 | Cleaning and plain-facts code and settings | `C:\dev\odisha-d21` (two local commits) | no, not yet brought into the repo |
 | Cleaned tables and the plain-fact file | `C:\dev\odisha-d21\local_only\` | no, local only |
 | The two papers | `handoffs/InsightPilot.pdf`, `handoffs/MetaInsight.pdf` | yes |
-| Held questions and today's picks | `DiscoverChat/experiments/judge_picks.json` | yes |
+| Held questions and today's picks | `Research/experiments/judge_picks.json` | yes |
 | The drawn design with the orchestrator | `readme_overview_ideal.html` | yes |
 
 "In the repo" means committed in Odisha's working copy; not all of it is pushed.

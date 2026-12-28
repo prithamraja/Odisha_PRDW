@@ -1,8 +1,8 @@
 /**
- * Client for DiscoverChat — the findings-retrieval service (DiscoverChat/main.py).
+ * Client for Research — the findings-retrieval service (Research/main.py).
  *
  * A SEPARATE backend from Ask, on its own port, deliberately: Ask answers
- * questions about the records, DiscoverChat reports patterns the analysis has
+ * questions about the records, Research reports patterns the analysis has
  * already found. They are never the same base URL, so they get their own env
  * var rather than sharing `VITE_API_BASE_URL` — a single var would send Discover
  * questions to Ask's `/query` the moment one of the two moved.
@@ -50,11 +50,11 @@ export interface DiscoverCitation {
   is_decomposition: boolean;
   stamp: string;
   /** `/record/{id}` — a path by default, an absolute URL if the service is
-   *  configured with `DISCOVERCHAT_RECORD_URL_BASE`. Use `recordHref`. */
+   *  configured with `RESEARCH_RECORD_URL_BASE`. Use `recordHref`. */
   url: string;
 }
 
-export interface DiscoverChatResponse {
+export interface ResearchResponse {
   answer: string;
   move: DiscoverMove;
   session_id: string;
@@ -91,7 +91,7 @@ export interface DiscoverChatResponse {
 }
 
 // ---------------------------------------------------------------------------
-// The report layout (WP-D12, DiscoverChat/layout.py)
+// The report layout (WP-D12, Research/layout.py)
 //
 // Built by code from the stored records the answer already uses. EVERY string
 // here is formatted by the service — figures, shares, direction words — so the
@@ -198,7 +198,7 @@ export interface DiscoverLayout {
  * The absolute link to a finding's readable record view.
  *
  * `record_url()` server-side returns a bare path unless the deployment sets
- * `DISCOVERCHAT_RECORD_URL_BASE`, so a path is resolved against the same base
+ * `RESEARCH_RECORD_URL_BASE`, so a path is resolved against the same base
  * `askDiscover` posts to — not against the frontend's own origin, which is a
  * different host in every deployed configuration.
  */
@@ -215,7 +215,7 @@ export function recordHref(url: string): string {
 export async function askDiscover(
   message: string,
   options?: { session_id?: string; signal?: AbortSignal }
-): Promise<DiscoverChatResponse> {
+): Promise<ResearchResponse> {
   const res = await fetch(`${DISCOVER_CONFIG.baseUrl}/chat`, {
     method: "POST",
     headers: DISCOVER_CONFIG.headers,

@@ -2,8 +2,8 @@
 """WP-D20 T5, arm B steps 1-3: round 1 (Sonnet 5.5 picks 20 fact lines),
 code checks the picks, code pulls each picked line's detail and rupee figures.
 
-    python DiscoverChat/experiments/wpd20/arm_b.py pick    --only L06 TWO-01 OPN-03
-    python DiscoverChat/experiments/wpd20/arm_b.py records --only L06 TWO-01 OPN-03
+    python Research/experiments/wpd20/arm_b.py pick    --only L06 TWO-01 OPN-03
+    python Research/experiments/wpd20/arm_b.py records --only L06 TWO-01 OPN-03
 
 pick     writes local_only/wpd20/round1/<id>.json (the call, its cost, the
          ids returned, the valid picks, any dropped ids)

@@ -25,6 +25,6 @@ google/gemma-4-31b-it, 8-bit-or-better hosts, reasoning off. `dsflash-off` /
 `dsflash-low` = deepseek/deepseek-v4.1-flash-1017, reasoning off / low.
 
 The sol baseline was not re-run: its picks are the held set
-(`DiscoverChat/experiments/judge_picks.json`) and its answers are the 24 Nov run in
+(`Research/experiments/judge_picks.json`) and its answers are the 24 Nov run in
 `handoffs/WPD17_cautions/live/after.json`. 55 of sol's 57 held picks are in today's
 candidate lists.

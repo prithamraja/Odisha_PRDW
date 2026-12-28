@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""WP-D15b T1: build DiscoverChat/ordinary_words.json -- the words the loose
+"""WP-D15b T1: build Research/ordinary_words.json -- the words the loose
 place pass never tries, because they are the ordinary words of this domain.
 
     python handoffs/WPD15b_spelling/build_ordinary_words.py
@@ -55,8 +55,8 @@ def walk(obj, out):
 
 
 def main():
-    from DiscoverChat import config, context_brief, corpus as corpus_mod
-    from DiscoverChat import profile_store
+    from Research import config, context_brief, corpus as corpus_mod
+    from Research import profile_store
     sources = {}
 
     vocab = set()
@@ -95,7 +95,7 @@ def main():
         "sources": sources,
         "words": sorted(vocab),
     }
-    path = REPO / "DiscoverChat" / "ordinary_words.json"
+    path = REPO / "Research" / "ordinary_words.json"
     path.write_text(json.dumps(out, ensure_ascii=False, indent=0), encoding="utf-8")
     print(f"{len(vocab):,} words -> {path}; {sources}")
 

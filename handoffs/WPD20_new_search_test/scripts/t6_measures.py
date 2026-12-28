@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """WP-D20 T6: the measures, code only (no model call).
 
-    python DiscoverChat/experiments/wpd20/t6_measures.py --a wpd20_A_pilot --b wpd20_B_pilot
+    python Research/experiments/wpd20/t6_measures.py --a wpd20_A_pilot --b wpd20_B_pilot
 
 Text measured: the answer the officer sees when the writer's answer was kept;
 when it was lost (both tries failed a check), the writer's last try, marked
@@ -70,7 +70,7 @@ def forms(field, v) -> list:
 
 
 def sentences(text: str) -> list:
-    from DiscoverChat import checks
+    from Research import checks
     return checks._tagged_sentences(text or "")
 
 
@@ -98,7 +98,7 @@ def main(argv=None) -> int:
         runs[arm] = {"results": res}
     log = [json.loads(l) for l in open(OUT / "llm_log.jsonl", encoding="utf-8")]
     recs_b = json.loads((OUT / "armb_records.json").read_text(encoding="utf-8"))
-    from DiscoverChat import corpus as corpus_mod
+    from Research import corpus as corpus_mod
     corpus = corpus_mod.load()
     import sonnet
 
@@ -144,7 +144,7 @@ def main(argv=None) -> int:
                         got.add((nm, does, bd, base))
                         got_groups.add((nm, does, bd))
                         break
-            from DiscoverChat import checks
+            from Research import checks
             cited = set(checks.cited_ids(text))
             place_ids = {c for c in cited if c.startswith("p-")}
             # slice check

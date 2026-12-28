@@ -15,7 +15,7 @@ report `handoffs/WPD11_REPORT.md` (read both first; this brief assumes them).
    (declined 2026-09-04), no re-embedding, no record dropping.
 2. **Causal wording is fixed the operator's way: one general sentence, no
    banned-word list.** The operator's own edit to the chat writer prompt
-   (uncommitted in `DiscoverChat/context_brief.py`) is the wording. It is
+   (uncommitted in `Research/context_brief.py`) is the wording. It is
    applied verbatim to the two writers that actually failed — the gamma
    editions writer and the feed writer — and the outcome is **measured**, not
    assumed. If the editions' word-scan gate stays red under the general
@@ -37,9 +37,9 @@ report `handoffs/WPD11_REPORT.md` (read both first; this brief assumes them).
 
 **Files in scope (you may write ONLY these):**
 `Insights/src/phase5f_decompose.py` and `phase5d_retrieval_corpus.py`
-(vector writing), `DiscoverChat/corpus.py` and `DiscoverChat/config.py`
-(vector loading and stamp), `DiscoverChat/gates.py` (the prompt-assertion
-line and a part-size check only), `DiscoverChat/context_brief.py` (the
+(vector writing), `Research/corpus.py` and `Research/config.py`
+(vector loading and stamp), `Research/gates.py` (the prompt-assertion
+line and a part-size check only), `Research/context_brief.py` (the
 operator's edit stands; fix the typo "impotant" only),
 `Insights/src/phase5c_gamma_reports.py` (rule 5 text only),
 `Insights/src/insight_prose_config.py` (`CONTEXT` sentence, `run_log_dir`),
@@ -48,7 +48,7 @@ operator's edit stands; fix the typo "impotant" only),
 `Insights/src/phase2_engine.py` and `phase4a_engine.py` (`VIEW3_CONFIG` /
 `VIEW4_CONFIG` measure lists only), `Insights/src/phase5b_report.py`
 (glossary entries and `_UNITS` for the new measures; display labels),
-`DiscoverChat/glossary.py` (display labels), `Insights/metainsights/**`,
+`Research/glossary.py` (display labels), `Insights/metainsights/**`,
 `Insights/reports_prdw/**`, `.gitignore` (only if the split changes the
 tracked spellings), `handoffs/WPD11b_REPORT.md`,
 `handoffs/WPD11b_calibration/**` (new).
@@ -130,7 +130,7 @@ fixes. No git or Railway operations.
    "2,500 to 5,000 people", "5,000 to 10,000 people", "10,000 people and
    above". Apply in the packet renderer (`phase5e`), the report glossary
    display layer (`phase5b_report`) and the chat glossary
-   (`DiscoverChat/glossary.py`) so all three surfaces agree. The numeral
+   (`Research/glossary.py`) so all three surfaces agree. The numeral
    checks bind figures to source sentences: confirm "2,500 people" does not
    break the binding (the digits are unchanged; the word is not a numeral).
    The verifier's Source Material must carry the displayed form, or it will
@@ -215,7 +215,7 @@ fixes. No git or Railway operations.
 - **Do:** global feed, five gamma editions, executive report + PDF,
   `insight_prose.json` + `insight_feed.md`, both corpora (split), then
   `check_feed_contract`, `check_insight_prose` (with the new scan),
-  `check_editions_prdw`, DiscoverChat `gates.py` offline and `--live`, and
+  `check_editions_prdw`, Research `gates.py` offline and `--live`, and
   the unit tests. Refresh the calibration package: `WPD11b_calibration/`
   with per-view findings sheets, the labelling CSV (blank labels), and a
   diff against both `d619a72e4fe98d5f` (WP-D11) and `a7f991c1df3771f9`

@@ -13,9 +13,9 @@
 | # | Pass mark | Result | Evidence |
 |---|---|---|---|
 | 1 | All 369 recorded questions read the same in every field that still exists; only `not_found` is gone | **PASS** | `handoffs/WPD15d_not_found/compare.json`: 369 of 369 identical, the `not_found` key dropped on all 369, 0 other differences (`before.json` and `after.json` beside it). Before, 14 of the 369 would have ended with the message (set C's 2 and Appendix A's 12); after, 0 |
-| 2 | None of Appendix A's 12 STOP questions ends without a search | **PASS** | `NoStopTests.test_the_twelve_are_searched_and_read_as_with_the_pass_off`: for each of the 12, no loose reading, a reading equal to the reading with `DISCOVERCHAT_LOOSE_PLACES=0`, and the turn reaches the (stubbed) search, with no "could not find" |
+| 2 | None of Appendix A's 12 STOP questions ends without a search | **PASS** | `NoStopTests.test_the_twelve_are_searched_and_read_as_with_the_pass_off`: for each of the 12, no loose reading, a reading equal to the reading with `RESEARCH_LOOSE_PLACES=0`, and the turn reaches the (stubbed) search, with no "could not find" |
 | 3 | The harness on the new code: set B exactly WP-D15b's; set C 14 of 14 with the two rows changed | **PASS** | `handoffs/WPD15d_not_found/harness/RESULTS.md`: set B 7+ letters 3,975 of 4,092 (97.1%), 5–6 letters 162 of 246 (65.8%), 12 wrong readings, 0 outside the near-names, identical to WP-D15b. Set C 14 of 14; "How is Laxmipoor block doing?" and "How is Rampur block doing?" now show no line. Set A unchanged (the same two misspellings read, "Kordha" and "Bhubaneshwar"). Size p95 55 ms |
-| 4 | With `DISCOVERCHAT_LOOSE_PLACES=0`, gate and suite as today with it off; `place-switch-off-identical` green | **PASS** | Gate 51/53 (the two D69 reds), `place-switch-off-identical` and `place-spelling-never-stops` green; suite: all 304 tests outside `test_place_spelling.py` pass (that file tests the pass on, as before) |
+| 4 | With `RESEARCH_LOOSE_PLACES=0`, gate and suite as today with it off; `place-switch-off-identical` green | **PASS** | Gate 51/53 (the two D69 reds), `place-switch-off-identical` and `place-spelling-never-stops` green; suite: all 304 tests outside `test_place_spelling.py` pass (that file tests the pass on, as before) |
 | 5 | Gate 51 of 53, the same two reds; suite 0 failed | **PASS** | Gate 51/53 (reds: `judge-model-evidenced`, `classifier-model-evidenced`). Suite **324 passed**, 0 failed: 325 − 5 deleted + 4 added |
 
 ---
@@ -41,18 +41,18 @@
 
 | Where | Deleted |
 |---|---|
-| `DiscoverChat/slots.py` | The block in `read_places` that found "a word marked as a place that reads as nothing" (with its capital-letter rule); the `not_found` key of `read_places()` and its removal in `geography()`; the field `Slots.not_found`; `CLOSE_NAME_FLOOR` |
-| `DiscoverChat/assemble.py` | The early `extract()` and stop before the search; `_not_found_answer` (and with it `place` `mode: "not_found"`); the "could not find" part of `_spelling`'s first line |
-| `DiscoverChat/place.py` | `not_found_message`, `not_found_first_lines`; the `not_found` argument and key of `spelling_payload` |
-| `DiscoverChat/config.py` | The comment sentence describing the reply (now one line saying it is gone) |
-| `DiscoverChat/gates.py` | The line `place-spelling-not-found`; the `not_found` assertion in `place-spelling-exact-unchanged` |
-| `DiscoverChat/tests/test_place_spelling.py` | Tests: `test_close_name_offered`, `test_nothing_close`, `test_lowercase_marked_words_are_not_places`, `test_the_turn_ends_with_the_message`, `test_another_place_read_first_line_above` |
+| `Research/slots.py` | The block in `read_places` that found "a word marked as a place that reads as nothing" (with its capital-letter rule); the `not_found` key of `read_places()` and its removal in `geography()`; the field `Slots.not_found`; `CLOSE_NAME_FLOOR` |
+| `Research/assemble.py` | The early `extract()` and stop before the search; `_not_found_answer` (and with it `place` `mode: "not_found"`); the "could not find" part of `_spelling`'s first line |
+| `Research/place.py` | `not_found_message`, `not_found_first_lines`; the `not_found` argument and key of `spelling_payload` |
+| `Research/config.py` | The comment sentence describing the reply (now one line saying it is gone) |
+| `Research/gates.py` | The line `place-spelling-not-found`; the `not_found` assertion in `place-spelling-exact-unchanged` |
+| `Research/tests/test_place_spelling.py` | Tests: `test_close_name_offered`, `test_nothing_close`, `test_lowercase_marked_words_are_not_places`, `test_the_turn_ends_with_the_message`, `test_another_place_read_first_line_above` |
 
 **Added:** the gate line `place-spelling-never-stops` ("a word marked as a place that reads as no place stops nothing: the turn is searched and answered, with no line about the word"): 'Bhedan block', 'Rampur block' and 'Tribal block' are each searched and answered, with no line about the word, and the two message builders do not exist. Tests (class `NoStopTests`): `test_the_reply_is_gone`, `test_the_twelve_are_searched_and_read_as_with_the_pass_off`, `test_another_place_is_answered_with_no_line_about_the_word`, `test_the_unchanged_lines_word_for_word`.
 
 **Changed, argument only:** `test_unmarked_is_left_alone` (no longer reads `not_found`; asserts the key is absent) and `test_several_close_names` (calls `spelling_payload` without `not_found`). The class that held the turn tests is split into a test-less base `_Turns` (the stubbed search) and `TurnTests`, so that `NoStopTests` reuses the stub without running those tests twice.
 
-**What is left in `DiscoverChat/` that mentions the reply:** only the new guards, which assert it is gone (the gate line and `NoStopTests`). `config.py`'s `model_not_found` is unrelated.
+**What is left in `Research/` that mentions the reply:** only the new guards, which assert it is gone (the gate line and `NoStopTests`). `config.py`'s `model_not_found` is unrelated.
 
 **Harness** (`handoffs/WPD15b_spelling/harness.py`): its reads of `not_found`, its "could not find" counts and the two set C expectations changed, and nothing else. `results.json` and `RESULTS.md` of WP-D15b are untouched; the new run is under `handoffs/WPD15d_not_found/harness/`.
 
@@ -60,7 +60,7 @@
 
 ## The gate and the suite, baseline against final
 
-| | Baseline (untouched mirror) | Final, pass on | Final, `DISCOVERCHAT_LOOSE_PLACES=0` |
+| | Baseline (untouched mirror) | Final, pass on | Final, `RESEARCH_LOOSE_PLACES=0` |
 |---|---|---|---|
 | Gate | 51/53 | **51/53** | 51/53 |
 | Suite | 325 passed | **324 passed** (−5, +4) | 304 passed (the 20 spelling tests deselected) |

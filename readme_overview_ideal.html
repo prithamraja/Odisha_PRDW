@@ -106,11 +106,11 @@ ul.plain li{margin-bottom:6px}
 <body>
 <header class="band wrap" id="overview">
 <h1>Panchayat records in, plain answers out</h1>
-<p class="lede">The system turns Gram Panchayat records into answers an officer can read. It has <b>one batch step, Discover</b>, that runs only when the data changes and finds patterns ahead of time. It has <b>two live services</b> that answer questions: <b>Ask</b> for figures and lists, and <b>DiscoverChat</b> for patterns. And it has <b>one web page</b>: a <b>Discover</b> page to browse, and a <b>chat button</b> that passes each question to an <b>orchestrator</b>, which directs it to Research, Ask or a proposed RAG service. Wherever an AI model is used <span class="key">AI</span>, plain code checks its work or limits what it may do. <b>Click any box</b> in a diagram to see the files behind it.</p>
+<p class="lede">The system turns Gram Panchayat records into answers an officer can read. It has <b>one batch step, Discover</b>, that runs only when the data changes and finds patterns ahead of time. It has <b>two live services</b> that answer questions: <b>Ask</b> for figures and lists, and <b>Research</b> for patterns. And it has <b>one web page</b>: a <b>Discover</b> page to browse, and a <b>chat button</b> that passes each question to an <b>orchestrator</b>, which directs it to Research, Ask or a proposed RAG service. Wherever an AI model is used <span class="key">AI</span>, plain code checks its work or limits what it may do. <b>Click any box</b> in a diagram to see the files behind it.</p>
 
 <figure>
 <div class="scroll">
-<svg class="map" viewBox="0 0 1380 730" role="img" aria-label="Records feed the Discover batch step that finds and stores patterns, and a database. The DiscoverChat service searches the stored patterns; the Ask service runs ready-made queries on the database. The web page has a Discover page that shows stored findings, and a proposed chat button. The chat button sends every question to a proposed orchestrator, which directs it to Research (the DiscoverChat service), Ask (the Ask service), or a proposed RAG service over policy documents and procedures.">
+<svg class="map" viewBox="0 0 1380 730" role="img" aria-label="Records feed the Discover batch step that finds and stores patterns, and a database. The Research service searches the stored patterns; the Ask service runs ready-made queries on the database. The web page has a Discover page that shows stored findings, and a proposed chat button. The chat button sends every question to a proposed orchestrator, which directs it to Research (the Research service), Ask (the Ask service), or a proposed RAG service over policy documents and procedures.">
 <defs>
 <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
 </defs>
@@ -160,7 +160,7 @@ ul.plain li{margin-bottom:6px}
 <text class="al" x="650" y="302">searched</text>
 
 <rect data-k="dchat" class="bx" x="420" y="330" width="350" height="104" rx="8"/>
-<text class="t" x="436" y="358">DiscoverChat service</text>
+<text class="t" x="436" y="358">Research service</text>
 <text class="s" x="436" y="382">Finds patterns already mined and</text>
 <text class="s" x="436" y="400">writes a short report about them.</text>
 <text class="s" x="436" y="418">Code checks every number in it.</text>
@@ -244,7 +244,7 @@ ul.plain li{margin-bottom:6px}
 </div>
 <figcaption>Click a box to see its files. Data moves left to right. The top band runs once each time the records change. The bottom band runs for every question. The Discover page needs no live service: a copy of the top findings is built into the page. Orange dashed boxes are proposed and not built yet. <span class="phone">On a phone, scroll the drawing sideways.</span></figcaption>
 </figure>
-<nav class="scroll toc" aria-label="Sections"><a href="#ask">Ask, step by step</a><a href="#discover">Discover, step by step</a><a href="#discoverchat">DiscoverChat, step by step</a><a href="#orchestrator">Orchestrator, step by step</a><a href="#where">Where each part runs</a></nav>
+<nav class="scroll toc" aria-label="Sections"><a href="#ask">Ask, step by step</a><a href="#discover">Discover, step by step</a><a href="#research">Research, step by step</a><a href="#orchestrator">Orchestrator, step by step</a><a href="#where">Where each part runs</a></nav>
 </header>
 
 <section class="band wrap detail" id="ask">
@@ -382,7 +382,7 @@ ul.plain li{margin-bottom:6px}
 <p class="lede">Discover is the batch step that finds patterns before anyone asks. It runs on a laptop when the data changes. It writes the top findings for the Discover tab and three more packs that the Research tab searches. Apart from turning the top findings into plain sentences, everything here is plain code.</p>
 <figure>
 <div class="scroll">
-<svg class="map" viewBox="0 0 1170 620" role="img" aria-label="Discover's batch step: records are cleaned and joined into four flat tables, every slice is tested for patterns, findings are ranked within and across tables, and the top findings become plain sentences for the Discover tab. The flat tables and findings also produce place profile sheets, breakdowns and a search index, all read by DiscoverChat.">
+<svg class="map" viewBox="0 0 1170 620" role="img" aria-label="Discover's batch step: records are cleaned and joined into four flat tables, every slice is tested for patterns, findings are ranked within and across tables, and the top findings become plain sentences for the Discover tab. The flat tables and findings also produce place profile sheets, breakdowns and a search index, all read by Research.">
 <defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
 <rect class="lane" x="16" y="16" width="1140" height="294" rx="10"/>
 <text class="ln" x="32" y="38">Finding patterns</text>
@@ -483,9 +483,9 @@ ul.plain li{margin-bottom:6px}
 <path class="ar" d="M244 460V490H879V462" marker-end="url(#ah3)"/>
 <path class="ar" d="M444 460V490"/>
 <path class="ar" d="M664 460V490"/>
-<text class="al" x="560" y="510" text-anchor="middle">all three are read by DiscoverChat</text>
+<text class="al" x="560" y="510" text-anchor="middle">all three are read by Research</text>
 <rect data-k="d-dchat" class="rp" x="794" y="372" width="170" height="88" rx="20"/>
-<text class="t" x="812" y="404">DiscoverChat</text>
+<text class="t" x="812" y="404">Research</text>
 <text class="s" x="812" y="424">answers on the</text>
 <text class="s" x="812" y="440">Research tab</text>
 </svg>
@@ -506,12 +506,12 @@ ul.plain li{margin-bottom:6px}
 <p class="when">All scripts are in <code>Insights/src</code>; everything they write lands in <code>Insights/metainsights</code>. The same step can also write longer reports for the team (<code>phase5b_report.py</code>, in <code>Insights/reports_prdw</code>). These reports can mention dated real events, such as the COVID window in <code>known_events.csv</code>, but only as a date overlap, never as a cause.</p>
 </section>
 
-<section class="band wrap detail" id="discoverchat">
-<h2 class="big">DiscoverChat, step by step</h2>
-<p class="lede">DiscoverChat is the live service behind the Research tab. It works out nothing new. It finds patterns the Discover step already stored, has an AI write them up, and lets code check every number before the officer sees it.</p>
+<section class="band wrap detail" id="research">
+<h2 class="big">Research, step by step</h2>
+<p class="lede">Research is the live service behind the Research tab. It works out nothing new. It finds patterns the Discover step already stored, has an AI write them up, and lets code check every number before the officer sees it.</p>
 <figure>
 <div class="scroll">
-<svg class="map tall" viewBox="0 0 960 1122" role="img" aria-label="DiscoverChat's path for one question: sort it, search the stored findings, let an AI judge keep the relevant ones, open place profile sheets, let an AI writer draft a report, check every number in code, draw cards and charts, reply. Proposed: more ready-made datasets for the search, such as scheme-wise descriptive data and GP-wise data discrepancies. Number lookups go to Ask, why questions get an honest reframe, follow-ups walk from what is on screen.">
+<svg class="map tall" viewBox="0 0 960 1122" role="img" aria-label="Research's path for one question: sort it, search the stored findings, let an AI judge keep the relevant ones, open place profile sheets, let an AI writer draft a report, check every number in code, draw cards and charts, reply. Proposed: more ready-made datasets for the search, such as scheme-wise descriptive data and GP-wise data discrepancies. Number lookups go to Ask, why questions get an honest reframe, follow-ups walk from what is on screen.">
 <defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
 
 <rect data-k="c-q" class="bx" x="24" y="16" width="400" height="56" rx="8"/>
@@ -621,7 +621,7 @@ ul.plain li{margin-bottom:6px}
 <table class="stack files">
 <thead><tr><th>Step</th><th>What to read</th></tr></thead>
 <tbody>
-<tr><td>Start, and the reply</td><td><code>DiscoverChat/main.py</code> (endpoints /chat and /record), <code>assemble.py</code>, <code>session.py</code></td></tr>
+<tr><td>Start, and the reply</td><td><code>Research/main.py</code> (endpoints /chat and /record), <code>assemble.py</code>, <code>session.py</code></td></tr>
 <tr><td>1 Sorting</td><td><code>classifier.py</code> (model gpt-6-luna), <code>navigate.py</code> for follow-ups</td></tr>
 <tr><td>2 Searching</td><td><code>retrieval.py</code>, <code>corpus.py</code>, <code>slots.py</code></td></tr>
 <tr><td>3 Judge</td><td><code>judge.py</code> (model gpt-6.2-sol)</td></tr>
@@ -636,11 +636,11 @@ ul.plain li{margin-bottom:6px}
 
 <section class="band wrap detail" id="orchestrator">
 <h2 class="big">Orchestrator, step by step <span class="tagnew">PROPOSED</span></h2>
-<p class="lede">The orchestrator is a proposed live service behind the chat button. Every question passes through it, follow-ups included. It takes over the session memory and the follow-up checks that Ask has today. It breaks a question with several parts into single questions and sends each one to DiscoverChat, Ask or RAG. When one part needs another part's answer, it waits for that answer and puts it into the next part first. None of this is built yet.</p>
+<p class="lede">The orchestrator is a proposed live service behind the chat button. Every question passes through it, follow-ups included. It takes over the session memory and the follow-up checks that Ask has today. It breaks a question with several parts into single questions and sends each one to Research, Ask or RAG. When one part needs another part's answer, it waits for that answer and puts it into the next part first. None of this is built yet.</p>
 <p class="legend"><span class="k k-step"></span>a step <span class="k k-reply"></span>a reply to the officer <span class="k k-store"></span>stored data <span class="key">AI</span> an AI model does this step <span class="k k-new"></span>proposed, not built yet</p>
 <figure>
 <div class="scroll">
-<svg class="map tall" viewBox="0 0 960 816" role="img" aria-label="Proposed orchestrator's path for one question: check whether it replies to a question we asked, check whether it follows up what is on screen, break a question with several parts into single questions, send each part to DiscoverChat, Ask or RAG, wait for an earlier part's answer and put it into the next part, then put the answers together into one reply. It owns the session memory.">
+<svg class="map tall" viewBox="0 0 960 816" role="img" aria-label="Proposed orchestrator's path for one question: check whether it replies to a question we asked, check whether it follows up what is on screen, break a question with several parts into single questions, send each part to Research, Ask or RAG, wait for an earlier part's answer and put it into the next part, then put the answers together into one reply. It owns the session memory.">
 <defs><marker id="ah5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
 
 <rect data-k="o-q" class="bx" x="44" y="16" width="380" height="56" rx="8"/>
@@ -684,7 +684,7 @@ ul.plain li{margin-bottom:6px}
 <text class="s" x="516" y="332">e.g. "Which block spent the least in 2023, and what</text>
 <text class="s" x="516" y="348">patterns stand out there?"</text>
 <text class="s" x="516" y="366">→ part 1: which block spent the least (Ask)</text>
-<text class="s" x="516" y="382">→ part 2: patterns there (DiscoverChat); waits for part 1</text>
+<text class="s" x="516" y="382">→ part 2: patterns there (Research); waits for part 1</text>
 <path class="web" d="M424 352H498"/>
 
 <path class="ar" d="M234 384V416" marker-end="url(#ah5)"/><text class="al" x="242" y="404">each part, in order</text>
@@ -693,7 +693,7 @@ ul.plain li{margin-bottom:6px}
 <text class="s" x="60" y="464">fixed rules first; a small AI model for the rest</text>
 <rect class="ai" x="390" y="426" width="26" height="16" rx="8"/><text class="ait" x="403" y="438" text-anchor="middle">AI</text>
 <rect data-k="o-dc" class="bx" x="500" y="410" width="436" height="36" rx="8"/>
-<text class="t2" x="516" y="433">Patterns and comparisons → DiscoverChat (Research)</text>
+<text class="t2" x="516" y="433">Patterns and comparisons → Research (Research)</text>
 <rect data-k="o-ask" class="bx" x="500" y="456" width="436" height="36" rx="8"/>
 <text class="t2" x="516" y="479">Figures, counts and lists → Ask</text>
 <rect data-k="o-rag" class="nw" x="500" y="502" width="436" height="36" rx="8"/>
@@ -735,7 +735,7 @@ ul.plain li{margin-bottom:6px}
 <thead><tr><th>Part</th><th>Runs on</th><th>Code</th></tr></thead>
 <tbody>
 <tr><td>Ask service</td><td>Railway, service <code>Odisha_PRDW</code></td><td><code>Ask/main.py</code></td></tr>
-<tr><td>DiscoverChat service</td><td>Railway, service <code>discover-api</code></td><td><code>DiscoverChat/main.py</code></td></tr>
+<tr><td>Research service</td><td>Railway, service <code>discover-api</code></td><td><code>Research/main.py</code></td></tr>
 <tr><td>Web page</td><td>Railway, service <code>ask-web</code></td><td><code>frontend/ab-dashboard-main</code></td></tr>
 <tr><td>Discover batch step</td><td>A laptop, by hand</td><td><code>Insights/src</code></td></tr>
 </tbody>
@@ -746,8 +746,8 @@ ul.plain li{margin-bottom:6px}
 <h2>Not part of the running system</h2>
 <ul class="plain">
 <li><code>handoffs/</code>: work plans, reports and trial results from building the system.</li>
-<li><code>eval/</code>, <code>Ask/tests</code>, <code>DiscoverChat/tests</code>: test questions with known right answers, and the scripts that grade them.</li>
-<li><code>Ask/bench</code>, <code>DiscoverChat/experiments</code>: trials that compare AI models.</li>
+<li><code>eval/</code>, <code>Ask/tests</code>, <code>Research/tests</code>: test questions with known right answers, and the scripts that grade them.</li>
+<li><code>Ask/bench</code>, <code>Research/experiments</code>: trials that compare AI models.</li>
 <li><code>Other_analysis/</code>: one-off experimental analyses.</li>
 </ul>
 </div>
@@ -762,7 +762,7 @@ ul.plain li{margin-bottom:6px}
 </aside>
 <script>
 {
-const AQ='Ask/query_router/',DC='DiscoverChat/',IS='Insights/src/',DP='Insights/domain_pack_prdw/',MI='Insights/metainsights/',FE='frontend/ab-dashboard-main/src/',FI=FE+'components/insights/',FC=FE+'components/chat/';
+const AQ='Ask/query_router/',DC='Research/',IS='Insights/src/',DP='Insights/domain_pack_prdw/',MI='Insights/metainsights/',FE='frontend/ab-dashboard-main/src/',FI=FE+'components/insights/',FC=FE+'components/chat/';
 const records=[['Data/','the sample records: 20 CSV files, e.g. plan.csv, planned_activity.csv, activity_expenditure.csv, voucher.csv, gram_panchayat.csv'],['Data/create_views.sql','views laid over the sample tables'],['panchayat_database_description_v2.docx','describes every table and column'],['table_sources_and_changes.docx','where each table came from, and what was changed']];
 const db=[['Ask/data/panchayat_1.duckdb','the records database file used on the server'],['Ask/db_factory.py','picks the database type from the settings'],['Ask/db_adapters.py','talks to DuckDB, Supabase or in-memory tables'],['Ask/sql/create_views.sql','views added on top of the tables'],['Ask/sql/cache_tables.sql','tables that hold ready-made results'],['Ask/startup.py','run once when the data changes'],['Ask/init_supabase.py','one-time Supabase set-up'],['deploy/railway.env.example','server settings that pick the DuckDB file']];
 const clean=[[IS+'build_views.py','loads the records, checks them, builds the flat tables'],[DP+'sources.yaml','the source tables and the type of each column'],[DP+'derived_columns.sql','extra columns worked out before joining'],[DP+'validation.yaml','row-count and other checks that must pass'],[DP+'crosswalk.csv','the role of each column (place, measure, date …)'],[DP+'check_ask_parity.py','checks the activities table against Ask’s own view']];
@@ -774,7 +774,7 @@ const sheets=[[IS+'phase5g_profile_sheets.py','builds one sheet per GP, block, d
 const breaks=[[IS+'phase5f_decompose.py','works out the splits in advance'],[MI+'decompose_corpus.json.gz','the splits'],[MI+'decompose_corpus.part0.npy, .part1.npy','their search fingerprints'],[MI+'decompose_corpus_stamp.json','which run and tables they came from']];
 const index=[[IS+'phase5d_retrieval_corpus.py','builds the search index of every finding'],[MI+'retrieval_corpus.json.gz','one record per finding'],[MI+'retrieval_corpus.part0.npy','search fingerprints, one per finding'],[MI+'retrieval_corpus_stamp.json','which run, and which search model']];
 const dtab=[[FI+'DiscoverLanding.tsx','the Discover tab'],[FE+'lib/insights-report.ts','reads the findings file'],[FE+'data/insights/insight_feed.md','the copy of the top findings built into the page'],[FI+'RichText.tsx','bold and other text styling']];
-const rtab=[[FI+'DiscoverReportPage.tsx','the Research tab'],[FI+'InsightReport.tsx','draws one report'],[FI+'ReportCards.tsx','the cards'],[FI+'ReportPanel.tsx','the side panel'],[FI+'ReportWarnings.tsx','the warning box'],[FI+'CitationSpan.tsx','a number you can hover'],[FI+'ReportRecordLink.tsx','the link from a number to its record'],[FI+'ReportFooter.tsx','the report footer'],[FE+'lib/discover-answer.ts','reads the service’s answer'],[FE+'lib/discover-answer-layout.ts','reads the cards-and-charts layout'],[FE+'services/discover-api.ts','calls DiscoverChat']];
+const rtab=[[FI+'DiscoverReportPage.tsx','the Research tab'],[FI+'InsightReport.tsx','draws one report'],[FI+'ReportCards.tsx','the cards'],[FI+'ReportPanel.tsx','the side panel'],[FI+'ReportWarnings.tsx','the warning box'],[FI+'CitationSpan.tsx','a number you can hover'],[FI+'ReportRecordLink.tsx','the link from a number to its record'],[FI+'ReportFooter.tsx','the report footer'],[FE+'lib/discover-answer.ts','reads the service’s answer'],[FE+'lib/discover-answer-layout.ts','reads the cards-and-charts layout'],[FE+'services/discover-api.ts','calls Research']];
 const atab=[[FC+'ChatArea.tsx','the Ask chat'],[FC+'ChatInput.tsx','the question box'],[FC+'MessageBubble.tsx','one answer, with its table and buttons'],[FC+'ContextHistory.tsx','what the conversation is about'],[FC+'TypingIndicator.tsx','the “thinking” dots'],[FE+'hooks/use-ask-chat.ts','keeps the conversation'],[FE+'services/api.ts','calls Ask'],[FE+'types/chat.ts','the shape of Ask’s answers']];
 const pend=[[AQ+'pending_resolver.py','decides whether a reply answers our waiting question'],[AQ+'threshold_reply.py','reads a number out of a reply, e.g. “1 lakh”'],[AQ+'router.py','finishes the paused question (serve_pending_answer)']];
 const names=[[AQ+'entity_validator.py','the real names of places, schemes and more, with other spellings; places become official codes'],[AQ+'entity_extractor.py','reads the names out of the question']];
@@ -785,14 +785,14 @@ patterns:{t:'Pattern search',f:pattern},
 rank:{t:'Rank',f:rank},
 prose:{t:'Plain sentences',f:prose},
 pack:{t:'Stored findings pack',d:'Everything the Discover step writes, in Insights/metainsights.',f:[rank[3],prose[4],index[1],breaks[1],sheets[1]]},
-dchat:{t:'DiscoverChat service',f:[[DC+'main.py','the service: /chat, /record, /finding, /ask-route'],[DC+'assemble.py','runs one question through every step'],[DC+'config.py','every setting and AI model in one place'],[DC+'README.md','how it works and how to run it'],[DC+'gates.py','the behaviour checks to run after a change']]},
+dchat:{t:'Research service',f:[[DC+'main.py','the service: /chat, /record, /finding, /ask-route'],[DC+'assemble.py','runs one question through every step'],[DC+'config.py','every setting and AI model in one place'],[DC+'README.md','how it works and how to run it'],[DC+'gates.py','the behaviour checks to run after a change']]},
 ask:{t:'Ask service',f:[['Ask/main.py','the service: /query, /operation, /context'],[AQ+'router.py','runs one question through every step'],[AQ+'config.py','AI models and settings'],['Ask/railway.json','how the server starts it']]},
-names:{t:'Place-name list',d:'Kept by Ask. DiscoverChat reads the same list so the two never disagree about a place.',f:[names[0],[DC+'slots.py','where DiscoverChat reads that list'],[IS+'phase5d_retrieval_corpus.py','uses the list to tag findings with official place codes']]},
+names:{t:'Place-name list',d:'Kept by Ask. Research reads the same list so the two never disagree about a place.',f:[names[0],[DC+'slots.py','where Research reads that list'],[IS+'phase5d_retrieval_corpus.py','uses the list to tag findings with official place codes']]},
 db:{t:'Records database',f:db},
 web:{t:'Web page',f:[[FE+'App.tsx','page addresses: / and /v2'],[FE+'pages/DiscoverFirst.tsx','the /v2 page with three tabs'],[FE+'components/layout/AppHeaderV2.tsx','the tab bar'],[FE+'components/guide/HowToGuide.tsx','the How to use page (not committed yet)'],[FE+'pages/Index.tsx','the older page at /']]},
 dtab:{t:'Discover page',f:dtab},
 chatbtn:{t:'Chat button (proposed)',d:'Not built yet. One place to ask any question; it passes the question to the orchestrator. It would replace today’s Research and Ask tabs, whose main files are below.',f:[rtab[0],atab[0]]},
-orch:{t:'Orchestrator (proposed)',d:'Not built yet. Reads each question from the chat button and directs it to Research (DiscoverChat), Ask, or RAG.',f:[]},
+orch:{t:'Orchestrator (proposed)',d:'Not built yet. Reads each question from the chat button and directs it to Research (Research), Ask, or RAG.',f:[]},
 rag:{t:'RAG service (proposed)',d:'Not built yet. RAG over relevant policy documents and procedures.',f:[]},
 
 'a-q':{t:'Officer’s question (Ask)',f:[['Ask/main.py','the /query endpoint; sets the year range'],[AQ+'date_phrase.py','reads a year named in the question'],atab[6]]},
@@ -831,10 +831,10 @@ rag:{t:'RAG service (proposed)',d:'Not built yet. RAG over relevant policy docum
 'd-sheets':{t:'Place profile sheets',f:sheets},
 'd-break':{t:'Breakdowns',f:breaks},
 'd-index':{t:'Search index',f:index},
-'d-dchat':{t:'DiscoverChat',f:[[DC+'corpus.py','loads the search index and breakdowns'],[DC+'profile_store.py','opens the profile sheets'],[DC+'main.py','the service']]},
+'d-dchat':{t:'Research',f:[[DC+'corpus.py','loads the search index and breakdowns'],[DC+'profile_store.py','opens the profile sheets'],[DC+'main.py','the service']]},
 
 'c-q':{t:'Officer’s question (Research)',f:[[DC+'main.py','the /chat endpoint'],rtab[10]]},
-'c-mem':{t:'Session memory (DiscoverChat)',f:[[DC+'session.py','what is on screen, so a follow-up has an anchor']]},
+'c-mem':{t:'Session memory (Research)',f:[[DC+'session.py','what is on screen, so a follow-up has an anchor']]},
 'c-1':{t:'1 Sort the question',f:[[DC+'classifier.py','rules first, then a small AI model'],[DC+'decompose_triggers.json','phrases that mean “break it down”'],[DC+'llm.py','every AI call goes through here, logged and capped']]},
 'c-num':{t:'Number lookup → Ask',f:[[DC+'assemble.py','the message pointing to Ask'],[DC+'main.py','the /ask-route endpoint']]},
 'c-why':{t:'“Why?” questions',f:[[DC+'assemble.py','the honest reply (why_reframe)'],[DC+'causal_gate.py','the banned cause words']]},
@@ -865,7 +865,7 @@ Object.assign(F,{
 'o-2op':{t:'Work on the table',d:'Moves here from Ask. Today’s files:',f:(F['a-2op']||F['a-2']).f},
 'o-3':{t:'3 Break it into parts',d:nb,f:[]},
 'o-4':{t:'4 Send the part to the right service',d:nb,f:[]},
-'o-dc':{t:'DiscoverChat (Research)',f:[[DC+'main.py','DiscoverChat’s /chat endpoint']]},
+'o-dc':{t:'Research (Research)',f:[[DC+'main.py','Research’s /chat endpoint']]},
 'o-ask':{t:'Ask',f:[['Ask/main.py','Ask’s /query endpoint']]},
 'o-rag':{t:'RAG (proposed)',d:nb+' RAG over relevant policy documents and procedures.',f:[]},
 'o-5':{t:'5 Wait, then update the next part',d:nb,f:[]},

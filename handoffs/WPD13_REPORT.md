@@ -36,8 +36,8 @@ sentence is listed in §5 so the operator can overrule my calls.
 
 | | Baseline (HEAD `477350e`) | Final |
 |---|---|---|
-| `python -m DiscoverChat.gates` | 34/34 green | **35/35 green** |
-| `python -m pytest DiscoverChat/tests -q` | 92 passed, 1 failed | **111 passed, 1 failed** |
+| `python -m Research.gates` | 34/34 green | **35/35 green** |
+| `python -m pytest Research/tests -q` | 92 passed, 1 failed | **111 passed, 1 failed** |
 
 The one failure is the same test in both runs and predates this work:
 `test_citations.py::WriterPromptTests::test_the_prompt_is_the_operators_text`
@@ -86,7 +86,7 @@ recorded) accounts for 90.3% of it (Rs 46.90 crore below plan). …"
 
 Built as briefed: same sentence split and same `bind_numerals` bindings as
 step 2; R1, R2, R3; one "below plan" covers the sentence; a sentence with
-shares or counts only is not checked. Mode `DISCOVERCHAT_DIRECTION_CHECK`
+shares or counts only is not checked. Mode `RESEARCH_DIRECTION_CHECK`
 (`block` | `log` | `off`), read at call time. `check_citations` also takes
 `direction_mode=` for one call (the tests and the gate pin `block` with it).
 In `log` mode the step is recorded but neither counts towards `all_pass` nor
@@ -123,7 +123,7 @@ above plan.". Write each figure's direction exactly as the finding gives it --
 
 ## 5. T3 — the live trial
 
-**Design.** `DiscoverChat/experiments/run_direction_trial.py`, output
+**Design.** `Research/experiments/run_direction_trial.py`, output
 `direction_trial_results.json`. Retrieval and the judge once per question,
 then the production `writer.consolidate`, unmodified, twice on the same
 findings: once in `log`, once in `block`, in parallel within each arm. For
@@ -358,8 +358,8 @@ alarms pass. So, by the brief's rule, **the direction check now ships as
 
 | | Baseline (HEAD `925511e`) | Final |
 |---|---|---|
-| `python -m DiscoverChat.gates` | 36/36 green | **36/36 green** |
-| `python -m pytest DiscoverChat/tests -q` | 150 passed, 1 failed | **157 passed, 0 failed** |
+| `python -m Research.gates` | 36/36 green | **36/36 green** |
+| `python -m pytest Research/tests -q` | 150 passed, 1 failed | **157 passed, 0 failed** |
 
 No gate change was needed. The seeded reversed-direction case in
 `citation-checks-fire` ("…Rs 51.96 crore above plan") is still caught (now on
@@ -444,7 +444,7 @@ writer.
    > The spending-against-plan measure is Rs -2.07 crore for Govindapur (65.3%, with a stated ratio of 30.9%) and Rs -1.10 crore for Dadhapatna (34.7%) [d3-01105].
 
 **Default shipped: `block`.** No failure fell on a correct sentence.
-Reversal without a code change: `DISCOVERCHAT_DIRECTION_CHECK=log`.
+Reversal without a code change: `RESEARCH_DIRECTION_CHECK=log`.
 
 ## 6. T4 — the one old test failure
 
@@ -467,7 +467,7 @@ operator's file was not touched.
   wrong-direction word triggers one retry and then the bare sentences. The
   Fix 6 live run below ran with this default.
 - **The Drive working copy had model edits that are not mine.** They appeared
-  at 19:11–19:12 on 2026-11-22, during this run, in `DiscoverChat/config.py`
+  at 19:11–19:12 on 2026-11-22, during this run, in `Research/config.py`
   (classifier, verifier and judge ids) and `Insights/src/discover_config.py`
   (writer `gpt-6.2-sol`). They are left uncommitted and untouched.
   `f6b5107` was staged from a patch, so it holds only the direction-check
@@ -480,7 +480,7 @@ operator's file was not touched.
 ## Outcome in one paragraph
 
 Built and green. The cause-and-effect check is now a switch,
-`DISCOVERCHAT_CAUSAL_CHECK`, set to `log`. It still scans every answer and
+`RESEARCH_CAUSAL_CHECK`, set to `log`. It still scans every answer and
 records what it finds, but it no longer causes a retry or a fall-back. No code
 was deleted, and the writer's instructions are unchanged. Every Insight report
 now ends with the operator's caution line, and Copy carries it. Live, on the
@@ -506,23 +506,23 @@ there and still uncommitted.
 
 | | Before (HEAD `4c40b90`, after Fix 1b) | After |
 |---|---|---|
-| `python -m DiscoverChat.gates` (default `log`) | 36/36 green | **36/36 green** |
-| same, pinned `DISCOVERCHAT_CAUSAL_CHECK=block` | — | **36/36 green** |
-| same, `DISCOVERCHAT_CAUSAL_CHECK=off` | — | **36/36 green** |
-| `python -m pytest DiscoverChat/tests -q` | 157 passed, 0 failed | **173 passed, 0 failed** |
+| `python -m Research.gates` (default `log`) | 36/36 green | **36/36 green** |
+| same, pinned `RESEARCH_CAUSAL_CHECK=block` | — | **36/36 green** |
+| same, `RESEARCH_CAUSAL_CHECK=off` | — | **36/36 green** |
+| `python -m pytest Research/tests -q` | 157 passed, 0 failed | **173 passed, 0 failed** |
 | `npm test` (vitest) | 146 passed, 10 files | **151 passed, 10 files** |
 | `npm run lint` | 3 errors, 7 warnings | **the same 3 errors and 7 warnings** (pre-existing, as in WP-D12) |
 | `npm run build` | green | **green** |
 
 ## 3. T1 — the switch
 
-- **`DISCOVERCHAT_CAUSAL_CHECK` = `block` | `log` | `off`, default `log`.**
+- **`RESEARCH_CAUSAL_CHECK` = `block` | `log` | `off`, default `log`.**
   It is read and checked in `config.py` exactly like the direction switch. An
   unknown value stops the service at start-up. Both the causal and the
   direction modes are now in the settings dump (`/health` → `knobs`).
 - **Both places the chat service runs the scan use the same helper:** step
   `3_causal` of `check_citations` (the live path) and `e_causal` of
-  `check_prose` (the path behind `DISCOVERCHAT_CONSOLIDATE=0`). Like the
+  `check_prose` (the path behind `RESEARCH_CONSOLIDATE=0`). Like the
   direction check, both functions accept a one-call override (`causal_mode=`).
   - `block`: the scan's result, byte for byte as before. It counts towards
     `all_pass` and goes into the retry reason. A test checks this.
@@ -608,7 +608,7 @@ there and still uncommitted.
 
 ## 6. T4 — measured live
 
-**Design.** `DiscoverChat/experiments/run_causal_log_trial.py`, output
+**Design.** `Research/experiments/run_causal_log_trial.py`, output
 `causal_log_trial_results.json`. It uses the 15 WP-D13b questions, each with
 the findings the judge picked for it in the WP-D13b **baseline** arm. The
 writer is the production `writer.consolidate` with today's wording, all 15 in
@@ -667,12 +667,12 @@ times are in the results file. Turns took 4.7–26.9 s, run in parallel.
 - **The operator is switching models in the Drive working copy.** At
   19:11–19:12 on 2026-11-22 (during this run, uncommitted),
   `Insights/src/discover_config.py` set the writer to `gpt-6.2-sol`, and
-  `DiscoverChat/config.py` set the judge to `gpt-6.2-sol` and the classifier
+  `Research/config.py` set the judge to `gpt-6.2-sol` and the classifier
   and verifier to `gpt-6-luna`. I ran T4 on the committed model
   (`gpt-5.6-sol`), because the brief's numbers and the baseline arm use it,
   and the writer model is not yet chosen (D67). To repeat T4 on another
   writer, with no code change:
-  `DISCOVER_PROSE_MODEL=<id> python DiscoverChat/experiments/run_causal_log_trial.py`.
+  `DISCOVER_PROSE_MODEL=<id> python Research/experiments/run_causal_log_trial.py`.
   The script prices only `gpt-5.6-sol`, so it would show $0 for another model.
 - **What the officer gets is unchanged where it matters.** The API payload
   (`prose.citation_checks`) already left out `3_causal`, and still does. The
@@ -725,8 +725,8 @@ Those two files were copied in unchanged; they are not in any Fix 9 commit.
 
 | | Before (HEAD `e853475`) | After |
 |---|---|---|
-| `python -m DiscoverChat.gates` | 34/36 — red: `judge-model-evidenced`, `classifier-model-evidenced` (the operator's decision, D69) | **34/36 — the same two red, and no other** |
-| `python -m pytest DiscoverChat/tests -q` | 182 passed, 0 failed | **188 passed, 0 failed** |
+| `python -m Research.gates` | 34/36 — red: `judge-model-evidenced`, `classifier-model-evidenced` (the operator's decision, D69) | **34/36 — the same two red, and no other** |
+| `python -m pytest Research/tests -q` | 182 passed, 0 failed | **188 passed, 0 failed** |
 
 No model was called. No price was put in for the new models.
 
@@ -754,8 +754,8 @@ No model was called. No price was put in for the new models.
 
 The D7.3 note said the citation check is "Blocking, all four". It now says
 that steps 1, 2 and 4 always block, step 3 (the causal scan) blocks only under
-`DISCOVERCHAT_CAUSAL_CHECK=block`, and step 5 follows
-`DISCOVERCHAT_DIRECTION_CHECK`. Comment only; no code change.
+`RESEARCH_CAUSAL_CHECK=block`, and step 5 follows
+`RESEARCH_DIRECTION_CHECK`. Comment only; no code change.
 
 ## 5. T3 — two experiment scripts and the `off` setting
 
@@ -773,7 +773,7 @@ not run them end to end, because they call models.
   `run_headline_trial.py`.
 - **Left unchanged, as the brief says:** `run_direction_trial.py` has the same
   pattern (`PRICES = {"gpt-5.6-sol": …}`, other models costed at $0). No other
-  script in `DiscoverChat/experiments/` prices calls.
+  script in `Research/experiments/` prices calls.
 - **What the two scripts do now:**
   - A call to a model with no price records `"usd": null` in the results file,
     not 0.

@@ -23,7 +23,7 @@ trigger. Numbers and reasoning in §3.
 | 3 | nine pinned SHAs + `decompose_corpus_stamp.json` | pass, all ten match |
 | 4 | `Insights/.env` keys; `gpt-5.6-sol` reachable | pass (probed live, 4.4 s) |
 
-**Precondition 1 failed on `DiscoverChat/context_brief.py`** — an uncommitted
+**Precondition 1 failed on `Research/context_brief.py`** — an uncommitted
 one-line edit to `CONSOLIDATING_WRITER_PROMPT`, which this WP puts explicitly
 out of scope:
 
@@ -41,13 +41,13 @@ ruling carries a cost the brief did not budget for — the published (c)
 baselines no longer describe this tree — so an extra calibration run was owed,
 and was made before the matrix started (§2a).
 
-**Sweep result (the WP-D6 §0 lesson):** five mirrors carry a `DiscoverChat/`
+**Sweep result (the WP-D6 §0 lesson):** five mirrors carry a `Research/`
 (`odisha-chat-live`, `-d5`, `-d6`, `-d6b`, `-d7`). None contained any WP-D9
 work; all five still read `ANSWER_CAP = 12` and none mentions a prompt hash.
 Nothing was rebuilt that already existed.
 
 **Not mine, left alone, as the brief instructs:** `handoffs/WPD8_hover_to_source.md`
-and `DiscoverChat/experiments/logs/` (untracked call log). WP-D8's frontend set
+and `Research/experiments/logs/` (untracked call log). WP-D8's frontend set
 was not dirty at any point in this session, and WP-D4b's set was not touched.
 No git operation beyond read-only `status` / `log` / `rev-parse` was run.
 
@@ -63,7 +63,7 @@ while the evidence quietly stopped describing the running system.
 ### What was built
 
 - `judge.py` now carries both instructions as `PROMPT_VARIANTS`, selected by
-  `DISCOVERCHAT_JUDGE_PROMPT`. `minimal` is the pre-D9 wording and is
+  `RESEARCH_JUDGE_PROMPT`. `minimal` is the pre-D9 wording and is
   **byte-identical to what shipped** — its hash `ad73ea44…` equals the hash of
   the prompt taken before any edit was made. `complete` is Appendix A, not
   added to, reordered, or softened.
@@ -100,7 +100,7 @@ evidence.
 | 1 | current prompt, unchanged | **33/33 green** — `judge-prompt-evidenced` PASS, `minimal` sha `ad73ea44a482` |
 | 2 | one character changed (`.` → `!` in the minimal instruction) | **32/33, RED** — names both hashes and the requalification commands |
 | 3 | restored | **33/33 green** again |
-| 4 | `DISCOVERCHAT_JUDGE_PROMPT=complete` | **32/33, RED** — an unmeasured instruction goes red until requalified |
+| 4 | `RESEARCH_JUDGE_PROMPT=complete` | **32/33, RED** — an unmeasured instruction goes red until requalified |
 
 Step 4 is the point of the binding rather than a nuisance: D9.1's prompt change
 was caught by a gate that existed *before* the change, then cleared by
@@ -116,7 +116,7 @@ records a hash at all. Suite **89 → 93 tests, all passing**.
 
 ## §2 D9.1 — the completeness instruction, measured
 
-Configuration: `ANSWER_CAP=20`, `DISCOVERCHAT_JUDGE_PROMPT=complete`, judge
+Configuration: `ANSWER_CAP=20`, `RESEARCH_JUDGE_PROMPT=complete`, judge
 model `gpt-5.6-sol` **unchanged** (one variable at a time), writer prompt as
 the operator left it.
 
@@ -226,7 +226,7 @@ deterministic collapse is a real option held in reserve, not a dead idea.
 
 ## §4 The 15 narratives, side by side
 
-`DiscoverChat/experiments/WPD9_narratives_side_by_side.md` — old instruction vs
+`Research/experiments/WPD9_narratives_side_by_side.md` — old instruction vs
 new, with the same writer, the same writer prompt, the same model ids and the
 same questions, so the instruction is the only thing that differs. Built by
 `build_judge_narratives.py` from the two saved runs; nothing was re-run to
@@ -251,23 +251,23 @@ this WP cannot make and does not claim to have made.
 ## §5 Files touched — all inside the brief's writable set
 
 ```
-DiscoverChat/judge.py                   two prompt variants, prompt_sha256()
-DiscoverChat/config.py                  JUDGE_PROMPT_VARIANT, evidenced_judge_prompt(),
+Research/judge.py                   two prompt variants, prompt_sha256()
+Research/config.py                  JUDGE_PROMPT_VARIANT, evidenced_judge_prompt(),
                                         REQUALIFY_JUDGE_PROMPT, ANSWER_CAP 12 -> 20
-DiscoverChat/gates.py                   judge-prompt-evidenced
-DiscoverChat/README.md                  "The prompt is qualified too, not just the id"
-DiscoverChat/tests/test_behaviour.py    JudgePromptBindingTests (4 tests)
-DiscoverChat/experiments/run_judge_arm.py       prompt stamp; kept/cap/restatement metrics
-DiscoverChat/experiments/run_decompose_oos.py   prompt stamp
-DiscoverChat/experiments/build_judge_narratives.py            NEW  the side-by-side
-DiscoverChat/experiments/judge_arm_results.json               regenerated (complete)
-DiscoverChat/experiments/decompose_oos_results.json           regenerated (complete)
-DiscoverChat/experiments/judge_arm_BASELINE_minimal.json      NEW  kept baseline
-DiscoverChat/experiments/decompose_oos_BASELINE_minimal.json  NEW  kept baseline
-DiscoverChat/experiments/answer_compare_BASELINE_minimal_newwriter.json   NEW  §2a
-DiscoverChat/experiments/answer_compare_BASELINE_minimal_newwriter.md     NEW  §2a
-DiscoverChat/experiments/answer_compare_D91_complete.json     NEW  run (c)
-DiscoverChat/experiments/WPD9_narratives_side_by_side.md      NEW  §4
+Research/gates.py                   judge-prompt-evidenced
+Research/README.md                  "The prompt is qualified too, not just the id"
+Research/tests/test_behaviour.py    JudgePromptBindingTests (4 tests)
+Research/experiments/run_judge_arm.py       prompt stamp; kept/cap/restatement metrics
+Research/experiments/run_decompose_oos.py   prompt stamp
+Research/experiments/build_judge_narratives.py            NEW  the side-by-side
+Research/experiments/judge_arm_results.json               regenerated (complete)
+Research/experiments/decompose_oos_results.json           regenerated (complete)
+Research/experiments/judge_arm_BASELINE_minimal.json      NEW  kept baseline
+Research/experiments/decompose_oos_BASELINE_minimal.json  NEW  kept baseline
+Research/experiments/answer_compare_BASELINE_minimal_newwriter.json   NEW  §2a
+Research/experiments/answer_compare_BASELINE_minimal_newwriter.md     NEW  §2a
+Research/experiments/answer_compare_D91_complete.json     NEW  run (c)
+Research/experiments/WPD9_narratives_side_by_side.md      NEW  §4
 handoffs/WPD9_REPORT.md                 this report
 ```
 
@@ -365,26 +365,26 @@ From a local mirror, at the repo root:
 
 ```bash
 # preconditions
-python -c "from DiscoverChat import llm; llm.call('gpt-5.6-sol','ping',50,'probe')"
+python -c "from Research import llm; llm.call('gpt-5.6-sol','ping',50,'probe')"
 
 # D9.0 — the binding
-python DiscoverChat/gates.py                                     # 33/33, prompt evidenced
-DISCOVERCHAT_JUDGE_PROMPT=minimal python DiscoverChat/gates.py   # red: unmeasured wording
+python Research/gates.py                                     # 33/33, prompt evidenced
+RESEARCH_JUDGE_PROMPT=minimal python Research/gates.py   # red: unmeasured wording
 
 # D9.1 — the matrix
-python DiscoverChat/experiments/run_decompose_oos.py --repeats 4   # (a)
-python DiscoverChat/experiments/run_judge_arm.py                   # (b) and (d)
-python DiscoverChat/experiments/run_answer_compare.py --only new   # (c)
+python Research/experiments/run_decompose_oos.py --repeats 4   # (a)
+python Research/experiments/run_judge_arm.py                   # (b) and (d)
+python Research/experiments/run_answer_compare.py --only new   # (c)
 
 # the side-by-side, built from the saved runs
-python DiscoverChat/experiments/build_judge_narratives.py
+python Research/experiments/build_judge_narratives.py
 
 # the gates and the suite
-python DiscoverChat/gates.py --live
-python -m unittest DiscoverChat.tests.test_retrieval DiscoverChat.tests.test_behaviour DiscoverChat.tests.test_citations
+python Research/gates.py --live
+python -m unittest Research.tests.test_retrieval Research.tests.test_behaviour Research.tests.test_citations
 ```
 
 To revert the instruction without a revert commit — the reversion the brief
-asked be kept reachable — set `DISCOVERCHAT_JUDGE_PROMPT=minimal`. The cap
+asked be kept reachable — set `RESEARCH_JUDGE_PROMPT=minimal`. The cap
 stays at 20, which is harmless with the old instruction: it never selected more
 than 6.

@@ -3,7 +3,7 @@
 # WP-D11b — copy the regenerated edition set from the mirror back to Drive
 # =============================================================================
 # The CODE was edited on the Drive tree directly and copied INTO the mirror, so
-# nothing under Insights/src, Insights/reports_prdw/*.py or DiscoverChat/ is
+# nothing under Insights/src, Insights/reports_prdw/*.py or Research/ is
 # copied here. What comes back is build output, from ONE candidate set, and the
 # run's own evidence.
 #

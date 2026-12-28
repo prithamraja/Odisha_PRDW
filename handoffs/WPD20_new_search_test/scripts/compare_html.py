@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """WP-D20: one local HTML page to read the two arms' answers side by side.
 
-    python DiscoverChat/experiments/wpd20/compare_html.py
+    python Research/experiments/wpd20/compare_html.py
 
 Writes local_only/wpd20/WPD20_compare.html (local only: the answers are built
 from the full list of findings). No model is called.

@@ -34,7 +34,7 @@ All measured on Odisha's activities table (`view1`, 12,704 rows); the evidence i
 
 1. **Local only.** The full lists of findings, the cleaned view and the plain-fact file live only in `C:\dev\odisha-d21\local_only\`. They are never committed, never pushed and never copied into the Drive repo folder (operator's standing instruction, 2026-12-08). Before the first run, add `local_only/` and `*_d21*` to the mirror's ignore list and show the lines in the report.
 2. **What may come back to the repo:** code, settings, tests, the report, and the folder `handoffs/WPD21_clean_mine_describe/` with small files only (run logs, counts, the suggestion list, the names list). The report may quote at most 40 sample findings.
-3. **The live system does not change.** No file under `Insights/metainsights/` is rewritten. No change to `DiscoverChat/`, `Ask/` or the front end. No store rebuild.
+3. **The live system does not change.** No file under `Insights/metainsights/` is rewritten. No change to `Research/`, `Ask/` or the front end. No store rebuild.
 4. **Run from the mirror**, never from the Drive folder.
 5. **No Odisha column name in step code.** Every column name, label and threshold sits in settings. Each step is proved on a small made-up table with different column names, with no code edit.
 6. **One engine change at a time**, each with its own proof (Step 2).
@@ -45,7 +45,7 @@ All measured on Odisha's activities table (`view1`, 12,704 rows); the evidence i
 ## T0 — set up and baseline
 
 1. Fresh mirror: export the committed tree (`git archive HEAD`) to `C:\dev\odisha-d21`. Copy the four view parquets from `C:\dev\odisha-d19\Insights\views_prdw\`.
-2. Baseline before any change: `python -m DiscoverChat.gates` (52/54 today; the two reds are the known D69 pair) and `python -m pytest DiscoverChat/tests -q` (341 green today). Record both.
+2. Baseline before any change: `python -m Research.gates` (52/54 today; the two reds are the known D69 pair) and `python -m pytest Research/tests -q` (341 green today). Record both.
 3. Baseline mining of the three small views with unchanged code, written to `local_only\` with a suffix:
    `python Insights/src/phase4b_engine.py --views view2,view3,view4 --top-k 5000000 --suffix _d21_base` then move the outputs out of `Insights/metainsights/`.
 4. Baseline subset of `view1` with unchanged code: the same command with `--views view1 --workers 6 --cache-max-entries 60000 --dedup-max-entries 600000 --subspace-limit N --suffix _d21_base_subset`. Choose N so the run takes about 15 minutes; report N and the time.
@@ -336,7 +336,7 @@ Each fact: a stable id, the name, slice, split, measure, fact type, figures, and
 | Whole table | size | 12,704 activities; Rs 77.31 crore planned; Rs 28.84 crore sanctioned; Rs 25.35 crore spent |
 | Whole table | blanks | 10,603 rows with no sanction record (83.5%): Rs 48.4 crore planned, Rs 1.5 crore spent, Rs 46.9 crore of the Rs 52.0 crore gap |
 
-2. **Same figures as today's place sheets.** For all 45 places and the whole, compare every figure that both this file and the committed profile sheets hold (activities, planned cost, sanctioned, spent, gap against plan, ongoing, completed, abandoned, with evidence). Read the sheets through `DiscoverChat/profile_store.py`. List the pairs compared. Explain every mismatch; do not adjust either side to match.
+2. **Same figures as today's place sheets.** For all 45 places and the whole, compare every figure that both this file and the committed profile sheets hold (activities, planned cost, sanctioned, spent, gap against plan, ongoing, completed, abandoned, with evidence). Read the sheets through `Research/profile_store.py`. List the pairs compared. Explain every mismatch; do not adjust either side to match.
 3. **Parts add up.** For every make-up fact, the groups (with any "not recorded" group) sum to the name's total.
 4. **Not Odisha-only.** Run on a made-up table with other column names: two stage columns, one average measure, no stored gap column, a ladder of two levels. No code edit.
 5. **Sizes.** File size, build time, facts per name (middle and largest). Report them; do not trim.
@@ -353,7 +353,7 @@ After the three steps pass, add one entry point that runs them in order for a vi
 2. Unit tests green, including the property test (2.1), the early-exit test (2.3) and the made-up-table runs (1.7, 3.4).
 3. Full re-mine drained with time to spare; check 2.8 is zero on every line for the new list and non-zero on the old; lines 1 to 5 and 7 of 2.9 met.
 4. Step 3 checks 1 to 4 pass.
-5. `python -m DiscoverChat.gates` and `python -m pytest DiscoverChat/tests -q` give the T0 results. If a gate line or test fails because it holds the old engine behaviour, report it; do not edit it.
+5. `python -m Research.gates` and `python -m pytest Research/tests -q` give the T0 results. If a gate line or test fails because it holds the old engine behaviour, report it; do not edit it.
 6. Every file under `Insights/metainsights/` has its T0 hash. `git status` shows nothing from `local_only/` and no `_d21` file. Nothing pushed.
 
 ## Report — `handoffs/WPD21_REPORT.md`
@@ -368,7 +368,7 @@ Write it for the operator in plain English, with the plain words from the design
 
 ## Not this package
 
-- Cards, fact lines, the name index, search, or any change to DiscoverChat (design document Parts B, C, D).
+- Cards, fact lines, the name index, search, or any change to Research (design document Parts B, C, D).
 - Rebuilding the live findings store, the breakdown store (`phase5f_decompose.py`), the profile sheets, or the Discover page's top 20. The 1,166 faulty records in the live store stay until the rebuild.
 - Words and phrases for search ("remote GPs", "panchayat").
 - Mining GP against the GPs of its own block (state scale).

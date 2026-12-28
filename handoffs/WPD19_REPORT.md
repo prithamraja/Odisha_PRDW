@@ -487,7 +487,7 @@ committed figure is after its own twin merge (4,028).
 - In the mirror, `git status` shows only `?? Insights/reports/`: the run
   rewrites `engine_diagnostics_all_views.txt`, which is copied into
   `WPD19_full_mine/`. Nothing under `local_only/` and no `_full` file is
-  listed, tracked or untracked. No file under `Insights/src`, `DiscoverChat` or
+  listed, tracked or untracked. No file under `Insights/src`, `Research` or
   `Insights/metainsights` changed. The two `_full` files were moved out of
   `Insights/metainsights` after the run.
 
@@ -498,7 +498,7 @@ committed figure is after its own twin merge (4,028).
 | 1 | T1 pass marks met; T2 comparison identical | ✅ T1 (with the swapping spell recorded above). ⚠️ T2: the findings are identical (test 2), but the brief's byte test differs in the order of tied findings, which the same test also does on the committed file alone. **For the operator to accept or reject.** |
 | 2 | `tally.py` reproduces the reference figures on the committed 5,000 | ✅ PASS |
 | 3 | `git status` in the mirror shows nothing from `local_only/` and no `_full` file; nothing pushed | ✅ |
-| 4 | No file under `Insights/src`, `DiscoverChat` or `Insights/metainsights` changed | ✅ |
+| 4 | No file under `Insights/src`, `Research` or `Insights/metainsights` changed | ✅ |
 
 ## Surprises
 

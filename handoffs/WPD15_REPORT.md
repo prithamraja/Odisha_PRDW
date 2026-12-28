@@ -4,7 +4,7 @@
 **Executed:** 2026-11-24, mirror `C:\dev\odisha-d15`, results copied back to the Drive repo after each task.
 **Commits (on `master`, not pushed, not deployed):** `0c6ae3a` T1, `0ac7ef6` T3 (with the five settings), `2100584` T2, `255b2aa` T4+T5, `3f5c8c1` T7 (gate lines, tests, the switch-off baseline), `ced14fd` T6 (the trial; step 6 default set to `log`), then this report.
 
-**Outcome in one line.** Pass marks 1, 2 and 3 hold, so `DISCOVERCHAT_PROFILE_SHEETS` ships **on**. Pass mark 4 does not: step 6 made five refusals in the trial and all five were false alarms. As the brief says, its default is now **`log`**, and this is a finding for the PM, not a failure of the package.
+**Outcome in one line.** Pass marks 1, 2 and 3 hold, so `RESEARCH_PROFILE_SHEETS` ships **on**. Pass mark 4 does not: step 6 made five refusals in the trial and all five were false alarms. As the brief says, its default is now **`log`**, and this is a finding for the PM, not a failure of the package.
 
 ---
 
@@ -33,20 +33,20 @@ The pass marks:
 
 | File | Change | Task |
 |---|---|---|
-| `DiscoverChat/slots.py` | `geography()` gains one field, `mentions`: every occurrence of every accepted name, with its level, code (GPs), name and position. The four existing fields keep their values (a test proves it). `Slots.mentions` is **not** in `as_dict()`, so the logged retrieval payload is unchanged | T1 |
-| `DiscoverChat/place.py` (new) | `resolve()` (the five T1 rules), `PlaceFact`, `groups_for()` (lines as stored, in the store's order; `main` = A1–A7), `render_for_writer()`, `used_in()` (`lines_used`), `fallback_groups()` / `main_lines()` / `render_groups()` (T4), `payload()` (T5), `record_payload()` (`/record` for `p-` ids), `open_store()` (never raises) | T1, T2, T4, T5 |
-| `DiscoverChat/checks.py` | Step 1 knows the handed place-fact ids; step 2 binds numerals to place facts; **all answers:** en/em dashes (and the two hyphen look-alikes U+2010, U+2011) read as a hyphen, and a short fiscal year matches the long one when the years are consecutive; step 4 counts mined insights only; step 5 holds an A7 "below plan" line to the existing wrong-word test; **new step 6** (`check_standing`, `standing_failure_reason`); **new step 7** (`scan_number_words`) | T3 |
-| `DiscoverChat/number_words.json` (new) | The step 7 word list, as data beside the other trigger lists | T3 |
-| `DiscoverChat/config.py` | `DISCOVERCHAT_PROFILE_SHEETS` (1), `_PROFILE_INSIGHT_CAP` (8), `_PROFILE_MAX_PLACES` (3), `_STANDING_CHECK` (**log**, see §4.5), `_NUMBER_WORDS` (log); all five in `knobs()` | T3/T5 |
-| `DiscoverChat/context_brief.py` | `PLACE_FACTS_PARAGRAPH`, the R18 text character for character. Nothing else changed | T2 |
-| `DiscoverChat/writer.py` | `build_consolidation_prompt(..., place_groups=)`: PLACE FACTS blocks before FINDINGS, the R18 paragraph directly before "Return only the finished prose."; with no place groups, `_build_plain()` builds the old string unchanged. `consolidate(..., place_groups=)` passes the place facts to the check and keeps `last_prose` for T4; a shown answer's number words are logged (`kind: number_words_shown`) | T2, T3, T4 |
-| `DiscoverChat/assemble.py` | On a retrieve / decompose / navigate-fall-through turn with a sheet store open: `place.resolve` → `_answer_with_sheets()` (cap 8, writer with place facts, T4 fall-back groups, the note as the first line, `place` payload, `retrieval["place"]`). `Answer` gains `place`, `place_facts`, `lead`. A turn with no place runs the old code untouched | T2, T4, T5 |
-| `DiscoverChat/render.py` | `place_citation_map()` (T5 shape, `is_profile: true`, labelled display sentence); `to_html(..., place_facts=, lead=)` wraps `p-` tags and puts the note at the start of the narrative paragraph; numerals read on dash-normalised text | T5 |
-| `DiscoverChat/main.py` | Opens the sheet store once at start-up (never fails to start; reason in `/health` → `profile_sheets`); the `place` response field; `answer_html` with place facts and lead; `/record/p-…` (JSON and HTML) | T5 |
-| `DiscoverChat/gates.py` | Five new lines (§5); the R18 paragraph added to `consolidation-prompt-is-the-operators` as ratified addition 3 (D78); `numerals-traceable` also accepts the sheet lines an answer shows (see §8 item 2) | T7 |
-| `DiscoverChat/tests/test_place_answers.py` (new) | 38 tests (§5) | T7 |
-| `DiscoverChat/experiments/run_writer_trial.py` | `--sheets` (each turn through `Assembler.answer`, search and judge replaced by the held picks — no T1–T4 logic copied), `--place-only`, `--repeats`, `--ask`, `--ask-only`, `--out-dir`; an independent second pass over every shown answer | T6 |
-| `DiscoverChat/experiments/writer_trial_questions.json`, `judge_picks.json` | Three two-place questions appended and held (TWO-01..03); the 50 held entries byte-identical (checked entry by entry and as text) | T6 |
+| `Research/slots.py` | `geography()` gains one field, `mentions`: every occurrence of every accepted name, with its level, code (GPs), name and position. The four existing fields keep their values (a test proves it). `Slots.mentions` is **not** in `as_dict()`, so the logged retrieval payload is unchanged | T1 |
+| `Research/place.py` (new) | `resolve()` (the five T1 rules), `PlaceFact`, `groups_for()` (lines as stored, in the store's order; `main` = A1–A7), `render_for_writer()`, `used_in()` (`lines_used`), `fallback_groups()` / `main_lines()` / `render_groups()` (T4), `payload()` (T5), `record_payload()` (`/record` for `p-` ids), `open_store()` (never raises) | T1, T2, T4, T5 |
+| `Research/checks.py` | Step 1 knows the handed place-fact ids; step 2 binds numerals to place facts; **all answers:** en/em dashes (and the two hyphen look-alikes U+2010, U+2011) read as a hyphen, and a short fiscal year matches the long one when the years are consecutive; step 4 counts mined insights only; step 5 holds an A7 "below plan" line to the existing wrong-word test; **new step 6** (`check_standing`, `standing_failure_reason`); **new step 7** (`scan_number_words`) | T3 |
+| `Research/number_words.json` (new) | The step 7 word list, as data beside the other trigger lists | T3 |
+| `Research/config.py` | `RESEARCH_PROFILE_SHEETS` (1), `_PROFILE_INSIGHT_CAP` (8), `_PROFILE_MAX_PLACES` (3), `_STANDING_CHECK` (**log**, see §4.5), `_NUMBER_WORDS` (log); all five in `knobs()` | T3/T5 |
+| `Research/context_brief.py` | `PLACE_FACTS_PARAGRAPH`, the R18 text character for character. Nothing else changed | T2 |
+| `Research/writer.py` | `build_consolidation_prompt(..., place_groups=)`: PLACE FACTS blocks before FINDINGS, the R18 paragraph directly before "Return only the finished prose."; with no place groups, `_build_plain()` builds the old string unchanged. `consolidate(..., place_groups=)` passes the place facts to the check and keeps `last_prose` for T4; a shown answer's number words are logged (`kind: number_words_shown`) | T2, T3, T4 |
+| `Research/assemble.py` | On a retrieve / decompose / navigate-fall-through turn with a sheet store open: `place.resolve` → `_answer_with_sheets()` (cap 8, writer with place facts, T4 fall-back groups, the note as the first line, `place` payload, `retrieval["place"]`). `Answer` gains `place`, `place_facts`, `lead`. A turn with no place runs the old code untouched | T2, T4, T5 |
+| `Research/render.py` | `place_citation_map()` (T5 shape, `is_profile: true`, labelled display sentence); `to_html(..., place_facts=, lead=)` wraps `p-` tags and puts the note at the start of the narrative paragraph; numerals read on dash-normalised text | T5 |
+| `Research/main.py` | Opens the sheet store once at start-up (never fails to start; reason in `/health` → `profile_sheets`); the `place` response field; `answer_html` with place facts and lead; `/record/p-…` (JSON and HTML) | T5 |
+| `Research/gates.py` | Five new lines (§5); the R18 paragraph added to `consolidation-prompt-is-the-operators` as ratified addition 3 (D78); `numerals-traceable` also accepts the sheet lines an answer shows (see §8 item 2) | T7 |
+| `Research/tests/test_place_answers.py` (new) | 38 tests (§5) | T7 |
+| `Research/experiments/run_writer_trial.py` | `--sheets` (each turn through `Assembler.answer`, search and judge replaced by the held picks — no T1–T4 logic copied), `--place-only`, `--repeats`, `--ask`, `--ask-only`, `--out-dir`; an independent second pass over every shown answer | T6 |
+| `Research/experiments/writer_trial_questions.json`, `judge_picks.json` | Three two-place questions appended and held (TWO-01..03); the 50 held entries byte-identical (checked entry by entry and as text) | T6 |
 | `handoffs/WPD15_trial/` | The runner's JSON and markdown for five runs; `analyse.py` → `tables.md`, `review_items.json`; `L06_prompt_as_sent.txt`; the switch-off baseline (`offline_baseline_answers.json.gz`, `offline_baseline_vectors.npy`) | T6, T7 |
 
 Not touched: everything on the do-not-touch list (`Insights/**`, `profile_store.py`, judge, classifier, retrieval, corpus, layout, glossary, navigate, session, `frontend/**`, `Ask/**`, `deploy/**`, `Data/**`, every `.env`, the plan and the spec).
@@ -268,7 +268,7 @@ Five refusals, all on a first attempt. None was in the `sheet` arm, where step 6
 | sheet_midsize GEO-29 | "4th highest" | … its activity count is the 4th highest among 9 districts. | A1: "4th most" | **False alarm.** Same |
 | sheet_midsize TWO-01 | "the highest in" | Their planned costs are also among the highest in the comparison: Rs 7.65 crore in Kalimela and Rs 7.22 crore in Bheden … | A3s: "2nd highest", "3rd highest" | **False alarm.** "Among the highest" claims no single rank |
 
-**True catches: 0. False alarms: 5.** By the brief's rule, step 6 now defaults to `log` (`config.STANDING_CHECK`; `DISCOVERCHAT_STANDING_CHECK=block` turns blocking back on). The gate line `place-standing-check` still proves the step fires: it pins `block` for the test.
+**True catches: 0. False alarms: 5.** By the brief's rule, step 6 now defaults to `log` (`config.STANDING_CHECK`; `RESEARCH_STANDING_CHECK=block` turns blocking back on). The gate line `place-standing-check` still proves the step fires: it pins `block` for the test.
 
 What would fix it, for the PM to rule on (not done): treat "highest" and "most" as the same end word, and "lowest" and "fewest" likewise (the spec's "counts say most/fewest" is a wording rule for the builder, not something an officer's sentence has to follow); and do not read "among the highest/lowest" as a first place. All five false alarms would then pass. The step's real targets would still be caught: "4th highest" for "4th lowest", "the most" for "5th most", a quarter the line does not state.
 
@@ -500,8 +500,8 @@ What the officer would see (the note and the run stamp included for the sheet ar
 
 | | Baseline (T0) | Final |
 |---|---|---|
-| `python -m DiscoverChat.gates` | 41/43 green; red: `judge-model-evidenced`, `classifier-model-evidenced` (D69) | **46/48 green**; red: the same two |
-| `python -m pytest DiscoverChat/tests -q` | 247 passed, 114 subtests | **285 passed, 147 subtests, 0 failed** |
+| `python -m Research.gates` | 41/43 green; red: `judge-model-evidenced`, `classifier-model-evidenced` (D69) | **46/48 green**; red: the same two |
+| `python -m pytest Research/tests -q` | 247 passed, 114 subtests | **285 passed, 147 subtests, 0 failed** |
 | `python Insights/src/phase5g_profile_sheets.py --check` | 9 of 9 | not re-run (store untouched) |
 
 The five new gate lines, as printed:
@@ -522,7 +522,7 @@ The 38 new tests (`test_place_answers.py`):
 - T3: each row with a passing and a failing sentence; the short fiscal year and the dashes; steps 6 (block, log, off, not checked without a place fact) and 7 (logged, never counted, written to the log).
 - T4/T5: a kept narrative (note first, `lines_used` in order, citations shape, reference render); a sheet-only answer when the judge kept nothing; the insight cap; the four T4 cases plus two places; a no-place turn untouched; lookup and why get no sheet; switch off; `/record` JSON, list line, HTML and 404; the service starting with no store; `open_store` never raising; the five knobs.
 
-**How to replay (PM):** a fresh mirror of `Ask/ DiscoverChat/ eval/ handoffs/ Insights/` plus the view parquets from `C:\dev\odisha-d11b\Insights\views_prdw\`, then `python -m DiscoverChat.gates` (46/48) and `python -m pytest DiscoverChat/tests -q` (285). `place-switch-off-identical` replays the baseline's own query vectors, so it needs no embedding call and is not moved by the endpoint's drift. The trial tables come from `python handoffs/WPD15_trial/analyse.py` (no model call).
+**How to replay (PM):** a fresh mirror of `Ask/ Research/ eval/ handoffs/ Insights/` plus the view parquets from `C:\dev\odisha-d11b\Insights\views_prdw\`, then `python -m Research.gates` (46/48) and `python -m pytest Research/tests -q` (285). `place-switch-off-identical` replays the baseline's own query vectors, so it needs no embedding call and is not moved by the endpoint's drift. The trial tables come from `python handoffs/WPD15_trial/analyse.py` (no model call).
 
 Files beside the mirror: `C:\dev\odisha-d15-baseline-{gates,pytest,check}.txt`, `-final-{gates,pytest}.txt`, `-offline-baseline.json`, `-offline-switch-{off,on}.json`, `-prompts-{baseline,final}.json`, `-query-vectors.pkl`, `-judge_picks-before.json`, `-trial-logs\`.
 
@@ -541,7 +541,7 @@ Files beside the mirror: `C:\dev\odisha-d15-baseline-{gates,pytest,check}.txt`, 
 | **Chat models, total** | | **275** | **978,988** | **220,561** | |
 | Query embeddings (offline baselines, gate runs) | qwen3-embedding-8b (OpenRouter) | 67 strings, memoised per process; the baseline vectors kept on file | – | – | about $0.01 per 1M tokens; negligible |
 
-No price is on file for `gpt-6.2-sol` or `gpt-6-luna` (`held_picks.PRICES` has only `gpt-5.6-sol`), so the cost reads "price not set", by the WP-D13 Fix 9 rule; none was guessed. Every call is also in the mirror's `DiscoverChat/logs/calls.jsonl`. No call errored.
+No price is on file for `gpt-6.2-sol` or `gpt-6-luna` (`held_picks.PRICES` has only `gpt-5.6-sol`), so the cost reads "price not set", by the WP-D13 Fix 9 rule; none was guessed. Every call is also in the mirror's `Research/logs/calls.jsonl`. No call errored.
 
 ---
 
@@ -563,7 +563,7 @@ No price is on file for `gpt-6.2-sol` or `gpt-6-luna` (`held_picks.PRICES` has o
 14. **`retrieval["place"]`** is also written when names were found but no sheet was used (more than three places, or names dropped), so the call log says why.
 15. **`place` in `Answer.as_dict()` only when not empty**, so the switch-off answer dict is byte-identical. The `/chat` response always has the field (`{}` when no sheet was used), as the brief says.
 16. **Step 6 default `log`**, by the brief's rule after the trial (§4.5).
-17. **`DISCOVERCHAT_PROFILE_SHEETS` default on**, because marks 1–3 hold.
+17. **`RESEARCH_PROFILE_SHEETS` default on**, because marks 1–3 hold.
 
 ---
 

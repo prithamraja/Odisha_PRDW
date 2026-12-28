@@ -1,8 +1,8 @@
 /**
- * Parsing for a DiscoverChat answer.
+ * Parsing for a Research answer.
  *
  * The service hands back one plain-text block. Its shape is fixed by
- * `DiscoverChat/assemble.py`, which is what makes it parseable at all:
+ * `Research/assemble.py`, which is what makes it parseable at all:
  *
  *   - a finding is a sentence followed by an indented `(coverage)` line, and
  *     carries a leading `- ` when more than one is shown;
@@ -19,7 +19,7 @@
  * `parseCitedAnswer` adds the second layer: the same blocks, but with each
  * block's text cut into segments, some of which are bound to the finding they
  * came from. Those bindings are NOT computed here. They are computed server
- * side by `DiscoverChat/checks.bind_numerals` — the same function the blocking
+ * side by `Research/checks.bind_numerals` — the same function the blocking
  * citation check calls — and serialised into `answer_html`. We read the span
  * boundaries back out of that markup and drop everything else about it: its
  * styling, its `title=` tooltips, its `↗` links. The number an officer hovers

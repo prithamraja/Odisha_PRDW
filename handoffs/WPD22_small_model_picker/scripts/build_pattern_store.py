@@ -15,7 +15,7 @@ from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT), str(ROOT / "Insights" / "src")]
-from DiscoverChat.picker import patterns, settings  # noqa: E402
+from Research.picker import patterns, settings  # noqa: E402
 from phase2_engine import VIEW1_CONFIG, compute_conciseness  # noqa: E402
 
 D = ROOT / "local_only" / "wpd20"

@@ -65,16 +65,16 @@ Everything in the first table goes. Everything in the second stays.
 
 | What | Where |
 |---|---|
-| The block that finds "a word marked as a place that reads as nothing" and returns it in `not_found`, with the capital-letter rule inside it. | `DiscoverChat/slots.py:392-415` (inside `read_places`) |
+| The block that finds "a word marked as a place that reads as nothing" and returns it in `not_found`, with the capital-letter rule inside it. | `Research/slots.py:392-415` (inside `read_places`) |
 | `Slots.not_found`, the `not_found` key of `read_places()`, and the lines that carry it. | `slots.py:105`, `165`, `170` |
 | `CLOSE_NAME_FLOOR` (used only by that block). | `slots.py:479-481` |
-| The stop: on a searching move, an early `extract()` and the return of the "not found" answer. | `DiscoverChat/assemble.py:301-309` |
+| The stop: on a searching move, an early `extract()` and the return of the "not found" answer. | `Research/assemble.py:301-309` |
 | The "could not find" part of the answer's first line. | `assemble.py:455-465` |
 | `_not_found_answer`, with the `place` field's `mode: "not_found"`. | `assemble.py:480-488` |
-| `not_found_message`, `not_found_first_lines`, and the `not_found` argument and key of `spelling_payload`. | `DiscoverChat/place.py:463-510` |
+| `not_found_message`, `not_found_first_lines`, and the `not_found` argument and key of `spelling_payload`. | `Research/place.py:463-510` |
 | The comment lines that describe the reply. | `assemble.py:555`, `config.py:467`, `place.py:404-405` |
 | The gate line that asserts the stop. | `gates.py:1570-1587`, `place-spelling-not-found` |
-| The tests of the stop and of the message. | `DiscoverChat/tests/test_place_spelling.py` (lines 125-178 and 211) |
+| The tests of the stop and of the message. | `Research/tests/test_place_spelling.py` (lines 125-178 and 211) |
 
 **Stays**
 
@@ -83,7 +83,7 @@ Everything in the first table goes. Everything in the second stays.
 | The loose readings, the reading line, the other close names of a loose reading. | `slots.py`, `place.py` (`loose_choices`, `reading_note`) |
 | The marks and `marked_level`. The loose pass uses them: a marked word is tried at the marked level only, and a level word beats an exact match at another level. | `slots.py:483-508`; used at `308` and `328` |
 | The ordinary-word list, the cut-off, the 5-letter floor. | `ordinary_words.json`, `config.py:468-473` |
-| `DISCOVERCHAT_LOOSE_PLACES` and `DISCOVERCHAT_LOOSE_MIN_LETTERS`. | `config.py` |
+| `RESEARCH_LOOSE_PLACES` and `RESEARCH_LOOSE_MIN_LETTERS`. | `config.py` |
 | The gate line `place-spelling-exact-unchanged` checks that no held question is "not found" (`gates.py:1536`). Keep the line; drop that one assertion with the key. | `gates.py` |
 
 Other facts:
@@ -130,7 +130,7 @@ Other facts:
    same as today in every other field.
 4. The first line of an answer is built from the reading lines and the R4
    note only, joined as today.
-5. When you are done, search `DiscoverChat/` for `not_found` and for `could
+5. When you are done, search `Research/` for `not_found` and for `could
    not find`. Nothing may be left that belongs to this reply. (`config.py:126`
    mentions `model_not_found`; that is another matter and stays.)
 
@@ -142,7 +142,7 @@ Other facts:
    where it passes `not_found` as an argument or reads it as a key.
 3. **New tests:**
    - each of the 12 questions marked STOP in Appendix A: no loose reading;
-     the reading equals the reading with `DISCOVERCHAT_LOOSE_PLACES=0`; and
+     the reading equals the reading with `RESEARCH_LOOSE_PLACES=0`; and
      the assembler reaches the search (use the stubbed retriever that the
      old "searches nothing" test used, and assert the opposite);
    - "How is Rampur block doing compared with Barpali block?": Barpali block
@@ -170,7 +170,7 @@ Other facts:
 | 1 | For all 369 recorded questions, `read_places` equals `before.json` in every field that still exists. Nothing but the `not_found` key is gone. | Compare against T0's record; save `handoffs/WPD15d_not_found/after.json` |
 | 2 | None of the 12 STOP questions of Appendix A ends without a search. | The new tests |
 | 3 | The harness, run on the new code: set B's "read right" and "wrong readings" numbers are exactly WP-D15b's (97.1%, 65.8%, 12 wrong, all between the near-names); set C 14 of 14 with the two rows changed as T2 point 5 says. | The harness output |
-| 4 | With `DISCOVERCHAT_LOOSE_PLACES=0`: the gate and the suite behave as they do today with it off; `place-switch-off-identical` green. | Run both |
+| 4 | With `RESEARCH_LOOSE_PLACES=0`: the gate and the suite behave as they do today with it off; `place-switch-off-identical` green. | Run both |
 | 5 | Gate 51 of 53, the same two reds. Suite: 0 failed; report the number deleted and the number added. | Run both |
 
 A failure of pass mark 1 or 3 is a STOP.
@@ -180,19 +180,19 @@ A failure of pass mark 1 or 3 is a STOP.
 ## Files in scope (you may write ONLY these)
 
 ```
-DiscoverChat/slots.py                           T1 — the "not found" parts only
-DiscoverChat/assemble.py                        T1 — the stop, its answer, the first-line part
-DiscoverChat/place.py                           T1 — the two message functions, the payload's key
-DiscoverChat/config.py                          T1 — the one comment line
-DiscoverChat/gates.py                           T2 point 4, and the one assertion at line 1536
-DiscoverChat/tests/test_place_spelling.py       T2
+Research/slots.py                           T1 — the "not found" parts only
+Research/assemble.py                        T1 — the stop, its answer, the first-line part
+Research/place.py                           T1 — the two message functions, the payload's key
+Research/config.py                          T1 — the one comment line
+Research/gates.py                           T2 point 4, and the one assertion at line 1536
+Research/tests/test_place_spelling.py       T2
 handoffs/WPD15b_spelling/harness.py             T2 point 5
 handoffs/WPD15d_not_found/**                    new
 handoffs/WPD15d_REPORT.md                       new
 ```
 
-**DO NOT TOUCH:** `DiscoverChat/ordinary_words.json` and its builder;
-`DiscoverChat/context_brief.py`; `checks.py`, `writer.py`, `render.py`,
+**DO NOT TOUCH:** `Research/ordinary_words.json` and its builder;
+`Research/context_brief.py`; `checks.py`, `writer.py`, `render.py`,
 `layout.py`, `main.py`, `judge.py`, `classifier.py`, `retrieval.py`;
 `experiments/**`; `handoffs/WPD15b_spelling/results.json`, `RESULTS.md`,
 `t0_geography.json`; `Insights/**`; `Ask/**`; `frontend/**`; `deploy/**`;
@@ -204,10 +204,10 @@ the change cannot be made without one of these, STOP and say what is needed.
 | File | Why |
 |---|---|
 | `handoffs/WPD15b_REPORT.md` §2, §6 items 4, 5, 11, 12 | What the stop does today and the choices behind it |
-| `DiscoverChat/slots.py` (`read_places`; lines 300-330 and 392-415) | What goes, and the uses of `marked_level` that stay |
-| `DiscoverChat/assemble.py` (lines 301-309, 455-490, 555) | The stop and the first line |
-| `DiscoverChat/place.py` (lines 404-510) | The message functions and the payload |
-| `DiscoverChat/tests/test_place_spelling.py` | The tests to delete, and the stub to reuse |
+| `Research/slots.py` (`read_places`; lines 300-330 and 392-415) | What goes, and the uses of `marked_level` that stay |
+| `Research/assemble.py` (lines 301-309, 455-490, 555) | The stop and the first line |
+| `Research/place.py` (lines 404-510) | The message functions and the payload |
+| `Research/tests/test_place_spelling.py` | The tests to delete, and the stub to reuse |
 
 ## Escalation
 

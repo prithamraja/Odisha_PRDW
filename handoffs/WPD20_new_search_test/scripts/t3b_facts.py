@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """WP-D20 T3b (revision 2): fact lines for every name (code only).
 
-    python DiscoverChat/experiments/wpd20/t3b_facts.py [--input clean] [--no-instead]
+    python Research/experiments/wpd20/t3b_facts.py [--input clean] [--no-instead]
 
 A fact line groups the cleaned findings that say the same thing about one name.
 Three kinds, by the name's role in the finding:

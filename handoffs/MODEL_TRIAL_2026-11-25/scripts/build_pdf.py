@@ -427,8 +427,8 @@ story += [P("How the trial was run", S_H1)]
 story += bullets([
     f"Code: the project tree at commit cf40941, unchanged. The only addition was a router that sent the {NUMWORD} "
     "models' calls to OpenRouter.",
-    "Picking test: DiscoverChat/experiments/run_judge_arm.py. Writing test: "
-    "DiscoverChat/experiments/run_writer_trial.py with place sheets on.",
+    "Picking test: Research/experiments/run_judge_arm.py. Writing test: "
+    "Research/experiments/run_writer_trial.py with place sheets on.",
     "Prices are what OpenRouter charged per call on the day, read from each reply.",
     "Total spend: $25.03 on OpenRouter, of which $10.37 was the stopped first attempt.",
     "Every prompt, reply and result is stored in handoffs/MODEL_TRIAL_2026-11-25/ in the repository.",

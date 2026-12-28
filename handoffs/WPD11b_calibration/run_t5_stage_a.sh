@@ -5,7 +5,7 @@
 # The global feed, the five gamma editions, the executive report + PDF, the
 # insight prose sidecar and the feed markdown, all from the one candidate set
 # the T4 re-mine and re-rank produced. Stage B (run_t5_stage_b.sh) builds the
-# two corpora and runs the checkers and DiscoverChat gates; it is separate only
+# two corpora and runs the checkers and Research gates; it is separate only
 # because the embedding endpoint's behaviour changed under this WP (see
 # WPD11b_REPORT §1) and the corpora wait on the operator's ruling on it. The
 # stamp is written ONCE here and re-read by stage B, so the whole set still

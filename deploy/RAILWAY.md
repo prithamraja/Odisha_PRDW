@@ -7,7 +7,7 @@ root directory and its own `railway.json`:
 |-----------|--------------------------------|---------|---------------------------------------------|
 | `ask-api` | `Ask`                          | Nixpacks (Python 3.11, `requirements.txt`) | `uvicorn main:app --host 0.0.0.0 --port $PORT` |
 | `ask-web` | `frontend/ab-dashboard-main`   | Nixpacks (Node ≥20, `npm run build`)       | `npx vite preview --host :: --port $PORT`      |
-| `discover-api` | **repo root** (`/`)       | Nixpacks (Python 3.11, root `requirements.txt`) | `uvicorn DiscoverChat.main:app --host 0.0.0.0 --port $PORT` |
+| `discover-api` | **repo root** (`/`)       | Nixpacks (Python 3.11, root `requirements.txt`) | `uvicorn Research.main:app --host 0.0.0.0 --port $PORT` |
 
 ## Live deployment (as of 2026-09-03)
 
@@ -101,26 +101,26 @@ service): Settings → Source → Root Directory, Variables → paste from
   credit. Worth a shared secret or Railway private networking if the API does
   not need to be public.
 
-## DiscoverChat (`discover-api`), added 2026-09-03
+## Research (`discover-api`), added 2026-09-03
 
 Deployed after the Discover tab's question box shipped in `023b49f` with no
 service behind it. Three things about it differ from `ask-api`, and each one
 broke a deploy attempt before it was fixed:
 
-- **Root Directory is the repo root, not `DiscoverChat/`.** `config.py` puts
+- **Root Directory is the repo root, not `Research/`.** `config.py` puts
   `Insights/src` and `Ask/` on `sys.path` and reads the corpus out of
-  `Insights/metainsights/`. A service rooted at `DiscoverChat/` cannot see any
+  `Insights/metainsights/`. A service rooted at `Research/` cannot see any
   of it. Nixpacks only detects Python if a requirements file sits at the root it
   is given, which is what the root `requirements.txt` is for — it does nothing
-  but re-export `DiscoverChat/requirements.txt`.
+  but re-export `Research/requirements.txt`.
 - **It needs `NOVITA_API_KEY` as well as `OPENAI_API_KEY`.** The retrieval pin
   embeds the user's question through Qwen on Novita
   (`phase5d_retrieval_corpus.EMBED_API_KEY_VAR`), not through OpenAI. With only
   `OPENAI_API_KEY` set it boots fine and then fails on the first question, which
   is the worst possible way for this to be wrong.
-- **`scipy` was missing from `DiscoverChat/requirements.txt`.** `glossary.py`
+- **`scipy` was missing from `Research/requirements.txt`.** `glossary.py`
   imports `phase4a_engine`, which does `from scipy import stats` at module
-  scope, so `import DiscoverChat.main` fails outright without it. It went
+  scope, so `import Research.main` fails outright without it. It went
   unnoticed because every dev venv already had scipy from Insights work. Before
   changing these requirements again, test in a venv built from them alone.
 

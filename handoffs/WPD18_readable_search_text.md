@@ -10,7 +10,7 @@ operator. **For:** the operator-controlled implementation agent.
 ## The problem
 
 Every mined insight (4,404 records in `Insights/metainsights/retrieval_corpus*`)
-is found by DiscoverChat through a search vector. The text behind that vector
+is found by Research through a search vector. The text behind that vector
 is built by `build_embed_text` (`Insights/src/phase5d_retrieval_corpus.py:885`).
 Its **first line is the engine's raw sentence**, written in column names:
 
@@ -53,11 +53,11 @@ each, no model):
    `measure_unit`, `how_aggregated`, `count_breakdown_values`, `top_values`,
    `bottom_values`, as `enrich_candidates_with_stats` returns them. **Nothing
    reads this field in this package**; it is there so a later package can let
-   DiscoverChat quote figures for any insight, not just the 46. The figures
+   Research quote figures for any insight, not just the 46. The figures
    are totals for the whole slice the finding sits in (e.g. Activity Approved
    summed across all activity purposes), **not** the figure inside each member
    of the pattern. The field says so in a `what_this_is` string.
-4. **Unchanged:** the record's `sentence` field (DiscoverChat shows it, the
+4. **Unchanged:** the record's `sentence` field (Research shows it, the
    number check reads it, and `gates.py:913` asserts it); every other line of
    the search text; `generate_nl_summary`; the 0.50 floor and the 0.62
    threshold; the breakdown store (66,779 records); the profile sheets; Ask;
@@ -106,7 +106,7 @@ not re-embedded. The stored query vectors are used throughout.
 
 Measure each arm with the **stored query vectors** (no query is embedded again):
 
-1. `DiscoverChat/experiments/run_arms.py` metrics: geo hit-rate, measure
+1. `Research/experiments/run_arms.py` metrics: geo hit-rate, measure
    precision, and the "none" questions (anything returned is wrong).
 2. For the 76 offline gate questions and the 53 held questions: how much of
    each top-100 pool (above the 0.50 floor) is the same as arm A.
@@ -131,7 +131,7 @@ report says why.
    sentence is `generate_nl_summary`; line 1 of the search text no longer is).
 2. Rebuild the store with the arm's vectors. The stamp and pin follow the
    existing machinery; `candidate_set_id` is unchanged.
-3. Build check, in `DiscoverChat/gates.py`, one new line
+3. Build check, in `Research/gates.py`, one new line
    `search-text-readable`: for every record, line 1 of the search text is its
    readable sentence (or the raw one, for the listed failures); every name in
    the Highest/Lowest line is a key of that record's `figures`; building the
@@ -144,9 +144,9 @@ report says why.
 
 1. T0 proof (unchanged builder reproduces the store); T1 table; T2 store
    rebuilt from the chosen arm.
-2. `python -m DiscoverChat.gates`: 51/53 as today plus `search-text-readable`
+2. `python -m Research.gates`: 51/53 as today plus `search-text-readable`
    green. The two reds are the known D69 pair; nothing that was green turns
-   red. `python -m pytest DiscoverChat/tests -q` green (324 today).
+   red. `python -m pytest Research/tests -q` green (324 today).
 3. Held judge picks: `build_judge_picks.py --check` clean (the `sentence`
    field did not change, so it should be).
 4. Committed in the mirror; **not pushed, not deployed.**
@@ -163,7 +163,7 @@ report says why.
 
 ## Not this package
 
-- Showing the stored figures in DiscoverChat answers (later package; the field
+- Showing the stored figures in Research answers (later package; the field
   is only stored here).
 - The breakdown store (`phase5f_decompose.py`, 66,779 records) and the profile
   sheets.

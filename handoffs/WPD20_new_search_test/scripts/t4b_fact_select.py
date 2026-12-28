@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """WP-D20 T4 (revision 2): the fact lines each held question gets. Code only.
 
-    python DiscoverChat/experiments/wpd20/t4b_fact_select.py [--claude-count]
+    python Research/experiments/wpd20/t4b_fact_select.py [--claude-count]
 
 Per question: every fact line of the named names, each name widened to its
 same-row twins (Kalimela GP = Kalimela block = Malkangiri district). Twins'
@@ -170,11 +170,11 @@ def main(argv=None) -> int:
             print(label, info)
         return 0
 
-    from DiscoverChat import llm, config, place
-    from DiscoverChat.slots import SlotExtractor
+    from Research import llm, config, place
+    from Research.slots import SlotExtractor
     store, why = place.open_store()
     service = {"extractor": SlotExtractor(), "place": place, "store": store}
-    held = json.load(open(OUT.parent.parent / "DiscoverChat" / "experiments"
+    held = json.load(open(OUT.parent.parent / "Research" / "experiments"
                           / "judge_picks.json", encoding="utf-8"))
     question = {e["id"]: e["question"] for e in held["entries"]}
 

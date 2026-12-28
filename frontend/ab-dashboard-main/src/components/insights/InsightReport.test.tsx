@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 
 import { InsightReport, type ReportState } from "./InsightReport";
-import { configureDiscoverApi, type DiscoverChatResponse } from "@/services/discover-api";
+import { configureDiscoverApi, type ResearchResponse } from "@/services/discover-api";
 
 const STAMP = "as of 2026-08-17";
 
 /**
  * A two-sentence answer with one bound figure, in exactly the shape
- * `DiscoverChat/render.py` emits — the `dc-cite` span, its `data-finding-id`,
+ * `Research/render.py` emits — the `dc-cite` span, its `data-finding-id`,
  * and the `↗` anchor it always appends.
  */
 const ANSWER =
@@ -40,7 +40,7 @@ const CITATIONS = {
   },
 };
 
-function response(overrides: Partial<DiscoverChatResponse> = {}): DiscoverChatResponse {
+function response(overrides: Partial<ResearchResponse> = {}): ResearchResponse {
   return {
     answer: ANSWER,
     move: "retrieve",
@@ -58,7 +58,7 @@ function response(overrides: Partial<DiscoverChatResponse> = {}): DiscoverChatRe
   };
 }
 
-function done(overrides: Partial<DiscoverChatResponse> = {}): ReportState {
+function done(overrides: Partial<ResearchResponse> = {}): ReportState {
   return {
     question: "What should I know about Kalimela?",
     status: "done",

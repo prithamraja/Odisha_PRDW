@@ -10,9 +10,9 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from DiscoverChat.picker import settings  # noqa: E402
-from DiscoverChat.picker.facts import Facts  # noqa: E402
-from DiscoverChat.picker.table import Table  # noqa: E402
+from Research.picker import settings  # noqa: E402
+from Research.picker.facts import Facts  # noqa: E402
+from Research.picker.table import Table  # noqa: E402
 
 st = settings.load(str(ROOT / "Insights/domain_pack_prdw"), "view1")
 t = Table(pd.read_parquet(ROOT / "local_only/views_clean" / st.file), st.roles, st.groupings)

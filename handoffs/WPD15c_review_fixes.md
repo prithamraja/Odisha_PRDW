@@ -38,13 +38,13 @@ how many insights an answer must use.
 
 | Fact | Where |
 |---|---|
-| Step 4 of the citation check: every insight handed must be cited, else the draft is refused. Place facts are already exempt. Its result is `{"pass", "dropped", "of"}`. | `DiscoverChat/checks.py:529-534` |
+| Step 4 of the citation check: every insight handed must be cited, else the draft is refused. Place facts are already exempt. Its result is `{"pass", "dropped", "of"}`. | `Research/checks.py:529-534` |
 | A refused draft is retried once with a reason. For step 4 the reason ends "Every finding supplied belongs in the answer." | `checks.citation_failure_reason`, lines 586-589 |
 | Other steps already have a mode (`block` / `log` / `off`) and a `counts` flag that `all_pass` respects. | `checks.py` (`_counts`), `config.py:348-438` |
 | The trial switched step 4 off by wrapping the check, for the test process only. The service has no setting for it. | `experiments/run_writer_trial.py:137-159` (`let_the_writer_choose`) |
-| The page's cards and charts are built from the insights the prose cites; on a fall-back every insight counts as cited. | `DiscoverChat/layout.py` |
-| The "More than N findings" line is printed in two places: the cap of 20 on an ordinary turn, and the cap of 8 on a sheet turn. | `DiscoverChat/assemble.py:408-411`, `478-481` |
-| The R4 note is built by `place.note_for(choices)`. `resolve()` adds a place to `choices` whenever a name exists at two levels, also when `_says()` found the level in the officer's words. | `DiscoverChat/place.py:205-248` |
+| The page's cards and charts are built from the insights the prose cites; on a fall-back every insight counts as cited. | `Research/layout.py` |
+| The "More than N findings" line is printed in two places: the cap of 20 on an ordinary turn, and the cap of 8 on a sheet turn. | `Research/assemble.py:408-411`, `478-481` |
+| The R4 note is built by `place.note_for(choices)`. `resolve()` adds a place to `choices` whenever a name exists at two levels, also when `_says()` found the level in the officer's words. | `Research/place.py:205-248` |
 | Step 6 compares a rank phrase with the cited sheet line "with the same end word". It refused five correct sentences in the trial: "highest" where the line says "most" (four times) and "among the highest" (once). | report §4.5 |
 | Trial numbers this package is measured against. Rule on: 60 of 63 first drafts refused on step 4, 4 of 63 answers lost, 19.8 s. Rule off: 0 of 63 lost, 60 passed first time, 9.7 s, a middle of 4 of 8 insights cited. | report §4.1 |
 | Held questions: 53, of which 50 reach the writer. | `experiments/judge_picks.json` |
@@ -71,7 +71,7 @@ how many insights an answer must use.
 ## T1 — the writer may leave an insight out (R25)
 
 1. **A setting**, in the style of the other check modes:
-   `DISCOVERCHAT_EVERY_INSIGHT_CHECK`, `block` or `log`, default **`log`**. In
+   `RESEARCH_EVERY_INSIGHT_CHECK`, `block` or `log`, default **`log`**. In
    `knobs()`.
 2. **`log`:** step 4 runs as today and records the same result (`pass`,
    `dropped`, `of`), but it does not count toward `all_pass`, and its sentence
@@ -161,7 +161,7 @@ run in parallel:
 
 | Arm | Setting | Label |
 |---|---|---|
-| `rule_on` | `DISCOVERCHAT_EVERY_INSIGHT_CHECK=block` | today's behaviour, with T2–T4 in place |
+| `rule_on` | `RESEARCH_EVERY_INSIGHT_CHECK=block` | today's behaviour, with T2–T4 in place |
 | `rule_off` | the shipped default (`log`) | the package as shipped |
 
 About 150 writer calls. No judge call. Results under `handoffs/WPD15c_trial/`.
@@ -219,21 +219,21 @@ anything in this brief that was wrong or silent.
 ## Files in scope (you may write ONLY these)
 
 ```
-DiscoverChat/checks.py                         T1, T4
-DiscoverChat/config.py                         T1 — the one setting
-DiscoverChat/writer.py                         T1 — only what the retry reason and the left-out ids need
-DiscoverChat/assemble.py                       T1 (the left-out ids), T2
-DiscoverChat/place.py                          T3
-DiscoverChat/gates.py                          T6
-DiscoverChat/tests/test_citations.py           T6
-DiscoverChat/tests/test_place_answers.py       T6
+Research/checks.py                         T1, T4
+Research/config.py                         T1 — the one setting
+Research/writer.py                         T1 — only what the retry reason and the left-out ids need
+Research/assemble.py                       T1 (the left-out ids), T2
+Research/place.py                          T3
+Research/gates.py                          T6
+Research/tests/test_citations.py           T6
+Research/tests/test_place_answers.py       T6
 the test file that holds the stale test name   T6 — the rename only
-DiscoverChat/experiments/run_writer_trial.py   T1 point 8
+Research/experiments/run_writer_trial.py   T1 point 8
 handoffs/WPD15c_trial/**                       new
 handoffs/WPD15c_REPORT.md                      new
 ```
 
-**DO NOT TOUCH:** `DiscoverChat/context_brief.py`; `slots.py` (WP-D15b's);
+**DO NOT TOUCH:** `Research/context_brief.py`; `slots.py` (WP-D15b's);
 `profile_store.py`, `judge.py`, `classifier.py`, `retrieval.py`, `corpus.py`,
 `layout.py`, `render.py`, `main.py`, `glossary.py`;
 `experiments/judge_picks.json` and `writer_trial_questions.json`;
@@ -247,10 +247,10 @@ cannot be made without one of these, STOP and say what is needed.
 | File | Why |
 |---|---|
 | `handoffs/WPD15_REPORT.md` §2, §4.1, §4.5, §7, §8 | What shipped, the trial this is measured against, the five false alarms |
-| `DiscoverChat/checks.py` (`check_citations`, `citation_failure_reason`, `check_standing`, `_counts`) | The steps you change and the mode pattern to follow |
-| `DiscoverChat/experiments/run_writer_trial.py` (`let_the_writer_choose`, `--sheets`) | How the trial relaxed step 4, and the path T5 runs |
-| `DiscoverChat/place.py` (`resolve`, `note_for`) | T3 |
-| `DiscoverChat/assemble.py` (`_answer_with_sheets`, and the ordinary path above it) | T2, and where the left-out ids are known |
+| `Research/checks.py` (`check_citations`, `citation_failure_reason`, `check_standing`, `_counts`) | The steps you change and the mode pattern to follow |
+| `Research/experiments/run_writer_trial.py` (`let_the_writer_choose`, `--sheets`) | How the trial relaxed step 4, and the path T5 runs |
+| `Research/place.py` (`resolve`, `note_for`) | T3 |
+| `Research/assemble.py` (`_answer_with_sheets`, and the ordinary path above it) | T2, and where the left-out ids are known |
 
 ## Escalation
 
@@ -268,8 +268,8 @@ cannot be made without one of these, STOP and say what is needed.
 ## Gate — green as one set
 
 1. Pass marks 1 to 4.
-2. `python -m DiscoverChat.gates`: the baseline plus the one new line green,
-   nothing that was green now red. `python -m pytest DiscoverChat/tests -q`
+2. `python -m Research.gates`: the baseline plus the one new line green,
+   nothing that was green now red. `python -m pytest Research/tests -q`
    green.
 3. The report holds the T3 table, the T4 offline run and the four answers in
    full.

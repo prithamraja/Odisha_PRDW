@@ -25,7 +25,7 @@ The judge, the writer, the live service, the mining, and WP-D23's open decisions
 
 ## Rules for the package
 
-1. **Nothing live changes.** Work only in `DiscoverChat/picker/`, its settings (`Insights/domain_pack_prdw/picker.yaml`, `picker_keys.yaml`) and `handoffs/WPD24_REPORT.md`.
+1. **Nothing live changes.** Work only in `Research/picker/`, its settings (`Insights/domain_pack_prdw/picker.yaml`, `picker_keys.yaml`) and `handoffs/WPD24_REPORT.md`.
 2. **Work in the existing clone** `C:\dev\odisha-d23`, branch `report_tests`, never in the Drive folder. Its `handoffs/WPD23_REPORT.md` is untracked: leave it.
 3. **Data and raw model logs stay in** `C:\dev\odisha-d23\local_only\`, never committed. Do not overwrite WP-D23's files in `local_only\runs\`: name the new ones `d24_...`. Check `git status` and `git diff --cached --stat` before every commit.
 4. **Commit on `report_tests`. Never push. Never touch `master`.** Bring commits to the Drive repository by fetching from the clone and merging with `--ff-only`. If that fails, stop and report; do not force, reset, stash or clean. The Drive folder holds other sessions' untracked files: do not add, move, change or delete them.

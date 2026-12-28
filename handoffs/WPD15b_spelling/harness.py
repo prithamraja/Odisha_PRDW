@@ -39,8 +39,8 @@ sys.path.insert(0, str(REPO))
 import logging                                             # noqa: E402
 logging.basicConfig(level=logging.ERROR)
 
-from DiscoverChat import config, place                       # noqa: E402
-from DiscoverChat.slots import SlotExtractor, LEVELS        # noqa: E402
+from Research import config, place                       # noqa: E402
+from Research.slots import SlotExtractor, LEVELS        # noqa: E402
 sys.path.insert(0, str(HERE))
 from record_geography import questions as set_a_questions, FIELDS  # noqa: E402
 

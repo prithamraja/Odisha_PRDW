@@ -2,7 +2,7 @@
 """WP-D20 Part 0d: today's search vs the new search with plain facts, both on
 gpt-6.2-sol, side by side, as one local HTML page (no model call).
 
-    python DiscoverChat/experiments/wpd20/compare_pf_html.py
+    python Research/experiments/wpd20/compare_pf_html.py
 
 Writes local_only/wpd20/WPD20_sol_plainfacts_compare.html (local only: it
 quotes the answers). Left: Part 0b's today's-search answers (matched run).

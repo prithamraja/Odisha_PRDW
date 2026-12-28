@@ -527,7 +527,7 @@ handoffs/WPD4b_REPORT.md                       this file
 **WP-D5's files, present in `git status` and NOT mine — untouched:**
 
 ```
-DiscoverChat/                          (untracked)
+Research/                          (untracked)
 Insights/src/phase5d_retrieval_corpus.py   (untracked)
 handoffs/WPD5_retrieval_chatbot.md     (modified)
 ```

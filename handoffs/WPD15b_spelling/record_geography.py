@@ -19,7 +19,7 @@ REPO = HERE.parents[1]
 
 
 def questions():
-    held = json.loads((REPO / "DiscoverChat" / "experiments" / "judge_picks.json")
+    held = json.loads((REPO / "Research" / "experiments" / "judge_picks.json")
                       .read_text(encoding="utf-8"))["entries"]
     out = [("held:" + e["id"], e["question"]) for e in held]
     with open(REPO / "test_questions_query_mapping.csv", encoding="utf-8-sig") as fh:
@@ -36,7 +36,7 @@ if __name__ == "__main__":
     sys.path.insert(0, mirror)
     import logging
     logging.basicConfig(level=logging.ERROR)
-    from DiscoverChat.slots import SlotExtractor
+    from Research.slots import SlotExtractor
     se = SlotExtractor()
     record = {}
     for qid, text in questions():

@@ -5,8 +5,8 @@
     python pm_sub_trial.py writer <label> <model> [workers]
 
 Runs the project's OWN tests, unchanged, from the PM mirror:
-  judge  = DiscoverChat/experiments/run_judge_arm.py (61 questions, mechanical gold)
-  writer = DiscoverChat/experiments/run_writer_trial.py --sheets (50 held questions)
+  judge  = Research/experiments/run_judge_arm.py (61 questions, mechanical gold)
+  writer = Research/experiments/run_writer_trial.py --sheets (50 held questions)
 
 The only thing this file adds is a router: a model id with a "/" in it goes to
 OpenRouter, anything else to OpenAI. No repo file is written or changed; every
@@ -29,11 +29,11 @@ role = sys.argv[1]
 label = sys.argv[2] if role != "ping" else "ping"
 RUN_DIR = OUT / role / label
 RUN_DIR.mkdir(parents=True, exist_ok=True)
-os.environ["DISCOVERCHAT_LOG_DIR"] = str(RUN_DIR / "logs")   # read when llm is imported
+os.environ["RESEARCH_LOG_DIR"] = str(RUN_DIR / "logs")   # read when llm is imported
 sys.path.insert(0, MIRROR)
 os.chdir(MIRROR)
 
-from DiscoverChat import config, llm  # noqa: E402
+from Research import config, llm  # noqa: E402
 
 llm._load_env()
 from openai import OpenAI  # noqa: E402
@@ -146,9 +146,9 @@ def ping():
 def judge_run(model, workers):
     from concurrent.futures import ThreadPoolExecutor
     import numpy as np
-    from DiscoverChat import corpus as corpus_mod, judge
-    from DiscoverChat.retrieval import Retriever
-    from DiscoverChat.experiments import run_judge_arm as arm
+    from Research import corpus as corpus_mod, judge
+    from Research.retrieval import Retriever
+    from Research.experiments import run_judge_arm as arm
     config.JUDGE_MODEL = model
     corpus = corpus_mod.load()
     retriever = Retriever()
@@ -200,7 +200,7 @@ def judge_run(model, workers):
 
 
 def writer_run(model, workers):
-    from DiscoverChat.experiments import run_writer_trial
+    from Research.experiments import run_writer_trial
     args = ["--label", label, "--model", model, "--sheets",
             "--workers", str(workers), "--out-dir", str(RUN_DIR)]
     if ONLY:

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """WP-D20 T4: the cards each held question gets from the name index.
 
-    python DiscoverChat/experiments/wpd20/t4_select.py [--input clean|clean_gap]
+    python Research/experiments/wpd20/t4_select.py [--input clean|clean_gap]
 
 Names come from the brief's fixed table, each widened to its twins (names with
 exactly the same rows, A5: Kalimela GP = Kalimela block). A card is taken when

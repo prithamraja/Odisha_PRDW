@@ -24,7 +24,7 @@ The judge (another package), the writer, the live service, the mining, hiding th
 
 ## Rules for the package
 
-1. **Nothing live changes.** Work only in `DiscoverChat/picker/`, `Insights/domain_pack_prdw/picker.yaml`, `picker_keys.yaml` and `handoffs/WPD27_REPORT.md`.
+1. **Nothing live changes.** Work only in `Research/picker/`, `Insights/domain_pack_prdw/picker.yaml`, `picker_keys.yaml` and `handoffs/WPD27_REPORT.md`.
 2. **Work in the clone** `C:\dev\odisha-d23`, branch `report_tests`, never in the Drive folder. Leave its untracked reports alone. Do not open or change `C:\dev\odisha-d25`: it belongs to the judge package.
 3. **Data and raw model logs stay in** `local_only\`, never committed. Name new run files `d27_...`; overwrite nothing. Check `git status` and `git diff --cached --stat` before every commit.
 4. **Commit on `report_tests`. Never push. Never touch `master`.** Bring commits to the Drive repository by fetching from the clone and merging with `--ff-only`. If that fails (the judge package may have been merged meanwhile), leave the commits in the clone and say so. Do not rebase, force, reset, stash or clean. The Drive folder holds other sessions' untracked files: do not add, move, change or delete them.

@@ -9,7 +9,7 @@ interface InsightSearchBarProps {
 /**
  * The question box above the feed.
  *
- * It runs DiscoverChat, not Ask: what comes back is a report assembled from
+ * It runs Research, not Ask: what comes back is a report assembled from
  * findings the analysis has already mined, never a figure looked up in the
  * database. The examples underneath say so by demonstration — every one of them
  * asks about a pattern, so the first question an officer tries is the kind this

@@ -61,9 +61,9 @@ for _p in (SRC_DIR, REPO_DIR):
 from phase5b_report import format_measure                       # noqa: E402
 from phase5d_retrieval_corpus import sha256_of, write_corpus_json  # noqa: E402
 from phase5f_decompose import RECONCILE_ABS, RECONCILE_REL      # noqa: E402
-from DiscoverChat.glossary import signed_money, signed_above    # noqa: E402
-from DiscoverChat.checks import numerals                        # noqa: E402
-from DiscoverChat.profile_store import (                        # noqa: E402
+from Research.glossary import signed_money, signed_above    # noqa: E402
+from Research.checks import numerals                        # noqa: E402
+from Research.profile_store import (                        # noqa: E402
     ProfileStore, INDEX_NAME, INDEX_FORMAT, STAMP_NAME, PART_PATTERN,
     SHEET_ID_RE,
 )
@@ -1189,7 +1189,7 @@ def build(views_dir: str, whole: str = WHOLE_NAME, log: list | None = None) -> d
 
 # =============================================================================
 # STORE (T5): an index, numbered parts of independently compressed sheets, and
-# a stamp. Format owned here, read by DiscoverChat/profile_store.py.
+# a stamp. Format owned here, read by Research/profile_store.py.
 # =============================================================================
 
 def _sheet_bytes(sheet: dict) -> bytes:
@@ -1259,7 +1259,7 @@ def write_store(result: dict, out_dir: str, provenance: dict, run_stamp: dict,
             "name, label and parent codes, so a name finds its sheet without "
             "opening any (format 2, WP-D14b). Built by "
             "Insights/src/phase5g_profile_sheets.py; read by "
-            "DiscoverChat/profile_store.py. Fetched by code, never searched."),
+            "Research/profile_store.py. Fetched by code, never searched."),
         "format": INDEX_FORMAT,
         "candidate_set_id": run_stamp["candidate_set_id"],
         "source_generated_at": run_stamp["generated_at"],

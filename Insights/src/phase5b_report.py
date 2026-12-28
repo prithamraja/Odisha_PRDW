@@ -351,7 +351,7 @@ _CORRELATION_ONLY = (
 #
 # THIS IS THE ONE MAP. The report prompts (this module), the feed's packets and
 # fallback sentences (phase5e) and the chat's render-time glossary
-# (DiscoverChat/glossary.py) all import it, so the three surfaces cannot call a
+# (Research/glossary.py) all import it, so the three surfaces cannot call a
 # band two different things. Digits are never touched, so every numeral check
 # binds exactly as before; "people" is a word, not a numeral.
 #

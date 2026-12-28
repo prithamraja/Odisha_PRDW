@@ -1,9 +1,9 @@
 # =============================================================================
 # Phase 5d: Retrieval corpus + embeddings (WP-D5, stage D5.0)
 # =============================================================================
-# Builds the sidecar that DiscoverChat retrieves over. Each record's `sentence`
+# Builds the sidecar that Research retrieves over. Each record's `sentence`
 # field is `phase5_ranking.generate_nl_summary`, the engine's own sentence, and
-# it is what DiscoverChat shows. What this file adds is (a) coordinates the
+# it is what Research shows. What this file adds is (a) coordinates the
 # sentence does not carry, (b) an ENRICHED RETRIEVAL TEXT, (c) its embedding,
 # and (d) from WP-D18, the record's `figures`.
 #
@@ -64,7 +64,7 @@
 # Qwen3 convention (`Instruct: ...\nQuery: ...`); documents are embedded plain.
 # The instruction text, the model id and the dimension count are pinned together
 # below and copied into the stamp, so a corpus built under one pin can never be
-# served under another (DiscoverChat.config asserts this).
+# served under another (Research.config asserts this).
 # =============================================================================
 
 import argparse
@@ -961,7 +961,7 @@ def readable_sentence(c: MetaInsightCandidate, view: str) -> tuple:
 
 
 # The figures, as `enrich_candidates_with_stats` returns them. Stored on each
-# record; NOTHING READS THEM IN WP-D18 -- a later package may let DiscoverChat
+# record; NOTHING READS THEM IN WP-D18 -- a later package may let Research
 # quote them. Only the names reach the search text: officers type names, not
 # amounts, and rupee figures in the text would blur the vectors.
 FIGURE_KEYS = ("total", "measure_unit", "how_aggregated",

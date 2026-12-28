@@ -33,7 +33,7 @@ Reading the question (WP-D23 and WP-D24), the list's limits (60 insights, 20 fac
 
 ## Rules for the package
 
-1. **Nothing live changes.** Work only in `DiscoverChat/picker/`, its settings (`Insights/domain_pack_prdw/picker.yaml`, `picker_keys.yaml`) and `handoffs/WPD26_REPORT.md`.
+1. **Nothing live changes.** Work only in `Research/picker/`, its settings (`Insights/domain_pack_prdw/picker.yaml`, `picker_keys.yaml`) and `handoffs/WPD26_REPORT.md`.
 2. **Work in a new local clone,** never in the Drive folder: `C:\dev\odisha-d25`, cloned from the Drive repository, branch `report_tests`, with `core.autocrlf=false`. It should start at `080f012` or later. Copy the data you need from `C:\dev\odisha-d23\local_only\`; do not change that folder.
 3. **Data and raw model logs stay in** `C:\dev\odisha-d25\local_only\` and are never committed. Check `git status` and `git diff --cached --stat` before every commit.
 4. **Commit on `report_tests`. Never push. Never touch `master`.** **Do not merge into the Drive repository.** WP-D25 is changing the same files and will merge first. Leave your commits in your clone and say so in your reply; the PM will tell you when to combine them. The Drive folder holds other sessions' untracked files: do not add, move, change or delete them.

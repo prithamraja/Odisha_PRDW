@@ -33,10 +33,10 @@ spec = importlib.util.spec_from_file_location(
     "audit22", ROOT / "handoffs/WPD22_small_model_picker/scripts/audit_figures.py")
 a22 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(a22)
-from DiscoverChat.picker import settings, words as w  # noqa: E402
-from DiscoverChat.picker.flow import Picker  # noqa: E402
-from DiscoverChat.picker.patterns import Patterns  # noqa: E402
-from DiscoverChat.picker.table import Table  # noqa: E402
+from Research.picker import settings, words as w  # noqa: E402
+from Research.picker.flow import Picker  # noqa: E402
+from Research.picker.patterns import Patterns  # noqa: E402
+from Research.picker.table import Table  # noqa: E402
 
 PACK, VIEWS = a22.PACK, a22.VIEWS
 ZERO = re.compile(r"(?<![\d.,])(?:0|no)\b(?![.,]?\d|%)")     # "no activities", "0 of 27", "0."

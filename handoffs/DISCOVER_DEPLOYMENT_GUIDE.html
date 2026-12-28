@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Discover and DiscoverChat: what to build in each deployment</title>
+<title>Discover and Research: what to build in each deployment</title>
 <style>
   :root { --ink:#1b1f24; --soft:#57606a; --line:#d0d7de; --band:#f6f8fa; --acc:#0b5cad; --warn:#9a6700; --warnbg:#fff8c5; --ok:#1a7f37; --okbg:#dafbe1; --open:#8250df; --openbg:#fbefff; }
   * { box-sizing: border-box; }
@@ -52,7 +52,7 @@
 <body>
 <main>
 
-<h1>Discover and DiscoverChat: what to build in each deployment</h1>
+<h1>Discover and Research: what to build in each deployment</h1>
 <p class="sub">Implementation guide, steps 1 to 5: clean, mine, plain facts, fact lines and name index, question time</p>
 <p class="meta">Version of 10 December 2026 &middot; Worked out on the Odisha PR&amp;DW deployment &middot; For the engineer applying these changes to another deployment of the same engine</p>
 
@@ -73,7 +73,7 @@
 <h2 id="start" class="first">Start here</h2>
 
 <h3>What this is</h3>
-<p>The Discover engine mines patterns ("findings") from a deployment's tables. In Odisha a chat service, DiscoverChat, then picks findings and writes a report. Work on Odisha in December 2026 found faults in the mining and a better way to choose what goes into a report. This guide says what to build so that every deployment gets the same changes. It is self-contained; the Odisha files it names are for reference.</p>
+<p>The Discover engine mines patterns ("findings") from a deployment's tables. In Odisha a chat service, Research, then picks findings and writes a report. Work on Odisha in December 2026 found faults in the mining and a better way to choose what goes into a report. This guide says what to build so that every deployment gets the same changes. It is self-contained; the Odisha files it names are for reference.</p>
 
 <h3>Why</h3>
 <ol>
@@ -699,7 +699,7 @@ Holds on 14 measures, in 22 slices, including all work.</code></pre>
 <h2 id="appc">Appendix C. Where the engine lives</h2>
 <table>
 <tr><th style="width:30%">Folder</th><th style="width:26%">Engine path</th><th>Notes</th></tr>
-<tr><td><code>Odisha_PRDW</code></td><td><code>Insights/src</code></td><td>Live. The only data with negative totals today. Has the chat service (<code>DiscoverChat</code>).</td></tr>
+<tr><td><code>Odisha_PRDW</code></td><td><code>Insights/src</code></td><td>Live. The only data with negative totals today. Has the chat service (<code>Research</code>).</td></tr>
 <tr><td><code>Decision_Aid_Master</code></td><td><code>Engine/discover/src</code></td><td>The shared engine, with one pack per deployment under <code>Packs/</code> and a template pack.</td></tr>
 <tr><td><code>AB_UP_insights</code>, <code>Decision_Aids_Template</code>, <code>MoRD_Decision_Aids</code></td><td><code>Metainsights_anomalies/src</code></td><td>Older standalone copies.</td></tr>
 <tr><td><code>Hypothsaes/AP_RTGS_Agri</code></td><td><code>Metainsights_anomalies/src</code></td><td>Older standalone copy.</td></tr>

@@ -54,11 +54,11 @@ written yet. Do not start them.
 | The sample has 20 Gram Panchayats, 16 blocks (13 hold one Gram Panchayat, two hold two, one holds three) and 9 districts. | measured |
 | Money is formatted by `format_measure(view, measure, value)`: `76548042` → `Rs 7.65 crore`, `2894236` → `Rs 28.94 lakh`, `15000` → `Rs 15,000`, `0` → `Rs 0`, `-58968148` → `Rs -5.90 crore`. | `Insights/src/phase5b_report.py:288` |
 | **`format_measure` on a count adds a unit noun and rounds**: `852` → `852 activities`, `602.5` → `602 activities`, `168` → `168 approval records`. **Do not use it for counts** (see Fact 4). | measured |
-| `glossary.signed_money("Rs -5.90 crore", "overspend_vs_plan")` → `Rs 5.90 crore below plan`. A positive value comes back unchanged (`Rs 12.35 lakh`), so the "above plan" words are yours to add from `glossary.signed_above`. | `DiscoverChat/glossary.py:278-290` |
-| `DiscoverChat/glossary.py` already imports from `phase5f_decompose` and `phase5b_report`. `DiscoverChat/config.py` puts `Insights/src` on the path and holds the store paths (`METAINSIGHTS`, `CORPUS_PATH`, …). | code |
+| `glossary.signed_money("Rs -5.90 crore", "overspend_vs_plan")` → `Rs 5.90 crore below plan`. A positive value comes back unchanged (`Rs 12.35 lakh`), so the "above plan" words are yours to add from `glossary.signed_above`. | `Research/glossary.py:278-290` |
+| `Research/glossary.py` already imports from `phase5f_decompose` and `phase5b_report`. `Research/config.py` puts `Insights/src` on the path and holds the store paths (`METAINSIGHTS`, `CORPUS_PATH`, …). | code |
 | A breakdown record holds `view`, `measure`, `subspace` (a list of `[dimension, value]` pairs, empty for the whole), `geography` (the resolved codes), `total` and `total_display`. Record `d1-00248` is the whole's `overspend_vs_plan`: total `-519613445.54`, display `Rs -51.96 crore`. | `decompose_corpus.json.gz` |
-| The citation check reads numerals with `_NUM = \d{4}-\d{2,4}|\d+(?:[.,]\d+)*` and tags with `\[([^\[\]\n]{1,60})\]`. Corpus ids are `1-00042` and `d1-00042`. | `DiscoverChat/checks.py:49, 325` |
-| The gate is `python -m DiscoverChat.gates`; the suite is `python -m pytest DiscoverChat/tests -q`. Two model-evidence checks in the gate are red by an operator decision (D69). They are not yours to fix. | D71 |
+| The citation check reads numerals with `_NUM = \d{4}-\d{2,4}|\d+(?:[.,]\d+)*` and tags with `\[([^\[\]\n]{1,60})\]`. Corpus ids are `1-00042` and `d1-00042`. | `Research/checks.py:49, 325` |
+| The gate is `python -m Research.gates`; the suite is `python -m pytest Research/tests -q`. Two model-evidence checks in the gate are red by an operator decision (D69). They are not yours to fix. | D71 |
 
 ---
 
@@ -70,9 +70,9 @@ written yet. Do not start them.
 - [ ] Sweep `C:\dev\odisha-*` for earlier profile-sheet work. There should be
       none.
 - [ ] Uncommitted files you may meet and must leave alone:
-      `DiscoverChat/experiments/**` (the operator's writer tests),
+      `Research/experiments/**` (the operator's writer tests),
       `handoffs/Kalimela insights.pdf`, and the PM's files in `handoffs/`. Any
-      other uncommitted change under `Insights/` or `DiscoverChat/`: ask the
+      other uncommitted change under `Insights/` or `Research/`: ask the
       operator.
 - [ ] Put the four view parquets in `Insights/views_prdw/` of your mirror —
       copy them from `C:\dev\odisha-d11b\Insights\views_prdw\` or rebuild them.
@@ -208,7 +208,7 @@ written yet. Do not start them.
 - **The builder refuses** to write the real store when the view parquets'
   hashes differ from `decompose_corpus_stamp.json`. A flag for the scale test
   (T7) lifts this, writes elsewhere, and marks that stamp `"synthetic": true`.
-- **The reader**, `DiscoverChat/profile_store.py`. Nothing in the service
+- **The reader**, `Research/profile_store.py`. Nothing in the service
   imports it in this package. Its contract, which WP-D15 will build on:
 
   ```
@@ -237,7 +237,7 @@ written yet. Do not start them.
 
 All seven checks of spec §9. The builder's `--check` runs all of them. Every
 check that can run without the view parquets also goes into
-`DiscoverChat/gates.py`, so the one gate command covers it:
+`Research/gates.py`, so the one gate command covers it:
 
 | Check (spec §9) | Builder `--check` | Gate |
 |---|---|---|
@@ -264,7 +264,7 @@ check that can run without the view parquets also goes into
 - **Check 5** is the same proof as `layout-formatter-parity`: regenerate each
   sentence's figures from the row's stored values through the same formatter
   and compare the numerals.
-- **Tests** in `DiscoverChat/tests/test_profile_sheets.py`: the standing
+- **Tests** in `Research/tests/test_profile_sheets.py`: the standing
   phrase (1st to 23rd, 11th–13th, ties, the nearer end, the equal-ranks case,
   the quarter cut, fewer than 5 peers); the zero and blank cases of Appendix
   A; singular and plural; the id rules; every Appendix A example.
@@ -332,10 +332,10 @@ WP-D13. Do not push.
 ```
 Insights/src/phase5g_profile_sheets.py       new — the builder and its --check
 Insights/metainsights/profile_sheets*        new — the store and its stamp
-DiscoverChat/profile_store.py                new — the reader
-DiscoverChat/config.py                       the store's path constants only
-DiscoverChat/gates.py                        the new check lines only
-DiscoverChat/tests/test_profile_sheets.py    new
+Research/profile_store.py                new — the reader
+Research/config.py                       the store's path constants only
+Research/gates.py                        the new check lines only
+Research/tests/test_profile_sheets.py    new
 handoffs/WPD14_REPORT.md                     new
 handoffs/WPD14_scale/**                      new — the script and its measurements, no data
 ```
@@ -344,9 +344,9 @@ handoffs/WPD14_scale/**                      new — the script and its measurem
 and `build_views.py` (no change to the views); every existing file in
 `Insights/metainsights/` (byte-identical before and after — prove it in §10);
 every other file in `Insights/src/` (import from them);
-`DiscoverChat/main.py`, `assemble.py`, `writer.py`, `judge.py`, `checks.py`,
+`Research/main.py`, `assemble.py`, `writer.py`, `judge.py`, `checks.py`,
 `layout.py`, `render.py`, `classifier.py`, `retrieval.py`, `corpus.py`,
-`glossary.py`, `context_brief.py`; `DiscoverChat/experiments/**`; `Ask/**`;
+`glossary.py`, `context_brief.py`; `Research/experiments/**`; `Ask/**`;
 `frontend/**`; `deploy/**`; every `.env`; `handoffs/PROJECT_PLAN.md`;
 `handoffs/PROFILE_SHEET_SPEC.md`; `Insights/DISCOVER_VIEW_MAPPING.md`.
 
@@ -358,10 +358,10 @@ every other file in `Insights/src/` (import from them);
 | `Insights/DISCOVER_VIEW_MAPPING.md` §3, §5, §6, §8, §12 | The money bases, the year rules, the statewide switch, "log, never fix", `view4` |
 | `Insights/domain_pack_prdw/views/view1_activity_lifecycle.sql`, `view3_gp_performance.sql`, `view4_gp_profile.sql` | What each column means; you read their output, you do not change them |
 | `Insights/src/phase5f_decompose.py` (header, `parquet_provenance`, `write_outputs`) | The pattern to copy: stamp, view hashes, determinism |
-| `Insights/src/phase5b_report.py` (`format_measure`), `DiscoverChat/glossary.py` (`signed_money`, `signed_above`) | The formatters. Import them; do not restate them. |
-| `DiscoverChat/config.py`, `corpus.py` (`_read`, `load`) | How a store is located, stamped and refused |
-| `DiscoverChat/checks.py` (`numerals`, `_NUM`, `_TAG`) | The rules your sentences and ids must satisfy |
-| `DiscoverChat/gates.py` (`layout-formatter-parity`) | The form of check 5 |
+| `Insights/src/phase5b_report.py` (`format_measure`), `Research/glossary.py` (`signed_money`, `signed_above`) | The formatters. Import them; do not restate them. |
+| `Research/config.py`, `corpus.py` (`_read`, `load`) | How a store is located, stamped and refused |
+| `Research/checks.py` (`numerals`, `_NUM`, `_TAG`) | The rules your sentences and ids must satisfy |
+| `Research/gates.py` (`layout-formatter-parity`) | The form of check 5 |
 | `handoffs/WPD11b_REPORT.md` | Split files and their hashes |
 
 ## Escalation
@@ -385,8 +385,8 @@ every other file in `Insights/src/` (import from them);
 2. The Appendix A examples reproduced character for character.
 3. `--check` green on all seven checks; check 4 compared more than zero
    records at every level.
-4. `python -m DiscoverChat.gates`: the baseline plus the new checks green,
-   nothing that was green now red. `python -m pytest DiscoverChat/tests -q`
+4. `python -m Research.gates`: the baseline plus the new checks green,
+   nothing that was green now red. `python -m pytest Research/tests -q`
    green.
 5. Two builds give byte-identical store files.
 6. Every existing file in `Insights/metainsights/` unchanged.

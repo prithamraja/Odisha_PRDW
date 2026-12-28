@@ -2,7 +2,7 @@
  * The report layout's two decisions the tab makes for itself (WP-D12).
  *
  * The service computes every card, warning and chart and formats every string
- * in them (`DiscoverChat/layout.py`). What is left to the tab is:
+ * in them (`Research/layout.py`). What is left to the tab is:
  *
  *   1. whether there is a layout to draw at all — anything but `version: 1`,
  *      or a layout with nothing in it, renders the report exactly as before;

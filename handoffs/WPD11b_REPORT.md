@@ -54,7 +54,7 @@ file (same SHA-256 `4e9e99ac…`): one part of one array is the same file.
 
 `phase5d.load_vectors(path, manifest)` reads the parts in order, refuses a part
 that is missing, whose SHA-256 differs from the stamp, or whose concatenation is
-not the recorded shape (`VectorPartsError`), and returns fp32. `DiscoverChat/corpus.py`
+not the recorded shape (`VectorPartsError`), and returns fp32. `Research/corpus.py`
 passes each corpus's stamp and turns a refusal into a STOP. The builders' cache
 reader (`load_previous_vectors`) reads a split build through its stamp or a
 pre-split build through its single file, which is what let the first split
@@ -148,7 +148,7 @@ its question retrieval stays broken. `deploy/RAILWAY.md` still documents
 
 ### The three prompts as changed
 
-1. **Chat writer** (`DiscoverChat/context_brief.py`) — the operator's edit
+1. **Chat writer** (`Research/context_brief.py`) — the operator's edit
    stands; typo fixed: *"It is very important that you do not make causal claims -
    none of our data can be used to determine causality."* The gate
    `consolidation-prompt-is-the-operators` now asserts that sentence in place of
@@ -196,7 +196,7 @@ the result for the operator.
 sentence asserted; 0.0% false answers over 10 out-of-scope runs; 6 narratives,
 0 fallbacks, 189 numerals bound, 0 uncited). `check_insight_prose`: 31 checks,
 **1 failed — the new D41 check**. `check_editions_prdw`: **1 failure — "prose
-gate clean on all editions"**. DiscoverChat unit tests: **92/93 — 1 failure,
+gate clean on all editions"**. Research unit tests: **92/93 — 1 failure,
 `test_citations.WriterPromptTests.test_the_prompt_is_the_operators_text`**, which
 asserts the old line "Do not make causal claims ever" (`test_citations.py:216`).
 It is the unit-test twin of the gate assertion the brief told me to update; the
@@ -214,7 +214,7 @@ never matches inside a larger figure), imported by all three surfaces:
 |---|---|
 | gamma editions + executive report | the end of `enrich_candidates_with_stats` (stats, commonness sets, exceptions, slice — on copies, after every figure is computed on the bare labels); and the whole prompt string of `build_view_prompt` and `build_global_feed_prompt` |
 | feed (phase5e) | every packet field the writer and verifier read (engine sentence, members, exceptions, scope, figures) and the deterministic fallback `cleaned_sentence` |
-| chat | `DiscoverChat/glossary.render`, in the same single pass as the column names |
+| chat | `Research/glossary.render`, in the same single pass as the column names |
 
 No pack file, view, categorical domain, candidate or embed text changed.
 
@@ -353,8 +353,8 @@ Every artefact carries candidate set **`610cb3d26dff7bf3`**; run stamp
 | `check_feed_contract --base Insights` | **PASS** |
 | `check_editions_prdw --base Insights` | **1 failure: the D41 prose gate** (one candidate set, reading notes, earmark carriers all pass) |
 | `check_insight_prose --rebuild-roster` | 31 checks, **1 failed: D41** |
-| DiscoverChat `gates.py` / `--live` | **34/34 / 34/34** (incl. `vector-parts-under-limit`) |
-| DiscoverChat unit tests | **92/93** — the old-sentence assertion (§2) |
+| Research `gates.py` / `--live` | **34/34 / 34/34** (incl. `vector-parts-under-limit`) |
+| Research unit tests | **92/93** — the old-sentence assertion (§2) |
 
 The first stage-B run called `check_editions_prdw.py` and `check_feed_contract.py`
 without their required `--base`, and both exited 2 on argparse having checked
@@ -440,7 +440,7 @@ Decision / choice and reason / reversal cost.
 11. **Averaged-count formatter: one decimal, two below 1.** "0.0 approval
     records" is the false-zero rule 4b forbids. *One function.*
 12. **Plain-English phrases for the twins are DERIVED** from the total's authored
-    phrase at the view's grain (phase5e fallback sentences; DiscoverChat glossary
+    phrase at the view's grain (phase5e fallback sentences; Research glossary
     for views 3/4 only, so the gate's declared view2 gaps are unchanged). *Two
     small functions.*
 13. **A stage-A run was stopped and a gamma process outlived the stop.** The
@@ -480,7 +480,7 @@ misfiled 6 renderings and orphaned 9 (§5).
 G. **phase5e has no retry on a server error beyond the SDK's two**; one transient
 HTTP 500 cost a 30-call build. A bounded retry on 5xx in `Caller.call` would
 have saved it.
-H. **`DiscoverChat/tests/test_citations.py:216`** asserts "Do not make causal
+H. **`Research/tests/test_citations.py:216`** asserts "Do not make causal
 claims ever"; change it to the operator's sentence, as `gates.py` now does. One
 line; it is the only red unit test.
 I. **The editions D41 gate stays red** on the general sentence (13 hits). The
@@ -527,7 +527,7 @@ missing `--base` on two checkers (§5).
 1. `python handoffs/WPD11b_calibration/t1_split_proof.py --split
    Insights/metainsights --unsplit <a WP-D11 metainsights dir>` — needs the WP-D11
    mirror `C:\dev\odisha-d11`, which still holds the unsplit files.
-2. `python DiscoverChat/gates.py` on the Drive tree (needs `OPENROUTER_API_KEY`;
+2. `python Research/gates.py` on the Drive tree (needs `OPENROUTER_API_KEY`;
    the offline suite embeds its questions live).
 3. `python Insights/reports_prdw/check_insight_prose.py --base Insights` and
    `--scan-causal` on WP-D11's feed for the before figure.

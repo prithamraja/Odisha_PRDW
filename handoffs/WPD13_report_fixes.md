@@ -36,17 +36,17 @@ Related: `handoffs/WPD12_report_layout.md` (cards, charts, warning box).
   handed before changing what it is told. Put checks after the model, not
   rules in its prompt. Never fix a failure by proposing a bigger model.
 - **No prompt change unless a fix says so in the operator's own approved
-  words.** `DiscoverChat/context_brief.py` is the operator's file.
+  words.** `Research/context_brief.py` is the operator's file.
 - **No corpus rebuild, no re-embedding.** Stored sentences and vectors stay
   as they are. Wording changes happen at display time.
 - **Prose length stays as it is** (operator, 2026-11-21). No fix shortens
   the prose, caps figures per sentence, or adds a length rule.
 - Work from a fresh local mirror (`C:\dev\odisha-d13`), never the Drive
-  path. Baselines first: `python -m DiscoverChat.gates` and
-  `python -m pytest DiscoverChat/tests -q`, counts recorded.
+  path. Baselines first: `python -m Research.gates` and
+  `python -m pytest Research/tests -q`, counts recorded.
 - **The model defaults changed on 2026-11-22 (operator, by hand — D69).**
   Writer and judge are `gpt-6.2-sol`; classifier and chat verifier are
-  `gpt-6-luna`. The edits are in `DiscoverChat/config.py` and
+  `gpt-6-luna`. The edits are in `Research/config.py` and
   `Insights/src/discover_config.py`. Leave both files as you find them.
   Two gate checks are **red by the operator's decision** until Fix 8's
   tests are run: `judge-model-evidenced` and `classifier-model-evidenced`.
@@ -123,7 +123,7 @@ not copy the words):
 Nothing else in any sentence changes. Every other record's display sentence
 is byte-identical to today's.
 
-Put the helper in `DiscoverChat/glossary.py` — one function for the token
+Put the helper in `Research/glossary.py` — one function for the token
 rewrite, usable on a bare formatted value as well as inside a sentence —
 because WP-D12's cards and charts must produce the same words from the same
 function. Update that module's docstring: it currently says "NOT A REWRITE.
@@ -167,7 +167,7 @@ sentences failed and that each figure's direction must be written as the
 finding gives it — "Rs 51.96 crore below plan", not a minus sign and not
 other wording.
 
-**Mode.** `DISCOVERCHAT_DIRECTION_CHECK` in `config.py`: `block` (counts
+**Mode.** `RESEARCH_DIRECTION_CHECK` in `config.py`: `block` (counts
 towards `all_pass`, so: one retry, then the bare sentences — the existing
 failure process, unchanged), `log` (recorded in the results, does not count),
 `off`. Default per §1.5.
@@ -179,7 +179,7 @@ it).
 
 ## 1.4 Tests and gate
 
-New `DiscoverChat/tests/test_direction.py`, offline:
+New `Research/tests/test_direction.py`, offline:
 
 1. **Corpus sweep, all 5,717 signed records.** No `Rs -` in any display
    sentence; the count of "below" phrases added equals the count of `Rs -`
@@ -208,9 +208,9 @@ The strict rule can reject a correct sentence ("Rs 98.42 lakh of this
 shortfall", "under plan"). How often is an empirical question about the
 writer model, so measure before blocking.
 
-- New `DiscoverChat/experiments/run_direction_trial.py`. Twelve questions
+- New `Research/experiments/run_direction_trial.py`. Twelve questions
   whose answers cite signed records — take them from the recorded question
-  sets in `DiscoverChat/experiments/`, and include "What should I know about
+  sets in `Research/experiments/`, and include "What should I know about
   Cuttack?".
 - For each: retrieval and the judge **once**, then `writer.consolidate` on
   the same findings twice — once in `log` mode, once in `block`. In parallel.
@@ -229,14 +229,14 @@ loosen the rule yourself and do not add a synonym list.
 
 ## 1.6 Files
 
-**In scope:** `DiscoverChat/glossary.py`, `DiscoverChat/corpus.py`
-(`display_sentence` only), `DiscoverChat/checks.py` (step 5 and its reason),
-`DiscoverChat/config.py` (the mode), `DiscoverChat/gates.py` (the two gate
-additions), `DiscoverChat/tests/test_direction.py` (new),
-`DiscoverChat/experiments/run_direction_trial.py` and its output (new),
+**In scope:** `Research/glossary.py`, `Research/corpus.py`
+(`display_sentence` only), `Research/checks.py` (step 5 and its reason),
+`Research/config.py` (the mode), `Research/gates.py` (the two gate
+additions), `Research/tests/test_direction.py` (new),
+`Research/experiments/run_direction_trial.py` and its output (new),
 `handoffs/WPD13_REPORT.md`.
 
-**Do not touch:** `DiscoverChat/context_brief.py` (no prompt change — the
+**Do not touch:** `Research/context_brief.py` (no prompt change — the
 prompt already says "use figures exactly as they appear in the findings",
 and after T1 the figure appears with its direction), `writer.py`, `judge.py`,
 `render.py`, `Insights/**` (import only), both corpus files and their
@@ -316,7 +316,7 @@ direction in words, did not reverse it once in 83 attempts.
   `handoffs/WPD13_REPORT.md` §5 now pass** — use them as fixtures. Each word
   family in the list fails once. A share-only sentence is still not checked.
 - **T3. Offline replay — no model calls.** Run step 5 over every recorded
-  attempt in `DiscoverChat/experiments/direction_trial_results.json` and
+  attempt in `Research/experiments/direction_trial_results.json` and
   `handoffs/WPD13b_headline_trial/trial_results.json`. Report failures by
   rule, with each sentence verbatim. **Default rule:** no failure on a
   correct sentence → ship `block`. Any such failure → ship `log`, STOP, list
@@ -328,10 +328,10 @@ direction in words, did not reverse it once in 83 attempts.
   `context_brief.py`. The test follows the operator's file; never the
   reverse. The suite then has no failures.
 
-**In scope:** `DiscoverChat/checks.py` (step 5 and its reason),
-`DiscoverChat/config.py` (the default), `DiscoverChat/gates.py` (only if the
+**In scope:** `Research/checks.py` (step 5 and its reason),
+`Research/config.py` (the default), `Research/gates.py` (only if the
 seeded reversed-direction case needs its expected rule renamed),
-`DiscoverChat/tests/test_direction.py`, `DiscoverChat/tests/test_citations.py`
+`Research/tests/test_direction.py`, `Research/tests/test_citations.py`
 (that one test only), `handoffs/WPD13_REPORT.md` (a "Fix 1b" section).
 **Do not touch:** `context_brief.py`, `glossary.py`, `writer.py`,
 `Insights/**`, `frontend/**`. **No model calls in this fix.**
@@ -418,7 +418,7 @@ the report builds, which keep their own check; the word list itself.
 **PM reading of "comment it out" — a switch, set to log.** The operator's
 aim is "stop blocking, keep the code". A switch does that, can be reversed
 without a code change, and is how the direction check is already built
-(`DISCOVERCHAT_DIRECTION_CHECK`, `config.py`). In its `log` setting the scan
+(`RESEARCH_DIRECTION_CHECK`, `config.py`). In its `log` setting the scan
 still runs quietly and records what it finds, which is the only way to see
 whether a different writer model starts making real cause claims (D67). If
 the operator wants it literally commented out instead, that is a one-line
@@ -426,8 +426,8 @@ change to this section.
 
 ## 6.4 T1 — the switch
 
-`DISCOVERCHAT_CAUSAL_CHECK` = `block` | `log` | `off`. **Default `log`.**
-Read and validated exactly like `DISCOVERCHAT_DIRECTION_CHECK`.
+`RESEARCH_CAUSAL_CHECK` = `block` | `log` | `off`. **Default `log`.**
+Read and validated exactly like `RESEARCH_DIRECTION_CHECK`.
 
 - **`block`** — today's behaviour, unchanged in every byte.
 - **`log`** — the scan runs and its result is kept under the same key, with
@@ -437,7 +437,7 @@ Read and validated exactly like `DISCOVERCHAT_DIRECTION_CHECK`.
 
 The same mode applies at both places the chat service applies the scan:
 `checks.check_citations` (step `3_causal`, the live path) and
-`checks.check_prose` (`e_causal`, the path behind `DISCOVERCHAT_CONSOLIDATE=0`).
+`checks.check_prose` (`e_causal`, the path behind `RESEARCH_CONSOLIDATE=0`).
 
 **Keep a record.** In `log` mode, when the scan finds words in an answer
 that is shown, write one line to the existing
@@ -445,7 +445,7 @@ that is shown, write one line to the existing
 and the sentences they are in, marked so it cannot be counted as a
 fall-back. Add the mode to the settings dump.
 
-**Nothing is deleted or edited in** `DiscoverChat/causal_gate.py` or
+**Nothing is deleted or edited in** `Research/causal_gate.py` or
 `Insights/src/prose_gate.py`.
 
 ## 6.5 T2 — the gate and the tests follow the mode
@@ -508,9 +508,9 @@ Cap: 45 model calls. Report:
 
 ## 6.8 Files, and done when
 
-**In scope:** `DiscoverChat/config.py`, `checks.py` (the two call sites and
+**In scope:** `Research/config.py`, `checks.py` (the two call sites and
 `all_pass`), `writer.py` (the log line only), `gates.py` (the checks named
-in T2), `DiscoverChat/tests/`;
+in T2), `Research/tests/`;
 `frontend/ab-dashboard-main/src/components/insights/ReportFooter.tsx` and
 its tests; a "Fix 6" section in `handoffs/WPD13_REPORT.md`.
 
@@ -574,8 +574,8 @@ reads as the replacement.
 - Member labels and scope lines in the layout are unchanged
   (`layout-formatter-parity` stays green).
 
-**In scope:** `DiscoverChat/glossary.py` (`render` only),
-`DiscoverChat/tests/`. If a saved frontend fixture carries a doubled word,
+**In scope:** `Research/glossary.py` (`render` only),
+`Research/tests/`. If a saved frontend fixture carries a doubled word,
 recompute it offline and say so.
 
 ## 7.3 T2 — cited phrases wrap like ordinary text
@@ -615,7 +615,7 @@ warning; the whole-corpus sweep reports how many records lose a warning.
 Recompute the `layout` field of the saved fixtures offline and report any
 change.
 
-**In scope:** `DiscoverChat/layout.py`, `DiscoverChat/tests/test_layout.py`.
+**In scope:** `Research/layout.py`, `Research/tests/test_layout.py`.
 
 ## 7.5 Done when
 
@@ -641,10 +641,10 @@ them.** **Decision: D69.**
 
 | Job | Before | Now | Where it is set |
 |---|---|---|---|
-| Writer | `gpt-5.6-sol` | `gpt-6.2-sol` | `Insights/src/discover_config.py` line 29 — `DISCOVER_PROSE_MODEL` (the chat writer borrows it at `DiscoverChat/config.py` `WRITER_MODEL`) |
-| Judge | `gpt-5.6-sol` | `gpt-6.2-sol` | `DiscoverChat/config.py` line 156 — `DISCOVERCHAT_JUDGE_MODEL` |
-| Classifier | `gpt-5.4-nano` | `gpt-6-luna` | `DiscoverChat/config.py` line 147 — `DISCOVERCHAT_CLASSIFIER_MODEL` |
-| Chat verifier | `gpt-5.6-luna` | `gpt-6-luna` | `DiscoverChat/config.py` line 96 — `DISCOVERCHAT_VERIFIER_MODEL` |
+| Writer | `gpt-5.6-sol` | `gpt-6.2-sol` | `Insights/src/discover_config.py` line 29 — `DISCOVER_PROSE_MODEL` (the chat writer borrows it at `Research/config.py` `WRITER_MODEL`) |
+| Judge | `gpt-5.6-sol` | `gpt-6.2-sol` | `Research/config.py` line 156 — `RESEARCH_JUDGE_MODEL` |
+| Classifier | `gpt-5.4-nano` | `gpt-6-luna` | `Research/config.py` line 147 — `RESEARCH_CLASSIFIER_MODEL` |
+| Chat verifier | `gpt-5.6-luna` | `gpt-6-luna` | `Research/config.py` line 96 — `RESEARCH_VERIFIER_MODEL` |
 
 Not changed: the feed build's verifier (`Insights/src/insight_prose_config.py`,
 still `gpt-5.6-luna`), the search embeddings, and Ask.
@@ -719,7 +719,7 @@ All with the new ids set by environment variable, in parallel:
   answer, and five answers side by side for the operator to read.
 - **Fix 6's live run, repeated on the chosen writer** (added 2026-11-22,
   D70). It was run on `gpt-5.6-sol`. No code change is needed:
-  `DISCOVER_PROSE_MODEL=<id> python DiscoverChat/experiments/run_causal_log_trial.py`
+  `DISCOVER_PROSE_MODEL=<id> python Research/experiments/run_causal_log_trial.py`
   (about 16 to 20 writer calls). Report answers lost and on which step,
   and list every sentence the scan flags, as before.
 - **Count advice wording on each writer** (added 2026-11-22, D70):
@@ -775,7 +775,7 @@ on 2026-11-23. `OPPOSITE_DIRECTION_WORDS` stays exactly as built.
 ## 9.2 T2 — one comment in `writer.py` is out of date
 
 The D7.3 note says the citation check is "Blocking, all four". Step 3 now
-blocks only under `DISCOVERCHAT_CAUSAL_CHECK=block`. Correct the comment.
+blocks only under `RESEARCH_CAUSAL_CHECK=block`. Correct the comment.
 No code change.
 
 ## 9.3 T3 — two experiment scripts break when the check is `off`
@@ -801,9 +801,9 @@ same is likely true of the other trial scripts that price calls.
 
 ## 9.5 Files, and done when
 
-**In scope:** `DiscoverChat/checks.py` (the direction step only),
-`DiscoverChat/writer.py` (the one comment), the experiment scripts named
-above, `DiscoverChat/tests/`; a "Fix 9" section in
+**In scope:** `Research/checks.py` (the direction step only),
+`Research/writer.py` (the one comment), the experiment scripts named
+above, `Research/tests/`; a "Fix 9" section in
 `handoffs/WPD13_REPORT.md`.
 
 **Do not touch:** `context_brief.py`, `causal_gate.py`, `Insights/**`,
@@ -911,7 +911,7 @@ only), `AnomaliesView.tsx` and `pages/Index.tsx` (only if a print marker is
 needed there), `index.css` (the print rules), and the tests beside them; a
 "Fix 10" section in `handoffs/WPD13_REPORT.md`.
 
-**Do not touch:** `DiscoverChat/**`, `Insights/**`, the Ask page's
+**Do not touch:** `Research/**`, `Insights/**`, the Ask page's
 behaviour, `package.json` dependencies, and the model settings (see the
 standing rules). The standing rule about gate and service baselines does not
 apply: this fix changes no service code. Record the frontend baseline

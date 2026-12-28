@@ -20,11 +20,11 @@ role, label, model = sys.argv[1], sys.argv[2], sys.argv[3]
 SRC = OUT / role / label / "logs" / "calls.jsonl"
 RUN_DIR = OUT / ("replay-" + role) / label
 RUN_DIR.mkdir(parents=True, exist_ok=True)
-os.environ["DISCOVERCHAT_LOG_DIR"] = str(RUN_DIR / "logs")
+os.environ["RESEARCH_LOG_DIR"] = str(RUN_DIR / "logs")
 sys.path.insert(0, MIRROR)
 os.chdir(MIRROR)
 
-from DiscoverChat import config, llm  # noqa: E402
+from Research import config, llm  # noqa: E402
 
 saved = defaultdict(deque)
 n_saved = 0
@@ -79,14 +79,14 @@ atexit.register(lambda: (RUN_DIR / "not_run.json").write_text(
     json.dumps(sorted({m for m in missing if m})), encoding="utf-8"))
 
 if role == "writer":
-    from DiscoverChat.experiments import run_writer_trial
+    from Research.experiments import run_writer_trial
     run_writer_trial.main(["--label", label, "--model", model, "--sheets",
                            "--workers", "1", "--out-dir", str(RUN_DIR)])
 else:
     import numpy as np
-    from DiscoverChat import corpus as corpus_mod, judge
-    from DiscoverChat.retrieval import Retriever
-    from DiscoverChat.experiments import run_judge_arm as arm
+    from Research import corpus as corpus_mod, judge
+    from Research.retrieval import Retriever
+    from Research.experiments import run_judge_arm as arm
     config.JUDGE_MODEL = model
     corpus = corpus_mod.load()
     retriever = Retriever()

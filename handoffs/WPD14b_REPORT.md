@@ -30,9 +30,9 @@
 | | `names_two_groups()` and `middle_sentence()`: "The middle value for these {n} is …" when the standing clause names two groups; F1 and G3 now go through the same `ranked()` path as A3–A6, E1, E4; the three zero forms of R13 | T2 |
 | | `write_store()` writes `places` and `"format": 2` into the index | T3 |
 | | Check 1 proves E3's money; check 7 gains the 11 T1 rows (`REFERENCE_E3`) and spec Appendix A's 51 examples; new check 8 `check_places()` | T4 |
-| `DiscoverChat/profile_store.py` | `INDEX_FORMAT = 2`; refuses an index without `places` ("…rebuild the store"); new `place(level, code)` and `find(level, name)`, on the class and at module level | T3 |
-| `DiscoverChat/gates.py` | One new check, `profile-sheets-places` | T4 |
-| `DiscoverChat/tests/test_profile_sheets.py` | 47 → 59 tests (§4) | T4 |
+| `Research/profile_store.py` | `INDEX_FORMAT = 2`; refuses an index without `places` ("…rebuild the store"); new `place(level, code)` and `find(level, name)`, on the class and at module level | T3 |
+| `Research/gates.py` | One new check, `profile-sheets-places` | T4 |
+| `Research/tests/test_profile_sheets.py` | 47 → 59 tests (§4) | T4 |
 | `Insights/metainsights/profile_sheets_index.json.gz`, `profile_sheets.part0.bin`, `profile_sheets_stamp.json` | The rebuilt store, format 2 | T5 |
 | `handoffs/WPD14_scale/run_scale.py`, `measurements.json` | Times `place()` and `find()`, and memory after the first `find` at every level; new numbers | T5 |
 | `handoffs/WPD14b_REPORT.md` | This report | T6 |
@@ -182,7 +182,7 @@ Each is built by a test from a made-up row, and the wording is the spec's: E5 no
 
 | | Baseline | Final |
 |---|---|---|
-| `python -m pytest DiscoverChat/tests -q` | 235 passed, 108 subtests | **247 passed, 114 subtests, 0 failed** |
+| `python -m pytest Research/tests -q` | 235 passed, 108 subtests | **247 passed, 114 subtests, 0 failed** |
 
 New or changed tests in `test_profile_sheets.py`:
 - the examples test now reads **the spec**, and checks both ways (51 examples, none missing, none extra);
@@ -237,8 +237,8 @@ Checks 2, 3, 5 and 6 on the made-up store: all green (451,529 sentences). No mad
 ```
 python Insights/src/phase5g_profile_sheets.py           # part 0f657b8a…, index fd76cc92…
 python Insights/src/phase5g_profile_sheets.py --check   # 9 of 9
-python -m DiscoverChat.gates                            # 41/43
-python -m pytest DiscoverChat/tests -q                  # 247 passed
+python -m Research.gates                            # 41/43
+python -m pytest Research/tests -q                  # 247 passed
 ```
 
 Outputs kept beside the mirror: `C:\dev\odisha-d14b-baseline-*.txt`, `-final-gates.txt`, `-final-pytest.txt`, `-check.txt`, `-compare.txt`, `-scale-run.txt`, and the before/after sentences `C:\dev\odisha-d14b-sentences-both.json`.

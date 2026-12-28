@@ -35,7 +35,7 @@ for f in phase2_engine.py phase4a_engine.py phase4b_engine.py phase5_ranking.py 
          phase5d_retrieval_corpus.py phase5f_decompose.py; do
   cp "$SRC/Insights/src/$f" "$DST/Insights/src/$f"; say "src/$f"
 done
-cp "$SRC/DiscoverChat/glossary.py" "$DST/DiscoverChat/glossary.py"; say "DiscoverChat/glossary.py"
+cp "$SRC/Research/glossary.py" "$DST/Research/glossary.py"; say "Research/glossary.py"
 
 echo "=== build reports (committed; the Parquets are not) ==="
 for f in validation_report.txt view_summaries.txt; do

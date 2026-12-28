@@ -27,16 +27,16 @@ Gate: 46/48 → **47/49** (the new line green; the reds are still only the two D
 
 | File | Change | Task |
 |---|---|---|
-| `DiscoverChat/config.py` | `DISCOVERCHAT_EVERY_INSIGHT_CHECK` (`block` / `log`, default **`log`**), in `knobs()` | T1 |
-| `DiscoverChat/checks.py` | Step 4: under `log` the step keeps `pass`, `dropped`, `of` and adds `mode: "log"`, `counts: false`; under `block` it is the old step, the same three keys and nothing else. `citation_failure_reason` gives the step 4 sentence only when the step counts. New argument `every_insight_mode=`. **T4:** step 6 compares a rank by its end (highest = most, lowest = fewest) and does not read "among the …" / "one of the …" as a rank | T1, T4 |
-| `DiscoverChat/writer.py` | `Consolidated.left_out`: the insights handed and not cited by the shown narrative, in the order handed; empty on a fall-back. It is in `as_dict()`, so it travels in the `prose` record | T1 |
-| `DiscoverChat/assemble.py` | The "More than N findings" line is not printed on a place answer; `place.insights_held_back` stays. The line on an ordinary capped turn is unchanged | T2 |
-| `DiscoverChat/place.py` | A place joins the R4 note only when R4 chose its level (the name exists at two levels and the words beside it did not say which). `alternatives` unchanged | T3 |
-| `DiscoverChat/experiments/run_writer_trial.py` | The step 4 wrapper is removed. `--allow-unused-findings` sets `log`; new `--every-insight block\|log` forces a mode; neither leaves the configured default. Records per answer: cards/charts/warnings counts, `left_out`, insights cited, whether a place was named | T1 point 8 |
-| `DiscoverChat/gates.py` | New `every-insight-check-mode`. Updated: `place-resolution` (the T3 table, plus "Compare Kalimela GP and Bheden"), `place-standing-check` (the T4 cases), `place-facts-optional` and `citation-checks-fire` pin `block` where they assert a left-out insight fails | T6 |
-| `DiscoverChat/tests/test_citations.py` | Step 4 under `log` and `block`; the retry reason with and without the step 4 sentence; no floor | T6 |
-| `DiscoverChat/tests/test_place_answers.py` | The T3 table and notes; R26 (absent on a sheet turn, present on an ordinary capped turn); R25 (left-out ids, a sheet answer citing no insight kept, the fall-back unchanged, `block` restores the rule); T4 (the five sentences pass, the four mistakes caught, defaults stay `log`) | T6 |
-| `DiscoverChat/tests/test_profile_sheets.py` | `test_the_service_does_not_import_the_reader` renamed `test_only_place_py_opens_the_store`; nothing else changed | T6 |
+| `Research/config.py` | `RESEARCH_EVERY_INSIGHT_CHECK` (`block` / `log`, default **`log`**), in `knobs()` | T1 |
+| `Research/checks.py` | Step 4: under `log` the step keeps `pass`, `dropped`, `of` and adds `mode: "log"`, `counts: false`; under `block` it is the old step, the same three keys and nothing else. `citation_failure_reason` gives the step 4 sentence only when the step counts. New argument `every_insight_mode=`. **T4:** step 6 compares a rank by its end (highest = most, lowest = fewest) and does not read "among the …" / "one of the …" as a rank | T1, T4 |
+| `Research/writer.py` | `Consolidated.left_out`: the insights handed and not cited by the shown narrative, in the order handed; empty on a fall-back. It is in `as_dict()`, so it travels in the `prose` record | T1 |
+| `Research/assemble.py` | The "More than N findings" line is not printed on a place answer; `place.insights_held_back` stays. The line on an ordinary capped turn is unchanged | T2 |
+| `Research/place.py` | A place joins the R4 note only when R4 chose its level (the name exists at two levels and the words beside it did not say which). `alternatives` unchanged | T3 |
+| `Research/experiments/run_writer_trial.py` | The step 4 wrapper is removed. `--allow-unused-findings` sets `log`; new `--every-insight block\|log` forces a mode; neither leaves the configured default. Records per answer: cards/charts/warnings counts, `left_out`, insights cited, whether a place was named | T1 point 8 |
+| `Research/gates.py` | New `every-insight-check-mode`. Updated: `place-resolution` (the T3 table, plus "Compare Kalimela GP and Bheden"), `place-standing-check` (the T4 cases), `place-facts-optional` and `citation-checks-fire` pin `block` where they assert a left-out insight fails | T6 |
+| `Research/tests/test_citations.py` | Step 4 under `log` and `block`; the retry reason with and without the step 4 sentence; no floor | T6 |
+| `Research/tests/test_place_answers.py` | The T3 table and notes; R26 (absent on a sheet turn, present on an ordinary capped turn); R25 (left-out ids, a sheet answer citing no insight kept, the fall-back unchanged, `block` restores the rule); T4 (the five sentences pass, the four mistakes caught, defaults stay `log`) | T6 |
+| `Research/tests/test_profile_sheets.py` | `test_the_service_does_not_import_the_reader` renamed `test_only_place_py_opens_the_store`; nothing else changed | T6 |
 | `handoffs/WPD15c_trial/` | `standing_offline.py/.json` (T4 offline run); `rule_on`/`rule_off` `.json`/`.md` (the live check); `analyse.py` → `tables.md`, `review_items.json` | T4, T5 |
 
 **Does `/chat` already carry the left-out ids?** Yes. `AskResponse.prose` is the writer's record, `Consolidated.as_dict()` plus `used`, so `prose.left_out` reaches the page with no change to `main.py`. It is absent on turns that did not go to the consolidating writer.
@@ -237,8 +237,8 @@ L06 (Kalimela), and the first three held questions that name no place, in file o
 
 | | Baseline (T0, on an untouched copy) | Final |
 |---|---|---|
-| `python -m DiscoverChat.gates` | 46/48; red: `judge-model-evidenced`, `classifier-model-evidenced` (D69) | **47/49**; red: the same two |
-| `python -m pytest DiscoverChat/tests -q` | 285 passed | **297 passed**, 0 failed |
+| `python -m Research.gates` | 46/48; red: `judge-model-evidenced`, `classifier-model-evidenced` (D69) | **47/49**; red: the same two |
+| `python -m pytest Research/tests -q` | 285 passed | **297 passed**, 0 failed |
 
 ```
 PASS  every-insight-check-mode   log: left-out d1-00042 recorded, answer passes, retry reason silent on it; block: fails as before with its old keys; no floor (configured mode log)

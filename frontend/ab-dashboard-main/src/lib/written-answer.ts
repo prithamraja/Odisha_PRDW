@@ -1,7 +1,7 @@
 /**
  * Parsing for an answer written in sections (`answer_format: "sections"`).
  *
- * The writer of the new flow (`DiscoverChat/picker/writer.py`) sends headings
+ * The writer of the new flow (`Research/picker/writer.py`) sends headings
  * ("### "), paragraphs, bullets, numbered lists and tables. This cuts the text
  * into those blocks and changes no word of it: a line in none of these shapes
  * is a paragraph, so nothing an answer holds is ever dropped.

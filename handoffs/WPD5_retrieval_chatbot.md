@@ -94,7 +94,7 @@ frozen contract), any change to Ask.
 ```
 Insights/src/phase5d_retrieval_corpus.py   NEW — corpus + embeddings builder
 Insights/metainsights/retrieval_corpus.*   NEW — build outputs (corpus, embeddings, stamp)
-DiscoverChat/**                            NEW — the chatbot service (mirror Ask/ conventions)
+Research/**                            NEW — the chatbot service (mirror Ask/ conventions)
 handoffs/WPD5_REPORT.md                    your report
 ```
 
@@ -187,7 +187,7 @@ noise, drop the boost and simplify: the numbers decide, not the argument.
 
 ### D5.2 — The chatbot service
 
-`DiscoverChat/`: FastAPI service mirroring Ask's conventions (read-only data
+`Research/`: FastAPI service mirroring Ask's conventions (read-only data
 access, `.env` config, tests runnable by module name). Turn handling:
 
 - **Classifier** (LLM or rules — implementer's call, but the routing decision
@@ -231,7 +231,7 @@ the operator with the user's routing plan.
 4. Starting quality-floor policy (brief default: index everything, floor
    tuned at D5.1 — confirm indexing candidates that failed ranking is
    acceptable to display when relevant, with their coverage stated).
-5. Deploy target for `DiscoverChat/` (Railway alongside Ask, or local-only
+5. Deploy target for `Research/` (Railway alongside Ask, or local-only
    until D5.3 passes).
 
 ## Risks — known, accepted, or watched
@@ -248,5 +248,5 @@ the operator with the user's routing plan.
   code. Acceptable read-only; if Ask refactors, the D5 suite catches it. Do
   not copy-paste the extractor — drift is worse than coupling.
 - **Frontend has an unchecked prose path (D40 item 5, unresolved):** nothing
-  in this WP touches the frontend, but any future wiring of DiscoverChat into
+  in this WP touches the frontend, but any future wiring of Research into
   it must not inherit that path. Noted so it isn't forgotten.
