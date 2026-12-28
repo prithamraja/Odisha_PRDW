@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New deployment set-up</title>
+<meta name="claude:search" content="A set-up guide for putting Discover and its chat in a new ministry: which files to copy as they are, which to change, every text that reaches an AI model and what to write in it, what to rebuild from the data, the decisions to take, and the checks before going live.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eef5f0);--mute:light-dark(#50565a,#a5b5ab);--line:light-dark(#d5dcd8,#274034);--mist:light-dark(#eafaf2,#0f2419);--grn:#00a862;--ongrn:#0b0b10;--gink:light-dark(#00703f,#4fd79a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1160px;margin:0 auto}.mist{background:var(--mist)}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:21ch}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:20px;margin-top:34px}
+p,ul,ol{max-width:72ch;margin:12px 0}li{margin:6px 0}ul,ol{padding-left:22px}.lead{font-size:19px;line-height:1.5}
+a{color:var(--gink);text-underline-offset:3px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gink);outline-offset:2px}
+code{font:.88em/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}a.code{overflow-wrap:anywhere}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px);display:flex;gap:22px;overflow-x:auto;white-space:nowrap}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:14px 0}.nav a:hover{text-decoration:underline}
+@media(max-width:900px){.nav{position:static}}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:32px}.board>div{padding:20px 20px 24px}
+.board h2{font-size:22px}.board p{font-size:14px;margin:4px 0 12px}.board ul{padding:0;margin:0;list-style:none;font-size:15px}.board li{margin:0;padding:8px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent)}.board a{color:inherit;text-decoration-thickness:1px}
+.b1{background:var(--grn);color:var(--ongrn)}.b2{background:#0b0b10;color:#fff}.b3{background:var(--mist)}.b4{border:1.5px solid var(--ink)}
+@media(max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.board{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:16px 0}th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}th{font-weight:600;border-bottom:1.5px solid var(--ink)}td:first-child{font-weight:500}td p{margin:0 0 6px}td ul{margin:0;padding-left:18px}
+.warn{border:1.5px solid var(--ink);border-radius:6px;padding:14px 18px;margin:18px 0;max-width:78ch}.warn p{margin:6px 0}
+.mute{color:var(--mute);font-size:14px}
+pre{overflow-x:auto;background:var(--mist);border-radius:6px;padding:16px 18px;font:13.5px/1.5 ui-monospace,Consolas,monospace;margin:0;tab-size:2}.pre{margin:14px 0;position:relative}.mist pre{background:var(--bg)}
+.copy{min-height:44px;padding:0 16px;font:500 15px Inter,sans-serif;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer;margin-bottom:8px}.copy:hover{border-color:var(--ink)}
+.bars{max-width:760px;margin:16px 0}.bars div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 2.2em;gap:12px;align-items:center;margin:8px 0;font-size:15px}.bars i{display:block;height:18px;background:var(--line)}.bars .on i{background:var(--grn)}.bars .on{font-weight:600}.bars b{font-weight:600}
+@media(max-width:560px){.bars div{grid-template-columns:minmax(0,1fr) 2.2em}.bars span{grid-column:1/-1;margin-bottom:-8px}}
+.dots td:not(:first-child):not(:last-child),.dots th:not(:first-child):not(:last-child){text-align:center;width:6.5em;padding-right:0}.dots .y{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--grn)}.dots td:last-child{padding-left:16px}
+details{border-top:1px solid var(--line);max-width:none}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;padding:12px 0}
+.sw{display:inline-block;font-size:13px;font-weight:600;border:1.5px solid currentColor;border-radius:4px;padding:1px 8px;white-space:nowrap}.sw.f{background:var(--grn);border-color:var(--grn);color:var(--ongrn)}.sw.k{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media(max-width:640px){table{font-size:14.5px}.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td:first-child{font-weight:600}.stack td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--mute)}.stack td:empty{display:none}.dots td:not(:first-child):not(:last-child),.dots th:not(:first-child):not(:last-child){width:auto;text-align:left}.dots td:last-child{padding-left:0}.dots td.no{display:none}}
+@media print{.nav,.copy{display:none}}</style></head><body>
+<div class="band"><div class="wrap">
+<h1>Setting up Discover for a new ministry</h1>
+<p class="lead">What to copy, what to change, what to write and what to rebuild. For the engineer who does the set-up, and for the person who knows the ministry and answers its questions.</p>
+<p>The worked example is Odisha PR&amp;DW at commit <code>6a47fef</code> of 24 December 2026, branch <code>report_tests</code>. Links open that version of each file. <code>handoffs/DISCOVER_CHANGES_DEC_2026.html</code> says what changed and why.</p>
+<div class="board">
+<div class="b1"><h2>Copy as it is</h2><p>General code. A test guards it.</p><ul><li><a href="#copy">The answer flow</a></li><li><a href="#copy">Cleaning and plain facts</a></li><li><a href="#copy">The page parts that show answers</a></li></ul></div>
+<div class="b2"><h2>Write new</h2><p>Settings, and the texts the models read.</p><ul><li><a href="#settings">The settings files</a></li><li><a href="#texts">The texts for the new flow’s models</a></li><li><a href="#other">The texts for Ask, reports and the feed</a></li></ul></div>
+<div class="b3"><h2>Copy, then change</h2><p>Odisha’s values sit in the code.</p><ul><li><a href="#change">Paths and view settings</a></li><li><a href="#change">Words on the page</a></li><li><a href="#rebuild">Three data scripts</a></li></ul></div>
+<div class="b4"><h2>Never copy</h2><p>It belongs to Odisha.</p><ul><li><a href="#never">Data, patterns and vectors</a></li><li><a href="#never">Name fixes, hints, test questions</a></li><li><a href="#never">Keys and logs</a></li></ul></div>
+</div></div></div>
+<nav class="nav" aria-label="Sections"><a href="#before">Before you start</a><a href="#copy">Copy</a><a href="#change">Change</a><a href="#settings">Settings files</a><a href="#texts">Texts for the models</a><a href="#other">Other texts</a><a href="#rebuild">Rebuild</a><a href="#hosting">Keys and hosting</a><a href="#never">Never copy</a><a href="#decide">Decisions</a><a href="#checks">Checks</a><a href="#refresh">New data</a></nav>
+
+<div class="band" id="before"><div class="wrap">
+<h2>Before you start: four things that do not work elsewhere yet</h2>
+<ol>
+<li><b>Insights cannot be prepared for another ministry.</b> Three of the <a href="#rebuild">data scripts</a> have Odisha’s columns written into them. Plan to make them general, or start with plain facts only.</li>
+<li><b>Starting with plain facts only needs a small fix.</b> <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/picker/service.py#L37">service.py, line 37</a> turns “no pattern file” into the word “None” and then looks for that file. The code below it does work without patterns. We ran it: a question about one GP gave 15 facts.</li>
+<li><b>The service needs the older flow’s files to start.</b> It loads the older store of findings first (<a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/main.py#L46-L47">main.py, lines 46–47</a>) and takes the “as of” date from it. So run the older findings steps too, or change the start-up.</li>
+<li><b>The new flow reads one table.</b> Choose the one that most questions are about.</li>
+</ol>
+<p><b>Our suggestion:</b> fix the second and third points once, in the shared code. Then a new ministry can go live with plain facts, and insights can follow.</p>
+</div></div>
+
+<div class="band mist" id="copy"><div class="wrap">
+<h2>Copy as it is</h2>
+<table class="stack"><thead><tr><th>Files</th><th>What they do</th></tr></thead><tbody>
+<tr><td><code>DiscoverChat/picker/*.py</code></td><td>The answer flow: read, match, list, score, choose, write, link, draw</td></tr>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/picker/prompts/read_question.txt">read_question.txt</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/picker/prompts/judge_score.txt">judge_score.txt</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/picker/prompts/write_answer.txt">write_answer.txt</a></td><td>The three prompt templates in use. The other four files in that folder are from earlier tests. The templates call the reader “an officer”. Change that word if your readers are not officers.</td></tr>
+<tr><td><code>DiscoverChat/picker/tests/</code></td><td>The tests. They use a made-up table of insurance claims, whose settings are the shortest example to learn from: <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/picker/tests/made_up.py">made_up.py</a>. One test reads your settings and fails if your words turn up in the code.</td></tr>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/clean_view.py">clean_view.py</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/describe_view.py">describe_view.py</a></td><td>The cleaning step, and the reader of column roles that the flow needs</td></tr>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/components/insights/WrittenAnswer.tsx">WrittenAnswer.tsx</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/lib/written-answer.ts">written-answer.ts</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/components/insights/CitationSpan.tsx">CitationSpan.tsx</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/components/insights/InsightReport.tsx">InsightReport.tsx</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/components/insights/ReportPanel.tsx">ReportPanel.tsx</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/services/discover-api.ts">discover-api.ts</a></td><td>The parts of the page that show an answer with its headings, graphs and sources</td></tr>
+</tbody></table>
+<p>The flow finds the engine through one line, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/picker/settings.py#L24">settings.py, line 24</a>. On the shared engine that folder is <code>Engine/discover/src</code>, not <code>Insights/src</code>. Where the chat service should live in the shared engine has not been decided.</p>
+</div></div>
+
+<div class="band" id="change"><div class="wrap">
+<h2>Copy, then change</h2>
+<h3>In the code</h3>
+<table class="stack"><thead><tr><th>Place</th><th>What is there now</th><th>Change it to</th></tr></thead><tbody>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/config.py#L557-L561">config.py, lines 557–561</a></td><td>Odisha’s settings folder, <code>view1</code>, and the names of the pattern and vector files</td><td>Your folder, view and file names</td></tr>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/llm.py#L36">llm.py, line 36</a> and <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/phase5d_retrieval_corpus.py#L560">phase5d_retrieval_corpus.py, line 560</a></td><td>A path to the key file on one person’s Drive</td><td>Delete it. The line before it already reads <code>Insights/.env</code>. If it stays and your file lacks a key, a copy on that computer quietly uses Odisha’s.</td></tr>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/glossary.py#L61-L62">glossary.py, lines 61–76</a></td><td>Odisha’s four views</td><td>Your views</td></tr>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/phase2_engine.py#L264">phase2_engine.py, line 264</a> and <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/phase2_engine.py#L494">494</a>; <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/phase4a_engine.py#L135">phase4a_engine.py, line 135</a> and <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/phase4a_engine.py#L208">208</a></td><td>The columns, measures and labels of each view</td><td>Your columns. On the shared engine this is <code>view_configs.yaml</code>.</td></tr>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/clean_view.py#L57">clean_view.py, line 57</a></td><td>The default folders</td><td>Nothing, if you name yours with <code>--pack</code> and <code>--views-dir</code></td></tr>
+<tr><td><code>measure_keywords.json</code>, <code>query_expansion.json</code>, <code>ordinary_words.json</code>, <code>decompose_triggers.json</code> in <code>DiscoverChat/</code></td><td>Word lists for the older flow</td><td>Your words. The new flow does not use them.</td></tr>
+</tbody></table>
+<h3>On the page</h3>
+<p>All of these are under <code>frontend/ab-dashboard-main/src/</code>.</p>
+<table class="stack"><thead><tr><th>Place</th><th>What is there now</th></tr></thead><tbody>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/components/layout/AppHeader.tsx#L28-L34">AppHeader.tsx</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/components/layout/AppHeaderV2.tsx#L37-L39">AppHeaderV2.tsx</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/components/chat/ContextHistory.tsx#L71">ContextHistory.tsx</a></td><td>The names of the state, department and product</td></tr>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/components/chat/ChatArea.tsx#L29-L34">ChatArea.tsx, lines 29–34</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/components/chat/ChatArea.tsx#L62">62</a> and <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/components/chat/ChatArea.tsx#L175">175</a></td><td>Example questions for Ask, and “Odisha panchayat data”</td></tr>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/components/insights/InsightSearchBar.tsx#L22-L26">InsightSearchBar.tsx, line 22</a></td><td>Three example questions for the chat. Try yours first: each must give a good answer.</td></tr>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/components/guide/HowToGuide.tsx#L349-L352">HowToGuide.tsx</a></td><td>The whole “How to use” page: examples, coverage and limits. It describes the older flow, so rewrite it.</td></tr>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/components/insights/AnomaliesView.tsx#L76">AnomaliesView.tsx, line 76</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/components/insights/DiscoverLanding.tsx#L223">DiscoverLanding.tsx, line 223</a></td><td>A line that names Odisha</td></tr>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/data/insights/insight_feed.md">insight_feed.md</a></td><td>Odisha’s whole feed of insights. Replace it with yours.</td></tr>
+</tbody></table>
+</div></div>
+
+<div class="band mist" id="settings"><div class="wrap">
+<h2>Write new: the settings files</h2>
+<p>They all go in <code>Insights/domain_pack_&lt;name&gt;/</code>. Open Odisha’s file beside yours as the example.</p>
+<table class="stack"><thead><tr><th>File</th><th>What it says</th><th>Can code draft it?</th></tr></thead><tbody>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/domain_pack_prdw/sources.yaml">sources.yaml</a>, <code>derived_columns.sql</code>, <code>views/</code>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/domain_pack_prdw/validation.yaml">validation.yaml</a></td><td>How the raw files become one clean table per view, and the checks on it</td><td>No</td></tr>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/domain_pack_prdw/cleaning.yaml">cleaning.yaml</a></td><td>What a blank means in each column, and which labels mean “nothing recorded”</td><td>No, but the step stops at any label that you missed</td></tr>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/domain_pack_prdw/name_map.yaml">name_map.yaml</a></td><td>Misspelt values and their fixes. Only entries with a name and a date of approval are applied.</td><td>Yes. A person approves each one.</td></tr>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/domain_pack_prdw/describe.yaml">describe.yaml</a></td><td>What each column is: a count, money, people, yes or no, an average. What sits inside what. The order of the stages and of the money.</td><td>No</td></tr>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/domain_pack_prdw/picker.yaml">picker.yaml</a></td><td>Everything for the new flow: plain words for columns and values, topics and their facts, the texts below, models and limits</td><td>A first draft of the names and subjects. See below.</td></tr>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/domain_pack_prdw/picker_keys.yaml">picker_keys.yaml</a></td><td>Your own test questions, with the names, topics and facts a good answer needs</td><td>No</td></tr>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/domain_pack_prdw/known_events.csv">known_events.csv</a></td><td>Dated events, such as lockdowns or elections, that the analytical reports may mention</td><td>No</td></tr>
+</tbody></table>
+<p>For a first draft of <code>picker.yaml</code>, once the table is clean:</p>
+<div class="pre"><button class="copy" type="button">Copy</button><pre tabindex="0">python -m DiscoverChat.picker.draft_settings --pack Insights/domain_pack_&lt;name&gt; \
+  --view view1 --views-dir local_only/views_clean --out draft.yaml</pre></div>
+<p>We ran this on Odisha’s table. It finds the right columns and subjects, but the wording needs a person: it wrote “activitie” and “categorys”.</p>
+<p><b>Write one version, not four.</b> Odisha’s file keeps older versions of its reading texts (<code>v1</code> to <code>v4</code>) for comparison. A file with only the texts of <code>v4</code> gives exactly the same settings. We checked every field.</p>
+</div></div>
+
+<div class="band" id="texts"><div class="wrap">
+<h2>Write new: the texts the three models read</h2>
+<p>This is what makes the answers sound like your ministry. Every text is in <code>picker.yaml</code>. A green dot shows which model reads it.</p>
+<table class="stack dots"><thead><tr><th>Text</th><th>Read</th><th>Score</th><th>Write</th><th>Odisha’s wording, and what yours should do</th></tr></thead><tbody>
+<tr><td><code>background</code></td><td><span class="y" role="img" aria-label="yes"></span></td><td><span class="y" role="img" aria-label="yes"></span></td><td class="no"></td><td>“Every year each GP makes a plan. Our records have one row for each activity…” Say who asks, how places nest, what one row is, what a row can say, and what the records do <b>not</b> say.</td></tr>
+<tr><td><code>kinds</code>: names of columns and values</td><td><span class="y" role="img" aria-label="yes"></span></td><td><span class="y" role="img" aria-label="yes"></span></td><td><span class="y" role="img" aria-label="yes"></span></td><td>“Activity Approved” is said as “approved, not started”. Give every column and unclear value a plain name. Mark long lists, such as villages, <code>listed: false</code>.</td></tr>
+<tr><td><code>hints</code> inside <code>kinds</code></td><td><span class="y" role="img" aria-label="yes"></span></td><td class="no"></td><td class="no"></td><td>“Sanitation: toilets, drains, soak pits, compost, waste”. A few everyday words for what is filed under each value, for the one column people name loosely.</td></tr>
+<tr><td><code>subject_ask</code></td><td><span class="y" role="img" aria-label="yes"></span></td><td class="no"></td><td class="no"></td><td>“What kind of work is the question about?” with three short examples. It is used only if you wrote hints.</td></tr>
+<tr><td><code>topics</code> and their meanings</td><td><span class="y" role="img" aria-label="yes"></span></td><td class="no"></td><td class="no"></td><td>13 topics, such as “Shortfall: planned money that is still unspent; money left over or lying idle”. Use the words that people ask in. The facts listed under a topic decide what goes on the list.</td></tr>
+<tr><td><code>topic_zero</code>, <code>topic_last</code></td><td><span class="y" role="img" aria-label="yes"></span></td><td class="no"></td><td class="no"></td><td>When to decline. “Nothing to do with GPs, their work or the services in villages”. Keep it narrow, and give an example of a question that your records almost answer.</td></tr>
+<tr><td><code>judge_opening</code></td><td class="no"></td><td><span class="y" role="img" aria-label="yes"></span></td><td class="no"></td><td>“You are helping an officer of the Panchayati Raj and Drinking Water Department in Odisha, India.” It replaces the first sentence of <code>background</code>.</td></tr>
+<tr><td><code>officer_needs</code></td><td class="no"></td><td><span class="y" role="img" aria-label="yes"></span></td><td class="no"></td><td>“Officers decide which places to follow up, where money is stuck and what to fix first.” This is what “matters” means to the scoring model.</td></tr>
+<tr><td><code>measure_words</code>, <code>subjects</code></td><td class="no"></td><td><span class="y" role="img" aria-label="yes"></span></td><td><span class="y" role="img" aria-label="yes"></span></td><td>“{p} of the plan is spent”. The words that the fact and insight lines are built from.</td></tr>
+<tr><td><code>writer.background</code></td><td class="no"></td><td class="no"></td><td><span class="y" role="img" aria-label="yes"></span></td><td>Who the readers are, what they use answers for, and how much of the state the data covers. <code>{units}</code> fills in the number of places.</td></tr>
+<tr><td><code>writer.terms</code></td><td class="no"></td><td class="no"></td><td><span class="y" role="img" aria-label="yes"></span></td><td>“Tied grants: money that can only be used for set purposes.” Eight terms in Odisha.</td></tr>
+<tr><td><code>writer.whole_note</code>, <code>covers_what</code>, <code>period</code>, <code>part_example</code>, <code>heading_example</code></td><td class="no"></td><td class="no"></td><td><span class="y" role="img" aria-label="yes"></span></td><td>Short phrases, such as “plans from {first} to {last}”</td></tr>
+<tr><td><code>writer.example</code></td><td class="no"></td><td class="no"></td><td><span class="y" role="img" aria-label="yes"></span></td><td>One made-up question with 15 points and a full answer, about “Nandipur district”. Rewrite it in your ministry’s terms with invented names and figures. The model copies its style.</td></tr>
+</tbody></table>
+<p>Three more texts, for other places:</p>
+<ul>
+<li><code>records_about</code> is in the reply to an unrelated question: “Our records are about…”.</li>
+<li><code>rows</code>, <code>whole</code> and <code>money</code> say what a row is called, what “all of them” is called, and how amounts are written.</li>
+<li><code>counting_note</code> and <code>topic_note</code> are in Odisha’s file, but the current version does not use them. Leave them out.</li>
+</ul>
+<h3>A blank to start from</h3>
+<p>We loaded this with the made-up claims table, and all three prompts filled with no gaps. Replace everything in angle brackets.</p>
+<div class="pre"><button class="copy" type="button">Copy</button><pre tabindex="0"># The texts that the three models read. Everything in &lt;...&gt; is yours to write.
+# Put these under views: &lt;your view&gt;: in Insights/domain_pack_&lt;name&gt;/picker.yaml.
+
+rows: {one: &quot;&lt;what one row is, such as claim&gt;&quot;, many: &quot;&lt;claims&gt;&quot;}
+records_about: &quot;&lt;what the records are about; the reply to an unrelated question says this&gt;&quot;
+whole: &quot;&lt;all hospitals together&gt;&quot;
+whole_short: &quot;&lt;all hospitals&gt;&quot;
+money: {prefix: &quot;Rs &quot;, steps: [{at: 10000000, word: crore, decimals: 2}, {at: 100000, word: lakh, decimals: 1}]}
+
+# 1. Reading the question, and scoring (the first sentence is swapped for judge_opening there)
+background: |
+  You are reading a question from &lt;who asks&gt; of &lt;department, place&gt;. &lt;How places sit inside each other.&gt;
+
+  &lt;What one row is, with two examples.&gt; A row can say:
+  - Where and when: &lt;columns in plain words&gt;
+  - What it is for: &lt;columns in plain words. Say what is often blank.&gt;
+  - Its money: &lt;columns in plain words&gt;
+  - Its progress: &lt;columns in plain words&gt;
+
+  &lt;What the records do not say, that people may think they say.&gt;
+subject_ask: &#x27;What is the question about? Copy the words from the question. Leave out places, years, money and progress. If it is about everything, give &quot;&quot;. In &quot;&lt;a question about one kind of thing&gt;&quot; it is &quot;&lt;that thing&gt;&quot;. In &quot;&lt;a question about everything&gt;&quot; it is &quot;&quot;.&#x27;
+topic_ask: &quot;Which topics would answer this question? Choose the fewest that do, up to {max_topics}, by number:&quot;
+topic_zero: &quot;Nothing to do with &lt;the department&#x27;s work&gt;, such as the weather or bus times&quot;
+topic_last: &#x27;If the question asks for something our records do not hold, do not give 0. Give the topic that comes closest, or {topic:general}. &quot;&lt;A question the records cannot answer&gt;&quot; is {topic:count}: we can show &lt;what the records do hold&gt;. If in doubt, do not give 0.&#x27;
+place_cutoff: 0.80          # how alike a misspelt place name must be
+
+# 2. Scoring the lines
+judge_opening: &quot;You are helping &lt;who asks&gt; of &lt;department, place&gt;.&quot;
+officer_needs: &quot;&lt;What these people decide from the answer.&gt; They are busy people with limited attention.&quot;
+
+# 3. Writing the answer
+writer:
+  length: 1,000 to 1,300 words
+  background: |
+    You are writing for &lt;the system and its users&gt;. &lt;What the records are.&gt; &lt;What part of the state or country they cover.&gt;
+
+    Your readers are &lt;who&gt;, not data analysts. They read these answers to decide &lt;what&gt;.
+  whole_note: &#x27;&quot;All &lt;places&gt;&quot; means the {units} &lt;places&gt; in our records, not &lt;the whole state&gt;.&#x27;
+  terms:
+    &lt;A word from your settings&gt;: &lt;what it means, in a few words&gt;
+  covers_what: &quot;the place or subject, &lt;the places&gt;, the years and the size&quot;
+  period: &quot;&lt;records&gt; from {first} to {last}&quot;
+  one_period: &quot;&lt;records&gt; for {first}&quot;
+  part_example: &quot;&lt;Name of a part&gt;: 26% of it&quot;
+  heading_example: [&quot;&lt;A heading that says what was found&gt;&quot;, &quot;&lt;One that only names the subject&gt;&quot;]
+  example: |
+    &lt;A made-up question, 12 to 15 made-up points and the answer you would want. No real name or figure.&gt;</pre></div>
+<h3>See the finished prompts before you pay for a call</h3>
+<p>This prints all three. It took 7 seconds on Odisha’s table. Read them as if you had never heard of the ministry.</p>
+<div class="pre"><button class="copy" type="button">Copy</button><pre tabindex="0"># Prints the three prompts as the models will see them. No model is called.
+from types import SimpleNamespace
+from DiscoverChat.picker import answer
+
+DATA = &quot;local_only&quot;
+p = answer.load(SimpleNamespace(
+    pack=&quot;Insights/domain_pack_&lt;name&gt;&quot;, view=&quot;view1&quot;, views_dir=DATA + &quot;/views_clean&quot;,
+    patterns=DATA + &quot;/patterns.json.gz&quot;, vectors=None))
+place = (&quot;&lt;column of places&gt;&quot;, &quot;&lt;one place&gt;&quot;)
+r = p.run(&quot;How is &lt;one place&gt; doing?&quot;, None,
+          dict(names=[place], topics=[p.topics.general]), write=True)
+print(p.read_prompt(r), r.prompts[&quot;judge&quot;], r.prompts[&quot;write&quot;], sep=&quot;\n\n=======\n\n&quot;)</pre></div>
+</div></div>
+
+<div class="band mist" id="other"><div class="wrap">
+<h2>Write new: texts for Ask, the feed and the reports</h2>
+<p>These parts have not moved to settings in the Odisha copy, so the wording sits in the code. The shared engine keeps most of them in the pack. Its <code>PACK_AUTHORING_PLAYBOOK.md</code>, sections 6.1 and 6.2, lists them.</p>
+<table class="stack"><thead><tr><th>Part</th><th>Where the text is in the Odisha copy</th><th>In the shared engine</th></tr></thead><tbody>
+<tr><td>Ask: match a question to a stored one</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Ask/query_router/reranker.py#L27">reranker.py, line 27</a>, and the descriptions in <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Ask/query_router/rerank_context.py">rerank_context.py</a></td><td><code>ask/prompts/reranker_*.md</code>, <code>ask/rerank_context.py</code></td></tr>
+<tr><td>Ask: pull out names and dates</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Ask/query_router/entity_extractor.py#L73-L74">entity_extractor.py, line 73</a>, with the names in <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Ask/query_router/entity_validator.py">entity_validator.py</a></td><td><code>ask/prompts/extractor_*.md</code>, <code>ask/entities.yaml</code>, <code>ask/aliases.yaml</code></td></tr>
+<tr><td>Ask: read a follow-up message</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Ask/query_router/followup_classifier.py#L84-L85">followup_classifier.py, line 84</a></td><td><code>ask/prompts/followup_*.md</code></td></tr>
+<tr><td>Ask: the questions it knows</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Ask/query_router/template_catalog.py">template_catalog.py</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Ask/query_router/unanswerable_catalog.py">unanswerable_catalog.py</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Ask/query_router/dashboard_catalog.py">dashboard_catalog.py</a></td><td>Same names under <code>ask/</code></td></tr>
+<tr><td>The feed’s insights</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/insight_prose_config.py#L162-L176">insight_prose_config.py, lines 162–176</a>: readers, data and what they look for</td><td>The step that rewrites insights in plain English is not there. <code>discover/feed.yaml</code> and <code>feed.md</code> hold the feed’s other words.</td></tr>
+<tr><td>Analytical reports</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/phase5b_report.py#L2654">phase5b_report.py, line 2654</a> and <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/phase5b_report.py#L2793">2793</a>, its glossary of columns, and <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/phase5c_gamma_reports.py#L278">phase5c_gamma_reports.py, line 278</a></td><td>The six files in <code>discover/report/</code></td></tr>
+<tr><td>The older chat flow</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/context_brief.py#L31-L45">context_brief.py, lines 31–45</a>. It says “a 20-Gram-Panchayat sample”, so it also changes with the data.</td><td>Not there</td></tr>
+</tbody></table>
+<div class="warn"><p><b>Why this list matters.</b> Odisha’s Ask was copied from Andhra Pradesh, and one prompt was missed. Its follow-up reader still tells the model that it serves the Andhra Pradesh Department of Agriculture. Two files that are not in normal use still name UP’s health insurance scheme: <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Ask/query_router/intent_classifier.py#L519">intent_classifier.py</a>, which runs only if the search index fails to build, and <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/phase5b_dual_reports.py#L178">phase5b_dual_reports.py</a>.</p></div>
+<p>Run this on your copy before going live. Add the name of the deployment that you copied from. Comments will show up too. Look for text that a model or a reader sees.</p>
+<div class="pre"><button class="copy" type="button">Copy</button><pre tabindex="0">grep -rnoEi &quot;.{0,50}(odisha|panchayat|kalimela|andhra|rtgs|pm-?kisan|ayushman|pm-?jay|uttar pradesh|jeevika|lokos).{0,50}&quot; \
+  --include=*.py --include=*.yaml --include=*.txt --include=*.ts --include=*.tsx --include=*.md \
+  --exclude-dir=tests --exclude-dir=bench --exclude-dir=experiments --exclude=*.test.* \
+  Ask DiscoverChat Insights/src Insights/domain_pack_&lt;name&gt; frontend/ab-dashboard-main/src</pre></div>
+</div></div>
+
+<div class="band" id="rebuild"><div class="wrap">
+<h2>Rebuild from your data, in this order</h2>
+<p>Work on a local disk, not on Google Drive. The times are Odisha’s, for 12,704 rows on one computer. <b>After your changes</b> means that the step works once your views are in the engine, as listed under “Copy, then change”.</p>
+<table class="stack"><thead><tr><th>Step</th><th>Run</th><th>Works for</th><th>Odisha’s result</th></tr></thead><tbody>
+<tr><td>1. Build the tables</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/build_views.py">build_views.py</a> <code>--pack … --data-dir Data --views-dir … --reports-dir … --strict</code></td><td><span class="sw f">Any ministry</span></td><td>Four tables</td></tr>
+<tr><td>2. Clean</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/clean_view.py">clean_view.py</a> <code>--pack … --views view1 --views-dir … --out-dir local_only/views_clean --report-dir …</code><br>A person approves the suggested fixes. Then run it again.</td><td><span class="sw">After your changes</span></td><td>11 fixes</td></tr>
+<tr><td>3. Find patterns</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/phase4b_engine.py">phase4b_engine.py</a> <code>--views view1 --workers 6 --cache-max-entries 60000 --dedup-max-entries 600000 --top-k 5000000 --suffix _full</code><br>Run it on the table from step 1, not the cleaned one, until the blank repair is built.</td><td><span class="sw">After your changes</span></td><td>2 h 18 min, 4 GB of memory, 116,662 findings</td></tr>
+<tr><td>4. Tidy the patterns</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD20_new_search_test/scripts/t1_clean.py">t1_clean.py</a>, then <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD20_new_search_test/scripts/t3b_facts.py">t3b_facts.py</a></td><td><span class="sw k">Odisha only</span></td><td></td></tr>
+<tr><td>5. Pack the insight lines</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD22_small_model_picker/scripts/build_pattern_store.py">build_pattern_store.py</a></td><td><span class="sw k">Odisha only</span></td><td>24,232 lines, about 3 MB</td></tr>
+<tr><td>6. Vectors for the lines</td><td><code>python -m DiscoverChat.picker.closeness</code> with <code>--first 64</code> to see the cost, then <code>--out … --stop &lt;USD&gt;</code></td><td><span class="sw f">Any ministry</span></td><td>5 min, USD 0.009, about 99 MB. Optional: without it, insights are ordered by score alone.</td></tr>
+<tr><td>7. The older flow’s store</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/phase5d_retrieval_corpus.py">phase5d_retrieval_corpus.py</a> and the steps before it in the <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/README.md">README</a></td><td><span class="sw">After your changes</span></td><td>4,404 findings. Needed only because the service will not start without it.</td></tr>
+</tbody></table>
+<h3>What makes steps 4 and 5 Odisha-only</h3>
+<ul>
+<li><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD20_new_search_test/scripts/common.py#L22-L44">common.py, lines 22–44</a>: the table’s path, the place columns, the two “minus” measures, and the group that each measure belongs to. Lines <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD20_new_search_test/scripts/common.py#L165-L190">165–190</a> hold the words for places.</li>
+<li><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD20_new_search_test/scripts/t1_clean.py#L37">t1_clean.py, line 37</a>: which place column comes first.</li>
+<li><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD20_new_search_test/scripts/t3_index.py#L35-L41">t3_index.py, lines 35–41</a>: the list of columns.</li>
+<li><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD22_small_model_picker/scripts/build_pattern_store.py#L19-L32">build_pattern_store.py, lines 19–32</a>: the settings folder and the view.</li>
+</ul>
+<p>Almost all of this is already in <code>describe.yaml</code> and <code>picker.yaml</code>, so the scripts could read it from there.</p>
+</div></div>
+
+<div class="band mist" id="hosting"><div class="wrap">
+<h2>Keys, hosting and limits</h2>
+<table class="stack"><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>OPENROUTER_API_KEY</code></td><td>The new flow’s three models, the vectors, and the older flow’s search. <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/deploy/RAILWAY.md">RAILWAY.md</a> still asks for a Novita key. That is out of date.</td></tr>
+<tr><td><code>OPENAI_API_KEY</code></td><td>Ask, the older chat flow, the feed and the reports</td></tr>
+<tr><td><code>DISCOVERCHAT_FLOW=picker</code></td><td>Switches the new flow on. Without it the older flow answers.</td></tr>
+<tr><td><code>DISCOVERCHAT_PICKER_DATA</code></td><td>The folder with <code>views_clean/</code>, the insight lines and the vectors. If you leave it out: <code>local_only/</code> in the repository.</td></tr>
+<tr><td><code>DISCOVERCHAT_PICKER_STOP_USD</code></td><td>Stops answering after this much spending, over the life of the log. If you leave it out: 5, which is about 780 answers at Odisha’s cost. The page then shows an error, so choose it on purpose.</td></tr>
+<tr><td><code>DISCOVERCHAT_RECORD_HOURS</code></td><td>How long the source links work. If you leave it out: 48.</td></tr>
+<tr><td><code>DISCOVERCHAT_LAYOUT=0</code></td><td>No graphs. Use <code>0</code>, not <code>off</code>.</td></tr>
+<tr><td><code>VITE_API_BASE_URL</code>, <code>VITE_DISCOVER_API_BASE_URL</code></td><td>Where the page finds the two services. They are fixed when the page is built, so changing one means building again.</td></tr>
+</tbody></table>
+<ul>
+<li><b>The data files have no home on a server yet.</b> They are on one computer. Railway builds from GitHub and clears its disk at each restart, so the files need a volume or another private store. This must be decided before the new flow can go live anywhere.</li>
+<li><b>Git does not skip the <code>local_only/</code> folder.</b> It is missing from <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/.gitignore">.gitignore</a>. One <code>git add -A</code> and a push would publish the full list of patterns. Add the folder there first.</li>
+<li><b>Anyone with the address can use the services,</b> and spend your credit. There is no sign-in.</li>
+<li><b>Ask’s DuckDB must stay below version 2.</b> Copy the line from <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Ask/requirements.txt">Ask/requirements.txt</a>.</li>
+</ul>
+</div></div>
+
+<div class="band" id="never"><div class="wrap">
+<h2>Never copy</h2>
+<table class="stack"><thead><tr><th>What</th><th>Why</th></tr></thead><tbody>
+<tr><td>Anything in <code>Data/</code>, <code>local_only/</code>, <code>Insights/metainsights/</code> or <code>Insights/reports_prdw/</code></td><td>It is Odisha’s data, or was worked out from it.</td></tr>
+<tr><td>Entries in <code>name_map.yaml</code></td><td>Each was approved for one table. The same spelling can be right elsewhere.</td></tr>
+<tr><td><code>hints</code>, <code>aliases</code>, <code>standout_off</code>, <code>blank_say</code></td><td>They describe Odisha’s values, and a wrong hint can mislead the model.</td></tr>
+<tr><td><code>picker_keys.yaml</code>, and the wording of <code>writer.example</code></td><td>Test questions and terms from another ministry. Keep the shape and write your own.</td></tr>
+<tr><td>Any <code>.env</code> file or log</td><td>Keys, and what people asked</td></tr>
+</tbody></table>
+</div></div>
+
+<div class="band mist" id="decide"><div class="wrap">
+<h2>Decisions to take with the ministry</h2>
+<p>Only someone who knows the ministry can answer these. This list replaces the one of 23 December. <b>Agreed</b> means a person decided it for Odisha. <b>Not checked</b> means it is in use, but nobody has confirmed it.</p>
+<table class="stack"><thead><tr><th>Decision</th><th>Odisha’s answer</th><th>Status in Odisha</th></tr></thead><tbody>
+<tr><td colspan="3"><b>What the data means</b></td></tr>
+<tr><td>What is one row called?</td><td>An activity</td><td>Not checked</td></tr>
+<tr><td>What does a blank mean, column by column?</td><td>A blank sanction amount means “No sanction record”, not zero</td><td>Not checked, except asset type</td></tr>
+<tr><td>Which misspelt values should be fixed?</td><td>11 fixes</td><td>Agreed</td></tr>
+<tr><td>What do unexplained codes stand for?</td><td>“Code 101” has no label yet</td><td>Open</td></tr>
+<tr><td>What sits inside what?</td><td>District, block, GP. Theme, sector.</td><td>Not checked</td></tr>
+<tr><td>In what order do the stages and the money come?</td><td>Under approval to completed. Planned, sanctioned, spent.</td><td>Not checked</td></tr>
+<tr><td>What kind of number is each measure?</td><td>Count, money, people, yes or no, average</td><td>Not checked</td></tr>
+<tr><td colspan="3"><b>The words people use</b></td></tr>
+<tr><td>What is the plain name of each column and value?</td><td>“Activity Approved” is “approved, not started”</td><td>Not checked</td></tr>
+<tr><td>Which kinds of name can a question use?</td><td>12, such as GP, sector, scheme and year</td><td>Not checked</td></tr>
+<tr><td>What is filed under each category, in everyday words?</td><td>“Sanitation: toilets, drains…”</td><td>Agreed</td></tr>
+<tr><td>What should the models know about the department?</td><td>The <code>background</code> texts</td><td>Agreed</td></tr>
+<tr><td>Which terms need explaining to a reader?</td><td>Eight, such as “tied grants”</td><td>Not checked</td></tr>
+<tr><td colspan="3"><b>What matters</b></td></tr>
+<tr><td>What do people ask about, and which facts answer it?</td><td>13 topics, each with three to six facts in order</td><td>Agreed for now</td></tr>
+<tr><td>What does “falling behind” mean?</td><td>Low spending, work not started, missing records, few photos</td><td>Agreed for now</td></tr>
+<tr><td>What do the readers decide from an answer?</td><td>Which places to follow up, where money is stuck, what to fix first</td><td>Not checked</td></tr>
+<tr><td>What is a place compared with?</td><td>Every place of the same kind, not only its neighbours</td><td>Not checked</td></tr>
+<tr><td>How is a percentage worked out when records are missing?</td><td>Only rows that have both amounts</td><td>Open</td></tr>
+<tr><td>Which splits are true by definition, so never news?</td><td>Public works hold nearly all the planned money</td><td>Not checked</td></tr>
+<tr><td>Which questions should it decline?</td><td>Only those that have nothing to do with the department</td><td>Agreed</td></tr>
+<tr><td colspan="3"><b>The answer</b></td></tr>
+<tr><td>How long is it, and what may it not say?</td><td>1,000 to 1,300 words. No advice, reasons or judging words.</td><td>Agreed</td></tr>
+<tr><td>How are the scores weighed, and how many points are used?</td><td>2 for answers, 1.5 for matters, 1 for unusual. 25 points.</td><td>Agreed</td></tr>
+<tr><td>Which models, on which hosts?</td><td>Gemma 4 31B, Muse Glimmer 1.5, Mistral 5 Flash. Check your ministry’s rules on where data may go: the question and the figures leave your server.</td><td>Agreed</td></tr>
+<tr><td colspan="3"><b>Running it</b></td></tr>
+<tr><td>What is the smallest group worth an insight?</td><td>30 rows</td><td>Not checked</td></tr>
+<tr><td>Which real questions do we test on?</td><td>12 with full answer keys, 236 for reading</td><td>Agreed, but light on insights</td></tr>
+<tr><td>How long do source links work?</td><td>48 hours</td><td>Agreed</td></tr>
+<tr><td>Where are the full results kept?</td><td>On a local computer, never on GitHub</td><td>Agreed</td></tr>
+<tr><td>Where do the data files live on a server? What is the spending limit?</td><td>None yet. USD 5.</td><td>Open</td></tr>
+</tbody></table>
+</div></div>
+
+<div class="band" id="checks"><div class="wrap">
+<h2>Checks before going live</h2>
+<ol>
+<li><b>Run the tests:</b> <code>python -m pytest DiscoverChat/picker/tests</code>. Odisha’s copy gives 342 passed and 4 skipped in 20 seconds.</li>
+<li><b>Run the search for leftovers</b> and read the three finished prompts from top to bottom.</li>
+<li><b>Test the reading step</b> on your own questions: <code>python -m DiscoverChat.picker.bench read …</code>. It costs a few cents. Include misspelt places, everyday words, other languages, questions that the records almost answer, and unrelated ones.</li>
+<li><b>Read ten full answers against their 25 points.</b> A person has to do this, because nothing in the flow checks the text. Look hardest at the headings and the overview: in our tests 11% of headings were wrong, against 1% of sentences.</li>
+<li><b>Recount ten claims like “largest in 10 of 16 blocks”.</b> In Odisha about a third are too low.</li>
+<li><b>Ask about the latest year</b> in words (“last financial year”), and about a kind of place (“tribal blocks”). Odisha gets both wrong.</li>
+<li><b>Restart the service from nothing</b> on the server and ask one question. This finds a missing file, key or package.</li>
+<li><b>Try all the example questions</b> on the page.</li>
+</ol>
+</div></div>
+
+<div class="band mist" id="refresh"><div class="wrap">
+<h2>When new data arrives</h2>
+<table class="stack"><thead><tr><th>Do again</th><th>Check</th><th>Leave alone</th></tr></thead><tbody>
+<tr><td>Every step under “Rebuild”, then restart the service</td><td>New misspellings to approve, new values without a plain name or a hint, coverage figures on the “How to use” page, the example questions</td><td>The texts for the new flow. Places, years and row counts in its prompts come from the table.</td></tr>
+</tbody></table>
+<p>The older texts are different. <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/context_brief.py#L34-L38">context_brief.py</a> and <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/insight_prose_config.py#L169-L171">insight_prose_config.py</a> have “a 20-Gram-Panchayat sample” typed in.</p>
+</div></div>
+
+<script>{
+for(const t of document.querySelectorAll('.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of [...t.rows].slice(1))[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}
+for(const b of document.querySelectorAll('.copy'))b.addEventListener('click',async()=>{const p=b.parentElement.querySelector('pre');try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied'}catch{const s=getSelection();s.selectAllChildren(p);b.textContent='Selected: press Ctrl+C'}setTimeout(()=>b.textContent='Copy',2500)});
+}</script></body></html>

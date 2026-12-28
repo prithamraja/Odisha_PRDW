@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discover changes, December 2026</title>
+<meta name="claude:search" content="A guide for developers of other ministry deployments to the changes made to Discover and Ask between 21 November and 24 December 2026: what to take now, what needs your own settings, what is not built yet, what was tried and dropped, and the numbers behind each choice.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eef5f0);--mute:light-dark(#50565a,#a5b5ab);--line:light-dark(#d5dcd8,#274034);--mist:light-dark(#eafaf2,#0f2419);--grn:#00a862;--ongrn:#0b0b10;--gink:light-dark(#00703f,#4fd79a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1160px;margin:0 auto}.mist{background:var(--mist)}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:21ch}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:20px;margin-top:34px}
+p,ul,ol{max-width:72ch;margin:12px 0}li{margin:6px 0}ul,ol{padding-left:22px}.lead{font-size:19px;line-height:1.5}
+a{color:var(--gink);text-underline-offset:3px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gink);outline-offset:2px}
+code{font:.88em/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}a.code{overflow-wrap:anywhere}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px);display:flex;gap:22px;overflow-x:auto;white-space:nowrap}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:14px 0}.nav a:hover{text-decoration:underline}
+@media(max-width:900px){.nav{position:static}}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:32px}.board>div{padding:20px 20px 24px}
+.board h2{font-size:22px}.board p{font-size:14px;margin:4px 0 12px}.board ul{padding:0;margin:0;list-style:none;font-size:15px}.board li{margin:0;padding:8px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent)}.board a{color:inherit;text-decoration-thickness:1px}
+.b1{background:var(--grn);color:var(--ongrn)}.b2{background:#0b0b10;color:#fff}.b3{background:var(--mist)}.b4{border:1.5px solid var(--ink)}
+@media(max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.board{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:16px 0}th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}th{font-weight:600;border-bottom:1.5px solid var(--ink)}td:first-child{font-weight:500}td p{margin:0 0 6px}td ul{margin:0;padding-left:18px}
+.warn{border:1.5px solid var(--ink);border-radius:6px;padding:14px 18px;margin:18px 0;max-width:78ch}.warn p{margin:6px 0}
+.mute{color:var(--mute);font-size:14px}
+pre{overflow-x:auto;background:var(--mist);border-radius:6px;padding:16px 18px;font:13.5px/1.5 ui-monospace,Consolas,monospace;margin:0;tab-size:2}.pre{margin:14px 0;position:relative}.mist pre{background:var(--bg)}
+.copy{min-height:44px;padding:0 16px;font:500 15px Inter,sans-serif;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer;margin-bottom:8px}.copy:hover{border-color:var(--ink)}
+.bars{max-width:760px;margin:16px 0}.bars div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 2.2em;gap:12px;align-items:center;margin:8px 0;font-size:15px}.bars i{display:block;height:18px;background:var(--line)}.bars .on i{background:var(--grn)}.bars .on{font-weight:600}.bars b{font-weight:600}
+@media(max-width:560px){.bars div{grid-template-columns:minmax(0,1fr) 2.2em}.bars span{grid-column:1/-1;margin-bottom:-8px}}
+.dots td:not(:first-child):not(:last-child),.dots th:not(:first-child):not(:last-child){text-align:center;width:6.5em;padding-right:0}.dots .y{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--grn)}.dots td:last-child{padding-left:16px}
+details{border-top:1px solid var(--line);max-width:none}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;padding:12px 0}
+.sw{display:inline-block;font-size:13px;font-weight:600;border:1.5px solid currentColor;border-radius:4px;padding:1px 8px;white-space:nowrap}.sw.f{background:var(--grn);border-color:var(--grn);color:var(--ongrn)}.sw.k{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media(max-width:640px){table{font-size:14.5px}.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td:first-child{font-weight:600}.stack td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--mute)}.stack td:empty{display:none}.dots td:not(:first-child):not(:last-child),.dots th:not(:first-child):not(:last-child){width:auto;text-align:left}.dots td:last-child{padding-left:0}.dots td.no{display:none}}
+@media print{.nav,.copy{display:none}}</style></head><body>
+<div class="band"><div class="wrap">
+<h1>Discover can now write a full report, with a source behind every figure</h1>
+<p class="lead">For developers on the other deployments. This covers the work on Odisha PR&amp;DW from 21 November to 24 December 2026, up to commit <code>6a47fef</code> on the branch <code>report_tests</code>.</p>
+<p><b>Where it stands.</b> The new answer flow is merged and works, but it is switched off by default and no public site uses it. The repairs to pattern finding are designed but not built in any copy. The sorting below is our suggestion. Nobody has yet decided it for each deployment.</p>
+<div class="board">
+<div class="b1"><h2>Do now</h2><p>Nothing to set up first.</p><ul><li><a href="#duckdb">Keep DuckDB below version 2</a></li><li><a href="#words">Look for another ministry’s words in your prompts</a></li><li><a href="#faults">Count how often three faults hit your patterns</a></li></ul></div>
+<div class="b2"><h2>Take, with your settings</h2><p>The code is general. The settings are yours.</p><ul><li><a href="#clean">The cleaning step</a></li><li><a href="#flow">The new answer flow</a></li><li><a href="#page">The page that shows it</a></li></ul></div>
+<div class="b3"><h2>Needs building first</h2><p>Nobody has a general version yet.</p><ul><li><a href="#faults">Repairs to pattern finding</a></li><li><a href="#store">The scripts that turn patterns into insight lines</a></li></ul></div>
+<div class="b4"><h2>Leave out</h2><p>Tried here, then dropped.</p><ul><li><a href="#dropped">Eleven ideas, with what went wrong</a></li></ul></div>
+</div></div></div>
+<nav class="nav" aria-label="Sections"><a href="#answer">The answer flow</a><a href="#now">Do now</a><a href="#take">Take</a><a href="#build">Build first</a><a href="#models">Models</a><a href="#rules">Rules</a><a href="#dropped">Dropped</a><a href="#problems">Known problems</a><a href="#dates">Dates</a><a href="#older">Older documents</a></nav>
+
+<div class="band" id="answer"><div class="wrap">
+<h2>How an answer is made: before and after</h2>
+<p>The older flow searched for findings by meaning and had a large model turn them into prose. The new one looks up everything known about the names in the question. Small models then read, score and write, and code does the rest.</p>
+<table class="stack"><thead><tr><th>Step</th><th>Older flow (still the default)</th><th>New flow</th></tr></thead><tbody>
+<tr><td>Read the question</td><td>Fixed rules, and place names matched by spelling</td><td>A small model names the places, subjects and topics. Code matches each name to the table.</td></tr>
+<tr><td>Find material</td><td>Search by meaning over 4,404 findings and 66,779 breakdowns</td><td>Up to 20 plain facts, worked out from the table on the spot, and up to 60 stored insights about those names</td></tr>
+<tr><td>Choose</td><td>gpt-6.2-sol keeps or rejects each finding</td><td>A small model scores each line for how well it answers, how much it matters and how unusual it is. Code adds up the scores and takes 25.</td></tr>
+<tr><td>Write</td><td>gpt-6.2-sol, about a few findings</td><td>A small model, 1,000 to 1,300 words, with sections, tables and bullets</td></tr>
+<tr><td>Check</td><td>Code checks the figures and the direction of change</td><td>No check. Code links each figure to the line it came from.</td></tr>
+<tr><td>Show</td><td>Summary cards, graphs, a “Needs checking” box</td><td>Headings, tables, up to three graphs, a source on every figure</td></tr>
+<tr><td>Follow-up questions</td><td>Yes</td><td>No. Each question stands alone.</td></tr>
+</tbody></table>
+<p>Ten full answers on 24 December took 46 seconds and USD 0.0064 in the middle case. The slowest took 82 seconds. In a test on 9 December the older flow cost about USD 0.047 an answer with gpt-6.2-sol.</p>
+<p><b>Is the new flow better?</b> We have one early sign and no final proof. On 9 December both flows used the same large model on 24 questions. One reader preferred the new material on 10, the older on 2, and found 12 equal. The finished flow with the small models has not been compared with the older one on the same questions.</p>
+<p>The page <code>handoffs/DISCOVERCHAT_EXPLAINED_V2.html</code> follows one real question through every step.</p>
+</div></div>
+
+<div class="band mist" id="now"><div class="wrap">
+<h2>Do now</h2>
+<h3 id="duckdb">Keep DuckDB below version 2</h3>
+<p>Ask makes its cache tables with <code>CREATE UNLOGGED TABLE</code> when it starts. DuckDB 2 does not accept that, so Ask crashes at start-up. Odisha’s deploys failed from 23 October until we fixed the version on 25 November: <code>duckdb&gt;=1.1,&lt;2</code> in <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Ask/requirements.txt">Ask/requirements.txt</a>.</p>
+<p>These four copies have the same statement and still ask for <code>duckdb&gt;=1.1</code> with no upper limit. A site that is already running is safe until its next clean build.</p>
+<ul><li><code>Decision_Aid_Master/Engine/ask/requirements.txt</code></li><li><code>AB_UP_insights/Chatbot/backend/requirements.txt</code></li><li><code>Decision_Aids_Template/Chatbot/backend/requirements.txt</code></li><li><code>MoRD_Decision_Aids/Chatbot/backend/requirements.txt</code></li></ul>
+<p class="mute">Read in the files on 27 December. We did not start those services. The AP copy was not checked.</p>
+<h3 id="words">Look for another ministry’s words in your prompts</h3>
+<p>Odisha’s Ask was copied from Andhra Pradesh. Its prompt for follow-up messages still tells the model that it is <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Ask/query_router/followup_classifier.py#L85">the Andhra Pradesh agriculture assistant</a>, with examples about Guntur, mandals and PM-KISAN. The branch behind the live site has the same text. We have not measured how much harm it does.</p>
+<ul><li>A corrected version already exists in the shared engine: <code>Packs/odisha_prdw/ask/prompts/followup_context.md</code>.</li>
+<li><code>Decision_Aids_Template</code> carries Uttar Pradesh’s health insurance wording in the same place, so any copy made from it starts with that.</li>
+<li>The set-up guide, <code>handoffs/NEW_DEPLOYMENT_SETUP.html</code>, lists every text that reaches a model and has a search command for leftovers.</li></ul>
+</div></div>
+
+<div class="band" id="take"><div class="wrap">
+<h2>Take, with your own settings</h2>
+<p>The set-up guide says exactly which files to copy and what to write. This is what each part gives you.</p>
+<h3 id="clean">The cleaning step</h3>
+<p><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Insights/src/clean_view.py">clean_view.py</a> writes a cleaned copy of a table before anything reads it. It does three things:</p>
+<ul><li>It fixes misspelt values, but only those that a named person has approved. Odisha has 11, such as “SARAPNCH” to “Sarpanch”.</li>
+<li>It gives each blank a meaning: it stands for a value, it does not apply, or the gap is itself information (“No sanction record”).</li>
+<li>It stops if a column holds a label such as “Unknown” that no rule covers.</li></ul>
+<div class="warn"><p><b>Do not run pattern finding on the cleaned table yet.</b> The engine still adds up blank cells as zero. It would report that “No sanction record has the lowest sanctioned amount”. That repair has to come first. The new flow’s plain facts do read the cleaned table, and that is safe.</p></div>
+<h3 id="flow">The new answer flow</h3>
+<p>All of it is in <code>DiscoverChat/picker/</code>, described in <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/README.md">the README</a>. Nothing about Odisha is in its code or its prompt templates, and <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/picker/tests/test_no_sample_words.py">a test</a> fails if someone puts such a word in. Everything about a deployment is in one settings file, <code>picker.yaml</code>. Another test runs the code on a made-up table of insurance claims.</p>
+<table class="stack"><thead><tr><th>Part</th><th>Code</th><th>Worth knowing</th></tr></thead><tbody>
+<tr><td>Read and match names</td><td><code>flow.py</code>, <code>names.py</code></td><td>Places are matched by spelling in code and are not listed in the prompt, so the prompt does not grow with the number of places.</td></tr>
+<tr><td>Plain facts</td><td><code>facts.py</code>, <code>table.py</code></td><td>Size, rank, share and stage for any name, worked out from the table. This part needs no pattern finding.</td></tr>
+<tr><td>Insights</td><td><code>patterns.py</code>, <code>fetch.py</code>, <code>closeness.py</code></td><td>Fetched by name, then ordered half by the engine’s score and half by closeness in meaning to the subject.</td></tr>
+<tr><td>Score and choose</td><td><code>judge.py</code></td><td>Total = 2 × answers + 1.5 × matters + 1 × unusual. The main line of each topic is never lost.</td></tr>
+<tr><td>Write</td><td><code>writer.py</code></td><td>The model writes each heading after its section, and the overview last. Code puts them in reading order.</td></tr>
+<tr><td>Links and graphs</td><td><code>sources.py</code>, <code>charts.py</code>, <code>records.py</code></td><td>No model. Links stop working after 48 hours.</td></tr>
+</tbody></table>
+<h3 id="page">The page that shows it</h3>
+<ul><li><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/components/insights/WrittenAnswer.tsx">WrittenAnswer.tsx</a> and <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/frontend/ab-dashboard-main/src/lib/written-answer.ts">written-answer.ts</a> show headings, tables, graphs and the source of each figure.</li>
+<li><b>Download PDF</b> replaces the Copy button. It uses the browser’s own print, so there is nothing to install.</li>
+<li>The trial page at <code>/v2</code> opens on Discover, with tabs for Research and Ask and a “How to use” page. That page describes the older flow, so rewrite it before you switch the new one on.</li></ul>
+<h3>Improvements to the older chat flow</h3>
+<p>We found this chat service only in the Odisha copy, so these matter only if you take the older flow too.</p>
+<table class="stack"><thead><tr><th>Change</th><th>What it did</th><th>Report</th></tr></thead><tbody>
+<tr><td>Direction in words</td><td>“Rs 10.69 crore below plan”, not “Rs -10.69 crore”. Code blocks a sentence with the wrong direction word.</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD13_REPORT.md">WP‑D13</a></td></tr>
+<tr><td>Readable search text</td><td>Place found: 44% → 71% of test questions. Right measure: 88.1% → 92.7%.</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD18_REPORT.md">WP‑D18</a></td></tr>
+<tr><td>Misspelt place names</td><td>97.1% of misspelt names of seven letters or more are read right.</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD15b_REPORT.md">WP‑D15b</a></td></tr>
+<tr><td>A sheet of standard facts for each place</td><td>Handed to the writer when a place is named. The new flow does this for any name.</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD15_REPORT.md">WP‑D15</a></td></tr>
+<tr><td>Four stock cautions removed</td><td>They were attached to 11,268 breakdown sentences, and the writer repeated their figures as if they were findings.</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD17_REPORT.md">WP‑D17</a></td></tr>
+</tbody></table>
+</div></div>
+
+<div class="band mist" id="build"><div class="wrap">
+<h2>Needs building first</h2>
+<h3 id="faults">Three faults make patterns that are not real</h3>
+<p>All six engine copies have them, including the shared engine. The full design is in <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/DISCOVER_CHANGES_FOR_ALL_DEPLOYMENTS.md">the design file</a>, Part 2, with counts to run on your data before you change anything.</p>
+<table class="stack"><thead><tr><th>Fault</th><th>Example in Odisha</th><th>How common there</th><th>Repair</th></tr></thead><tbody>
+<tr><td>Negative totals are misread</td><td>Every split of “spent minus planned” is called “spread evenly”.</td><td>About 14,300 findings</td><td>Decide by the numbers in the split, not by dividing by an average that may be below zero.</td></tr>
+<tr><td>Places with nothing in a group count as exceptions</td><td>“14 of 20 GPs, 6 exceptions”, when only 14 GPs are in that group.</td><td>2,202 findings</td><td>Take the places to compare from the rows of the group.</td></tr>
+<tr><td>Blanks are added up as zero</td><td>Chikilli GP has no sanction records, so it became “the exception” again and again.</td><td>About 105,000 exceptions of this kind</td><td>Keep blank sums blank, and set aside a place that has nothing recorded.</td></tr>
+</tbody></table>
+<p>Two more changes are designed. One replaces the 1% share of rows with a minimum count of rows, because in a full state 1% would cut out every GP and block. The other is a check that fails the run if any of the three faults comes back.</p>
+<div class="warn"><p><b>Odisha works round the faults instead of fixing them.</b> A script throws out the false exceptions and every finding about the two “minus” measures after the run. If you copy the answer flow and feed it raw findings, the faults come back.</p></div>
+<h3 id="store">The scripts that turn patterns into insight lines work only for Odisha</h3>
+<p>Three scripts take the 116,662 findings down to 24,232 lines. They have Odisha’s column names, table path and wording written into them: <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD20_new_search_test/scripts/t1_clean.py">t1_clean.py</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD20_new_search_test/scripts/t3b_facts.py">t3b_facts.py</a> and <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD22_small_model_picker/scripts/build_pattern_store.py">build_pattern_store.py</a>. Someone has to move those into the settings before another deployment can have insights in its answers. Until then, a deployment can have plain facts only.</p>
+</div></div>
+
+<div class="band" id="models"><div class="wrap">
+<h2>Models: which we use, and what else we tried</h2>
+<p>All three run through OpenRouter, with the host fixed so that results stay the same.</p>
+<table class="stack"><thead><tr><th>Job</th><th>Model</th><th>Why</th><th>What else we tried</th></tr></thead><tbody>
+<tr><td>Read the question</td><td>Gemma 4 31B, no thinking</td><td>223 of 236 test questions right, for USD 0.27 per 1,000 questions</td><td>Sonnet 5.6: 232 right, for USD 7.91. GLM 5.3 219 and Muse Spark Open 218, on an earlier prompt and at 6 to 9 times Gemma’s cost.</td></tr>
+<tr><td>Score the lines</td><td>Muse Glimmer 1.5, low thinking</td><td>52 of the 72 right lines in its first eight, in 3 seconds, for USD 0.002</td><td>No model, just the code’s order: 47. DeepSeek V4.1 Flash: 52, at four times the cost. Sonnet: 59. Opus: 58. Mistral 5 Flash: as good, but 50 seconds.</td></tr>
+<tr><td>Write the answer</td><td>Mistral 5 Flash, low thinking</td><td>Fewest wrong statements at a low price. It is a preview model.</td><td>See the bars.</td></tr>
+</tbody></table>
+<h3>Wrong statements in six first drafts, by writer</h3>
+<div class="bars">
+<div class="on"><span>Mistral 5 Flash</span><i style="width:8.3%"></i><b>2</b></div>
+<div><span>Kimi K3.1 Pro, 20 times the cost</span><i style="width:8.3%"></i><b>2</b></div>
+<div><span>Muse Glimmer 1.5</span><i style="width:20.8%"></i><b>5</b></div>
+<div><span>Gemma 4 31B</span><i style="width:50%"></i><b>12</b></div>
+<div><span>GLM 5.3 Flash</span><i style="width:66.7%"></i><b>16</b></div>
+<div><span>Sarvam 105B</span><i style="width:100%"></i><b>24</b></div></div>
+<p class="mute">Each model at its lowest setting, counted by one reader. With more thinking, GLM and Gemma fell to 7 and Sarvam to 17, but Mistral stayed at 2. Glimmer fell to 1 at its highest setting, for 14 times Mistral’s cost.</p>
+<p>The scoring test also showed what each side is good at. Code already knows the main facts: it puts 20 of the 24 most important ones in its first five lines. It never brought an unusual insight into its first eight. A model does.</p>
+<p><b>Ask keeps its model,</b> gpt-5.4-mini, and its search model. We tested several others and changed nothing.</p>
+</div></div>
+
+<div class="band mist" id="rules"><div class="wrap">
+<h2>Rules we now follow</h2>
+<p>The product owner set these while the flow was built. They decide most design questions.</p>
+<ol>
+<li><b>The model decides what a person means.</b> Code checks, calculates and carries out. It never overrules the model with a list of phrases.</li>
+<li><b>Everyday words go in the prompt, not in code.</b> “Sanitation: toilets, drains, soak pits” is an example for the model. On 25 new questions it took right names from 4 to 20.</li>
+<li><b>Nothing about a ministry in the code or the templates.</b> Treat Odisha’s data as a sample, and give odd values no special handling.</li>
+<li><b>It must work on small, open models.</b> Code does the structure, and each model gets one small job.</li>
+<li><b>Lean towards answering.</b> Decline only what has nothing to do with the department. If the records do not hold it, show the closest thing they do hold.</li>
+<li><b>The writer gets only the chosen points.</b> No extra facts.</li>
+<li><b>The answer says what was found and how it compares.</b> No advice, no reasons why, no words such as “poor”.</li>
+<li><b>Every figure links to its source.</b></li>
+<li><b>A person approves each spelling fix.</b></li>
+<li><b>The full list of patterns stays on a local computer.</b> It never goes to GitHub, and this repository is public.</li>
+</ol>
+</div></div>
+
+<div class="band" id="dropped"><div class="wrap">
+<h2>Tried and dropped</h2>
+<table class="stack"><thead><tr><th>Idea</th><th>What happened</th><th>Report</th></tr></thead><tbody>
+<tr><td>A small model picks the 25 lines</td><td>No better than the order code gives: 51 against 50 of the 64 needed facts in the first eight. Scoring replaced it.</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD22_REPORT.md">WP‑D22</a></td></tr>
+<tr><td>Searching all findings by meaning</td><td>Replaced by fetching everything about the names in the question. Meaning is now used only to order the insights.</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD20_REPORT.md">WP‑D20</a></td></tr>
+<tr><td>Removing lines that overlap before the model sees them</td><td>It cut the headlines: 161 of 210 were left, against 202 without it.</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD20_REPORT.md">WP‑D20</a></td></tr>
+<tr><td>A calculator for the writer</td><td>gpt-6.2-sol used it three times. Haiku 5.5 never did. Code now works out every figure beforehand.</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD20_REPORT.md">WP‑D20</a></td></tr>
+<tr><td>Reading the question in two calls</td><td>No better than one call. Each missed two of its targets.</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD23_REPORT.md">WP‑D23</a></td></tr>
+<tr><td>Figures on the insight lines for the scoring model</td><td>No gain. The writer still gets them.</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD26_scoring_judge_REPORT.md">WP‑D26</a></td></tr>
+<tr><td>A second model that checks the answer</td><td>It caught 31 of 36 wrong statements, with about 1.5 false alarms an answer. Dropped once Mistral made only two mistakes in six drafts.</td><td>None</td></tr>
+<tr><td>Summary cards and a “Needs checking” box</td><td>Left out of the new answers. The older flow still has them.</td><td>None</td></tr>
+<tr><td>“I could not find that place”</td><td>It also stopped questions with no misspelling, such as “How is MGNREGA block convergence going?”</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD15d_REPORT.md">WP‑D15d</a></td></tr>
+<tr><td>Word lists in code for everyday words</td><td>Dropped by rule 1. Example words in the prompt do the job.</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD25_REPORT.md">WP‑D25</a></td></tr>
+<tr><td>A layer over Ask that carries a conversation</td><td>43 of 111 test messages right with the real engine. Parked: do not switch it on or merge it.</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/ASK_ORCHESTRATOR.md">Record</a></td></tr>
+</tbody></table>
+</div></div>
+
+<div class="band mist" id="problems"><div class="wrap">
+<h2>Known problems in the new flow</h2>
+<ol>
+<li><b>Nothing checks the finished answer.</b> We found 4 wrong statements in 16 answers. A link shows where a figure came from. It does not prove that the sentence is right.</li>
+<li><b>Counts like “largest in 10 of 16 blocks” are often too low.</b> 19 of 59 that we checked were. The engine counts a leader only when the next one is at most 67% of it. In that example the true count is 11.</li>
+<li><b>A kind of place is read as every place.</b> “SC GPs” gives all GPs. The product owner has put this off.</li>
+<li><b>“Last financial year” was read as 2023-24,</b> although the records run to 2025-26. We saw this once. Nothing in the prompt says which year is the latest.</li>
+<li><b>It reads one table.</b> Odisha’s other three views are not used.</li>
+<li><b>The service still needs the older flow’s files to start,</b> and the “as of” date on new answers comes from them.</li>
+<li><b>It cannot start without the insight lines.</b> The code below it can, but <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/picker/service.py#L37">service.py</a> turns “no file” into the word “None” and looks for that file. It is a small fix.</li>
+<li><b><code>DISCOVERCHAT_LAYOUT=off</code> does not switch the graphs off,</b> although the README says so. Use <code>0</code> (<a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/DiscoverChat/config.py#L407">config.py</a>).</li>
+</ol>
+</div></div>
+
+<div class="band" id="dates"><div class="wrap">
+<h2>What was done when</h2>
+<table class="stack"><thead><tr><th>2026</th><th>Work</th><th>Reports</th></tr></thead><tbody>
+<tr><td>21–23 Nov</td><td>Cards, graphs and a warning box in the report. Direction in words. Download PDF.</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD12_REPORT.md">D12</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD13_REPORT.md">D13</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD13b_REPORT.md">D13b</a></td></tr>
+<tr><td>24 Nov</td><td>Place sheets, misspelt place names, stock cautions removed.</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD14_REPORT.md">D14</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD14b_REPORT.md">D14b</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD15_REPORT.md">D15</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD15b_REPORT.md">D15b</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD15c_REPORT.md">D15c</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD15d_REPORT.md">D15d</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD17_REPORT.md">D17</a></td></tr>
+<tr><td>25 Nov – 2 Dec</td><td>Ask’s DuckDB version fixed. First trial of open models. The <code>/v2</code> page.</td><td><a href="https://github.com/prithamraja/Odisha_PRDW/tree/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/MODEL_TRIAL_2026-11-25">Model trial</a></td></tr>
+<tr><td>8–9 Dec</td><td>Readable search text. Every pattern kept: 116,662, where the engine had kept 5,000. The new search tested. Cleaning step and plain facts built.</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD18_REPORT.md">D18</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD19_REPORT.md">D19</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD20_REPORT.md">D20</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD21_REPORT.md">D21</a></td></tr>
+<tr><td>22–23 Dec</td><td>The new flow for small models: read, match, fetch, score.</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD22_REPORT.md">D22</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD23_REPORT.md">D23</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD24_REPORT.md">D24</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD25_REPORT.md">D25</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD26_scoring_judge_REPORT.md">D26</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD27_REPORT.md">D27</a></td></tr>
+<tr><td>24 Dec</td><td>Better reading prompt, scoring model chosen, writer chosen and joined, links and graphs, merged.</td><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD28_REPORT.md">D28</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD29_REPORT.md">D29</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD31_REPORT.md">D31</a>, <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/WPD32_REPORT.md">D32</a>. None for the writer.</td></tr>
+</tbody></table>
+</div></div>
+
+<div class="band mist" id="older"><div class="wrap">
+<h2>Which older documents still hold</h2>
+<table class="stack"><thead><tr><th>Document</th><th>Use it for</th><th>Out of date</th></tr></thead><tbody>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/DISCOVER_DEPLOYMENT_GUIDE.html">Deployment guide, 18 December</a></td><td>Steps 0 to 3: the checks to run first, cleaning, repairs to pattern finding, plain facts</td><td>Parts 4 and 5. The new flow replaced them. The code for Parts 1 and 3 now exists.</td></tr>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/DISCOVER_CHANGES_FOR_ALL_DEPLOYMENTS.md">Design file, 9 December</a></td><td>The reasons behind each repair, and where the lines are in each engine copy</td><td>Part 5, which describes question time</td></tr>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/NEW_DEPLOYMENT_DECISIONS.md">List of decisions, 23 December</a></td><td>The 28 decisions of 23 December</td><td>Rows 21 and 24. The set-up guide has the current list.</td></tr>
+<tr><td><a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/handoffs/DISCOVERCHAT_EXPLAINED.html">First explainer page</a></td><td>How the older flow works, which is still the default</td><td>Its “new search” half was a test. Version 2 of the page replaces it.</td></tr>
+<tr><td>Shared engine’s playbook, <code>PACK_AUTHORING_PLAYBOOK.md</code></td><td>Setting up Ask and the Discover feed on the shared engine</td><td>It does not cover the chat service or anything on this page.</td></tr>
+</tbody></table>
+</div></div>
+
+<script>{
+for(const t of document.querySelectorAll('.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of [...t.rows].slice(1))[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}
+for(const b of document.querySelectorAll('.copy'))b.addEventListener('click',async()=>{const p=b.parentElement.querySelector('pre');try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied'}catch{const s=getSelection();s.selectAllChildren(p);b.textContent='Selected: press Ctrl+C'}setTimeout(()=>b.textContent='Copy',2500)});
+}</script></body></html>
