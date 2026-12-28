@@ -36,7 +36,7 @@ details{border-top:1px solid var(--line);max-width:none}details:last-of-type{bor
 <div class="band"><div class="wrap">
 <h1>Setting up Discover for a new ministry</h1>
 <p class="lead">What to copy, what to change, what to write and what to rebuild. For the engineer who does the set-up, and for the person who knows the ministry and answers its questions.</p>
-<p>The worked example is Odisha PR&amp;DW at commit <code>6a47fef</code> of 24 December 2026, branch <code>report_tests</code>. Links open that version of each file. <code>handoffs/DISCOVER_CHANGES_DEC_2026.html</code> says what changed and why.</p>
+<p>The worked example is Odisha PR&amp;DW at commit <code>6a47fef</code> of 24 December 2026, branch <code>report_tests</code>. Links open that version of each file. <b>Copy the code from commit <code>254b7cc</code> or later.</b> There, the folder <code>DiscoverChat</code> is renamed <code>Research</code>, and the settings <code>DISCOVERCHAT_…</code> are now <code>RESEARCH_…</code>. This page uses the new names, but the linked version still has the old ones. <code>handoffs/DISCOVER_CHANGES_DEC_2026.html</code> says what changed and why.</p>
 <div class="board">
 <div class="b1"><h2>Copy as it is</h2><p>General code. A test guards it.</p><ul><li><a href="#copy">The answer flow</a></li><li><a href="#copy">Cleaning and plain facts</a></li><li><a href="#copy">The page parts that show answers</a></li></ul></div>
 <div class="b2"><h2>Write new</h2><p>Settings, and the texts the models read.</p><ul><li><a href="#settings">The settings files</a></li><li><a href="#texts">The texts for the new flow’s models</a></li><li><a href="#other">The texts for Ask, reports and the feed</a></li></ul></div>
@@ -254,8 +254,8 @@ print(p.read_prompt(r), r.prompts[&quot;judge&quot;], r.prompts[&quot;write&quot
 <tr><td><code>VITE_API_BASE_URL</code>, <code>VITE_DISCOVER_API_BASE_URL</code></td><td>Where the page finds the two services. They are fixed when the page is built, so changing one means building again.</td></tr>
 </tbody></table>
 <ul>
-<li><b>The data files have no home on a server yet.</b> They are on one computer. Railway builds from GitHub and clears its disk at each restart, so the files need a volume or another private store. This must be decided before the new flow can go live anywhere.</li>
-<li><b>Git does not skip the <code>local_only/</code> folder.</b> It is missing from <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/.gitignore">.gitignore</a>. One <code>git add -A</code> and a push would publish the full list of patterns. Add the folder there first.</li>
+<li><b>Decide where your data files will live.</b> Railway builds from GitHub and clears its disk at each restart. Since 28 December, Odisha’s six data files are on GitHub, so every build has them. If yours must stay private, they need a volume or another private store.</li>
+<li><b>Check <code>.gitignore</code> before you add your own data.</b> It skips everything in <code>local_only/</code> except those six files, so one <code>git add -A</code> and a push would publish yours. To keep them private, first delete the lines that start with <code>!local_only</code>.</li>
 <li><b>Anyone with the address can use the services,</b> and spend your credit. There is no sign-in.</li>
 <li><b>Ask’s DuckDB must stay below version 2.</b> Copy the line from <a class="code" href="https://github.com/prithamraja/Odisha_PRDW/blob/6a47fefcf6e9935571aaeabac98a4f00645f41ae/Ask/requirements.txt">Ask/requirements.txt</a>.</li>
 </ul>
